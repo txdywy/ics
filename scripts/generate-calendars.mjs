@@ -1,4 +1,5 @@
-import { readdir, readFile, writeFile, mkdir, copyFile, mkdtemp, rename, rm } from 'node:fs/promises';
+import { readdir, readFile, writeFile, mkdir, copyFile, mkdtemp, rename, rm, chmod } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCalendar, previewEvents, editableCopy, countCalendarAlarms, validatePublishedCalendar } from './ical-format.mjs';
@@ -215,6 +216,37 @@ export function serializeIndex(index) {
   })})+'\n';
 }
 
+const HASHED_ASSETS = ['assets/app.js','assets/styles.css'];
+
+function contentVersion(content) {
+  return createHash('sha256').update(content).digest('hex').slice(0, 10);
+}
+
+// JSON inside <script type="application/json"> must never be able to close
+// the element or start a comment, whatever text the calendars contain.
+export function inlineJson(json) {
+  return json.trim().replace(/[<>&\u2028\u2029]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`);
+}
+
+// Ship the calendar index inside the page so the first render does not wait
+// for a second request, and give every asset a content hash so a deploy is
+// never hidden behind an old cached copy (GitHub Pages caches for 10 minutes,
+// in-app browsers often longer).
+export function renderIndexHtml(html, {assets = {}, dataJson = ''} = {}) {
+  let output = html;
+  for (const [file, content] of Object.entries(assets)) {
+    const pattern = new RegExp(`(["'])${file.replace(/[.]/g, '\\.')}(?:\\?[^"']*)?\\1`, 'g');
+    if (!pattern.test(output)) throw new Error(`index.html 没有引用 ${file}`);
+    output = output.replace(pattern, (_, quote) => `${quote}${file}?v=${contentVersion(content)}${quote}`);
+  }
+  if (dataJson) {
+    const marker = '<script type="module"';
+    if (!output.includes(marker)) throw new Error('index.html 缺少模块脚本，无法内嵌日历数据');
+    output = output.replace(marker, () => `<script id="calendar-data" type="application/json">${inlineJson(dataJson)}</script>\n  ${marker}`);
+  }
+  return output;
+}
+
 export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) {
   const out = path.resolve(outputDir);
   const root = path.resolve(rootDir);
@@ -227,8 +259,11 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
     await mkdir(path.join(stage, 'assets'));
     await mkdir(path.join(stage, 'import'));
     await mkdir(path.join(stage, 'import-quiet'));
-    const siteFiles = ['index.html','favicon.svg','CNAME','assets/app.js','assets/styles.css'];
+    // mkdtemp creates a private 0700 directory; the published site must be world-readable.
+    await chmod(stage, 0o755);
+    const siteFiles = ['favicon.svg','CNAME',...HASHED_ASSETS];
     for (const file of siteFiles) await copyFile(path.join(root,file),path.join(stage,file));
+    const assets = Object.fromEntries(await Promise.all(HASHED_ASSETS.map(async (file) => [file, await readFile(path.join(root,file))])));
     for (const {fileName, quietUrl} of index.calendars) {
       const source = await readFile(path.join(root,fileName),'utf8');
       validatePublishedCalendar(source);
@@ -236,7 +271,10 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
       await writeFile(path.join(stage,'import',fileName),editableCopy(source),'utf8');
       if (quietUrl) await writeFile(path.join(stage,'import-quiet',fileName),editableCopy(source,{quiet:true}),'utf8');
     }
-    await writeFile(path.join(stage,'calendars.json'),serializeIndex(index),'utf8');
+    const json = serializeIndex(index);
+    await writeFile(path.join(stage,'calendars.json'),json,'utf8');
+    const html = await readFile(path.join(root,'index.html'),'utf8');
+    await writeFile(path.join(stage,'index.html'),renderIndexHtml(html,{assets,dataJson:json}),'utf8');
     // Never reuse artifacts for a deleted or renamed source calendar.
     await rm(out,{recursive:true,force:true});
     await rename(stage,out);
