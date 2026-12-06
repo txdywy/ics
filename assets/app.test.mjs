@@ -242,3 +242,40 @@ test('confettiPieces scatters a fixed number of finite pieces', async () => {
     assert.match(piece.color, /^#[0-9a-f]{6}$/);
   }
 });
+
+test('share details use the calendar page, a local poster and copy-friendly text', async () => {
+  const {shareDetails} = await import('./app.js');
+  const details = shareDetails({title: '原神角色生日', eventCount: 124, visual: {emoji: '⭐'},
+    share: {url: 'https://ics.hackx64.eu.org/genshin.html', poster: 'assets/share/genshin.jpg'}}, 'https://ics.hackx64.eu.org/');
+  assert.equal(details.url, 'https://ics.hackx64.eu.org/genshin.html');
+  assert.equal(details.poster, 'assets/share/genshin.jpg');
+  assert.match(details.text, /^⭐ 原神角色生日：124 个纪念日/);
+  assert.equal(details.fileName, '原神角色生日-日历分享.jpg');
+  const unsafe = shareDetails({title: 'x', share: {url: 'javascript:alert(1)', poster: '../secret.jpg'}}, 'https://ics.hackx64.eu.org/');
+  assert.equal(unsafe.url, 'https://ics.hackx64.eu.org/');
+  assert.equal(unsafe.poster, '');
+  assert.equal(shareDetails({title: 'x'}, '').url, '');
+});
+
+test('share options follow what the browser can do; WeChat gets long-press only', async () => {
+  const {shareCapabilities, isWeChat} = await import('./app.js');
+  const wechat = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 MicroMessenger/8.0.50 NetType/WIFI';
+  const safari = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 Version/17.5 Mobile/15E148 Safari/604.1';
+  const desktop = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/126.0 Safari/537.36';
+  const share = () => {};
+  assert.ok(isWeChat(wechat));
+  assert.deepEqual(shareCapabilities(wechat, {share}), {inApp: true, wechat: true, mobile: true, nativeShare: false, download: false});
+  assert.deepEqual(shareCapabilities(safari, {share}), {inApp: false, wechat: false, mobile: true, nativeShare: true, download: true});
+  assert.deepEqual(shareCapabilities(desktop, {}), {inApp: false, wechat: false, mobile: false, nativeShare: false, download: true});
+  assert.equal(shareCapabilities(desktop, {maxTouchPoints: 5}).mobile, true, 'iPadOS reports a desktop user agent');
+});
+
+test('shared links open on their calendar from the page or a #c= hash', async () => {
+  const {sharedSlug, sanitizeSharePoster} = await import('./app.js');
+  assert.equal(sharedSlug('genshin', ''), 'genshin');
+  assert.equal(sharedSlug('', '#c=jay-chou'), 'jay-chou');
+  assert.equal(sharedSlug('', '#c=<img>'), '');
+  assert.equal(sharedSlug('', '#calendar-grid'), '');
+  assert.equal(sanitizeSharePoster('assets/share/site.jpg'), 'assets/share/site.jpg');
+  assert.equal(sanitizeSharePoster('https://evil.example/a.jpg'), '');
+});

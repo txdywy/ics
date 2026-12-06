@@ -1,0 +1,240 @@
+// Sharing: each calendar gets its own page (`<slug>.html`) with link-preview
+// tags, a portrait poster that people can long-press to send or save (the one
+// way of sharing that works reliably inside WeChat), and a wide preview image
+// for apps that read Open Graph tags.
+//
+// The images are rendered ahead of time by scripts/render-share-images.py from
+// the specs this module builds, and committed under assets/share/. That keeps
+// the poster a real https image (long-press in WeChat works best on those) and
+// keeps the CI build free of fonts and image libraries.
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const SHARE_DIR = 'assets/share';
+export const SITE_SLUG = 'site';
+
+// Short ASCII names for the share pages, and the events the poster shows.
+// A calendar without an entry still works; it just has no page or poster.
+export const SHARE_CONFIG = {
+  'Chiikawa小可爱主题日历_中文版_Apple兼容.ics': {
+    slug: 'chiikawa',
+    highlights: ['吉伊卡哇 & 小八双生日', '兔兔生日', '飞鼠登场纪念', '动画开播纪念日', '人鱼岛电影上映纪念'],
+  },
+  'hp_birthdays_cn_ios_strict.ics': {
+    slug: 'harry-potter',
+    highlights: ['哈利·波特', '赫敏·格兰杰', '罗恩·韦斯莱', '小天狼星·布莱克', '多比'],
+  },
+  'mayday_ios_icloud_named_calendar.ics': {
+    slug: 'mayday',
+    highlights: ['五月天成军纪念日', '首登北京鸟巢纪念', '五月天本命日', '《人生海海》发行纪念', '阿信生日'],
+  },
+  'sanrio_birthdays_cn.ics': {
+    slug: 'sanrio',
+    highlights: ['凯蒂猫', '美乐蒂生日', '库洛米生日', '玉桂狗生日', '布丁狗生日'],
+  },
+  'jay_chou_cn.ics': {
+    slug: 'jay-chou',
+    highlights: ['周杰伦生日', '《范特西》发行', '《七里香》发行', '《头文字D》上映', '《Mojito》发行'],
+  },
+  'genshin_birthdays_cn.ics': {
+    slug: 'genshin',
+    highlights: ['派蒙生日', '公测', '雷电将军生日', '胡桃生日', '温迪生日'],
+  },
+};
+
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const RESERVED_SLUGS = new Set(['index', 'calendars', 'import', 'import-quiet', 'assets', SITE_SLUG]);
+
+export function shareSlug(fileName) {
+  const slug = SHARE_CONFIG[fileName]?.slug;
+  if (!slug) return '';
+  if (!SLUG_PATTERN.test(slug) || RESERVED_SLUGS.has(slug)) throw new Error(`分享短名不合规：${slug}`);
+  return slug;
+}
+
+export function sharePaths(slug) {
+  return {
+    page: `${slug}.html`,
+    poster: `${SHARE_DIR}/${slug}.jpg`,
+    og: `${SHARE_DIR}/${slug}-og.jpg`,
+  };
+}
+
+// What the page needs to share one calendar (relative paths resolve against
+// the site root, where every share page lives).
+export function shareInfo(fileName, baseUrl) {
+  const slug = shareSlug(fileName);
+  if (!slug) return null;
+  const paths = sharePaths(slug);
+  return {slug, url: `${baseUrl}${paths.page}`, page: paths.page, poster: paths.poster};
+}
+
+export function siteShareInfo(baseUrl) {
+  return {url: baseUrl, poster: sharePaths(SITE_SLUG).poster};
+}
+
+function monthDay(date) {
+  const [, month, day] = String(date).split('-');
+  return `${Number(month)}月${Number(day)}日`;
+}
+
+// Year-agnostic highlights: the configured events in calendar order, topped up
+// with events spread across the year when a name no longer matches.
+export function pickHighlights(events, wanted = [], limit = 5) {
+  const firstOccurrence = new Map();
+  for (const event of [...events].sort((a, b) => a.date.slice(5).localeCompare(b.date.slice(5)))) {
+    if (!firstOccurrence.has(event.summary)) firstOccurrence.set(event.summary, event);
+  }
+  const unique = [...firstOccurrence.values()];
+  const chosen = [];
+  for (const name of wanted) {
+    const match = unique.find(event => event.summary.includes(name) && !chosen.includes(event));
+    if (match) chosen.push(match);
+  }
+  if (chosen.length < limit && unique.length) {
+    const step = unique.length / limit;
+    for (let i = 0; i < limit && chosen.length < limit; i += 1) {
+      const event = unique[Math.floor(i * step)];
+      if (!chosen.includes(event)) chosen.push(event);
+    }
+  }
+  return chosen.slice(0, limit)
+    .sort((a, b) => a.date.slice(5).localeCompare(b.date.slice(5)))
+    .map(event => ({date: monthDay(event.date), summary: event.summary}));
+}
+
+function displayUrl(url) {
+  return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+}
+
+function specHash(spec) {
+  return createHash('sha256').update(JSON.stringify(spec)).digest('hex').slice(0, 16);
+}
+
+function withHash(spec) {
+  return {...spec, hash: specHash(spec)};
+}
+
+// Everything the image renderer draws, so a changed title, count or event
+// makes the committed images stale (see checkShareImages).
+export function calendarShareSpec(calendar) {
+  if (!calendar.share) return null;
+  const events = calendar.events ?? calendar.previewEvents ?? [];
+  return withHash({
+    slug: calendar.share.slug,
+    title: calendar.title,
+    description: calendar.description ?? '',
+    category: calendar.category?.label ?? '',
+    emoji: calendar.visual?.emoji ?? '🗓️',
+    colors: calendar.visual?.colors ?? ['#ffd6e7', '#fff0b8'],
+    accent: calendar.visual?.accent ?? '#c7486c',
+    eventCount: calendar.eventCount ?? 0,
+    highlights: pickHighlights(events, SHARE_CONFIG[calendar.fileName]?.highlights ?? []),
+    url: calendar.share.url,
+    displayUrl: displayUrl(calendar.share.url),
+  });
+}
+
+export function siteShareSpec(index, baseUrl) {
+  return withHash({
+    slug: SITE_SLUG,
+    title: 'ICS Calendar Shelf',
+    description: '把喜欢的角色、乐队和作品的纪念日，订阅进手机日历。',
+    category: '可订阅主题日历',
+    emoji: '🗓️',
+    colors: ['#ffd9e4', '#fff0b9'],
+    accent: '#c7486c',
+    eventCount: index.totalEvents ?? 0,
+    highlights: index.calendars.map(calendar => ({
+      date: `${calendar.eventCount} 个`,
+      summary: `${calendar.visual?.emoji ?? '🗓️'} ${calendar.title}`,
+    })).slice(0, 6),
+    url: baseUrl,
+    displayUrl: displayUrl(baseUrl),
+  });
+}
+
+export function shareSpecs(index, baseUrl) {
+  return [siteShareSpec(index, baseUrl), ...index.calendars.map(calendarShareSpec).filter(Boolean)];
+}
+
+function escapeAttribute(value) {
+  return String(value).replace(/[&"<>]/g, char => ({'&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;'})[char]);
+}
+
+function escapeText(value) {
+  return String(value).replace(/[&<>]/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'})[char]);
+}
+
+function replaceOnce(html, pattern, replacement, what) {
+  if (!pattern.test(html)) throw new Error(`index.html 缺少 ${what}，无法生成分享页`);
+  return html.replace(pattern, () => replacement);
+}
+
+export function shareTitle(calendar) {
+  return `${calendar.visual?.emoji ?? '🗓️'} ${calendar.title} · 一键订阅进手机日历`;
+}
+
+export function shareDescription(calendar) {
+  const lead = calendar.description || `${calendar.title}的纪念日。`;
+  return `${lead.trim()}共 ${calendar.eventCount ?? 0} 个纪念日，每年自动循环，可加入 iPhone、Mac、安卓、Google、Outlook 和华为日历。`;
+}
+
+// A copy of the built index page whose title and preview tags describe one
+// calendar. It lives next to index.html, so every relative path still works.
+export function renderSharePage(html, calendar, baseUrl) {
+  if (!calendar.share) throw new Error('该日历没有分享页');
+  const title = shareTitle(calendar);
+  const description = shareDescription(calendar);
+  const {og} = sharePaths(calendar.share.slug);
+  let page = html;
+  page = replaceOnce(page, /<title>[^<]*<\/title>/, `<title>${escapeText(title)}</title>`, '<title>');
+  page = replaceOnce(page, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeAttribute(description)}">`, 'description');
+  page = replaceOnce(page, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${escapeAttribute(title)}">`, 'og:title');
+  page = replaceOnce(page, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escapeAttribute(description)}">`, 'og:description');
+  page = replaceOnce(page, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${escapeAttribute(calendar.share.url)}">`, 'og:url');
+  page = replaceOnce(page, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${escapeAttribute(baseUrl + og)}">`, 'og:image');
+  page = replaceOnce(page, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${escapeAttribute(calendar.share.url)}">`, 'canonical');
+  page = replaceOnce(page, /<body>/, `<body data-calendar="${escapeAttribute(calendar.share.slug)}">`, '<body>');
+  return page;
+}
+
+// Posters are committed files, so a missing one fails the build; a stale one
+// (data changed since rendering) only warns, because rendering needs fonts
+// that CI does not have.
+export async function checkShareImages(root, specs) {
+  let manifest = {};
+  try {
+    manifest = JSON.parse(await readFile(path.join(root, SHARE_DIR, 'manifest.json'), 'utf8'));
+  } catch {}
+  const missing = [];
+  const stale = [];
+  for (const spec of specs) {
+    const {poster, og} = sharePaths(spec.slug);
+    for (const file of [poster, og]) {
+      try {
+        await readFile(path.join(root, file));
+      } catch {
+        missing.push(file);
+      }
+    }
+    if (manifest[spec.slug] !== spec.hash) stale.push(spec.slug);
+  }
+  return {missing, stale};
+}
+
+async function runCli() {
+  const {generateCalendarIndex, DEFAULT_BASE_URL} = await import('./generate-calendars.mjs');
+  const baseUrl = process.env.SITE_BASE_URL || DEFAULT_BASE_URL;
+  const index = await generateCalendarIndex(process.cwd(), baseUrl);
+  process.stdout.write(`${JSON.stringify(shareSpecs(index, baseUrl), null, 2)}\n`);
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  runCli().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

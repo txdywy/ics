@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCalendar, previewEvents, editableCopy, countCalendarAlarms, validatePublishedCalendar } from './ical-format.mjs';
+import { SHARE_DIR, shareInfo, siteShareInfo, renderSharePage, shareSpecs, checkShareImages } from './share.mjs';
 
 export const DEFAULT_BASE_URL = 'https://ics.hackx64.eu.org/';
 
@@ -144,6 +145,7 @@ export function buildCalendarRecord(fileName, icsContent, baseUrl = DEFAULT_BASE
   const monthEvents = range ? previewEvents(calendar, range.start, range.end) : events;
   const eventCount = calendar.getAllSubcomponents('vevent').filter(c =>
     !c.hasProperty('recurrence-id') && c.getFirstPropertyValue('status') !== 'CANCELLED').length;
+  const share = shareInfo(fileName, normalizedBaseUrl);
 
   return {
     id,
@@ -165,6 +167,7 @@ export function buildCalendarRecord(fileName, icsContent, baseUrl = DEFAULT_BASE
     events: monthEvents,
     keywords: collectKeywords(fileName, title, events, category),
     visual,
+    ...(share ? {share} : {}),
     generatedAt,
   };
 }
@@ -223,8 +226,11 @@ export async function generateCalendarIndex(rootDir = process.cwd(), baseUrl = D
   if (new Set(calendars.map(c=>c.id)).size !== calendars.length) {
     throw new Error('源文件名规范化后有重复日历标识，请改名后重建');
   }
+  const slugs = calendars.map(c=>c.share?.slug).filter(Boolean);
+  if (new Set(slugs).size !== slugs.length) throw new Error('分享短名重复，请在 scripts/share.mjs 里改名');
   return {
     generatedAt, previewYears,
+    share: siteShareInfo(normalizeBaseUrl(baseUrl)),
     totalCalendars: calendars.length,
     totalEvents: calendars.reduce((total, calendar) => total + calendar.eventCount, 0),
     categories: Object.values(CATEGORIES),
@@ -286,6 +292,7 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
     await mkdir(path.join(stage, 'assets'));
     await mkdir(path.join(stage, 'import'));
     await mkdir(path.join(stage, 'import-quiet'));
+    await mkdir(path.join(stage, SHARE_DIR));
     // mkdtemp creates a private 0700 directory; the published site must be world-readable.
     await chmod(stage, 0o755);
     const siteFiles = ['favicon.svg','CNAME','manifest.webmanifest',...HASHED_ASSETS];
@@ -298,10 +305,21 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
       await writeFile(path.join(stage,'import',fileName),editableCopy(source),'utf8');
       if (quietUrl) await writeFile(path.join(stage,'import-quiet',fileName),editableCopy(source,{quiet:true}),'utf8');
     }
+    const specs = shareSpecs(index, normalizeBaseUrl(baseUrl));
+    const images = await checkShareImages(root, specs);
+    if (images.missing.length) throw new Error(`缺少分享图，请运行 python3 scripts/render-share-images.py：${images.missing.join('、')}`);
+    if (images.stale.length) console.warn(`提示：分享图内容已过期（${images.stale.join('、')}），可运行 python3 scripts/render-share-images.py 重新生成。`);
+    for (const file of (await readdir(path.join(root, SHARE_DIR))).filter(f=>f.endsWith('.jpg'))) {
+      await copyFile(path.join(root, SHARE_DIR, file), path.join(stage, SHARE_DIR, file));
+    }
     const json = serializeIndex(index);
     await writeFile(path.join(stage,'calendars.json'),json,'utf8');
     const html = await readFile(path.join(root,'index.html'),'utf8');
-    await writeFile(path.join(stage,'index.html'),renderIndexHtml(html,{assets,dataJson:json}),'utf8');
+    const page = renderIndexHtml(html,{assets,dataJson:json});
+    await writeFile(path.join(stage,'index.html'),page,'utf8');
+    for (const calendar of index.calendars.filter(c=>c.share)) {
+      await writeFile(path.join(stage,calendar.share.page),renderSharePage(page,calendar,normalizeBaseUrl(baseUrl)),'utf8');
+    }
     // Never reuse artifacts for a deleted or renamed source calendar.
     await rm(out,{recursive:true,force:true});
     await rename(stage,out);
