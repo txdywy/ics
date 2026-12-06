@@ -164,6 +164,7 @@ export function groupEventsByDate(calendars) {
         visual: event.visual ?? calendar.visual,
         downloadUrl: calendar.downloadUrl,
         importUrl: calendar.importUrl,
+        quietUrl: calendar.quietUrl,
         webcalUrl: calendar.webcalUrl,
       };
       if (!grouped.has(date)) {
@@ -385,9 +386,9 @@ function createDetail(term, description) {
   return fragment;
 }
 
-export function sanitizeImportUrl(value) {
+export function sanitizeImportUrl(value, quiet = false) {
   const url = normalizeCalendarUrl(value);
-  const prefix = './import/';
+  const prefix = quiet ? './import-quiet/' : './import/';
   const file = url.startsWith(prefix) ? url.slice(prefix.length) : '';
   return file && !file.includes('/') && !/[?#]/.test(file) && isSafeRelativeIcsPath(file) ? url : '';
 }
@@ -411,6 +412,12 @@ function appendCalendarLinks(actions, calendar) {
     sanitizeImportUrl(calendar.importUrl), '下载可编辑版 .ics', '下载整份，导入自己新建的日历；可逐条删除，不会随源文件更新', true);
   if (subscription) actions.append(subscription);
   if (editable) actions.append(editable);
+  const quiet = makeCalendarLink(
+    sanitizeImportUrl(calendar.quietUrl,true), '下载无提醒版 .ics', '同一份可编辑日历，只移除文件自带提醒', true);
+  if (quiet) {
+    quiet.download = decodeURIComponent(quiet.getAttribute('href').split('/').at(-1)).replace(/\.ics$/i,'-无提醒.ics');
+    actions.append(quiet);
+  }
   return {subscriptionSource};
 }
 

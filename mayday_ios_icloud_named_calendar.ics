@@ -2,7 +2,6 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//OpenAI//Mayday iOS iCloud Named Calendar//CN
 CALSCALE:GREGORIAN
-METHOD:PUBLISH
 X-WR-CALNAME:五月天
 X-WR-CALDESC:五月天乐团纪念日历：成员生日、成军、出道
  、专辑与演唱会里程碑。

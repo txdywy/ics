@@ -1,7 +1,7 @@
 import { readdir, readFile, writeFile, mkdir, copyFile, mkdtemp, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseCalendar, previewEvents, editableCopy } from './ical-format.mjs';
+import { parseCalendar, previewEvents, editableCopy, countCalendarAlarms, validatePublishedCalendar } from './ical-format.mjs';
 
 export const DEFAULT_BASE_URL = 'https://ics.hackx64.eu.org/';
 
@@ -127,6 +127,7 @@ export function buildCalendarRecord(fileName, icsContent, baseUrl = DEFAULT_BASE
     downloadUrl,
     webcalUrl: downloadUrl.replace(/^https?:\/\//, 'webcal://'),
     importUrl: `./import/${url}`,
+    ...(countCalendarAlarms(calendar) ? {quietUrl:`./import-quiet/${url}`} : {}),
     eventCount,
     dateRange: {
       start: dates[0] ?? null,
@@ -225,12 +226,15 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
   try {
     await mkdir(path.join(stage, 'assets'));
     await mkdir(path.join(stage, 'import'));
+    await mkdir(path.join(stage, 'import-quiet'));
     const siteFiles = ['index.html','favicon.svg','CNAME','assets/app.js','assets/styles.css'];
     for (const file of siteFiles) await copyFile(path.join(root,file),path.join(stage,file));
-    for (const {fileName} of index.calendars) {
-      const source = path.join(root,fileName);
-      await copyFile(source,path.join(stage,fileName));
-      await writeFile(path.join(stage,'import',fileName),editableCopy(await readFile(source,'utf8')),'utf8');
+    for (const {fileName, quietUrl} of index.calendars) {
+      const source = await readFile(path.join(root,fileName),'utf8');
+      validatePublishedCalendar(source);
+      await writeFile(path.join(stage,fileName),source,'utf8');
+      await writeFile(path.join(stage,'import',fileName),editableCopy(source),'utf8');
+      if (quietUrl) await writeFile(path.join(stage,'import-quiet',fileName),editableCopy(source,{quiet:true}),'utf8');
     }
     await writeFile(path.join(stage,'calendars.json'),serializeIndex(index),'utf8');
     // Never reuse artifacts for a deleted or renamed source calendar.
