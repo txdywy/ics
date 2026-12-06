@@ -16,6 +16,14 @@ const face = (y, gap = 13, blush = '#ffadc2') => `
 const sparkle = (x, y, s, color) =>
   `<path d="M${x} ${y - s} L${x + s * 0.28} ${y - s * 0.28} L${x + s} ${y} L${x + s * 0.28} ${y + s * 0.28} L${x} ${y + s} L${x - s * 0.28} ${y + s * 0.28} L${x - s} ${y} L${x - s * 0.28} ${y - s * 0.28}Z" fill="${color}" stroke="none"/>`;
 
+// A small original carrot; (x, y) shifts it, s scales it, flip mirrors it.
+const carrot = (x, y, s = 1, flip = '') => `<g transform="translate(${x} ${y})${flip ? ` translate(${36 * s} 0) ${flip}` : ''} scale(${s})">
+    <path d="M31 23 C29 13 33 8 37 10 C38 16 35 21 31 23Z" fill="#5cbf5a"/>
+    <path d="M33 25 C38 16 46 15 47 19 C44 25 38 27 33 25Z" fill="#7fd36b"/>
+    <path d="M23 23 C29 17 38 22 37 29 L17 49 C14 52 10 49 12 46Z" fill="#ff8a2a"/>
+    <path d="M22 33 l4 3 M19 40 l3 2" fill="none" stroke-width="2"/>
+  </g>`;
+
 export const MASCOTS = {
   dango: {
     name: '团团', theme: '软萌团子',
@@ -83,15 +91,16 @@ export const MASCOTS = {
       <circle cx="104" cy="36" r="5" fill="${INK}" stroke="none"/><path d="M108 36 V16 L116 20" fill="none" stroke-width="2.6"/>`,
   },
   guitar: {
-    name: '蓝吉他', theme: '蓝色海洋',
-    lines: ['一起跳，一起唱！', '蓝色荧光棒准备好了吗', '把青春写进日历', '下一首，献给今天的你'],
+    name: '蓝吉他', theme: '蓝海胡萝卜',
+    lines: ['一起跳，一起唱！', '蓝色荧光棒准备好了吗', '把青春写进日历', '下一首，献给今天的你', '胡萝卜也来应援啦 🥕', '今天的能量来自一根胡萝卜'],
     art: `<rect x="56" y="12" width="10" height="44" rx="3" fill="#c98b52"/>
       <path d="M59 16 V52 M63 16 V52" fill="none" stroke="#fff3d6" stroke-width="1.3"/>
       <rect x="51" y="2" width="20" height="14" rx="5" fill="#2f6bff"/>
       <path d="M61 48 C40 42 25 54 32 70 C21 78 25 106 48 110 C56 112 66 112 74 110 C97 106 101 78 90 70 C97 54 82 42 61 48Z" fill="#5a8dff"/>
       ${face(76, 12, '#ffb3c7')}
       <circle cx="46" cy="99" r="2.6" fill="#ffe066" stroke="none"/><circle cx="76" cy="99" r="2.6" fill="#ffe066" stroke="none"/>
-      ${sparkle(100, 30, 9, '#ffe066')}${sparkle(20, 40, 5, '#ffe066')}`,
+      ${carrot(2, 2, 0.9)}${carrot(95, 79, 0.62, 'scale(-1 1)')}
+      ${sparkle(100, 30, 9, '#ffe066')}`,
   },
   pagey: {
     name: '日历本', theme: '暖心书架',
@@ -600,22 +609,31 @@ function replayClass(element, className, ms = 700) {
 const CONFETTI_COLORS = ['#ff8fb0', '#ffd75e', '#7fe0c9', '#8fb4ff', '#c9a7ff', '#ff9f7a'];
 // A small burst of paper confetti from a point on screen: plain spans with a
 // CSS transform animation, removed again after a second and a half.
-export function confettiPieces(count, random = Math.random) {
+export function confettiPieces(count, random = Math.random, {carrots = false} = {}) {
   return Array.from({length: count}, (_, index) => {
+    const carrot = carrots && index % 3 === 0;
     const angle = (index / count) * Math.PI * 2 + random() * 0.6;
     const distance = 70 + random() * 110;
     return {
       x: Math.round(Math.cos(angle) * distance),
       y: Math.round(Math.sin(angle) * distance * 0.8 - 60 - random() * 60),
       rotate: Math.round(random() * 720 - 360),
-      color: CONFETTI_COLORS[index % CONFETTI_COLORS.length],
-      round: random() < 0.35,
+      color: carrot ? '#ff8a2a' : CONFETTI_COLORS[index % CONFETTI_COLORS.length],
+      round: !carrot && random() < 0.35,
+      carrot,
       delay: Math.round(random() * 90),
     };
   });
 }
 
-function burstConfetti(origin, count = 26) {
+// Carrot bits join the confetti whenever the 蓝吉他 (五月天) world is involved.
+function wantsCarrots(origin, events = []) {
+  return state.theme === 'guitar'
+    || Boolean(origin?.closest?.('[data-mascot="guitar"]'))
+    || events.some(event => mascotFor(event) === 'guitar');
+}
+
+function burstConfetti(origin, count = 26, events = []) {
   if (!motionOK() || !origin) return;
   const rect = origin.getBoundingClientRect();
   if (!rect.width && !rect.height) return;
@@ -624,9 +642,10 @@ function burstConfetti(origin, count = 26) {
   layer.setAttribute('aria-hidden', 'true');
   layer.style.setProperty('--cx', `${Math.round(rect.left + rect.width / 2)}px`);
   layer.style.setProperty('--cy', `${Math.round(rect.top + rect.height / 2)}px`);
-  for (const piece of confettiPieces(count)) {
+  for (const piece of confettiPieces(count, Math.random, {carrots: wantsCarrots(origin, events)})) {
     const bit = document.createElement('i');
     if (piece.round) bit.className = 'is-round';
+    if (piece.carrot) bit.className = 'is-carrot';
     bit.style.setProperty('--x', `${piece.x}px`);
     bit.style.setProperty('--y', `${piece.y}px`);
     bit.style.setProperty('--r', `${piece.rotate}deg`);
@@ -1051,7 +1070,7 @@ function initializeMonthControls() {
     const fresh = key !== state.selectedDate;
     selectDate(key);
     if (fresh && visibleEvents(key).some(item => /生日|birthday/i.test(item.summary ?? ''))) {
-      burstConfetti(document.querySelector(`#month-grid [data-date="${key}"]`) ?? cell, 18);
+      burstConfetti(document.querySelector(`#month-grid [data-date="${key}"]`) ?? cell, 18, visibleEvents(key));
     }
   });
   grid?.addEventListener('keydown', event => {
@@ -1350,7 +1369,7 @@ function renderTodayParty() {
   const button = createButton('撒花 🎉');
   button.className = 'today-party__button';
   button.addEventListener('click', () => {
-    burstConfetti(button, 32);
+    burstConfetti(button, 32, events);
     replayClass(art, 'is-hopping');
   });
   banner.replaceChildren(art, text, button);
@@ -1358,7 +1377,7 @@ function renderTodayParty() {
   let seen = '';
   try { seen = globalThis.localStorage?.getItem('ics-shelf:party') ?? ''; } catch {}
   if (seen !== state.todayKey) {
-    setTimeout(() => burstConfetti(art, 30), 600);
+    setTimeout(() => burstConfetti(art, 30, events), 600);
     try { globalThis.localStorage?.setItem('ics-shelf:party', state.todayKey); } catch {}
   }
 }

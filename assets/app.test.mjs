@@ -241,6 +241,17 @@ test('confettiPieces scatters a fixed number of finite pieces', async () => {
     assert.ok([piece.x, piece.y, piece.rotate, piece.delay].every(Number.isFinite));
     assert.match(piece.color, /^#[0-9a-f]{6}$/);
   }
+  assert.ok(pieces.every(piece => !piece.carrot));
+});
+
+test('the 五月天 world brings carrots: in the mascot art and in the confetti', async () => {
+  const { confettiPieces, MASCOTS } = await import('./app.js');
+  assert.match(MASCOTS.guitar.art, /#ff8a2a/);
+  assert.ok(MASCOTS.guitar.lines.some(line => line.includes('胡萝卜')));
+  const pieces = confettiPieces(12, () => 0.5, {carrots: true});
+  const carrots = pieces.filter(piece => piece.carrot);
+  assert.equal(carrots.length, 4);
+  assert.ok(carrots.every(piece => piece.color === '#ff8a2a' && !piece.round));
 });
 
 test('share details use the calendar page, a local poster and copy-friendly text', async () => {
