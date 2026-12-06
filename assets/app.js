@@ -14,8 +14,9 @@ const state = {
   monthEvents: new Map(),
 };
 
+const searchIndex = new WeakMap();
 function toSearchText(value) {
-  return String(value ?? '').toLocaleLowerCase();
+  return String(value ?? '').normalize('NFKC').toLocaleLowerCase();
 }
 
 function appendText(parent, tagName, text, className) {
@@ -48,14 +49,15 @@ export function filterCalendars(calendars, { category = 'all', query = '' } = {}
       return true;
     }
 
-    const searchable = [
-      calendar.title,
-      calendar.category?.label,
-      ...(calendar.keywords ?? []),
-      ...(calendar.previewEvents ?? []).map((event) => event.summary),
-    ].map(toSearchText);
+    if (!searchIndex.has(calendar)) {
+      searchIndex.set(calendar, [...new Set([
+        calendar.title, calendar.category?.label, ...(calendar.keywords ?? []),
+        ...(calendar.eventSeries ? calendar.eventSeries.map(([summary])=>summary)
+          : (calendar.events ?? calendar.previewEvents ?? []).map(event => event.summary)),
+      ].map(toSearchText))]);
+    }
+    return searchIndex.get(calendar).some(value => value.includes(normalizedQuery));
 
-    return searchable.some((value) => value.includes(normalizedQuery));
   });
 }
 
@@ -132,12 +134,23 @@ export function buildMonthGrid(year, month) {
   });
 }
 
+function* calendarEvents(calendar) {
+  if (Array.isArray(calendar.eventSeries)) {
+    for (const [summary, dates] of calendar.eventSeries) {
+      for (let i = 0; i + 8 <= dates.length; i += 8) {
+        yield {summary, date:`${dates.slice(i,i+4)}-${dates.slice(i+4,i+6)}-${dates.slice(i+6,i+8)}`};
+      }
+    }
+    return;
+  }
+  yield* calendar.events ?? calendar.previewEvents ?? [];
+}
+
 export function groupEventsByDate(calendars) {
   const grouped = new Map();
 
   for (const calendar of calendars) {
-    const sourceEvents = Array.isArray(calendar.events) ? calendar.events : (calendar.previewEvents ?? []);
-    for (const event of sourceEvents) {
+    for (const event of calendarEvents(calendar)) {
       const date = String(event.date ?? '');
       if (!isValidDateKey(date)) {
         continue;
@@ -150,6 +163,7 @@ export function groupEventsByDate(calendars) {
         category: event.category ?? calendar.category,
         visual: event.visual ?? calendar.visual,
         downloadUrl: calendar.downloadUrl,
+        importUrl: calendar.importUrl,
         webcalUrl: calendar.webcalUrl,
       };
       if (!grouped.has(date)) {
@@ -166,13 +180,8 @@ export function groupEventsByDate(calendars) {
   return grouped;
 }
 
-export function getYearOptions(calendars, currentYear = new Date().getFullYear()) {
-  const years = new Set();
-  for (const events of groupEventsByDate(calendars).values()) {
-    for (const event of events) {
-      years.add(Number(event.date.slice(0, 4)));
-    }
-  }
+export function getYearOptions(calendars, currentYear = new Date().getFullYear(), grouped = groupEventsByDate(calendars)) {
+  const years = new Set([...grouped.keys()].map(date => Number(date.slice(0,4))));
 
   if (years.size === 0) {
     return [currentYear - 2, currentYear - 1, currentYear, currentYear + 1, currentYear + 2];
@@ -376,48 +385,39 @@ function createDetail(term, description) {
   return fragment;
 }
 
-function createLinkDetail(term, url, label) {
-  const fragment = document.createDocumentFragment();
-  appendText(fragment, 'dt', term);
-  const description = document.createElement('dd');
-  const safeUrl = sanitizeDownloadUrl(url);
-  if (safeUrl) {
-    const link = document.createElement('a');
-    link.className = 'card__detail-link';
-    link.href = safeUrl;
-    link.textContent = label;
-    link.setAttribute('download', '');
-    description.append(link);
-  } else {
-    description.textContent = '暂无链接';
-  }
-  fragment.append(description);
-  return fragment;
+export function sanitizeImportUrl(value) {
+  const url = normalizeCalendarUrl(value);
+  const prefix = './import/';
+  const file = url.startsWith(prefix) ? url.slice(prefix.length) : '';
+  return file && !file.includes('/') && !/[?#]/.test(file) && isSafeRelativeIcsPath(file) ? url : '';
+}
+
+function makeCalendarLink(url, label, description, download = false) {
+  if (!url) return null;
+  const link = document.createElement('a');
+  link.href = url;
+  link.textContent = label;
+  link.setAttribute('aria-describedby', 'calendar-mode-help');
+  link.title = description;
+  if (download) link.download = '';
+  return link;
+}
+
+function appendCalendarLinks(actions, calendar) {
+  const subscriptionSource = sanitizeDownloadUrl(calendar.downloadUrl) || sanitizeDownloadUrl(calendar.url);
+  const subscription = makeCalendarLink(
+    sanitizeSubscriptionUrl(calendar.webcalUrl, subscriptionSource), '订阅（只读）', '自动同步，不能逐条删除；可取消订阅');
+  const editable = makeCalendarLink(
+    sanitizeImportUrl(calendar.importUrl), '下载可编辑版 .ics', '下载整份，导入自己新建的日历；可逐条删除，不会随源文件更新', true);
+  if (subscription) actions.append(subscription);
+  if (editable) actions.append(editable);
+  return {subscriptionSource};
 }
 
 function createMonthEventActions(event) {
   const actions = document.createElement('div');
   actions.className = 'day-detail__actions';
-
-  const downloadUrl = sanitizeDownloadUrl(event.downloadUrl);
-  const subscriptionUrl = sanitizeSubscriptionUrl(event.webcalUrl, downloadUrl);
-
-  const downloadLink = document.createElement('a');
-  downloadLink.href = downloadUrl || '#';
-  downloadLink.textContent = downloadUrl ? '下载 .ics' : '下载不可用';
-  if (!downloadUrl) {
-    downloadLink.setAttribute('aria-disabled', 'true');
-  }
-  actions.append(downloadLink);
-
-  const subscribeLink = document.createElement('a');
-  subscribeLink.href = subscriptionUrl || '#';
-  subscribeLink.textContent = subscriptionUrl ? 'Webcal 订阅' : '订阅不可用';
-  if (!subscriptionUrl) {
-    subscribeLink.setAttribute('aria-disabled', 'true');
-  }
-  actions.append(subscribeLink);
-
+  appendCalendarLinks(actions,event);
   return actions;
 }
 
@@ -435,13 +435,17 @@ function syncMonthSelects() {
   const monthSelect = document.getElementById('month-select');
 
   if (yearSelect) {
-    const years = getYearOptions(state.calendars, state.monthYear);
-    yearSelect.replaceChildren(...years.map((year) => {
+    const years = getYearOptions(state.calendars, state.monthYear, state.monthEvents);
+    const yearsKey = years.join(',');
+    if (yearSelect.dataset.years !== yearsKey) {
+      yearSelect.dataset.years = yearsKey;
+      yearSelect.replaceChildren(...years.map((year) => {
       const option = document.createElement('option');
       option.value = String(year);
       option.textContent = `${year}年`;
       return option;
-    }));
+      }));
+    }
     yearSelect.value = String(state.monthYear);
   }
 
@@ -464,7 +468,8 @@ function renderMonthDayCell(day) {
   button.type = 'button';
   button.className = 'month-day';
   button.dataset.date = day.date;
-  button.setAttribute('role', 'gridcell');
+  button.tabIndex = day.date === state.selectedDate ? 0 : -1;
+  button.setAttribute('aria-pressed', String(day.date === state.selectedDate));
 
   if (!day.isCurrentMonth) {
     button.classList.add('is-outside-month');
@@ -474,7 +479,6 @@ function renderMonthDayCell(day) {
   }
   if (day.date === state.selectedDate) {
     button.classList.add('is-selected');
-    button.setAttribute('aria-selected', 'true');
   }
 
   const events = state.monthEvents.get(day.date) ?? [];
@@ -489,16 +493,33 @@ function renderMonthDayCell(day) {
     appendText(button, 'span', `+${events.length - 3} 更多`, 'month-day__more');
   }
 
-  button.addEventListener('click', () => {
-    state.selectedDate = day.date;
-    const selected = new Date(`${day.date}T00:00:00`);
-    state.monthYear = selected.getFullYear();
-    state.month = selected.getMonth() + 1;
-    syncMonthSelects();
-    renderMonthCalendar();
-  });
 
   return button;
+}
+
+function selectDate(key, keyboard = false) {
+  const previous = state.selectedDate;
+  const selected = new Date(`${key}T12:00:00`);
+  const changedMonth = selected.getFullYear() !== state.monthYear || selected.getMonth() + 1 !== state.month;
+  state.selectedDate = key;
+  state.monthYear = selected.getFullYear();
+  state.month = selected.getMonth() + 1;
+  if (changedMonth) {
+    const restoreFocus = keyboard || document.activeElement?.matches('#month-grid button');
+    syncMonthSelects();
+    renderMonthCalendar();
+    if (restoreFocus) document.querySelector(`#month-grid [data-date="${key}"]`)?.focus({preventScroll:true});
+  } else if (previous !== key) {
+    for (const [date, active] of [[previous, false],[key, true]]) {
+      const cell = document.querySelector(`#month-grid [data-date="${date}"]`);
+      if (!cell) continue;
+      cell.tabIndex = active ? 0 : -1;
+      cell.classList.toggle('is-selected', active);
+      cell.setAttribute('aria-pressed', String(active));
+      if (active && keyboard) cell.focus({preventScroll:true});
+    }
+    updateDayDetail();
+  }
 }
 
 function renderDayDetailEvent(event) {
@@ -532,11 +553,16 @@ function renderSelectedDayDetail() {
   detail.append(list);
 }
 
+function updateDayDetail() {
+  document.getElementById('day-detail')?.replaceChildren();
+  renderSelectedDayDetail();
+}
+
 function renderMonthCalendar() {
   const heading = document.getElementById('month-heading');
   const grid = document.getElementById('month-grid');
   if (!grid) {
-    renderSelectedDayDetail();
+    updateDayDetail();
     return;
   }
 
@@ -547,11 +573,7 @@ function renderMonthCalendar() {
   const cells = buildMonthGrid(state.monthYear, state.month).map(renderMonthDayCell);
   grid.replaceChildren(...cells);
 
-  const detail = document.getElementById('day-detail');
-  if (detail) {
-    detail.replaceChildren();
-  }
-  renderSelectedDayDetail();
+  updateDayDetail();
 }
 
 function initializeMonthControls() {
@@ -560,6 +582,21 @@ function initializeMonthControls() {
   const todayButton = document.getElementById('month-today');
   const yearSelect = document.getElementById('month-year');
   const monthSelect = document.getElementById('month-select');
+
+  const grid = document.getElementById('month-grid');
+  grid?.addEventListener('click', event => {
+    const key = event.target.closest('button[data-date]')?.dataset.date;
+    if (key) selectDate(key);
+  });
+  grid?.addEventListener('keydown', event => {
+    const key = event.target.closest('button[data-date]')?.dataset.date;
+    const move = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[event.key];
+    if (!key || !move) return;
+    event.preventDefault();
+    const next = new Date(`${key}T12:00:00`);
+    next.setDate(next.getDate()+move);
+    selectDate(toDateKey(next),true);
+  });
 
   syncMonthSelects();
 
@@ -589,28 +626,10 @@ function createActions(calendar) {
   const actions = document.createElement('div');
   actions.className = 'card__actions';
 
-  const downloadUrl = sanitizeDownloadUrl(calendar.downloadUrl) || sanitizeDownloadUrl(calendar.url);
-  const subscriptionUrl = sanitizeSubscriptionUrl(calendar.webcalUrl, downloadUrl);
-  const copyUrl = sanitizeCopyUrl(downloadUrl || subscriptionUrl);
+  const {subscriptionSource} = appendCalendarLinks(actions,calendar);
+  const copyUrl = sanitizeCopyUrl(subscriptionSource);
 
-  const downloadLink = document.createElement('a');
-  downloadLink.href = downloadUrl || '#';
-  downloadLink.textContent = downloadUrl ? '下载 .ics' : '下载不可用';
-  if (!downloadUrl) {
-    downloadLink.setAttribute('aria-disabled', 'true');
-  }
-  downloadLink.setAttribute('download', calendar.fileName ?? 'calendar.ics');
-  actions.append(downloadLink);
-
-  const subscribeLink = document.createElement('a');
-  subscribeLink.href = subscriptionUrl || '#';
-  subscribeLink.textContent = subscriptionUrl ? 'Webcal 订阅' : '订阅不可用';
-  if (!subscriptionUrl) {
-    subscribeLink.setAttribute('aria-disabled', 'true');
-  }
-  actions.append(subscribeLink);
-
-  const copyButton = createButton(copyUrl ? '复制链接' : '链接不可用');
+  const copyButton = createButton(copyUrl ? '复制订阅地址' : '订阅地址不可用');
   copyButton.disabled = !copyUrl;
   copyButton.addEventListener('click', async () => {
     if (!copyUrl) {
@@ -624,8 +643,16 @@ function createActions(calendar) {
       await navigator.clipboard.writeText(copyUrl);
       copyButton.textContent = '已复制';
     } catch {
-      copyButton.textContent = copyUrl;
-      copyButton.setAttribute('aria-label', `复制失败，请手动复制：${copyUrl}`);
+      let field = actions.querySelector('input');
+      if (!field) {
+        field = document.createElement('input');
+        field.readOnly = true;
+        field.setAttribute('aria-label','订阅地址，手动复制');
+        actions.append(field);
+      }
+      field.value = copyUrl;
+      field.focus();
+      field.select();
     }
   });
   actions.append(copyButton);
@@ -676,7 +703,7 @@ function createCard(calendar) {
   const details = document.createElement('dl');
   details.className = 'card__details';
   details.append(createDetail('文件', calendar.fileName ?? '未知文件'));
-  details.append(createLinkDetail('下载地址', calendar.downloadUrl ?? calendar.url, '打开 / 下载日历文件'));
+
   body.append(details);
 
   body.append(createActions(calendar));
@@ -730,6 +757,7 @@ function bindControls() {
     }
     state.selectedCategory = button.dataset.category ?? 'all';
     renderCategoryFilters();
+    [...categoryFilters.querySelectorAll('button[data-category]')].find(el => el.dataset.category === state.selectedCategory)?.focus({preventScroll:true});
     renderCalendars();
   });
 
@@ -770,7 +798,7 @@ async function init() {
   bindControls();
 
   try {
-    const response = await fetch('calendars.json', { cache: 'no-store' });
+    const response = await fetch('calendars.json', { cache: 'no-cache' });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
@@ -778,6 +806,9 @@ async function init() {
     state.calendars = Array.isArray(index.calendars) ? index.calendars : [];
     state.categories = Array.isArray(index.categories) ? index.categories : [];
     state.monthEvents = groupEventsByDate(state.calendars);
+    const range = document.getElementById('preview-range');
+    if (range && index.previewYears) range.textContent =
+      `循环事件预览：${index.previewYears.start}–${index.previewYears.end} 年。下载和订阅不受此范围限制。`;
     initializeMonthControls();
     renderMonthCalendar();
     renderStats(index);

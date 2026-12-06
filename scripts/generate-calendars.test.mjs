@@ -50,17 +50,13 @@ test('buildCalendarRecord creates stable links and visual data', () => {
   assert.equal(record.visual.emoji, '🎵');
 });
 
-test('buildCalendarRecord includes full events with calendar context', () => {
+test('buildCalendarRecord keeps event data compact, with context on the calendar', () => {
   const ics = `BEGIN:VCALENDAR\nX-WR-CALNAME:Test Calendar\nBEGIN:VEVENT\nSUMMARY:First Event\nDTSTART;VALUE=DATE:20260101\nEND:VEVENT\nBEGIN:VEVENT\nSUMMARY:Second Event\nDTSTART;VALUE=DATE:20260102\nEND:VEVENT\nEND:VCALENDAR\n`;
   const record = buildCalendarRecord('test_calendar.ics', ics, 'https://example.com/');
   assert.equal(record.events.length, 2);
   assert.deepEqual(record.events[0], {
     summary: 'First Event',
     date: '2026-01-01',
-    calendarId: record.id,
-    calendarTitle: 'Test Calendar',
-    category: record.category,
-    visual: record.visual,
   });
 });
 
