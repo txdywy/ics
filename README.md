@@ -45,11 +45,11 @@ python3 -m http.server 8080 --directory dist
 海报（1080×1440）和预览图（1200×630）是提前渲染好、提交在 `assets/share/` 里的 JPEG。改了日历的标题、描述、数量或 `scripts/share.mjs` 里的精选纪念日后，重新渲染：
 
 ```sh
-python3 -m pip install Pillow qrcode
+python3 -m pip install Pillow qrcode cairosvg
 python3 scripts/render-share-images.py
 ```
 
-脚本需要能显示中文和彩色 emoji 的字体（PingFang / Noto CJK 或文泉驿，加 Apple 或 Noto Color Emoji）。图片缺失时构建会失败；内容过期只会警告，因为 CI 没有字体。新加日历时在 `scripts/share.mjs` 的 `SHARE_CONFIG` 里给它一个英文短名。
+海报上是每份日历自己的吉祥物（和网站同一份原创 SVG）、日历 emoji 贴纸、撕页式日期和带站点 logo 的二维码。脚本需要带粗体的简体中文字体（macOS 自带 PingFang；Linux 装 `fonts-noto-cjk`），加 Apple 或 Noto Color Emoji 彩色表情字体，以及 cairosvg 用的 libcairo。改了海报版式时把 `scripts/share.mjs` 里的 `POSTER_DESIGN` 加一。图片缺失时构建会失败；内容过期只会警告，因为 CI 没有字体。新加日历时在 `scripts/share.mjs` 的 `SHARE_CONFIG` 里给它一个英文短名。
 
 ### 用数据文件维护的日历
 

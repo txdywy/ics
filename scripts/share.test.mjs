@@ -63,3 +63,14 @@ test('posters and preview images are committed for the site and every calendar',
   const later = await generateCalendarIndex(rootPath, DEFAULT_BASE_URL, '2027-03-01T00:00:00Z');
   assert.deepEqual(shareSpecs(later, DEFAULT_BASE_URL).map(s => s.hash), specs.map(s => s.hash));
 });
+
+test('posters carry each calendar’s own mascot drawing and a speech line', async () => {
+  const index = await generateCalendarIndex(rootPath, DEFAULT_BASE_URL, '2026-12-06T00:00:00Z');
+  for (const spec of shareSpecs(index, DEFAULT_BASE_URL)) {
+    assert.ok(spec.mascots[spec.mascot]?.startsWith('<svg xmlns="http://www.w3.org/2000/svg"'), spec.slug);
+    assert.ok(spec.mascotLine.length > 0 && spec.mascotLine.length <= 14, spec.slug);
+    assert.equal(typeof spec.design, 'number');
+  }
+  const site = shareSpecs(index, DEFAULT_BASE_URL)[0];
+  for (const row of site.highlights) assert.ok(site.mascots[row.mascot], row.summary);
+});

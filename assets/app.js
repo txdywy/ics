@@ -5,6 +5,7 @@ const hasDocument = typeof document !== 'undefined';
 // without copying any official artwork. They live once in an inline SVG
 // sprite; every avatar on the page is a two-element <svg><use> clone.
 const INK = '#4a3226';
+export const MASCOT_INK = INK;
 const face = (y, gap = 13, blush = '#ffadc2') => `
   <ellipse cx="${60 - gap}" cy="${y}" rx="4.4" ry="5.4" fill="${INK}" stroke="none"/>
   <ellipse cx="${60 + gap}" cy="${y}" rx="4.4" ry="5.4" fill="${INK}" stroke="none"/>
