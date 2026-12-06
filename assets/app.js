@@ -497,7 +497,7 @@ function renderMonthDayCell(day) {
   return button;
 }
 
-function selectDate(key) {
+function selectDate(key, keyboard = false) {
   const previous = state.selectedDate;
   const selected = new Date(`${key}T12:00:00`);
   const changedMonth = selected.getFullYear() !== state.monthYear || selected.getMonth() + 1 !== state.month;
@@ -505,8 +505,10 @@ function selectDate(key) {
   state.monthYear = selected.getFullYear();
   state.month = selected.getMonth() + 1;
   if (changedMonth) {
+    const restoreFocus = keyboard || document.activeElement?.matches('#month-grid button');
     syncMonthSelects();
     renderMonthCalendar();
+    if (restoreFocus) document.querySelector(`#month-grid [data-date="${key}"]`)?.focus({preventScroll:true});
   } else if (previous !== key) {
     for (const [date, active] of [[previous, false],[key, true]]) {
       const cell = document.querySelector(`#month-grid [data-date="${date}"]`);
@@ -514,10 +516,10 @@ function selectDate(key) {
       cell.tabIndex = active ? 0 : -1;
       cell.classList.toggle('is-selected', active);
       cell.setAttribute('aria-pressed', String(active));
+      if (active && keyboard) cell.focus({preventScroll:true});
     }
     updateDayDetail();
   }
-  document.querySelector(`#month-grid [data-date="${key}"]`)?.focus({preventScroll:true});
 }
 
 function renderDayDetailEvent(event) {
@@ -593,7 +595,7 @@ function initializeMonthControls() {
     event.preventDefault();
     const next = new Date(`${key}T12:00:00`);
     next.setDate(next.getDate()+move);
-    selectDate(toDateKey(next));
+    selectDate(toDateKey(next),true);
   });
 
   syncMonthSelects();
