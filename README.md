@@ -32,6 +32,25 @@ python3 -m http.server 8080 --directory dist
 
 每个日历配一个原创绘制的 Q 版小伙伴（`assets/app.js` 里的 `MASCOTS`，纯 SVG，不使用任何官方角色图片），由 `scripts/generate-calendars.mjs` 的 `CALENDAR_VISUALS` 里的 `mascot` 指定；没有指定时按分类挑一个。首页可以点小伙伴切换整站主题皮肤（配色和底纹，深色模式各有一套），选择保存在本机浏览器里。卡片上的小伙伴点一下会跳起来说话，有纪念日的当天首页会撒花。所有动画都遵循系统的「减少动态效果」设置。
 
+### 分享和微信
+
+每张卡片有「分享 · 海报」，页脚有「把这个网站分享给朋友」。点开后是一张带二维码的竖版海报：
+
+- **微信里**：长按海报选「发送给朋友」或「保存图片」，朋友长按图里的二维码就能打开对应日历。这是微信里最稳的分享方式。右上角「···」转发也可以，但网站没有接入公众号 JS-SDK（需要认证公众号和备案域名），微信只会显示标题和链接，不带缩略图和描述。
+- **手机浏览器**：支持系统分享的浏览器（iOS Safari、安卓 Chrome 等）会出现「分享图片」「分享链接」，直接调起系统分享面板；不支持时退回「复制链接」。
+- **电脑**：扫海报上的二维码，或复制链接、保存图片。
+
+每个日历有自己的分享页（如 `genshin.html`），标题、描述、`og:image` 都对应这份日历，QQ、Telegram、Slack、X 等读 Open Graph 的应用能显示预览卡。旧链接 `#c=<短名>` 也会打开对应日历。
+
+海报（1080×1440）和预览图（1200×630）是提前渲染好、提交在 `assets/share/` 里的 JPEG。改了日历的标题、描述、数量或 `scripts/share.mjs` 里的精选纪念日后，重新渲染：
+
+```sh
+python3 -m pip install Pillow qrcode
+python3 scripts/render-share-images.py
+```
+
+脚本需要能显示中文和彩色 emoji 的字体（PingFang / Noto CJK 或文泉驿，加 Apple 或 Noto Color Emoji）。图片缺失时构建会失败；内容过期只会警告，因为 CI 没有字体。新加日历时在 `scripts/share.mjs` 的 `SHARE_CONFIG` 里给它一个英文短名。
+
 ### 用数据文件维护的日历
 
 `data/*.json` 里每个事件都带 `sources` 出处。改数据后运行 `npm run sources` 重新生成对应的根目录 `.ics`；`npm test` 会检查两者是否一致。UID 由 `slug` 和事件 `id` 组成，改日期或文字不要改 `id`，订阅者的日历才会原地更新。2 月 29 日的生日用 `"rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"`，平年落在 2 月 28 日。

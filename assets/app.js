@@ -1473,6 +1473,7 @@ export function openShareSheet(calendar, opener, siteUrl = '') {
   const details = shareDetails(calendar, siteUrl);
   if (!details.url) return;
   const caps = shareCapabilities(navigator.userAgent, navigator);
+  const target = calendar.share?.slug ? '这个日历' : '这个网站';
 
   const overlay = document.createElement('div');
   overlay.className = 'share-overlay';
@@ -1505,9 +1506,9 @@ export function openShareSheet(calendar, opener, siteUrl = '') {
     image.height = 1440;
     figure.append(image);
     const tip = caps.inApp
-      ? (caps.wechat ? '长按上面的图片，选「发送给朋友」或「保存图片」。朋友长按图里的二维码就能打开这个日历。' : '长按上面的图片可以发送给朋友或保存，图里的二维码能直接打开这个日历。')
-      : caps.mobile ? '长按图片也能保存或转发，图里的二维码能直接打开这个日历。'
-        : '用手机扫图里的二维码就能打开这个日历；也可以保存图片发到微信。';
+      ? (caps.wechat ? `长按上面的图片，选「发送给朋友」或「保存图片」。朋友长按图里的二维码就能打开${target}。` : `长按上面的图片可以发送给朋友或保存，图里的二维码能直接打开${target}。`)
+      : caps.mobile ? `长按图片也能保存或转发，图里的二维码能直接打开${target}。`
+        : `用手机扫图里的二维码就能打开${target}；也可以保存图片发到微信。`;
     appendText(figure, 'figcaption', tip, caps.inApp ? 'share-sheet__tip share-sheet__tip--strong' : 'share-sheet__tip');
     sheet.append(figure);
     // Fetch the poster now so the share button can pass it straight to the
