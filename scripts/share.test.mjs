@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { SHARE_CONFIG, shareSlug, pickHighlights, renderSharePage, shareSpecs, checkShareImages, calendarShareSpec } from './share.mjs';
+import { SHARE_CONFIG, shareSlug, pickHighlights, renderSharePage, shareSpecs, checkShareImages, calendarShareSpec, siteShareSpec } from './share.mjs';
 import { generateCalendarIndex, DEFAULT_BASE_URL } from './generate-calendars.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -73,4 +73,15 @@ test('posters carry each calendar’s own mascot drawing and a speech line', asy
   }
   const site = shareSpecs(index, DEFAULT_BASE_URL)[0];
   for (const row of site.highlights) assert.ok(site.mascots[row.mascot], row.summary);
+});
+
+test('the site poster counts every calendar and folds the rest into one row', () => {
+  const calendars = Array.from({length: 9}, (_, i) => ({title: `日历${i}`, eventCount: i + 1, visual: {emoji: '⭐', mascot: 'star'}}));
+  const spec = siteShareSpec({calendars, totalEvents: 45}, 'https://example.com/');
+  assert.equal(spec.calendarCount, 9);
+  assert.equal(spec.highlights.length, 6);
+  assert.deepEqual(spec.highlights.slice(0, 5).map(row => row.summary), calendars.slice(0, 5).map(c => `⭐ ${c.title}`));
+  assert.equal(spec.highlights[5].date, '+4 份');
+  const few = siteShareSpec({calendars: calendars.slice(0, 3), totalEvents: 6}, 'https://example.com/');
+  assert.equal(few.highlights.length, 3);
 });

@@ -1,0 +1,479 @@
+{
+  "slug": "aespa",
+  "file": "aespa_cn.ics",
+  "calendar": {
+    "name": "aespa 纪念日",
+    "description": "aespa 四位成员的生日、出道纪念日、代表作发行日、大赏和巨蛋里程碑，以及已官宣的欧洲巡演场次。",
+    "prodid": "-//ics.hackx64.eu.org//aespa Milestones CN//ZH",
+    "color": "#7B5CE0",
+    "timezone": "Asia/Seoul"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Aespa – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Aespa"
+    },
+    {
+      "title": "Synk: Complaexity – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Synk:_Complaexity"
+    },
+    {
+      "title": "Live Nation: aespa 2026-27 SYNK : COMPLæXITY world tour",
+      "url": "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity"
+    },
+    {
+      "title": "Complex: aespa explained",
+      "url": "https://www.complex.com/music/a/brendan-frederick/aespa-kpop-group-explained"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程（演唱会、颁奖礼等）只在当年出现。",
+  "events": [
+    {
+      "id": "birthday-karina",
+      "date": "2000-04-11",
+      "summary": "🎂 Karina（柳智敏）生日",
+      "description": "2000 年：aespa 队长 Karina（本名柳智敏 유지민）出生。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Karina_(South_Korean_singer)",
+        "https://www.complex.com/music/a/brendan-frederick/aespa-kpop-group-explained"
+      ]
+    },
+    {
+      "id": "birthday-giselle",
+      "date": "2000-10-30",
+      "summary": "🎂 Giselle（内永枝利）生日",
+      "description": "2000 年：aespa 成员 Giselle（本名内永枝利 Uchinaga Aeri，韩文名 김애리）出生。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Giselle_(singer)",
+        "https://www.complex.com/music/a/brendan-frederick/aespa-kpop-group-explained"
+      ]
+    },
+    {
+      "id": "birthday-winter",
+      "date": "2001-01-01",
+      "summary": "🎂 Winter（金玟庭）生日",
+      "description": "2001 年：aespa 成员 Winter（本名金玟庭 김민정）出生。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Winter_(singer)",
+        "https://www.complex.com/music/a/brendan-frederick/aespa-kpop-group-explained"
+      ]
+    },
+    {
+      "id": "birthday-ningning",
+      "date": "2002-10-23",
+      "summary": "🎂 Ningning（宁艺卓）生日",
+      "description": "2002 年：aespa 忙内 Ningning（本名宁艺卓）出生。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ningning",
+        "https://www.complex.com/music/a/brendan-frederick/aespa-kpop-group-explained"
+      ]
+    },
+    {
+      "id": "debut",
+      "date": "2020-11-17",
+      "summary": "🎤 aespa 出道纪念日",
+      "description": "2020 年：aespa 以出道单曲〈Black Mamba〉在 SM Entertainment 旗下正式出道。粉丝名为 MY。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Aespa",
+        "https://en.wikipedia.org/wiki/Black_Mamba_(song)",
+        "https://www.complex.com/music/a/brendan-frederick/aespa-kpop-group-explained"
+      ]
+    },
+    {
+      "id": "first-music-show-win",
+      "date": "2021-01-17",
+      "summary": "🏆 首个音乐节目一位",
+      "description": "2021 年：凭〈Black Mamba〉在 SBS《人气歌谣》拿下出道后首个音乐节目一位。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.allkpop.com/article/2021/01/aespa-wins-first-ever-music-show-1-on-this-weeks-inkigayo-performances-from-treasure-victon-gi-dle-and-more",
+        "https://en.wikipedia.org/wiki/Aespa"
+      ]
+    },
+    {
+      "id": "release-next-level",
+      "date": "2021-05-17",
+      "summary": "💿 〈Next Level〉发行纪念",
+      "description": "2021 年：发行单曲〈Next Level〉，后获第 19 届韩国大众音乐奖年度歌曲等奖项。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Next_Level_(Aespa_song)",
+        "https://en.wikipedia.org/wiki/Aespa"
+      ]
+    },
+    {
+      "id": "release-savage",
+      "date": "2021-10-05",
+      "summary": "💿 《Savage》发行纪念",
+      "description": "2021 年：发行首张迷你专辑《Savage》，主打歌〈Savage〉；专辑登上 Billboard 200 第 20 名。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Aespa"
+      ]
+    },
+    {
+      "id": "first-daesang",
+      "date": "2021-12-02",
+      "summary": "🏆 首个大赏",
+      "description": "2021 年：在 Asia Artist Awards 获得年度舞台大赏（Stage of the Year），为团体首个大赏；两天后（12 月 4 日）又获 Melon Music Awards 年度唱片大赏。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Aespa"
+      ]
+    },
+    {
+      "id": "coachella",
+      "date": "2022-04-23",
+      "summary": "✨ Coachella 首秀",
+      "description": "2022 年：在 Coachella 第二周末 88rising〈Head in the Clouds Forever〉专场演出，也是团体首场美国演出，并首唱新歌〈Life's Too Short〉。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.thefader.com/2022/04/23/aespas-coachella-debut",
+        "https://en.wikipedia.org/wiki/Aespa"
+      ]
+    },
+    {
+      "id": "first-concert",
+      "date": "2023-02-25",
+      "summary": "🎫 首场单独演唱会",
+      "description": "2023 年：首轮巡演《SYNK : HYPER LINE》在首尔蚕室体育馆开场（2 月 25–26 日）。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Synk:_Hyper_Line",
+        "https://en.wikipedia.org/wiki/Aespa"
+      ]
+    },
+    {
+      "id": "first-tokyo-dome",
+      "date": "2023-08-05",
+      "summary": "✨ 首次登上东京巨蛋",
+      "description": "2023 年：《SYNK : HYPER LINE》日本场登上东京巨蛋（8 月 5–6 日）。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Synk:_Hyper_Line",
+        "https://en.wikipedia.org/wiki/Aespa"
+      ]
+    },
+    {
+      "id": "release-supernova",
+      "date": "2024-05-13",
+      "summary": "💿 〈Supernova〉发行纪念",
+      "description": "2024 年：先行发行〈Supernova〉，后获 2024 Melon Music Awards 年度歌曲大赏。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Armageddon_(Aespa_album)",
+        "https://en.wikipedia.org/wiki/2024_Melon_Music_Awards"
+      ]
+    },
+    {
+      "id": "release-armageddon",
+      "date": "2024-05-27",
+      "summary": "💿 《Armageddon》发行纪念",
+      "description": "2024 年：发行首张正规专辑《Armageddon》，主打歌〈Armageddon〉（另含先行曲〈Supernova〉）。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Armageddon_(Aespa_album)",
+        "https://en.wikipedia.org/wiki/Aespa"
+      ]
+    },
+    {
+      "id": "release-whiplash",
+      "date": "2024-10-21",
+      "summary": "💿 《Whiplash》发行纪念",
+      "description": "2024 年：发行第五张迷你专辑《Whiplash》，主打歌〈Whiplash〉成为团体首支打入 Billboard Global 200 前十的歌曲。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Whiplash_(EP)",
+        "https://en.wikipedia.org/wiki/Aespa"
+      ]
+    },
+    {
+      "id": "mma-2024-daesang",
+      "date": "2024-11-30",
+      "summary": "🏆 MMA 三大赏",
+      "description": "2024 年：在 Melon Music Awards 包揽年度歌手、年度专辑（《Armageddon》）、年度歌曲（〈Supernova〉）三项大赏。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2024_Melon_Music_Awards",
+        "https://www.koreatimes.co.kr/entertainment/k-pop/20241201/aespas-meteoric-rise-continues-with-7-melon-awards"
+      ]
+    },
+    {
+      "id": "release-dirty-work",
+      "date": "2025-06-27",
+      "summary": "💿 〈Dirty Work〉发行纪念",
+      "description": "2025 年：发行单曲〈Dirty Work〉（下午 1 点上线）。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.koreatimes.co.kr/entertainment/k-pop/20250627/aespa-signals-6th-million-seller-as-dirty-work-preorders-top-1-million",
+        "https://en.wikipedia.org/wiki/Aespa"
+      ]
+    },
+    {
+      "id": "release-rich-man",
+      "date": "2025-09-05",
+      "summary": "💿 《Rich Man》发行纪念",
+      "description": "2025 年：发行第六张迷你专辑《Rich Man》，主打歌〈Rich Man〉；专辑登上 Billboard 200 第 14 名。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rich_Man_(EP)",
+        "https://view.asiae.co.kr/en/article/2025080411573372127"
+      ]
+    },
+    {
+      "id": "release-lemonade",
+      "date": "2026-05-29",
+      "summary": "💿 《LEMONADE》发行纪念",
+      "description": "2026 年：发行第二张正规专辑《LEMONADE》（11 首），双主打〈LEMONADE〉与〈WDA (Whole Different Animal)〉（feat. G-Dragon，5 月 11 日先行发行）。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.koreatimes.co.kr/amp/entertainment/k-pop/20260528/aespa-squeezes-out-sophomore-studio-album-with-star-studded-lemonade",
+        "https://sports.khan.co.kr/en/article/202605290102007",
+        "https://en.wikipedia.org/wiki/Aespa"
+      ]
+    },
+    {
+      "id": "release-kiss-n-tell",
+      "date": "2026-07-24",
+      "summary": "💿 《KISS N TELL》发行纪念",
+      "description": "2026 年：发行首张日本迷你专辑《KISS N TELL》，主打歌〈KISS N TELL〉，登上 Oricon 日榜第一。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.koreatimes.co.kr/entertainment/k-pop/20260702/aespa-to-drop-first-japanese-ep-on-july-24",
+        "https://sports.khan.co.kr/en/article/202607251037007"
+      ]
+    },
+    {
+      "id": "first-gocheok-dome",
+      "date": "2026-08-07",
+      "summary": "🎫 首登高尺巨蛋",
+      "description": "2026 年：第四轮巡演《SYNK : COMPLæXITY》在首尔高尺巨蛋开幕（8 月 7–8 日），团体首次登上高尺巨蛋。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.hankyung.com/article/202608082084H",
+        "https://en.wikipedia.org/wiki/Synk:_Complaexity",
+        "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity"
+      ]
+    },
+    {
+      "id": "mbgf-japan-2026",
+      "date": "2026-12-12",
+      "summary": "🎫 Music Bank Global Festival（东京）",
+      "description": "2026 年 12 月 12 日：aespa 出演《2026 Music Bank Global Festival in Japan》Day 1，地点东京国立竞技场（MUFG 体育场）。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1880199wpp/2026-music-bank-global-festival-in-japan-announces-additional-lineup",
+        "https://lp.p.pia.jp/event/music/507665/index.html"
+      ],
+      "once": true
+    },
+    {
+      "id": "tour-complaexity-manchester",
+      "date": "2027-01-14",
+      "summary": "🎫 SYNK : COMPLæXITY 曼彻斯特站",
+      "description": "2027 年 1 月 14 日：巡演《SYNK : COMPLæXITY》欧洲站，曼彻斯特 AO Arena。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
+        "https://en.wikipedia.org/wiki/Synk:_Complaexity"
+      ],
+      "once": true
+    },
+    {
+      "id": "tour-complaexity-london",
+      "date": "2027-01-16",
+      "summary": "🎫 SYNK : COMPLæXITY 伦敦站",
+      "description": "2027 年 1 月 16 日：巡演《SYNK : COMPLæXITY》欧洲站，伦敦 The O2。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
+        "https://en.wikipedia.org/wiki/Synk:_Complaexity",
+        "https://www.theo2.co.uk/events/detail/aespa-2027"
+      ],
+      "once": true
+    },
+    {
+      "id": "tour-complaexity-amsterdam",
+      "date": "2027-01-19",
+      "summary": "🎫 SYNK : COMPLæXITY 阿姆斯特丹站",
+      "description": "2027 年 1 月 19 日：巡演《SYNK : COMPLæXITY》欧洲站，阿姆斯特丹 Ziggo Dome。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
+        "https://en.wikipedia.org/wiki/Synk:_Complaexity"
+      ],
+      "once": true
+    },
+    {
+      "id": "tour-complaexity-stockholm",
+      "date": "2027-01-22",
+      "summary": "🎫 SYNK : COMPLæXITY 斯德哥尔摩站",
+      "description": "2027 年 1 月 22 日：巡演《SYNK : COMPLæXITY》欧洲站，斯德哥尔摩 Avicii Arena。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
+        "https://en.wikipedia.org/wiki/Synk:_Complaexity"
+      ],
+      "once": true
+    },
+    {
+      "id": "tour-complaexity-copenhagen",
+      "date": "2027-01-24",
+      "summary": "🎫 SYNK : COMPLæXITY 哥本哈根站",
+      "description": "2027 年 1 月 24 日：巡演《SYNK : COMPLæXITY》欧洲站，哥本哈根 Royal Arena。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
+        "https://en.wikipedia.org/wiki/Synk:_Complaexity"
+      ],
+      "once": true
+    },
+    {
+      "id": "tour-complaexity-berlin",
+      "date": "2027-01-26",
+      "summary": "🎫 SYNK : COMPLæXITY 柏林站",
+      "description": "2027 年 1 月 26 日：巡演《SYNK : COMPLæXITY》欧洲站，柏林 Uber Arena。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
+        "https://en.wikipedia.org/wiki/Synk:_Complaexity"
+      ],
+      "once": true
+    },
+    {
+      "id": "tour-complaexity-milan",
+      "date": "2027-01-29",
+      "summary": "🎫 SYNK : COMPLæXITY 米兰站",
+      "description": "2027 年 1 月 29 日：巡演《SYNK : COMPLæXITY》欧洲站，米兰 Unipol Dome。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
+        "https://en.wikipedia.org/wiki/Synk:_Complaexity"
+      ],
+      "once": true
+    },
+    {
+      "id": "tour-complaexity-barcelona",
+      "date": "2027-01-31",
+      "summary": "🎫 SYNK : COMPLæXITY 巴塞罗那站",
+      "description": "2027 年 1 月 31 日：巡演《SYNK : COMPLæXITY》欧洲站，巴塞罗那 Palau Sant Jordi。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
+        "https://en.wikipedia.org/wiki/Synk:_Complaexity"
+      ],
+      "once": true
+    },
+    {
+      "id": "tour-complaexity-paris",
+      "date": "2027-02-02",
+      "summary": "🎫 SYNK : COMPLæXITY 巴黎站",
+      "description": "2027 年 2 月 2 日：巡演《SYNK : COMPLæXITY》欧洲站，巴黎 Accor Arena。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
+        "https://en.wikipedia.org/wiki/Synk:_Complaexity"
+      ],
+      "once": true
+    }
+  ]
+}

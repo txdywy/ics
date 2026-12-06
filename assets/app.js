@@ -103,6 +103,76 @@ export const MASCOTS = {
       ${carrot(2, 2, 0.9)}${carrot(95, 79, 0.62, 'scale(-1 1)')}
       ${sparkle(100, 30, 9, '#ffe066')}`,
   },
+  heartpop: {
+    name: '粉墨酱', theme: '粉墨舞台',
+    lines: ['粉墨就位，BLINK 集合！', '今天也要粉粉地闪耀', '演唱会的日子我替你记着', '心动值已经满格啦'],
+    art: `<path d="M60 108 C30 90 14 74 14 53 C14 35 27 25 41 25 C50 25 56 30 60 37 C64 30 70 25 79 25 C93 25 106 35 106 53 C106 74 90 90 60 108Z" fill="#ff7aa8"/>
+      <path d="M30 60 C28 48 34 38 44 36" fill="none" stroke="#ffd0e0" stroke-width="3.4" opacity=".9"/>
+      <path d="M40 22 L24 12 L22 32Z" fill="#2b2230"/><path d="M40 22 L56 12 L58 32Z" fill="#2b2230"/>
+      <circle cx="40" cy="22" r="5" fill="#ff7aa8"/>
+      ${face(64, 13, '#ff4f8b')}
+      ${sparkle(102, 18, 8, '#2b2230')}${sparkle(14, 98, 6, '#ff7aa8')}`,
+  },
+  swan: {
+    name: '鹅宝', theme: '天鹅湖',
+    lines: ['DIVE，今天也一起潜入快乐', '优雅地记住每个纪念日', '小天鹅也会为你应援', '皇冠戴好，准备上台'],
+    art: `<path d="M8 108 q8 -5 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#7fc4ff" stroke-width="3"/>
+      <ellipse cx="62" cy="92" rx="40" ry="14" fill="#fff"/>
+      <path d="M86 86 C100 80 108 70 104 62 C96 66 88 74 84 84Z" fill="#fff"/>
+      <circle cx="58" cy="58" r="30" fill="#fff"/>
+      <path d="M40 34 L44 18 L52 28 L58 14 L64 28 L72 18 L76 34Z" fill="#ffd75e"/>
+      <circle cx="58" cy="25" r="3" fill="#ff7aa8" stroke="none"/>
+      ${face(56, 12, '#ffb3c7')}
+      <path d="M52 66 L64 66 L58 75Z" fill="#ff9a3c"/>
+      ${sparkle(102, 26, 7, '#ff9ac0')}`,
+  },
+  chip: {
+    name: '星芯', theme: '赛博星河',
+    lines: ['信号接入，MY 请就位', '正在同步纪念日数据…', '赛博星河里也有生日蛋糕', '下一站：你的日历'],
+    art: `<path d="M60 34 V16" fill="none"/>
+      ${sparkle(60, 12, 9, '#b9a3ff')}
+      <rect x="12" y="58" width="12" height="22" rx="5" fill="#b9bdd2"/><rect x="96" y="58" width="12" height="22" rx="5" fill="#b9bdd2"/>
+      <rect x="20" y="32" width="80" height="74" rx="24" fill="#e4e7f3"/>
+      <rect x="29" y="46" width="62" height="38" rx="15" fill="#2a2450"/>
+      <ellipse cx="47" cy="64" rx="5" ry="6.5" fill="#c8b8ff" stroke="none"/><ellipse cx="73" cy="64" rx="5" ry="6.5" fill="#c8b8ff" stroke="none"/>
+      <circle cx="49" cy="61.5" r="1.8" fill="#fff" stroke="none"/><circle cx="75" cy="61.5" r="1.8" fill="#fff" stroke="none"/>
+      <path d="M55 73 q2.5 3 5 0 q2.5 3 5 0" fill="none" stroke="#c8b8ff" stroke-width="2.4"/>
+      <ellipse cx="38" cy="94" rx="6.5" ry="3.6" fill="#ffadc2" stroke="none" opacity=".85"/><ellipse cx="82" cy="94" rx="6.5" ry="3.6" fill="#ffadc2" stroke="none" opacity=".85"/>
+      <circle cx="60" cy="96" r="3.2" fill="#8b6cff" stroke="none"/>
+      ${sparkle(106, 30, 6, '#7fe0ff')}`,
+  },
+  flame: {
+    name: '火羽', theme: '无畏火焰',
+    lines: ['FEARNOT，无所畏惧！', '火力全开，冲呀', '今天也要燃起来', '翅膀张开，纪念日到啦'],
+    art: `<path d="M28 74 C14 70 6 58 8 46 C18 52 26 54 32 62Z" fill="#fff"/><path d="M92 74 C106 70 114 58 112 46 C102 52 94 54 88 62Z" fill="#fff"/>
+      <path d="M60 8 C70 30 96 44 94 76 C92 100 78 110 60 110 C42 110 28 100 26 76 C24 56 38 44 44 28 C49 37 53 41 56 45 C56 31 57 19 60 8Z" fill="#ff7a3d"/>
+      <path d="M60 46 C68 58 82 66 80 84 C78 98 70 104 60 104 C50 104 42 98 40 84 C39 72 50 62 60 46Z" fill="#ffc04d" stroke="none"/>
+      ${face(80, 11, '#ff5a5a')}
+      ${sparkle(100, 22, 7, '#ffc04d')}${sparkle(18, 22, 5, '#ff7a3d')}`,
+  },
+  magnet: {
+    name: '吸吸', theme: '粉色磁场',
+    lines: ['好日子都被我吸过来啦', 'GLLIT 磁力满格', '咻——吸住你的日历', '靠近一点，有惊喜'],
+    art: `<path d="M20 22 L20 64 C20 92 38 110 60 110 C82 110 100 92 100 64 L100 22 L74 22 L74 64 C74 74 68 80 60 80 C52 80 46 74 46 64 L46 22Z" fill="#ff8cc0"/>
+      <rect x="20" y="10" width="26" height="16" rx="4" fill="#f3f3fa"/><rect x="74" y="10" width="26" height="16" rx="4" fill="#f3f3fa"/>
+      <path d="M8 12 q-5 8 0 16 M112 12 q5 8 0 16" fill="none" stroke="#ff5aa5" stroke-width="2.6"/>
+      <ellipse cx="50" cy="94" rx="3.8" ry="4.6" fill="${INK}" stroke="none"/><ellipse cx="70" cy="94" rx="3.8" ry="4.6" fill="${INK}" stroke="none"/>
+      <circle cx="51.4" cy="92.2" r="1.4" fill="#fff" stroke="none"/><circle cx="71.4" cy="92.2" r="1.4" fill="#fff" stroke="none"/>
+      <ellipse cx="39" cy="99" rx="5" ry="3" fill="#ff5aa5" stroke="none" opacity=".6"/><ellipse cx="81" cy="99" rx="5" ry="3" fill="#ff5aa5" stroke="none" opacity=".6"/>
+      <path d="M56 101 q2 2.6 4 0 q2 2.6 4 0" fill="none" stroke-width="2.4"/>
+      ${sparkle(60, 40, 8, '#ffd75e')}`,
+  },
+  perfume: {
+    name: '香香', theme: '香氛花园',
+    lines: ['喷一下，今天是什么味道？', '每张专辑都有自己的香气', 'REMINE，闻到纪念日了吗', '把好日子装进香水瓶'],
+    art: `<path d="M84 18 c6 -6 14 -4 14 2 M90 30 c8 -4 16 0 14 6" fill="none" stroke="#3fa88a" stroke-width="2.6" opacity=".8"/>
+      <rect x="43" y="10" width="34" height="18" rx="6" fill="#3fa88a"/>
+      <rect x="49" y="27" width="22" height="15" rx="3" fill="#fff"/>
+      <rect x="22" y="40" width="76" height="70" rx="20" fill="#cdeee2"/>
+      <path d="M32 52 C32 47 35 45 40 45" fill="none" stroke="#fff" stroke-width="3.4"/>
+      ${face(78, 13)}
+      <g transform="translate(90 92)"><circle cx="0" cy="-8" r="6" fill="#ffb3c7"/><circle cx="7.6" cy="-2.5" r="6" fill="#ffb3c7"/><circle cx="4.7" cy="6.5" r="6" fill="#ffb3c7"/><circle cx="-4.7" cy="6.5" r="6" fill="#ffb3c7"/><circle cx="-7.6" cy="-2.5" r="6" fill="#ffb3c7"/><circle cx="0" cy="0" r="4" fill="#ffe066"/></g>`,
+  },
   pagey: {
     name: '日历本', theme: '暖心书架',
     lines: ['点我换个主题吧', '每一天都值得纪念', '翻开新的一页吧', '我会把好日子都记下来'],
@@ -113,7 +183,7 @@ export const MASCOTS = {
   },
 };
 
-const CATEGORY_MASCOTS = {cute: 'dango', fantasy: 'owl', music: 'guitar', game: 'star'};
+const CATEGORY_MASCOTS = {cute: 'dango', fantasy: 'owl', music: 'guitar', game: 'star', kpop: 'heartpop'};
 
 export function mascotFor(calendar) {
   const named = calendar?.visual?.mascot;

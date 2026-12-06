@@ -39,6 +39,19 @@ test('source validation names the problem', () => {
   broken((s) => { s.events[0].date = '2001-02-29'; }, /无效日期/);
   broken((s) => { s.events[0].rrule = 'FREQ=DAILY'; }, /每年/);
   broken((s) => { s.events[0].summary = ' '; }, /标题/);
+  broken((s) => { s.events[1].once = 'yes'; }, /once/);
+  broken((s) => { s.events[0].once = true; }, /一次性/);
+});
+
+test('one-off dates render without a yearly rule and show only in their own year', () => {
+  const source = base();
+  source.events.push({id: 'concert', date: '2027-01-29', summary: '演唱会', once: true});
+  const ics = renderSource(source);
+  validatePublishedCalendar(ics);
+  const block = ics.slice(ics.indexOf('UID:demo-concert@'), ics.indexOf('END:VEVENT', ics.indexOf('UID:demo-concert@')));
+  assert.doesNotMatch(block, /RRULE/);
+  const dates = previewEvents(parseCalendar(ics), 2026, 2029).filter((e) => e.summary === '演唱会').map((e) => e.date);
+  assert.deepEqual(dates, ['2027-01-29']);
 });
 
 test('rendered feeds pass publish validation, sort by day and keep leap birthdays every year', () => {

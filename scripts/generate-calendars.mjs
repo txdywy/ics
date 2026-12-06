@@ -11,6 +11,7 @@ export const CATEGORIES = {
   cute: { id: 'cute', label: '角色 / 萌系', emoji: '🌸', colors: ['#ffd6e7', '#fff0b8'] },
   fantasy: { id: 'fantasy', label: '影视 / 魔法', emoji: '✨', colors: ['#d9ccff', '#b8e6ff'] },
   music: { id: 'music', label: '音乐 / 演出', emoji: '🎵', colors: ['#ffd1ba', '#ffe680'] },
+  kpop: { id: 'kpop', label: 'K-pop 女团', emoji: '💖', colors: ['#ffd6ea', '#e2dcff'] },
   game: { id: 'game', label: '游戏 / 二次元', emoji: '🎮', colors: ['#c9f0e6', '#d9e4ff'] },
   birthday: { id: 'birthday', label: '生日 / 纪念日', emoji: '🎂', colors: ['#ffe2f2', '#d8f8e1'] },
   other: { id: 'other', label: '其他', emoji: '🗓️', colors: ['#dce8ff', '#f4e4ff'] },
@@ -27,6 +28,12 @@ export const CALENDAR_VISUALS = {
   'sanrio_birthdays_cn.ics': { emoji: '🎀', colors: ['#ffd0d6', '#ffe9f3'], accent: '#e0464f', mascot: 'bunny' },
   'jay_chou_cn.ics': { emoji: '🎹', colors: ['#ffe3b3', '#e8d9c9'], accent: '#c27a12', mascot: 'boba' },
   'genshin_birthdays_cn.ics': { emoji: '⭐', colors: ['#c9f0e6', '#d9e4ff'], accent: '#17917f', mascot: 'star' },
+  'blackpink_cn.ics': { emoji: '🖤', colors: ['#ffc8dc', '#e9e2ea'], accent: '#d63c74', mascot: 'heartpop' },
+  'ive_cn.ics': { emoji: '🦢', colors: ['#ffe0ec', '#dcefff'], accent: '#d4507f', mascot: 'swan' },
+  'aespa_cn.ics': { emoji: '🛸', colors: ['#e2dcff', '#d8f2ff'], accent: '#6a4fd8', mascot: 'chip' },
+  'le_sserafim_cn.ics': { emoji: '🔥', colors: ['#ffd9c2', '#fff0c4'], accent: '#d4561f', mascot: 'flame' },
+  'illit_cn.ics': { emoji: '🧲', colors: ['#ffd6ea', '#fff3c4'], accent: '#e0559a', mascot: 'magnet' },
+  'rescene_cn.ics': { emoji: '🌸', colors: ['#cff0e4', '#ffe2ec'], accent: '#2e957a', mascot: 'perfume' },
 };
 
 function getGeneratedYear(generatedAt) {
@@ -101,6 +108,10 @@ export function inferCategory(fileName, icsContent) {
 
   if (haystack.includes('genshin') || haystack.includes('原神') || haystack.includes('hoyoverse')) {
     return CATEGORIES.game;
+  }
+
+  if (haystack.includes('k-pop') || haystack.includes('kpop') || haystack.includes('女团')) {
+    return CATEGORIES.kpop;
   }
 
   if (haystack.includes('chiikawa') || haystack.includes('小可爱') || haystack.includes('sanrio') || haystack.includes('三丽鸥')) {
