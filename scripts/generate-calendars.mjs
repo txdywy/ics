@@ -10,8 +10,21 @@ export const CATEGORIES = {
   cute: { id: 'cute', label: '角色 / 萌系', emoji: '🌸', colors: ['#ffd6e7', '#fff0b8'] },
   fantasy: { id: 'fantasy', label: '影视 / 魔法', emoji: '✨', colors: ['#d9ccff', '#b8e6ff'] },
   music: { id: 'music', label: '音乐 / 演出', emoji: '🎵', colors: ['#ffd1ba', '#ffe680'] },
+  game: { id: 'game', label: '游戏 / 二次元', emoji: '🎮', colors: ['#c9f0e6', '#d9e4ff'] },
   birthday: { id: 'birthday', label: '生日 / 纪念日', emoji: '🎂', colors: ['#ffe2f2', '#d8f8e1'] },
   other: { id: 'other', label: '其他', emoji: '🗓️', colors: ['#dce8ff', '#f4e4ff'] },
+};
+
+// Per-calendar look: each feed gets its own emoji and colours so that two
+// calendars in the same category stay apart in the month view. The accent is
+// the strong colour used for month-view dots and pills.
+export const CALENDAR_VISUALS = {
+  'Chiikawa小可爱主题日历_中文版_Apple兼容.ics': { emoji: '🐹', colors: ['#ffd6e7', '#fff0b8'], accent: '#e0719a' },
+  'hp_birthdays_cn_ios_strict.ics': { emoji: '🪄', colors: ['#d9ccff', '#b8e6ff'], accent: '#7a5cc9' },
+  'mayday_ios_icloud_named_calendar.ics': { emoji: '🎸', colors: ['#cfe0ff', '#ffe680'], accent: '#2f6bff' },
+  'sanrio_birthdays_cn.ics': { emoji: '🎀', colors: ['#ffd0d6', '#ffe9f3'], accent: '#e0464f' },
+  'jay_chou_cn.ics': { emoji: '🎹', colors: ['#ffe3b3', '#e8d9c9'], accent: '#c27a12' },
+  'genshin_birthdays_cn.ics': { emoji: '⭐', colors: ['#c9f0e6', '#d9e4ff'], accent: '#17917f' },
 };
 
 function getGeneratedYear(generatedAt) {
@@ -74,11 +87,21 @@ export function extractCalendarTitle(fileName, icsContent) {
   return deriveTitleFromFileName(fileName);
 }
 
+export function extractCalendarDescription(icsContent) {
+  const calendar = parseCalendar(icsContent);
+  const value = calendar.getFirstPropertyValue('x-wr-caldesc') ?? calendar.getFirstPropertyValue('description');
+  return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : '';
+}
+
 export function inferCategory(fileName, icsContent) {
   const title = extractCalendarTitle(fileName, icsContent);
   const haystack = `${fileName} ${title} ${icsContent}`.toLowerCase();
 
-  if (haystack.includes('chiikawa') || haystack.includes('小可爱')) {
+  if (haystack.includes('genshin') || haystack.includes('原神') || haystack.includes('hoyoverse')) {
+    return CATEGORIES.game;
+  }
+
+  if (haystack.includes('chiikawa') || haystack.includes('小可爱') || haystack.includes('sanrio') || haystack.includes('三丽鸥')) {
     return CATEGORIES.cute;
   }
 
@@ -86,7 +109,7 @@ export function inferCategory(fileName, icsContent) {
     return CATEGORIES.fantasy;
   }
 
-  if (haystack.includes('mayday') || haystack.includes('五月天') || haystack.includes('concert') || haystack.includes('演唱') || haystack.includes('music') || haystack.includes('音乐')) {
+  if (haystack.includes('mayday') || haystack.includes('五月天') || haystack.includes('周杰伦') || haystack.includes('jay chou') || haystack.includes('concert') || haystack.includes('演唱') || haystack.includes('music') || haystack.includes('音乐')) {
     return CATEGORIES.music;
   }
 
@@ -114,7 +137,9 @@ export function buildCalendarRecord(fileName, icsContent, baseUrl = DEFAULT_BASE
   const visual = {
     emoji: category.emoji,
     colors: category.colors,
+    ...CALENDAR_VISUALS[fileName],
   };
+  const description = extractCalendarDescription(icsContent);
   const monthEvents = range ? previewEvents(calendar, range.start, range.end) : events;
   const eventCount = calendar.getAllSubcomponents('vevent').filter(c =>
     !c.hasProperty('recurrence-id') && c.getFirstPropertyValue('status') !== 'CANCELLED').length;
@@ -123,6 +148,7 @@ export function buildCalendarRecord(fileName, icsContent, baseUrl = DEFAULT_BASE
     id,
     fileName,
     title,
+    ...(description ? {description} : {}),
     category,
     url,
     downloadUrl,
@@ -261,7 +287,7 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
     await mkdir(path.join(stage, 'import-quiet'));
     // mkdtemp creates a private 0700 directory; the published site must be world-readable.
     await chmod(stage, 0o755);
-    const siteFiles = ['favicon.svg','CNAME',...HASHED_ASSETS];
+    const siteFiles = ['favicon.svg','CNAME','manifest.webmanifest',...HASHED_ASSETS];
     for (const file of siteFiles) await copyFile(path.join(root,file),path.join(stage,file));
     const assets = Object.fromEntries(await Promise.all(HASHED_ASSETS.map(async (file) => [file, await readFile(path.join(root,file))])));
     for (const {fileName, quietUrl} of index.calendars) {

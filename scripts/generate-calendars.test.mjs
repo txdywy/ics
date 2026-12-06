@@ -47,7 +47,18 @@ test('buildCalendarRecord creates stable links and visual data', () => {
   assert.equal(record.webcalUrl, 'webcal://example.com/ics/mayday_ios_icloud_named_calendar.ics');
   assert.equal(record.eventCount, 1);
   assert.deepEqual(record.dateRange, { start: '2026-05-20', end: '2026-05-20' });
-  assert.equal(record.visual.emoji, '🎵');
+  assert.equal(record.visual.emoji, '🎸');
+  assert.equal(record.visual.accent, '#2f6bff');
+  assert.equal(record.category.id, 'music');
+});
+
+test('calendars without their own look fall back to the category look', () => {
+  const ics = 'BEGIN:VCALENDAR\nX-WR-CALNAME:原神角色生日\nX-WR-CALDESC:提瓦特  角色\n 生日\nBEGIN:VEVENT\nSUMMARY:甘雨\nDTSTART;VALUE=DATE:20201202\nEND:VEVENT\nEND:VCALENDAR\n';
+  const record = buildCalendarRecord('some_new_game.ics', ics, 'https://example.com/');
+  assert.equal(record.category.id, 'game');
+  assert.equal(record.visual.emoji, '🎮');
+  assert.equal(record.visual.accent, undefined);
+  assert.equal(record.description, '提瓦特 角色生日');
 });
 
 test('buildCalendarRecord keeps event data compact, with context on the calendar', () => {

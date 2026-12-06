@@ -13,7 +13,28 @@ const state = {
   selectedDate: toDateKey(today),
   todayKey: toDateKey(today),
   monthEvents: new Map(),
+  hiddenCalendars: new Set(),
 };
+
+// Viewer conveniences only: storage can be blocked (private mode, in-app
+// browsers), so every access is optional and the page works without it.
+const PREFS_KEY = 'ics-shelf:prefs';
+function readPrefs() {
+  try {
+    const prefs = JSON.parse(globalThis.localStorage?.getItem(PREFS_KEY) ?? 'null');
+    return prefs && typeof prefs === 'object' ? prefs : {};
+  } catch {
+    return {};
+  }
+}
+function savePrefs() {
+  try {
+    globalThis.localStorage?.setItem(PREFS_KEY, JSON.stringify({
+      sortMode: state.sortMode, viewMode: state.viewMode, showPreview: state.showPreview,
+      hiddenCalendars: [...state.hiddenCalendars],
+    }));
+  } catch {}
+}
 
 const searchIndex = new WeakMap();
 function toSearchText(value) {
@@ -52,7 +73,7 @@ export function filterCalendars(calendars, { category = 'all', query = '' } = {}
 
     if (!searchIndex.has(calendar)) {
       searchIndex.set(calendar, [...new Set([
-        calendar.title, calendar.category?.label, ...(calendar.keywords ?? []),
+        calendar.title, calendar.description, calendar.category?.label, ...(calendar.keywords ?? []),
         ...(calendar.eventSeries ? calendar.eventSeries.map(([summary])=>summary)
           : (calendar.events ?? calendar.previewEvents ?? []).map(event => event.summary)),
       ].map(toSearchText))]);
@@ -167,6 +188,37 @@ export function isInAppBrowser(userAgent = '') {
   return /MicroMessenger|\bQQ\/|Weibo|DingTalk|AlipayClient/i.test(userAgent);
 }
 
+// Google Calendar has no webcal handler on Android; its "add by URL" page
+// takes the feed address as cid and subscribes the signed-in account.
+export function createGoogleCalendarUrl(webcalUrl) {
+  const feed = sanitizeCopyUrl(webcalUrl);
+  if (!feed) return '';
+  return `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(feed.replace(/^https?:\/\//i, 'webcal://'))}`;
+}
+
+const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+export function formatDayLabel(key) {
+  if (!isValidDateKey(String(key ?? ''))) return String(key ?? '');
+  const date = new Date(`${key}T12:00:00`);
+  return `${date.getMonth() + 1}月${date.getDate()}日 ${WEEKDAYS[date.getDay()]}`;
+}
+
+// Events of every calendar in the next few days, for the "coming up" list.
+export function upcomingAcrossCalendars(grouped, fromKey, days = 14, limit = 6) {
+  const start = new Date(`${fromKey}T12:00:00`);
+  const result = [];
+  for (let offset = 0; offset < days && result.length < limit; offset += 1) {
+    const day = new Date(start);
+    day.setDate(start.getDate() + offset);
+    const key = toDateKey(day);
+    for (const event of grouped.get(key) ?? []) {
+      if (result.length >= limit) break;
+      result.push({...event, date: key, daysAway: offset});
+    }
+  }
+  return result;
+}
+
 export function groupEventsByDate(calendars) {
   const grouped = new Map();
 
@@ -183,6 +235,7 @@ export function groupEventsByDate(calendars) {
         calendarTitle: event.calendarTitle ?? calendar.title,
         category: event.category ?? calendar.category,
         visual: event.visual ?? calendar.visual,
+        googleUrl: createGoogleCalendarUrl(calendar.webcalUrl),
         downloadUrl: calendar.downloadUrl,
         importUrl: calendar.importUrl,
         quietUrl: calendar.quietUrl,
@@ -401,13 +454,6 @@ function createCover(calendar) {
   return cover;
 }
 
-function createDetail(term, description) {
-  const fragment = document.createDocumentFragment();
-  appendText(fragment, 'dt', term);
-  appendText(fragment, 'dd', description);
-  return fragment;
-}
-
 export function sanitizeImportUrl(value, quiet = false) {
   const url = normalizeCalendarUrl(value);
   const prefix = quiet ? './import-quiet/' : './import/';
@@ -415,10 +461,11 @@ export function sanitizeImportUrl(value, quiet = false) {
   return file && !file.includes('/') && !/[?#]/.test(file) && isSafeRelativeIcsPath(file) ? url : '';
 }
 
-function makeCalendarLink(url, label, description, download = false) {
+function makeCalendarLink(url, label, description, download = false, className = 'button') {
   if (!url) return null;
   const link = document.createElement('a');
   link.href = url;
+  link.className = className;
   link.textContent = label;
   link.setAttribute('aria-describedby', 'calendar-mode-help');
   link.title = description;
@@ -426,19 +473,26 @@ function makeCalendarLink(url, label, description, download = false) {
   return link;
 }
 
-function appendCalendarLinks(actions, calendar) {
+function appendCalendarLinks(actions, calendar, more = actions) {
   const subscriptionSource = sanitizeDownloadUrl(calendar.downloadUrl) || sanitizeDownloadUrl(calendar.url);
   const subscription = makeCalendarLink(
-    sanitizeSubscriptionUrl(calendar.webcalUrl, subscriptionSource), '订阅（只读）', '自动同步，不能逐条删除；可取消订阅');
+    sanitizeSubscriptionUrl(calendar.webcalUrl, subscriptionSource), '订阅（只读）', '自动同步，不能逐条删除；可取消订阅', false, 'button button--primary');
   const editable = makeCalendarLink(
     sanitizeImportUrl(calendar.importUrl), '下载可编辑版 .ics', '下载整份，导入自己新建的日历；可逐条删除，不会随源文件更新', true);
   if (subscription) actions.append(subscription);
   if (editable) actions.append(editable);
+  const google = makeCalendarLink(
+    createGoogleCalendarUrl(subscriptionSource && calendar.webcalUrl), 'Google 日历订阅', '在 Google 日历网页中添加这份订阅，Android 手机会随帐号同步', false, 'link-button');
+  if (google) {
+    google.target = '_blank';
+    google.rel = 'noopener';
+    more.append(google);
+  }
   const quiet = makeCalendarLink(
-    sanitizeImportUrl(calendar.quietUrl,true), '下载无提醒版 .ics', '同一份可编辑日历，只移除文件自带提醒', true);
+    sanitizeImportUrl(calendar.quietUrl,true), '无提醒版 .ics', '同一份可编辑日历，只移除文件自带提醒', true, 'link-button');
   if (quiet) {
     quiet.download = decodeURIComponent(quiet.getAttribute('href').split('/').at(-1)).replace(/\.ics$/i,'-无提醒.ics');
-    actions.append(quiet);
+    more.append(quiet);
   }
   return {subscriptionSource};
 }
@@ -483,14 +537,45 @@ function syncMonthSelects() {
   }
 }
 
+const STARTS_WITH_EMOJI = /^\p{Extended_Pictographic}/u;
+
 function renderMonthEventPill(event) {
   const pill = document.createElement('span');
-  const eventColor = event.visual?.colors?.[0] ?? event.category?.colors?.[0] ?? '#c7486c';
+  const eventColor = event.visual?.accent ?? event.visual?.colors?.[0] ?? event.category?.colors?.[0] ?? '#c7486c';
   pill.className = 'month-event-pill';
   pill.style.setProperty('--event-color', eventColor);
-  appendText(pill, 'span', `${event.visual?.emoji ?? event.category?.emoji ?? '•'} `, 'month-event-pill__emoji');
-  pill.append(event.summary ?? '未命名事件');
+  const summary = String(event.summary ?? '未命名事件');
+  // Most titles already open with their own emoji; only add the calendar's when they don't.
+  if (!STARTS_WITH_EMOJI.test(summary)) {
+    appendText(pill, 'span', `${event.visual?.emoji ?? event.category?.emoji ?? '•'} `, 'month-event-pill__emoji');
+  }
+  appendText(pill, 'span', summary, 'month-event-pill__text');
   return pill;
+}
+
+function visibleEvents(key) {
+  const events = state.monthEvents.get(key) ?? [];
+  return state.hiddenCalendars.size ? events.filter(event => !state.hiddenCalendars.has(event.calendarId)) : events;
+}
+
+function renderMonthLegend() {
+  const legend = document.getElementById('month-legend');
+  if (!legend) return;
+  if (state.calendars.length < 2) {
+    legend.replaceChildren();
+    return;
+  }
+  legend.replaceChildren(...state.calendars.map(calendar => {
+    const shown = !state.hiddenCalendars.has(calendar.id);
+    const button = createButton('');
+    button.className = 'legend-chip';
+    button.dataset.calendar = calendar.id;
+    button.setAttribute('aria-pressed', String(shown));
+    button.style.setProperty('--event-color', calendar.visual?.accent ?? calendar.visual?.colors?.[0] ?? '#c7486c');
+    appendText(button, 'span', calendar.visual?.emoji ?? '•', 'legend-chip__emoji');
+    appendText(button, 'span', calendar.title ?? '未命名日历');
+    return button;
+  }));
 }
 
 function renderMonthDayCell(day) {
@@ -511,8 +596,9 @@ function renderMonthDayCell(day) {
     button.classList.add('is-selected');
   }
 
-  const events = state.monthEvents.get(day.date) ?? [];
-  button.setAttribute('aria-label', `${day.date}，${events.length} 个事件`);
+  const events = visibleEvents(day.date);
+  button.setAttribute('aria-label', `${formatDayLabel(day.date)}，${events.length ? `${events.length} 个事件` : '无事件'}`);
+  if (events.length) button.classList.add('has-events');
   appendText(button, 'span', String(day.day), 'month-day__number');
 
   for (const event of events.slice(0, 3)) {
@@ -556,7 +642,8 @@ function renderDayDetailEvent(event) {
   const item = document.createElement('article');
   item.className = 'day-detail__event';
   appendText(item, 'h4', event.summary ?? '未命名事件');
-  appendText(item, 'p', event.calendarTitle ?? '未知日历', 'day-detail__calendar');
+  item.style.setProperty('--event-color', event.visual?.accent ?? event.visual?.colors?.[0] ?? '#c7486c');
+  appendText(item, 'p', `${event.visual?.emoji ?? ''} ${event.calendarTitle ?? '未知日历'}`.trim(), 'day-detail__calendar');
   item.append(createMonthEventActions(event));
   return item;
 }
@@ -567,8 +654,9 @@ function renderSelectedDayDetail() {
     return;
   }
 
-  const events = state.monthEvents.get(state.selectedDate) ?? [];
-  appendText(detail, 'h3', `${state.selectedDate} · ${events.length} 个事件`);
+  const events = visibleEvents(state.selectedDate);
+  const heading = appendText(detail, 'h3', formatDayLabel(state.selectedDate));
+  appendText(heading, 'small', events.length ? ` · ${events.length} 个事件` : '');
 
   if (events.length === 0) {
     appendText(detail, 'p', '这一天还没有事件，适合发呆和喝奶茶。', 'day-detail__empty');
@@ -602,6 +690,7 @@ function renderMonthCalendar() {
 
   const cells = buildMonthGrid(state.monthYear, state.month).map(renderMonthDayCell);
   grid.replaceChildren(...cells);
+  renderMonthLegend();
 
   updateDayDetail();
 }
@@ -630,6 +719,16 @@ function initializeMonthControls() {
   const todayButton = document.getElementById('month-today');
   const yearSelect = document.getElementById('month-year');
   const monthSelect = document.getElementById('month-select');
+
+  document.getElementById('month-legend')?.addEventListener('click', event => {
+    const id = event.target.closest('button[data-calendar]')?.dataset.calendar;
+    if (!id) return;
+    if (state.hiddenCalendars.has(id)) state.hiddenCalendars.delete(id);
+    else state.hiddenCalendars.add(id);
+    savePrefs();
+    renderMonthCalendar();
+    document.querySelector(`#month-legend [data-calendar="${CSS.escape(id)}"]`)?.focus({preventScroll:true});
+  });
 
   const grid = document.getElementById('month-grid');
   grid?.addEventListener('click', event => {
@@ -669,13 +768,19 @@ function initializeMonthControls() {
 }
 
 function createActions(calendar) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'card__footer';
   const actions = document.createElement('div');
   actions.className = 'card__actions';
+  const more = document.createElement('div');
+  more.className = 'card__more';
+  wrapper.append(actions, more);
 
-  const {subscriptionSource} = appendCalendarLinks(actions,calendar);
+  const {subscriptionSource} = appendCalendarLinks(actions,calendar,more);
   const copyUrl = sanitizeCopyUrl(subscriptionSource);
 
   const copyButton = createButton(copyUrl ? '复制订阅地址' : '订阅地址不可用');
+  copyButton.className = 'link-button';
   copyButton.disabled = !copyUrl;
   copyButton.addEventListener('click', async () => {
     if (!copyUrl) {
@@ -691,21 +796,22 @@ function createActions(calendar) {
       clearTimeout(copyButton.resetTimer);
       copyButton.resetTimer = setTimeout(() => { copyButton.textContent = '复制订阅地址'; }, 2000);
     } catch {
-      let field = actions.querySelector('input');
+      let field = wrapper.querySelector('input');
       if (!field) {
         field = document.createElement('input');
         field.readOnly = true;
+        field.className = 'card__copy-field';
         field.setAttribute('aria-label','订阅地址，手动复制');
-        actions.append(field);
+        wrapper.append(field);
       }
       field.value = copyUrl;
       field.focus();
       field.select();
     }
   });
-  actions.append(copyButton);
+  more.append(copyButton);
 
-  return actions;
+  return wrapper;
 }
 
 const previewCache = new WeakMap();
@@ -718,6 +824,7 @@ function createCard(calendar) {
   const card = document.createElement('article');
   card.className = 'calendar-card';
   const colors = calendar.visual?.colors ?? calendar.category?.colors ?? [];
+  card.style.setProperty('--card-accent', calendar.visual?.accent ?? '#c7486c');
   if (colors[0]) {
     card.style.setProperty('--card-a', colors[0]);
   }
@@ -736,7 +843,8 @@ function createCard(calendar) {
   appendText(header, 'p', calendar.category?.label ?? '其他', 'card__tag');
   body.append(header);
 
-  appendText(body, 'p', `${calendar.eventCount ?? 0} 个事件 · ${formatDateRange(calendar.dateRange)}`, 'card__meta');
+  appendText(body, 'p', `${calendar.eventCount ?? 0} 个事件 · 每年循环`, 'card__meta');
+  if (calendar.description) appendText(body, 'p', calendar.description, 'card__description');
 
   if (calendar.parseWarning) {
     appendText(body, 'p', `解析提示：${calendar.parseWarning}`, 'card__warning');
@@ -755,12 +863,6 @@ function createCard(calendar) {
     }
     body.append(list);
   }
-
-  const details = document.createElement('dl');
-  details.className = 'card__details';
-  details.append(createDetail('文件', calendar.fileName ?? '未知文件'));
-
-  body.append(details);
 
   body.append(createActions(calendar));
   card.append(body);
@@ -801,6 +903,15 @@ function bindControls() {
   const viewSelect = document.getElementById('view-select');
   const previewToggle = document.getElementById('preview-toggle');
 
+  const prefs = readPrefs();
+  if (['eventCount','name','theme'].includes(prefs.sortMode)) state.sortMode = prefs.sortMode;
+  if (['grid','compact'].includes(prefs.viewMode)) state.viewMode = prefs.viewMode;
+  if (typeof prefs.showPreview === 'boolean') state.showPreview = prefs.showPreview;
+  if (Array.isArray(prefs.hiddenCalendars)) state.hiddenCalendars = new Set(prefs.hiddenCalendars.filter(id => typeof id === 'string'));
+  if (sortSelect) sortSelect.value = state.sortMode;
+  if (viewSelect) viewSelect.value = state.viewMode;
+  if (previewToggle) previewToggle.checked = state.showPreview;
+
   searchInput?.addEventListener('input', (event) => {
     state.query = event.currentTarget.value;
     renderCalendars();
@@ -819,17 +930,57 @@ function bindControls() {
 
   sortSelect?.addEventListener('change', (event) => {
     state.sortMode = event.currentTarget.value;
+    savePrefs();
     renderCalendars();
   });
 
   viewSelect?.addEventListener('change', (event) => {
     state.viewMode = event.currentTarget.value;
+    savePrefs();
     renderCalendars();
   });
 
   previewToggle?.addEventListener('change', (event) => {
     state.showPreview = event.currentTarget.checked;
+    savePrefs();
     renderCalendars();
+  });
+}
+
+function renderUpcoming() {
+  const list = document.getElementById('upcoming-list');
+  if (!list) return;
+  const events = upcomingAcrossCalendars(state.monthEvents, state.todayKey);
+  if (!events.length) {
+    const empty = document.createElement('li');
+    empty.className = 'upcoming__empty';
+    empty.textContent = '接下来两周没有纪念日，适合发呆和喝奶茶。';
+    list.replaceChildren(empty);
+    return;
+  }
+  list.replaceChildren(...events.map(event => {
+    const item = document.createElement('li');
+    const button = createButton('');
+    button.className = 'upcoming__item';
+    button.dataset.date = event.date;
+    button.style.setProperty('--event-color', event.visual?.accent ?? event.visual?.colors?.[0] ?? '#c7486c');
+    const when = event.daysAway === 0 ? '今天' : event.daysAway === 1 ? '明天' : formatDayLabel(event.date).split(' ')[0];
+    appendText(button, 'span', when, 'upcoming__when');
+    appendText(button, 'span', event.summary ?? '未命名事件', 'upcoming__title');
+    appendText(button, 'span', `${event.visual?.emoji ?? ''} ${event.calendarTitle ?? ''}`.trim(), 'upcoming__calendar');
+    item.append(button);
+    return item;
+  }));
+}
+
+function bindUpcoming() {
+  document.getElementById('upcoming-list')?.addEventListener('click', event => {
+    const key = event.target.closest('button[data-date]')?.dataset.date;
+    if (!key) return;
+    selectDate(key);
+    const section = document.querySelector('.month-overview');
+    section?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+    document.querySelector(`#month-grid [data-date="${key}"]`)?.focus({preventScroll:true});
   });
 }
 
@@ -884,6 +1035,7 @@ async function loadIndex() {
 async function init() {
   bindControls();
   initializeMonthControls();
+  bindUpcoming();
   renderInAppNotice();
 
   let index;
@@ -906,6 +1058,7 @@ async function init() {
   syncMonthSelects();
   renderMonthCalendar();
   renderStats(index);
+  renderUpcoming();
   renderCategoryFilters();
   renderCalendars();
 }

@@ -1,0 +1,395 @@
+{
+  "slug": "sanrio",
+  "file": "sanrio_birthdays_cn.ics",
+  "calendar": {
+    "name": "三丽鸥角色生日",
+    "description": "凯蒂猫、美乐蒂、库洛米、玉桂狗、布丁狗、帕恰狗等 25 位三丽鸥角色的生日，日期取自三丽鸥官网角色资料。",
+    "prodid": "-//ics.hackx64.eu.org//Sanrio Birthdays CN//ZH",
+    "color": "#E0464F"
+  },
+  "dtstamp": "20261206T000000Z",
+  "sources": [
+    {
+      "title": "三丽鸥官网角色介绍（日文）",
+      "url": "https://www.sanrio.co.jp/characters/"
+    }
+  ],
+  "notes": "蛋黄哥官方设定每天都是生日，故未收录。帕恰狗生于 2 月 29 日，平年在 2 月 28 日提醒。",
+  "events": [
+    {
+      "id": "hellokitty",
+      "date": "2000-11-01",
+      "summary": "🎀 凯蒂猫（Hello Kitty）生日",
+      "description": "本名 Kitty White，出生在英国伦敦郊外，喜欢烤饼干和弹钢琴。\n1974 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/hellokitty/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/hello_kity/"
+      ]
+    },
+    {
+      "id": "mimmy",
+      "date": "2000-11-01",
+      "summary": "🎀 咪咪（Mimmy）生日",
+      "description": "Kitty 的双胞胎妹妹，性格害羞，蝴蝶结戴在右耳以便区分。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/hellokitty/"
+      ]
+    },
+    {
+      "id": "deardaniel",
+      "date": "2000-05-03",
+      "summary": "📷 丹尼尔（Dear Daniel）生日",
+      "description": "Kitty 的青梅竹马，喜欢用相机拍动物，擅长跳舞和钢琴。\n1999 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/daniel/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/dear_daniel/"
+      ]
+    },
+    {
+      "id": "mymelody",
+      "date": "2000-01-18",
+      "summary": "🐰 美乐蒂生日",
+      "description": "最珍惜的是奶奶亲手做的粉色头巾，喜欢和妈妈一起烤饼干。\n1975 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/mymelody/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/my_melody/"
+      ]
+    },
+    {
+      "id": "kuromi",
+      "date": "2000-10-31",
+      "summary": "😈 库洛米生日",
+      "description": "自称美乐蒂的劲敌，外表叛逆其实很少女，爱好写日记。生日正好是万圣节。\n2005 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/kuromi/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/kuromi/"
+      ]
+    },
+    {
+      "id": "cinnamoroll",
+      "date": "2000-03-06",
+      "summary": "☁️ 玉桂狗生日",
+      "description": "从天上飘下来的白色小狗，尾巴卷得像肉桂卷，会扇动大耳朵飞翔。\n2002 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/cinnamon/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/cinnamoroll/"
+      ]
+    },
+    {
+      "id": "pompompurin",
+      "date": "2000-04-16",
+      "summary": "🍮 布丁狗生日",
+      "description": "爱收集鞋子，会偷偷把主人的皮鞋、妈妈的凉鞋各藏起一只。\n1996 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/pompompurin/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/pompompurin/"
+      ]
+    },
+    {
+      "id": "pochacco",
+      "date": "2000-02-29",
+      "summary": "🍌 帕恰狗生日",
+      "description": "闰年2月29日出生，名字来自圆滚滚（ぽちゃぽちゃ）的身体，最爱香蕉冰淇淋。\n1989 年诞生的三丽鸥角色。\n闰年在 2 月 29 日，平年提醒放在 2 月 28 日。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/pochacco/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/pochacco/",
+        "https://www.walkerplus.com/article/1182887/"
+      ],
+      "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
+    },
+    {
+      "id": "littletwinstars",
+      "date": "2000-12-24",
+      "summary": "⭐ 双子星（琪琪＆拉拉）生日",
+      "description": "平安夜出生的双胞胎，姐姐拉拉爱画画写诗，弟弟琪琪爱钓星星和发明。\n1975 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/kikilala/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/little_twin_star/"
+      ]
+    },
+    {
+      "id": "keroppi",
+      "date": "2000-07-10",
+      "summary": "🐸 大眼蛙生日",
+      "description": "住在甜甜圈池塘小岛上的活泼青蛙，擅长游泳，也爱唱歌。\n1988 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/keroppi/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/kerokerokeroppi/"
+      ]
+    },
+    {
+      "id": "badtzmaru",
+      "date": "2000-04-01",
+      "summary": "🐧 酷企鹅生日",
+      "description": "愚人节出生的调皮企鹅男孩，梦想是当上社长。\n1993 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/badtzmaru/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/bad_badtz-maru/"
+      ]
+    },
+    {
+      "id": "hangyodon",
+      "date": "2000-03-14",
+      "summary": "🐟 人鱼汉顿生日",
+      "description": "半鱼人，擅长逗人笑，其实是怕寂寞的浪漫派，总想当英雄却常失败。\n1985 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/hangyodon/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/hangyodon/"
+      ]
+    },
+    {
+      "id": "tuxedosam",
+      "date": "2000-05-12",
+      "summary": "🐧 山姆企鹅生日",
+      "description": "来自南极燕尾服岛的企鹅，拥有365个领结，曾在英国留学。\n1979 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/tuxedosam/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/tuxedosam/"
+      ]
+    },
+    {
+      "id": "pekkle",
+      "date": "2000-07-27",
+      "summary": "🦆 鸭鸭佩克尔生日",
+      "description": "不太会游泳却爱唱歌跳舞的鸭子男孩，特长是踢踏舞。\n1989 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/pekkle/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/ahirunopekkle/"
+      ]
+    },
+    {
+      "id": "retsuko",
+      "date": "2000-11-06",
+      "summary": "🎤 烈子（冲吧烈子）生日",
+      "description": "在贸易公司会计部上班的小熊猫，受气时独自去KTV唱死亡金属发泄。\n2015 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/retsuko/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/aggressive_retsuko/"
+      ]
+    },
+    {
+      "id": "wishmemell",
+      "date": "2000-09-20",
+      "summary": "💌 Wish me mell（梅露）生日",
+      "description": "来自法国、尾巴是彩虹色的兔子，爱集邮和写信。\n2010 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/wishmemell/",
+        "https://en.wikipedia.org/wiki/Wish_me_mell"
+      ]
+    },
+    {
+      "id": "mysweetpiano",
+      "date": "2000-07-06",
+      "summary": "🐑 我的甜心钢琴（钢琴小羊）生日",
+      "description": "美乐蒂的好朋友，温柔爱撒娇的小绵羊，喜欢蛋白霜饼干和弹钢琴。\n1980 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/mysweetpiano/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/my_sweet_piano/"
+      ]
+    },
+    {
+      "id": "marroncream",
+      "date": "2000-05-31",
+      "summary": "🧁 栗子奶油（Marron Cream）生日",
+      "description": "出生在巴黎郊外的时髦兔子女孩，擅长做甜点和手工，好朋友是小老鼠肉桂。\n1985 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/marroncream/",
+        "https://www.sanrio.co.jp/news/goods/cg-ma-watanabe-20250522/"
+      ]
+    },
+    {
+      "id": "cogimyun",
+      "date": "2000-05-07",
+      "summary": "🍙 小麦粉精灵（Cogimyun）生日",
+      "description": "小麦粉的精灵，梦想是变成饭团（虽然不知道饭团是什么），非常脆弱易散。\n2015 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/cogimyun/",
+        "https://corporate.sanrio.co.jp/en/business-info/brands/cogimyun/"
+      ]
+    },
+    {
+      "id": "kirimichan",
+      "date": "2000-08-31",
+      "summary": "🍣 KIRIMI酱（三文鱼切片）生日",
+      "description": "一块鲑鱼切片，生日是它第一次被切开的那天。\n2013 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/kirimichan/",
+        "https://sanrio.com/blogs/sanrio/sanrio-friend-of-the-month-kirmichan"
+      ]
+    },
+    {
+      "id": "patty",
+      "date": "2000-02-05",
+      "summary": "👧 帕蒂（Patty & Jimmy）生日",
+      "description": "住在美国堪萨斯城的女孩，和邻居吉米一起长大。\n1974 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/pattyandjimmy/",
+        "https://castel.jp/p/2624"
+      ]
+    },
+    {
+      "id": "jimmy",
+      "date": "2000-07-30",
+      "summary": "👦 吉米（Patty & Jimmy）生日",
+      "description": "帕蒂的邻居男孩，梦想是当上美国总统。\n1974 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/pattyandjimmy/",
+        "https://castel.jp/p/2624"
+      ]
+    },
+    {
+      "id": "monkichi",
+      "date": "2000-01-13",
+      "summary": "🐵 小猴子Monkichi生日",
+      "description": "特长是飞快地吃最爱的香蕉，一分钟能吃10根。\n1992 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/monkichi/",
+        "https://myanimelist.net/character/47341"
+      ]
+    },
+    {
+      "id": "chococat",
+      "date": "2000-05-10",
+      "summary": "🐈‍⬛ 巧克力猫生日",
+      "description": "活泼好奇又有点迷糊的黑猫男孩，胡须天线能感知周围有趣或危险的事。\n1996 年诞生的三丽鸥角色。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/chococat/",
+        "https://hellokitty.fandom.com/wiki/List_of_Popular_Sanrio_characters"
+      ]
+    },
+    {
+      "id": "kuririn",
+      "date": "2000-02-04",
+      "summary": "🐹 可罗可罗栗林（滚滚仓鼠）生日",
+      "description": "戴花帽子的金仓鼠，生日是来到主人家的那天，喜欢啃东西和钻窄缝。\n1997 年诞生的三丽鸥角色。\n（中文译名以官方日文资料为准。）",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.sanrio.co.jp/characters/kuririn/"
+      ]
+    }
+  ]
+}

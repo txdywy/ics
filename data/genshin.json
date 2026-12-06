@@ -1,0 +1,1985 @@
+{
+  "slug": "genshin",
+  "file": "genshin_birthdays_cn.ics",
+  "calendar": {
+    "name": "原神角色生日",
+    "description": "提瓦特 122 位可玩角色的生日（截至 7.2 版本），外加派蒙生日和公测纪念日。",
+    "prodid": "-//ics.hackx64.eu.org//Genshin Birthdays CN//ZH",
+    "color": "#17917F"
+  },
+  "dtstamp": "20261206T000000Z",
+  "sources": [
+    {
+      "title": "genshin-db 游戏数据（npm）",
+      "url": "https://www.npmjs.com/package/genshin-db"
+    },
+    {
+      "title": "原神 WIKI（BWIKI）角色生日",
+      "url": "https://wiki.biligame.com/ys/"
+    },
+    {
+      "title": "Genshin Impact character birthdays (Lootbar)",
+      "url": "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html"
+    }
+  ],
+  "notes": "7.3 版本新角色的生日官方公布后再补。旅行者和奇偶没有生日，未收录。",
+  "events": [
+    {
+      "id": "wanderer",
+      "date": "2020-01-03",
+      "summary": "🍃 流浪者生日",
+      "description": "须弥 · 风元素 · 五星角色 · 3.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "jahoda",
+      "date": "2020-01-05",
+      "summary": "🍃 雅珂达生日",
+      "description": "挪德卡莱 · 风元素 · 四星角色 · 6.2 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "lan-yan",
+      "date": "2020-01-06",
+      "summary": "🍃 蓝砚生日",
+      "description": "璃月 · 风元素 · 四星角色 · 5.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "thoma",
+      "date": "2020-01-09",
+      "summary": "🔥 托马生日",
+      "description": "稻妻 · 火元素 · 四星角色 · 2.2 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "chevreuse",
+      "date": "2020-01-10",
+      "summary": "🔥 夏沃蕾生日",
+      "description": "枫丹 · 火元素 · 四星角色 · 4.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "sandrone",
+      "date": "2020-01-13",
+      "summary": "❄️ 桑多涅生日",
+      "description": "至冬 · 冰元素 · 五星角色 · 6.7 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://wiki.biligame.com/ys/%E7%94%9F%E6%97%A5%E6%97%A5%E5%8E%86",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "columbina",
+      "date": "2020-01-14",
+      "summary": "💧 哥伦比娅生日",
+      "description": "挪德卡莱 · 水元素 · 五星角色 · 6.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "diona",
+      "date": "2020-01-18",
+      "summary": "❄️ 迪奥娜生日",
+      "description": "蒙德 · 冰元素 · 四星角色 · 1.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "citlali",
+      "date": "2020-01-20",
+      "summary": "❄️ 茜特菈莉生日",
+      "description": "纳塔 · 冰元素 · 五星角色 · 5.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "kirara",
+      "date": "2020-01-22",
+      "summary": "🌿 绮良良生日",
+      "description": "稻妻 · 草元素 · 四星角色 · 3.7 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "rosaria",
+      "date": "2020-01-24",
+      "summary": "❄️ 罗莎莉亚生日",
+      "description": "蒙德 · 冰元素 · 四星角色 · 1.4 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "lynette",
+      "date": "2020-02-02",
+      "summary": "🍃 琳妮特生日",
+      "description": "枫丹 · 风元素 · 四星角色 · 4.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "lyney",
+      "date": "2020-02-02",
+      "summary": "🔥 林尼生日",
+      "description": "枫丹 · 火元素 · 五星角色 · 4.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "vesna",
+      "date": "2020-02-04",
+      "summary": "🍃 薇斯纳生日",
+      "description": "至冬 · 风元素 · 五星角色 · 7.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://wiki.biligame.com/ys/%E7%94%9F%E6%97%A5%E6%97%A5%E5%8E%86",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "mitya",
+      "date": "2020-02-08",
+      "summary": "⚡ 米提亚生日",
+      "description": "至冬 · 雷元素 · 五星角色 · 7.2 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://wiki.biligame.com/ys/%E7%94%9F%E6%97%A5%E6%97%A5%E5%8E%86",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "alyosha",
+      "date": "2020-02-09",
+      "summary": "⚡ 阿罗夏生日",
+      "description": "至冬 · 雷元素 · 四星角色 · 7.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://wiki.biligame.com/ys/%E7%94%9F%E6%97%A5%E6%97%A5%E5%8E%86",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "alhaitham",
+      "date": "2020-02-11",
+      "summary": "🌿 艾尔海森生日",
+      "description": "须弥 · 草元素 · 五星角色 · 3.4 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "beidou",
+      "date": "2020-02-14",
+      "summary": "⚡ 北斗生日",
+      "description": "璃月 · 雷元素 · 四星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "varka",
+      "date": "2020-02-17",
+      "summary": "🍃 法尔伽生日",
+      "description": "蒙德 · 风元素 · 五星角色 · 6.4 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "odette",
+      "date": "2020-02-20",
+      "summary": "❄️ 奥黛塔生日",
+      "description": "至冬 · 冰元素 · 五星角色 · 7.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://wiki.biligame.com/ys/%E7%94%9F%E6%97%A5%E6%97%A5%E5%8E%86",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "sangonomiya-kokomi",
+      "date": "2020-02-22",
+      "summary": "💧 珊瑚宫心海生日",
+      "description": "稻妻 · 水元素 · 五星角色 · 2.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "bennett",
+      "date": "2020-02-29",
+      "summary": "🔥 班尼特生日",
+      "description": "蒙德 · 火元素 · 四星角色 · 1.0 版本登场\n闰年在 2 月 29 日；平年游戏内生日邮件在 2 月 28 日送达，这里也放在 2 月 28 日。",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1",
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "lauma",
+      "date": "2020-03-01",
+      "summary": "🌿 菈乌玛生日",
+      "description": "挪德卡莱 · 草元素 · 五星角色 · 6.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "qiqi",
+      "date": "2020-03-03",
+      "summary": "❄️ 七七生日",
+      "description": "璃月 · 冰元素 · 五星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "yaoyao",
+      "date": "2020-03-06",
+      "summary": "🌿 瑶瑶生日",
+      "description": "璃月 · 草元素 · 四星角色 · 3.4 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "shenhe",
+      "date": "2020-03-10",
+      "summary": "❄️ 申鹤生日",
+      "description": "璃月 · 冰元素 · 五星角色 · 2.4 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "xilonen",
+      "date": "2020-03-13",
+      "summary": "🪨 希诺宁生日",
+      "description": "纳塔 · 岩元素 · 五星角色 · 5.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "durin",
+      "date": "2020-03-14",
+      "summary": "🔥 杜林生日",
+      "description": "蒙德 · 火元素 · 五星角色 · 6.2 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "jean",
+      "date": "2020-03-14",
+      "summary": "🍃 琴生日",
+      "description": "蒙德 · 风元素 · 五星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "yumemizuki-mizuki",
+      "date": "2020-03-16",
+      "summary": "🍃 梦见月瑞希生日",
+      "description": "稻妻 · 风元素 · 五星角色 · 5.4 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "noelle",
+      "date": "2020-03-21",
+      "summary": "🪨 诺艾尔生日",
+      "description": "蒙德 · 岩元素 · 四星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "ifa",
+      "date": "2020-03-23",
+      "summary": "🍃 伊法生日",
+      "description": "纳塔 · 风元素 · 四星角色 · 5.6 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "valeriy",
+      "date": "2020-03-24",
+      "summary": "⚡ 瓦列里生日",
+      "description": "至冬 · 雷元素 · 四星角色 · 7.2 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://wiki.biligame.com/ys/%E7%94%9F%E6%97%A5%E6%97%A5%E5%8E%86",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "kamisato-ayato",
+      "date": "2020-03-26",
+      "summary": "💧 神里绫人生日",
+      "description": "稻妻 · 水元素 · 五星角色 · 2.6 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "vodyanitsa",
+      "date": "2020-03-29",
+      "summary": "💧 沃雅妮莎生日",
+      "description": "至冬 · 水元素 · 五星角色 · 7.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://wiki.biligame.com/ys/%E7%94%9F%E6%97%A5%E6%97%A5%E5%8E%86",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "sigewinne",
+      "date": "2020-03-30",
+      "summary": "💧 希格雯生日",
+      "description": "枫丹 · 水元素 · 五星角色 · 4.7 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "ineffa",
+      "date": "2020-04-02",
+      "summary": "⚡ 伊涅芙生日",
+      "description": "挪德卡莱 · 雷元素 · 五星角色 · 5.8 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "lohen",
+      "date": "2020-04-03",
+      "summary": "❄️ 洛恩生日",
+      "description": "蒙德 · 冰元素 · 五星角色 · 6.6 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://wiki.biligame.com/ys/%E7%94%9F%E6%97%A5%E6%97%A5%E5%8E%86",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "aloy",
+      "date": "2020-04-04",
+      "summary": "❄️ 埃洛伊生日",
+      "description": "冰元素 · 五星角色 · 2.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "dehya",
+      "date": "2020-04-07",
+      "summary": "🔥 迪希雅生日",
+      "description": "须弥 · 火元素 · 五星角色 · 3.5 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "charlotte",
+      "date": "2020-04-10",
+      "summary": "❄️ 夏洛蒂生日",
+      "description": "枫丹 · 冰元素 · 四星角色 · 4.2 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "xianyun",
+      "date": "2020-04-11",
+      "summary": "🍃 闲云生日",
+      "description": "璃月 · 风元素 · 五星角色 · 4.4 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "xiao",
+      "date": "2020-04-17",
+      "summary": "🍃 魈生日",
+      "description": "璃月 · 风元素 · 五星角色 · 1.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "yelan",
+      "date": "2020-04-20",
+      "summary": "💧 夜兰生日",
+      "description": "璃月 · 水元素 · 五星角色 · 2.7 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "kachina",
+      "date": "2020-04-22",
+      "summary": "🪨 卡齐娜生日",
+      "description": "纳塔 · 岩元素 · 四星角色 · 5.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "baizhu",
+      "date": "2020-04-25",
+      "summary": "🌿 白术生日",
+      "description": "璃月 · 草元素 · 五星角色 · 3.6 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "diluc",
+      "date": "2020-04-30",
+      "summary": "🔥 迪卢克生日",
+      "description": "蒙德 · 火元素 · 五星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "candace",
+      "date": "2020-05-03",
+      "summary": "💧 坎蒂丝生日",
+      "description": "须弥 · 水元素 · 四星角色 · 3.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "collei",
+      "date": "2020-05-08",
+      "summary": "🌿 柯莱生日",
+      "description": "须弥 · 草元素 · 四星角色 · 3.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "nefer",
+      "date": "2020-05-09",
+      "summary": "🌿 奈芙尔生日",
+      "description": "挪德卡莱 · 草元素 · 五星角色 · 6.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "zibai",
+      "date": "2020-05-15",
+      "summary": "🪨 兹白生日",
+      "description": "璃月 · 岩元素 · 五星角色 · 6.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "gorou",
+      "date": "2020-05-18",
+      "summary": "🪨 五郎生日",
+      "description": "稻妻 · 岩元素 · 四星角色 · 2.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "yun-jin",
+      "date": "2020-05-21",
+      "summary": "🪨 云堇生日",
+      "description": "璃月 · 岩元素 · 四星角色 · 2.4 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "linnea",
+      "date": "2020-05-23",
+      "summary": "🪨 莉奈娅生日",
+      "description": "挪德卡莱 · 岩元素 · 五星角色 · 6.5 版本登场\n生日来自游戏数据，暂无第二来源核对。",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/genshin-db",
+        "https://wiki.biligame.com/ys/%E8%A7%92%E8%89%B2%E8%B4%BA%E5%9B%BE/%E7%94%9F%E6%97%A5%E8%B4%BA%E5%9B%BE/2026 (2026 birthday-art order consistent with this date)"
+      ]
+    },
+    {
+      "id": "dahlia",
+      "date": "2020-05-25",
+      "summary": "💧 塔利雅生日",
+      "description": "蒙德 · 水元素 · 四星角色 · 5.7 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "fischl",
+      "date": "2020-05-27",
+      "summary": "⚡ 菲谢尔生日",
+      "description": "蒙德 · 雷元素 · 四星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "sethos",
+      "date": "2020-05-31",
+      "summary": "⚡ 赛索斯生日",
+      "description": "须弥 · 雷元素 · 四星角色 · 4.7 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "arataki-itto",
+      "date": "2020-06-01",
+      "summary": "🪨 荒泷一斗生日",
+      "description": "稻妻 · 岩元素 · 五星角色 · 2.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "escoffier",
+      "date": "2020-06-08",
+      "summary": "❄️ 爱可菲生日",
+      "description": "枫丹 · 冰元素 · 五星角色 · 5.6 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "lisa",
+      "date": "2020-06-09",
+      "summary": "⚡ 丽莎生日",
+      "description": "蒙德 · 雷元素 · 四星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "venti",
+      "date": "2020-06-16",
+      "summary": "🍃 温迪生日",
+      "description": "蒙德 · 风元素 · 五星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "yoimiya",
+      "date": "2020-06-21",
+      "summary": "🔥 宵宫生日",
+      "description": "稻妻 · 火元素 · 五星角色 · 2.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "cyno",
+      "date": "2020-06-23",
+      "summary": "⚡ 赛诺生日",
+      "description": "须弥 · 雷元素 · 五星角色 · 3.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "raiden-shogun",
+      "date": "2020-06-26",
+      "summary": "⚡ 雷电将军生日",
+      "description": "稻妻 · 雷元素 · 五星角色 · 2.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "yae-miko",
+      "date": "2020-06-27",
+      "summary": "⚡ 八重神子生日",
+      "description": "稻妻 · 雷元素 · 五星角色 · 2.5 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "barbara",
+      "date": "2020-07-05",
+      "summary": "💧 芭芭拉生日",
+      "description": "蒙德 · 水元素 · 四星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "kaveh",
+      "date": "2020-07-09",
+      "summary": "🌿 卡维生日",
+      "description": "须弥 · 草元素 · 四星角色 · 3.6 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "kujou-sara",
+      "date": "2020-07-14",
+      "summary": "⚡ 九条裟罗生日",
+      "description": "稻妻 · 雷元素 · 四星角色 · 2.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "hu-tao",
+      "date": "2020-07-15",
+      "summary": "🔥 胡桃生日",
+      "description": "璃月 · 火元素 · 五星角色 · 1.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "tartaglia",
+      "date": "2020-07-20",
+      "summary": "💧 达达利亚生日",
+      "description": "至冬 · 水元素 · 五星角色 · 1.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "shikanoin-heizou",
+      "date": "2020-07-24",
+      "summary": "🍃 鹿野院平藏生日",
+      "description": "稻妻 · 风元素 · 四星角色 · 2.8 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "klee",
+      "date": "2020-07-27",
+      "summary": "🔥 可莉生日",
+      "description": "蒙德 · 火元素 · 五星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "kuki-shinobu",
+      "date": "2020-07-27",
+      "summary": "⚡ 久岐忍生日",
+      "description": "稻妻 · 雷元素 · 四星角色 · 2.7 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "yanfei",
+      "date": "2020-07-28",
+      "summary": "🔥 烟绯生日",
+      "description": "璃月 · 火元素 · 四星角色 · 1.5 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "mualani",
+      "date": "2020-08-03",
+      "summary": "💧 玛拉妮生日",
+      "description": "纳塔 · 水元素 · 五星角色 · 5.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "iansan",
+      "date": "2020-08-08",
+      "summary": "⚡ 伊安珊生日",
+      "description": "纳塔 · 雷元素 · 四星角色 · 5.5 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "amber",
+      "date": "2020-08-10",
+      "summary": "🔥 安柏生日",
+      "description": "蒙德 · 火元素 · 四星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "mika",
+      "date": "2020-08-11",
+      "summary": "❄️ 米卡生日",
+      "description": "蒙德 · 冰元素 · 四星角色 · 3.5 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "navia",
+      "date": "2020-08-16",
+      "summary": "🪨 娜维娅生日",
+      "description": "枫丹 · 岩元素 · 五星角色 · 4.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "chiori",
+      "date": "2020-08-17",
+      "summary": "🪨 千织生日",
+      "description": "稻妻 · 岩元素 · 五星角色 · 4.5 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "faruzan",
+      "date": "2020-08-20",
+      "summary": "🍃 珐露珊生日",
+      "description": "须弥 · 风元素 · 四星角色 · 3.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "arlecchino",
+      "date": "2020-08-22",
+      "summary": "🔥 阿蕾奇诺生日",
+      "description": "至冬 · 火元素 · 五星角色 · 4.6 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "ningguang",
+      "date": "2020-08-26",
+      "summary": "🪨 凝光生日",
+      "description": "璃月 · 岩元素 · 四星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "mavuika",
+      "date": "2020-08-28",
+      "summary": "🔥 玛薇卡生日",
+      "description": "纳塔 · 火元素 · 五星角色 · 5.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "mona",
+      "date": "2020-08-31",
+      "summary": "💧 莫娜生日",
+      "description": "蒙德 · 水元素 · 五星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "chongyun",
+      "date": "2020-09-07",
+      "summary": "❄️ 重云生日",
+      "description": "璃月 · 冰元素 · 四星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "razor",
+      "date": "2020-09-09",
+      "summary": "⚡ 雷泽生日",
+      "description": "蒙德 · 雷元素 · 四星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "albedo",
+      "date": "2020-09-13",
+      "summary": "🪨 阿贝多生日",
+      "description": "蒙德 · 岩元素 · 五星角色 · 1.2 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "clorinde",
+      "date": "2020-09-20",
+      "summary": "⚡ 克洛琳德生日",
+      "description": "枫丹 · 雷元素 · 五星角色 · 4.7 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "aino",
+      "date": "2020-09-21",
+      "summary": "💧 爱诺生日",
+      "description": "挪德卡莱 · 水元素 · 四星角色 · 6.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "emilie",
+      "date": "2020-09-22",
+      "summary": "🌿 艾梅莉埃生日",
+      "description": "枫丹 · 草元素 · 五星角色 · 4.8 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "freminet",
+      "date": "2020-09-24",
+      "summary": "❄️ 菲米尼生日",
+      "description": "枫丹 · 冰元素 · 四星角色 · 4.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "kamisato-ayaka",
+      "date": "2020-09-28",
+      "summary": "❄️ 神里绫华生日",
+      "description": "稻妻 · 冰元素 · 五星角色 · 2.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "nicole",
+      "date": "2020-09-29",
+      "summary": "🔥 尼可生日",
+      "description": "火元素 · 五星角色 · 6.6 版本登场\n生日来自游戏数据，暂无第二来源核对。",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/genshin-db",
+        "https://wiki.biligame.com/ys/%E8%A7%92%E8%89%B2%E8%B4%BA%E5%9B%BE/%E7%94%9F%E6%97%A5%E8%B4%BA%E5%9B%BE/2026 (2026 birthday-art order consistent with this date)"
+      ]
+    },
+    {
+      "id": "xingqiu",
+      "date": "2020-10-09",
+      "summary": "💧 行秋生日",
+      "description": "璃月 · 水元素 · 四星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "furina",
+      "date": "2020-10-13",
+      "summary": "💧 芙宁娜生日",
+      "description": "枫丹 · 水元素 · 五星角色 · 4.2 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "ororon",
+      "date": "2020-10-14",
+      "summary": "⚡ 欧洛伦生日",
+      "description": "纳塔 · 雷元素 · 四星角色 · 5.2 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "xinyan",
+      "date": "2020-10-16",
+      "summary": "🔥 辛焱生日",
+      "description": "璃月 · 火元素 · 四星角色 · 1.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "sayu",
+      "date": "2020-10-19",
+      "summary": "🍃 早柚生日",
+      "description": "稻妻 · 风元素 · 四星角色 · 2.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "eula",
+      "date": "2020-10-25",
+      "summary": "❄️ 优菈生日",
+      "description": "蒙德 · 冰元素 · 五星角色 · 1.5 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "nahida",
+      "date": "2020-10-27",
+      "summary": "🌿 纳西妲生日",
+      "description": "须弥 · 草元素 · 五星角色 · 3.2 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "kaedehara-kazuha",
+      "date": "2020-10-29",
+      "summary": "🍃 枫原万叶生日",
+      "description": "稻妻 · 风元素 · 五星角色 · 1.6 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "flins",
+      "date": "2020-10-31",
+      "summary": "⚡ 菲林斯生日",
+      "description": "挪德卡莱 · 雷元素 · 五星角色 · 6.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "xiangling",
+      "date": "2020-11-02",
+      "summary": "🔥 香菱生日",
+      "description": "璃月 · 火元素 · 四星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "skirk",
+      "date": "2020-11-05",
+      "summary": "❄️ 丝柯克生日",
+      "description": "冰元素 · 五星角色 · 5.7 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "kinich",
+      "date": "2020-11-11",
+      "summary": "🌿 基尼奇生日",
+      "description": "纳塔 · 草元素 · 五星角色 · 5.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "varesa",
+      "date": "2020-11-15",
+      "summary": "⚡ 瓦雷莎生日",
+      "description": "纳塔 · 雷元素 · 五星角色 · 5.5 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "keqing",
+      "date": "2020-11-20",
+      "summary": "⚡ 刻晴生日",
+      "description": "璃月 · 雷元素 · 五星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "prune",
+      "date": "2020-11-20",
+      "summary": "🍃 布伦妮生日",
+      "description": "蒙德 · 风元素 · 四星角色 · 6.6 版本登场\n生日来自游戏数据，暂无第二来源核对。",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/genshin-db",
+        "https://wiki.biligame.com/ys/%E8%A7%92%E8%89%B2%E8%B4%BA%E5%9B%BE/%E7%94%9F%E6%97%A5%E8%B4%BA%E5%9B%BE/2026 (2026 birthday-art order consistent with this date)"
+      ]
+    },
+    {
+      "id": "wriothesley",
+      "date": "2020-11-23",
+      "summary": "❄️ 莱欧斯利生日",
+      "description": "枫丹 · 冰元素 · 五星角色 · 4.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "sucrose",
+      "date": "2020-11-26",
+      "summary": "🍃 砂糖生日",
+      "description": "蒙德 · 风元素 · 四星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "kaeya",
+      "date": "2020-11-30",
+      "summary": "❄️ 凯亚生日",
+      "description": "蒙德 · 冰元素 · 四星角色 · 1.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "ganyu",
+      "date": "2020-12-02",
+      "summary": "❄️ 甘雨生日",
+      "description": "璃月 · 冰元素 · 五星角色 · 1.2 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "nilou",
+      "date": "2020-12-03",
+      "summary": "💧 妮露生日",
+      "description": "须弥 · 水元素 · 五星角色 · 3.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "chasca",
+      "date": "2020-12-10",
+      "summary": "🍃 恰斯卡生日",
+      "description": "纳塔 · 风元素 · 五星角色 · 5.2 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "neuvillette",
+      "date": "2020-12-18",
+      "summary": "💧 那维莱特生日",
+      "description": "枫丹 · 水元素 · 五星角色 · 4.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "layla",
+      "date": "2020-12-19",
+      "summary": "❄️ 莱依拉生日",
+      "description": "须弥 · 冰元素 · 四星角色 · 3.2 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "dori",
+      "date": "2020-12-21",
+      "summary": "⚡ 多莉生日",
+      "description": "须弥 · 雷元素 · 四星角色 · 3.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "gaming",
+      "date": "2020-12-22",
+      "summary": "🔥 嘉明生日",
+      "description": "璃月 · 火元素 · 四星角色 · 4.4 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "illuga",
+      "date": "2020-12-23",
+      "summary": "🪨 叶洛亚生日",
+      "description": "挪德卡莱 · 岩元素 · 四星角色 · 6.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db"
+      ]
+    },
+    {
+      "id": "tighnari",
+      "date": "2020-12-29",
+      "summary": "🌿 提纳里生日",
+      "description": "须弥 · 草元素 · 五星角色 · 3.0 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "zhongli",
+      "date": "2020-12-31",
+      "summary": "🪨 钟离生日",
+      "description": "璃月 · 岩元素 · 五星角色 · 1.1 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
+        "https://www.npmjs.com/package/genshin-db",
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "launch-anniversary",
+      "date": "2020-09-28",
+      "summary": "🎉 原神公测纪念日",
+      "description": "《原神》于 2020-09-28 在 PC、iOS、Android 和 PlayStation 全球公测。",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "纪念日"
+      ],
+      "sources": [
+        "https://gematsu.com/2020/08/genshin-impact-for-pc-ios-and-android-launches-september-28",
+        "https://www.siliconera.com/genshin-impact-brings-teyvat-to-pc-and-mobile-on-september-28-2020/"
+      ]
+    },
+    {
+      "id": "paimon",
+      "date": "2020-06-01",
+      "summary": "✨ 派蒙生日",
+      "description": "旅行者最好的伙伴（非可玩角色）。",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays",
+        "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterCalendars, sortCalendars, formatDateRange, createSubscriptionUrl, sanitizeDownloadUrl, sanitizeSubscriptionUrl, sanitizeCopyUrl, buildMonthGrid, groupEventsByDate, getYearOptions, toDateKey } from './app.js';
+import { filterCalendars, sortCalendars, formatDateRange, createSubscriptionUrl, sanitizeDownloadUrl, sanitizeSubscriptionUrl, sanitizeCopyUrl, buildMonthGrid, groupEventsByDate, getYearOptions, toDateKey, createGoogleCalendarUrl, formatDayLabel, upcomingAcrossCalendars } from './app.js';
 
 const calendars = [
   { title: 'Chiikawa 小可爱主题日历', category: { id: 'cute', label: '角色 / 萌系' }, eventCount: 3, keywords: ['Chiikawa', '生日'], previewEvents: [{ summary: 'Chiikawa 生日', date: '2026-05-01' }], dateRange: { start: '2026-05-01', end: '2026-06-01' }, downloadUrl: 'https://example.com/Chiikawa.ics' },
@@ -173,4 +173,27 @@ test('embedded index is used only when it is a valid calendar index', async () =
   assert.equal(readEmbeddedIndex({textContent:'{"calendars":'}),null);
   assert.equal(readEmbeddedIndex({textContent:'[]'}),null);
   assert.equal(readEmbeddedIndex(null),null);
+});
+
+test('createGoogleCalendarUrl hands Google the webcal feed and rejects unsafe links', () => {
+  assert.equal(
+    createGoogleCalendarUrl('https://ics.hackx64.eu.org/a b.ics'),
+    'https://calendar.google.com/calendar/render?cid=' + encodeURIComponent('webcal://ics.hackx64.eu.org/a%20b.ics'),
+  );
+  assert.equal(createGoogleCalendarUrl('javascript:alert(1)'), '');
+});
+
+test('formatDayLabel names the month, day and weekday', () => {
+  assert.equal(formatDayLabel('2026-12-06'), '12月6日 周日');
+  assert.equal(formatDayLabel('not-a-date'), 'not-a-date');
+});
+
+test('upcomingAcrossCalendars walks forward across months and stops at the limit', () => {
+  const grouped = new Map([
+    ['2026-12-30', [{ summary: 'a' }]],
+    ['2027-01-02', [{ summary: 'b' }, { summary: 'c' }]],
+    ['2027-02-01', [{ summary: 'too far' }]],
+  ]);
+  assert.deepEqual(upcomingAcrossCalendars(grouped, '2026-12-29').map((e) => [e.summary, e.date, e.daysAway]), [['a', '2026-12-30', 1], ['b', '2027-01-02', 4], ['c', '2027-01-02', 4]]);
+  assert.equal(upcomingAcrossCalendars(grouped, '2026-12-29', 14, 2).length, 2);
 });
