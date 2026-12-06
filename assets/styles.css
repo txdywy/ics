@@ -108,12 +108,12 @@ html {
   font-kerning: normal;
   font-synthesis-style: none; /* never fake-italic Chinese */
   /* Chinese line breaking: no 。，、 at the start of a line, a little air
-     between Chinese and Latin/digits where the browser supports it, and long
+     between Chinese and Latin letters where the browser supports it, and long
      URLs can still wrap. */
   line-break: strict;
   word-break: normal;
   overflow-wrap: break-word;
-  text-autospace: normal;
+  text-autospace: ideograph-alpha; /* Han↔Latin only; dates like 12月10日 stay tight */
   text-spacing-trim: normal;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
