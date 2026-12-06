@@ -1,6 +1,7 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile, mkdir, copyFile, mkdtemp, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseCalendar, previewEvents, editableCopy } from './ical-format.mjs';
 
 export const DEFAULT_BASE_URL = 'https://ics.hackx64.eu.org/';
 
@@ -12,57 +13,10 @@ export const CATEGORIES = {
   other: { id: 'other', label: '其他', emoji: '🗓️', colors: ['#dce8ff', '#f4e4ff'] },
 };
 
-function unfoldIcsLines(icsContent) {
-  const lines = String(icsContent).replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
-  const unfolded = [];
-
-  for (const line of lines) {
-    if (/^[ \t]/.test(line) && unfolded.length > 0) {
-      unfolded[unfolded.length - 1] += line.slice(1);
-    } else {
-      unfolded.push(line);
-    }
-  }
-
-  return unfolded;
-}
-
-function parsePropertyLine(line) {
-  const separatorIndex = line.indexOf(':');
-  if (separatorIndex === -1) {
-    return null;
-  }
-
-  const key = line.slice(0, separatorIndex).split(';')[0].toUpperCase();
-  const value = line.slice(separatorIndex + 1);
-  return { key, value };
-}
-
-function unescapeIcsValue(value) {
-  return value
-    .replace(/\\n/gi, '\n')
-    .replace(/\\,/g, ',')
-    .replace(/\\;/g, ';')
-    .replace(/\\\\/g, '\\')
-    .trim();
-}
-
-function normalizeDate(value, targetYear = null) {
-  const match = String(value).match(/^(\d{4})(\d{2})(\d{2})(?:T.*)?$/);
-  if (!match) {
-    return null;
-  }
-
-  return `${targetYear ?? match[1]}-${match[2]}-${match[3]}`;
-}
-
-function isYearlyRecurrence(value) {
-  return String(value).toUpperCase().split(';').includes('FREQ=YEARLY');
-}
-
 function getGeneratedYear(generatedAt) {
   const parsed = new Date(generatedAt);
-  return Number.isNaN(parsed.getTime()) ? new Date().getFullYear() : parsed.getFullYear();
+  if (Number.isNaN(parsed.getTime())) throw new Error('无效的生成时间');
+  return parsed.getUTCFullYear();
 }
 
 function normalizeBaseUrl(baseUrl) {
@@ -113,15 +67,8 @@ function collectKeywords(fileName, title, events, category) {
 }
 
 export function extractCalendarTitle(fileName, icsContent) {
-  for (const line of unfoldIcsLines(icsContent)) {
-    const property = parsePropertyLine(line);
-    if (property?.key === 'X-WR-CALNAME') {
-      const title = unescapeIcsValue(property.value);
-      if (title) {
-        return title;
-      }
-    }
-  }
+  const title = parseCalendar(icsContent).getFirstPropertyValue('x-wr-calname');
+  if (typeof title === 'string' && title.trim()) return title.trim();
 
   return deriveTitleFromFileName(fileName);
 }
@@ -150,59 +97,14 @@ export function inferCategory(fileName, icsContent) {
 }
 
 export function parseIcsEvents(icsContent, generatedAt = new Date().toISOString()) {
-  const events = [];
-  const generatedYear = getGeneratedYear(generatedAt);
-  let currentEvent = null;
-
-  for (const line of unfoldIcsLines(icsContent)) {
-    if (line.toUpperCase() === 'BEGIN:VEVENT') {
-      currentEvent = [];
-      continue;
-    }
-
-    if (line.toUpperCase() === 'END:VEVENT') {
-      if (currentEvent) {
-        let summary = '';
-        let rawDate = null;
-        let repeatsYearly = false;
-
-        for (const eventLine of currentEvent) {
-          const property = parsePropertyLine(eventLine);
-          if (!property) {
-            continue;
-          }
-
-          if (property.key === 'SUMMARY') {
-            summary = unescapeIcsValue(property.value);
-          } else if (property.key === 'DTSTART') {
-            rawDate = property.value;
-          } else if (property.key === 'RRULE') {
-            repeatsYearly = isYearlyRecurrence(property.value);
-          }
-        }
-
-        const date = rawDate ? normalizeDate(rawDate, repeatsYearly ? generatedYear : null) : null;
-        if (date) {
-          events.push({ summary, date });
-        }
-      }
-
-      currentEvent = null;
-      continue;
-    }
-
-    if (currentEvent) {
-      currentEvent.push(line);
-    }
-  }
-
-  return events.sort((a, b) => a.date.localeCompare(b.date) || a.summary.localeCompare(b.summary));
+  return previewEvents(parseCalendar(icsContent), getGeneratedYear(generatedAt));
 }
 
-export function buildCalendarRecord(fileName, icsContent, baseUrl = DEFAULT_BASE_URL, generatedAt = new Date().toISOString()) {
+export function buildCalendarRecord(fileName, icsContent, baseUrl = DEFAULT_BASE_URL, generatedAt = new Date().toISOString(), range = null) {
   const title = extractCalendarTitle(fileName, icsContent);
   const category = inferCategory(fileName, icsContent);
-  const events = parseIcsEvents(icsContent, generatedAt);
+  const calendar = parseCalendar(icsContent);
+  const events = previewEvents(calendar, getGeneratedYear(generatedAt));
   const dates = events.map((event) => event.date);
   const normalizedBaseUrl = normalizeBaseUrl(baseUrl);
   const url = encodeCalendarFileName(fileName);
@@ -212,13 +114,9 @@ export function buildCalendarRecord(fileName, icsContent, baseUrl = DEFAULT_BASE
     emoji: category.emoji,
     colors: category.colors,
   };
-  const monthEvents = events.map((event) => ({
-    ...event,
-    calendarId: id,
-    calendarTitle: title,
-    category,
-    visual,
-  }));
+  const monthEvents = range ? previewEvents(calendar, range.start, range.end) : events;
+  const eventCount = calendar.getAllSubcomponents('vevent').filter(c =>
+    !c.hasProperty('recurrence-id') && c.getFirstPropertyValue('status') !== 'CANCELLED').length;
 
   return {
     id,
@@ -228,7 +126,8 @@ export function buildCalendarRecord(fileName, icsContent, baseUrl = DEFAULT_BASE
     url,
     downloadUrl,
     webcalUrl: downloadUrl.replace(/^https?:\/\//, 'webcal://'),
-    eventCount: events.length,
+    importUrl: `./import/${url}`,
+    eventCount,
     dateRange: {
       start: dates[0] ?? null,
       end: dates.at(-1) ?? null,
@@ -273,8 +172,9 @@ function buildCalendarErrorRecord(fileName, baseUrl, generatedAt, error) {
   };
 }
 
-export async function generateCalendarIndex(rootDir = process.cwd(), baseUrl = DEFAULT_BASE_URL) {
-  const generatedAt = new Date().toISOString();
+export async function generateCalendarIndex(rootDir = process.cwd(), baseUrl = DEFAULT_BASE_URL, generatedAt = new Date().toISOString()) {
+  const year = getGeneratedYear(generatedAt);
+  const previewYears = {start:year - 1,end:year + 3};
   const entries = await readdir(rootDir, { withFileTypes: true });
   const fileNames = entries
     .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith('.ics'))
@@ -285,14 +185,17 @@ export async function generateCalendarIndex(rootDir = process.cwd(), baseUrl = D
   for (const fileName of fileNames) {
     try {
       const icsContent = await readFile(path.join(rootDir, fileName), 'utf8');
-      calendars.push(buildCalendarRecord(fileName, icsContent, baseUrl, generatedAt));
+      calendars.push(buildCalendarRecord(fileName, icsContent, baseUrl, generatedAt, previewYears));
     } catch (error) {
       calendars.push(buildCalendarErrorRecord(fileName, baseUrl, generatedAt, error));
     }
   }
 
+  if (new Set(calendars.map(c=>c.id)).size !== calendars.length) {
+    throw new Error('源文件名规范化后有重复日历标识，请改名后重建');
+  }
   return {
-    generatedAt,
+    generatedAt, previewYears,
     totalCalendars: calendars.length,
     totalEvents: calendars.reduce((total, calendar) => total + calendar.eventCount, 0),
     categories: Object.values(CATEGORIES),
@@ -300,11 +203,39 @@ export async function generateCalendarIndex(rootDir = process.cwd(), baseUrl = D
   };
 }
 
+export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) {
+  const out = path.resolve(outputDir);
+  const root = path.resolve(rootDir);
+  if (out !== path.join(root,'dist')) throw new Error('构建目录必须是项目内的独立目录');
+  const index = await generateCalendarIndex(root, baseUrl);
+  const broken = index.calendars.filter(c=>c.parseWarning);
+  if (broken.length) throw new Error(broken.map(c=>`${c.fileName}: ${c.parseWarning}`).join('\n'));
+  const stage = await mkdtemp(path.join(root, '.calendar-build-'));
+  try {
+    await mkdir(path.join(stage, 'assets'));
+    await mkdir(path.join(stage, 'import'));
+    const siteFiles = ['index.html','favicon.svg','CNAME','assets/app.js','assets/styles.css'];
+    for (const file of siteFiles) await copyFile(path.join(root,file),path.join(stage,file));
+    for (const {fileName} of index.calendars) {
+      const source = path.join(root,fileName);
+      await copyFile(source,path.join(stage,fileName));
+      await writeFile(path.join(stage,'import',fileName),editableCopy(await readFile(source,'utf8')),'utf8');
+    }
+    await writeFile(path.join(stage,'calendars.json'),JSON.stringify(index)+'\n','utf8');
+    // Never reuse artifacts for a deleted or renamed source calendar.
+    await rm(out,{recursive:true,force:true});
+    await rename(stage,out);
+  } finally {
+    await rm(stage,{recursive:true,force:true});
+  }
+  return index;
+}
+
 async function runCli() {
   const rootDir = process.cwd();
   const baseUrl = process.env.SITE_BASE_URL || DEFAULT_BASE_URL;
-  const index = await generateCalendarIndex(rootDir, baseUrl);
-  await writeFile(path.join(rootDir, 'calendars.json'), `${JSON.stringify(index, null, 2)}\n`, 'utf8');
+  if (process.argv.includes('--site')) await buildSite(rootDir, path.join(rootDir,'dist'), baseUrl);
+  else await writeFile(path.join(rootDir,'calendars.json'), JSON.stringify(await generateCalendarIndex(rootDir,baseUrl))+'\n','utf8');
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

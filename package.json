@@ -1,0 +1,13 @@
+{
+  "name": "ics-calendar-shelf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test scripts/*.test.mjs assets/*.test.mjs",
+    "build": "node scripts/generate-calendars.mjs --site"
+  },
+  "dependencies": {
+    "ical.js": "2.2.1"
+  }
+}

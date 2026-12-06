@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ICS Calendar Shelf</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/styles.css?v=2">
 </head>
 <body>
   <header class="hero">
@@ -29,11 +29,15 @@
   </header>
 
   <main>
+    <aside class="calendar-mode" aria-label="选择添加方式">
+      <p id="calendar-mode-help"><strong>只想保留部分事件？</strong> 选「下载可编辑版 .ics」，导入自己新建的空白日历，可逐条删除。选「订阅（只读）」会自动同步，但只能取消整份订阅。<a href="#calendar-help">撤销与清理方法</a></p>
+    </aside>
     <section class="month-overview" aria-labelledby="month-title">
       <div class="month-overview__header">
         <div>
           <h2 id="month-title">当月日历总览</h2>
-          <p>按月份查看所有主题日历事件，点击日期可以查看当天的完整事件和订阅入口。</p>
+          <p>按月份查看所有主题日历事件，点击日期可以查看当天的完整事件和添加入口。</p>
+          <p id="preview-range"></p>
         </div>
         <div class="month-controls" aria-label="月份切换">
           <button id="month-prev" type="button" aria-label="上个月">上一月</button>
@@ -72,7 +76,7 @@
         <span>周六</span>
         <span>周日</span>
       </div>
-      <div id="month-grid" class="month-grid" role="grid" aria-labelledby="month-heading"></div>
+      <div id="month-grid" class="month-grid" role="group" aria-labelledby="month-heading"></div>
       <aside id="day-detail" class="day-detail" aria-live="polite"></aside>
     </section>
 
@@ -114,23 +118,26 @@
 
     <section id="calendar-grid" class="calendar-grid" aria-label="日历列表"></section>
 
-    <section class="guide" aria-labelledby="guide-title">
-      <h2 id="guide-title">订阅提示</h2>
+    <section class="guide" id="calendar-help" aria-labelledby="guide-title">
+      <h2 id="guide-title">添加后如何删除？</h2>
       <article>
-        <h3>Apple Calendar</h3>
-        <p>点击「Webcal 订阅」或复制订阅链接，在日历 App 中选择「文件」→「新建日历订阅」并粘贴链接。</p>
+        <h3>已订阅：取消整份订阅</h3>
+        <p>在 iPhone 的「日历」App 底部点「日历」，找到这份订阅，点旁边的 ⓘ →「取消订阅」。只取消勾选会隐藏，不会解除订阅。Mac 在日历列表中右键点订阅，选「取消订阅」。</p>
+        <p><a href="https://support.apple.com/en-gb/102444">Apple：删除日历和事件</a> · <a href="https://support.google.com/calendar/answer/37188">Google：取消订阅或移除</a></p>
       </article>
       <article>
-        <h3>Google Calendar</h3>
-        <p>在网页版 Google Calendar 的「其他日历」中选择「通过网址」，粘贴 .ics 下载链接并添加。</p>
+        <h3>想逐条删除：导入可编辑版</h3>
+        <p>先建一份空白日历，再把下载的 .ics 导入那一份。以后可单独删除事件，也可删除整份；不要导入已有私人事项的日历。导入是一次性复制，不会自动更新。</p>
+        <p>在 Mac 可用「文件 → 导入」，选新建的空白日历。如果 iPhone 未显示导入选项，可以在 Mac 导入一份新建的 iCloud 日历，再同步到 iPhone。</p>
+        <p><a href="https://support.apple.com/guide/calendar/import-or-export-calendars-icl1023/mac">Apple：选择日历并导入</a> · <a href="https://support.google.com/calendar/answer/37118">Google：导入事件</a></p>
       </article>
       <article>
-        <h3>Outlook</h3>
-        <p>在 Outlook 日历中选择「添加日历」→「从 Web 订阅」，粘贴订阅链接并保存。</p>
+        <h3>同一个事件显示两次？</h3>
+        <p>先查看它们所属的日历。如果同时订阅又导入，两个副本会同时显示；取消订阅不会删除已经导入的副本。先只保留一种添加方式。</p>
       </article>
     </section>
   </main>
 
-  <script type="module" src="assets/app.js"></script>
+  <script type="module" src="assets/app.js?v=2"></script>
 </body>
 </html>

@@ -1562,3 +1562,10 @@ main {
     transform: translateY(0) scale(1);
   }
 }
+
+.calendar-mode { margin:0 0 1.2rem; padding:.9rem 1.15rem; border:1px solid #e1d9ee; border-radius:16px; background:#fbf7ff; line-height:1.65; }
+.calendar-mode p { margin:0; }
+.calendar-mode a { display:inline-block; margin-inline-start:.4em; }
+.card__actions input { width:100%; min-width:0; font-size:1rem; }
+#calendar-help { scroll-margin-top:1rem; }
+#preview-range:empty { display:none; }
