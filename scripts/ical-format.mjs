@@ -11,12 +11,75 @@ export function parseCalendar(source) {
   return calendar;
 }
 
-export function editableCopy(source) {
+export function countCalendarAlarms(calendar) {
+  return calendar.getAllSubcomponents('vevent').reduce((n, event) => n + event.getAllSubcomponents('valarm').length, 0);
+}
+
+function validateDateLines(source) {
+  for (const line of source.replace(/\r\n[ \t]/g, '').split('\r\n')) {
+    const content = /^((?:DTSTART|DTEND|DTSTAMP))(?=[:;])/i.exec(line);
+    if (!content) continue;
+    const property = content[1].toUpperCase();
+    const value = line.slice(line.lastIndexOf(':')+1);
+    const parts = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?$/.exec(value);
+    if (!parts) throw new Error(`${property} 不是合法的日期或时间`);
+    const [,year,month,day,hour,minute,second,utc] = parts;
+    const civil = new Date(0);
+    civil.setUTCFullYear(+year,+month-1,+day);
+    if (civil.getUTCFullYear()!==+year || civil.getUTCMonth()!==+month-1 || civil.getUTCDate()!==+day ||
+        (hour && (+hour>23 || +minute>59 || +second>60))) throw new Error(`${property} 含有无效日期或时间`);
+    if (property === 'DTSTAMP' && !utc) throw new Error('事件必须有 UTC DTSTAMP');
+  }
+}
+
+// The site serves plain calendar data, not iTIP scheduling messages.
+export function validatePublishedCalendar(source) {
+  if (source.startsWith('\uFEFF') || source.includes('\uFFFD') || !source.endsWith('\r\n') ||
+      source.split('\r\n').some(line => /[\r\n]/.test(line) || Buffer.byteLength(line) > 75)) {
+    throw new Error('发布文件须使用 UTF-8（无 BOM）、CRLF，且折行不超过 75 字节');
+  }
+  validateDateLines(source);
+  const calendar = parseCalendar(source);
+  const one = (c, field) => c.getAllProperties(field).length === 1 && c.getFirstPropertyValue(field);
+  if (one(calendar,'version') !== '2.0' || !one(calendar,'prodid') || calendar.hasProperty('method')) {
+    throw new Error('订阅必须是无 METHOD 的 iCalendar 2.0 数据，且备有 PRODID');
+  }
+  const identities = new Set();
+  for (const event of calendar.getAllSubcomponents('vevent')) {
+    const uid = one(event,'uid');
+    const stamp = one(event,'dtstamp');
+    const start = one(event,'dtstart');
+    if (!uid || !stamp || stamp.isDate || stamp.zone !== ICAL.Timezone.utcTimezone || !start) {
+      throw new Error('事件必须有唯一身份 UID、UTC DTSTAMP 和 DTSTART');
+    }
+    const recurrenceId = event.getFirstPropertyValue('recurrence-id');
+    const key = JSON.stringify([uid, recurrenceId?.toString() ?? null]);
+    if (identities.has(key)) throw new Error('事件 UID 和 RECURRENCE-ID 组合重复');
+    identities.add(key);
+    const end = event.getFirstPropertyValue('dtend');
+    if (end && (end.isDate !== start.isDate || end.compare(start) <= 0 || event.hasProperty('duration'))) {
+      throw new Error('DTEND 须晚于 DTSTART 且类型一致；不能同时使用 DURATION');
+    }
+    for (const alarm of event.getAllSubcomponents('valarm')) {
+      const action = one(alarm,'action');
+      if (!action || !one(alarm,'trigger') || (action === 'DISPLAY' && !one(alarm,'description')) ||
+          alarm.hasProperty('repeat') !== alarm.hasProperty('duration')) {
+        throw new Error('提醒缺少有效的 ACTION/TRIGGER、显示文字或配对的重复设置');
+      }
+    }
+  }
+  return calendar;
+}
+
+export function editableCopy(source, {quiet = false} = {}) {
   const calendar = parseCalendar(source);
   // A snapshot is a data import, not a scheduling message or a web feed.
   // Leave the event UIDs, recurrence, reminders and time zones unchanged.
   for (const name of ['method','source','refresh-interval','x-published-ttl','x-wr-relcalid','x-apple-calendar-order','x-apple-calendar-color']) {
     calendar.removeAllProperties(name);
+  }
+  if (quiet) {
+    for (const event of calendar.getAllSubcomponents('vevent')) event.removeAllSubcomponents('valarm');
   }
   const unfolded = calendar.toString().replace(/\r?\n[ \t]/g, '').split(/\r?\n/);
   return unfolded.map(line => {

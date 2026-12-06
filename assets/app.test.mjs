@@ -131,3 +131,11 @@ test('compressed index expands dates with matching summaries and editable links'
   assert.equal(dates.get('2028-01-01').length,2);
   assert.deepEqual(filterCalendars([c],{query:'生日'}),[c]);
 });
+
+test('quiet download can only use its own local directory', async () => {
+  const {sanitizeImportUrl} = await import('./app.js');
+  assert.equal(sanitizeImportUrl('./import-quiet/%E6%97%A5%E5%8E%86.ics',true),'./import-quiet/%E6%97%A5%E5%8E%86.ics');
+  assert.equal(sanitizeImportUrl('./import-quiet/a.ics'),'');
+  assert.equal(sanitizeImportUrl('./import/a.ics',true),'');
+  assert.equal(sanitizeImportUrl('./import-quiet/%2Fa.ics',true),'');
+});

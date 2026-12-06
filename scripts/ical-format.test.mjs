@@ -4,7 +4,7 @@ import {readFile, readdir, writeFile, mkdtemp, rm, cp} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {editableCopy, parseCalendar, previewEvents} from './ical-format.mjs';
+import {editableCopy, parseCalendar, previewEvents, validatePublishedCalendar, countCalendarAlarms} from './ical-format.mjs';
 import {buildSite, generateCalendarIndex} from './generate-calendars.mjs';
 
 const root = new URL('../',import.meta.url);
@@ -19,6 +19,8 @@ test('all three editable copies preserve event identities, alarms, dates and rec
   for (const file of files) {
     const raw = await readFile(new URL(encodeURIComponent(file),root),'utf8');
     const copy = editableCopy(raw);
+    validatePublishedCalendar(raw);
+    validatePublishedCalendar(copy);
     assert.deepEqual(eventsOf(copy),eventsOf(raw));
     count += eventsOf(copy).length;
     assert.ok(copy.endsWith('END:VCALENDAR\r\n'));
@@ -63,10 +65,37 @@ test('build publishes unchanged feeds and cleanly prunes obsolete downloads on r
     await buildSite(dir,dist);
     assert.equal(await readFile(path.join(dist,'example.ics'),'utf8'),raw);
     assert.ok((await readdir(path.join(dist,'import'))).includes('example.ics'));
+    assert.deepEqual(await readdir(path.join(dist,'import-quiet')),[]);
     await rm(file);
     await buildSite(dir,dist);
     assert.deepEqual(await readdir(path.join(dist,'import')),[]);
     assert.ok(!(await readdir(dist)).includes('example.ics'));
     assert.ok(!(await readdir(path.join(dist,'assets'))).includes('app.test.mjs'));
   } finally { await rm(dir,{recursive:true,force:true}); }
+});
+
+test('quiet import removes only the 24 Chiikawa alarms; all identifiers and recurrence are stable', async () => {
+  const files = (await readdir(root)).filter(f=>f.endsWith('.ics'));
+  const feed = files.find(f=>f.startsWith('Chiikawa'));
+  const raw = await readFile(new URL(encodeURIComponent(feed),root),'utf8');
+  const normal = validatePublishedCalendar(editableCopy(raw));
+  const quiet = validatePublishedCalendar(editableCopy(raw,{quiet:true}));
+  assert.equal(countCalendarAlarms(normal),24);
+  assert.equal(countCalendarAlarms(quiet),0);
+  for (const event of normal.getAllSubcomponents('vevent')) event.removeAllSubcomponents('valarm');
+  assert.deepEqual(quiet.toJSON(),normal.toJSON());
+});
+
+test('publish validation rejects scheduling methods, bad timestamps, duplicate IDs, reversed days and incomplete reminders', () => {
+  const good = fixture(dated('demo','20270110',['DTEND;VALUE=DATE:20270111']));
+  validatePublishedCalendar(good);
+  assert.throws(()=>validatePublishedCalendar(good.replace('VERSION:2.0','VERSION:2.0\r\nMETHOD:PUBLISH')),/METHOD/);
+  assert.throws(()=>validatePublishedCalendar(good.replace('T000000Z','T000000')),/UTC DTSTAMP/);
+  assert.throws(()=>validatePublishedCalendar(fixture(dated('demo','20270110'),dated('demo','20270111'))),/重复/);
+  assert.throws(()=>validatePublishedCalendar(good.replace('DTEND;VALUE=DATE:20270111','DTEND;VALUE=DATE:20270109')),/DTEND/);
+  assert.throws(()=>validatePublishedCalendar(fixture(dated('demo','20270110',['BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:-P1D','END:VALARM']))),/提醒/);
+  assert.throws(()=>validatePublishedCalendar(good.replace('DTSTART;VALUE=DATE:20270110','DTSTART;VALUE=DATE:20270230')),/无效日期/);
+  assert.throws(()=>validatePublishedCalendar(good.replaceAll('\r\n','\n')),/CRLF/);
+  assert.throws(()=>validatePublishedCalendar('\uFEFF'+good),/BOM/);
+  assert.throws(()=>validatePublishedCalendar(good.replace('SUMMARY:demo','SUMMARY:'+('喵'.repeat(80)))),/折行/);
 });
