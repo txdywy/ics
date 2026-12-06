@@ -1,0 +1,380 @@
+{
+  "slug": "rescene",
+  "file": "rescene_cn.ics",
+  "calendar": {
+    "name": "RESCENE 纪念日",
+    "description": "RESCENE 五位成员的生日、出道纪念日、每张专辑的发行日和香氛，以及已官宣的首场单独演唱会。",
+    "prodid": "-//ics.hackx64.eu.org//RESCENE Milestones CN//ZH",
+    "color": "#3FA88A",
+    "timezone": "Asia/Seoul"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Rescene - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rescene"
+    },
+    {
+      "title": "RESCENE Members Profile - Kprofiles",
+      "url": "https://kprofiles.com/rescene-members-profile/"
+    },
+    {
+      "title": "美麗佳人：RESCENE 成員資料與〈LOVE ATTACK〉逆襲",
+      "url": "https://www.marieclaire.com.tw/entertainment/news/94707"
+    },
+    {
+      "title": "TF초점：잔잔하게 스며드는 '리센느 향기'（各专辑香气）",
+      "url": "https://v.daum.net/v/upiY62ztjZ"
+    },
+    {
+      "title": "한국일보：리센느 첫 단독 콘서트 내년 2월 올림픽홀",
+      "url": "https://www.hankookilbo.com/news/article/A2026111110380003755"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程（演唱会、颁奖礼等）只在当年出现。",
+  "events": [
+    {
+      "id": "birthday-woni",
+      "date": "2004-05-25",
+      "summary": "🎂 RESCENE 队长 Woni（정원이）生日",
+      "description": "2004 年：RESCENE 队长 Woni（本名 정원이）出生于庆尚南道巨济市。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/rescene-members-profile/",
+        "https://www.marieclaire.com.tw/entertainment/news/94707"
+      ]
+    },
+    {
+      "id": "birthday-liv",
+      "date": "2006-10-11",
+      "summary": "🎂 RESCENE Liv（진경은）生日",
+      "description": "2006 年：RESCENE 成员 Liv（本名 진경은 Jin Kyung-eun）出生于京畿道水原市。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/rescene-members-profile/",
+        "https://www.marieclaire.com.tw/entertainment/news/94707"
+      ]
+    },
+    {
+      "id": "birthday-minami",
+      "date": "2006-11-29",
+      "summary": "🎂 RESCENE Minami（伊藤南美）生日",
+      "description": "2006 年：RESCENE 日本籍成员 Minami（本名伊藤南美）出生于日本千叶县。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/rescene-members-profile/",
+        "https://www.marieclaire.com.tw/entertainment/news/94707"
+      ]
+    },
+    {
+      "id": "birthday-may",
+      "date": "2008-08-19",
+      "summary": "🎂 RESCENE May（이예빈）生日",
+      "description": "2008 年：RESCENE 成员 May（本名 이예빈 Lee Ye-vin）出生于京畿道高阳市。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/rescene-members-profile/",
+        "https://www.marieclaire.com.tw/entertainment/news/94707"
+      ]
+    },
+    {
+      "id": "birthday-zena",
+      "date": "2008-11-27",
+      "summary": "🎂 RESCENE 忙内 Zena（김가영）生日",
+      "description": "2008 年：RESCENE 忙内 Zena（本名 김가영 Kim Ga-young）出生于庆尚北道庆州市。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/rescene-members-profile/",
+        "https://www.marieclaire.com.tw/entertainment/news/94707"
+      ]
+    },
+    {
+      "id": "debut",
+      "date": "2024-03-26",
+      "summary": "🎤 RESCENE 出道纪念日",
+      "description": "2024 年：The Muze Entertainment 首个女团 RESCENE 以首张单曲专辑《Re:Scene》出道，主打歌〈UhUh〉（先行曲〈YoYo〉2 月 29 日发布）。团名由 Scene（场景）与 Scent（香气）组合而成，概念是“用香气唤起一幕场景”，每张专辑都有代表香气，出道作为花香调。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/article/202403261740013/amp",
+        "https://en.wikipedia.org/wiki/Rescene",
+        "https://v.daum.net/v/upiY62ztjZ"
+      ]
+    },
+    {
+      "id": "release-scenedrome",
+      "date": "2024-08-27",
+      "summary": "💿 《SCENEDROME》发行纪念",
+      "description": "2024 年：首张迷你专辑《SCENEDROME》发行，主打歌〈LOVE ATTACK〉，代表香气为龙涎香（ambergris）。该曲发行初期仅排 Melon 日榜第 904 名，2026 年夏天逆袭登顶。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rescene",
+        "https://www.marieclaire.com.tw/entertainment/news/94707",
+        "https://sports.khan.co.kr/article/202607261742003"
+      ]
+    },
+    {
+      "id": "release-glow-up",
+      "date": "2025-02-05",
+      "summary": "💿 《Glow Up》发行纪念",
+      "description": "2025 年：第二张迷你专辑《Glow Up》发行，同名主打歌〈Glow Up〉，代表香气为皂香。Billboard 将〈Glow Up〉列为 2025 上半年最佳 K-pop 歌曲第 24 名。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://news.tf.co.kr/read/ogmeta/2176126.htm",
+        "https://en.wikipedia.org/wiki/Rescene"
+      ]
+    },
+    {
+      "id": "release-dearest",
+      "date": "2025-07-02",
+      "summary": "💿 《Dearest》发行纪念",
+      "description": "2025 年：第二张单曲专辑《Dearest》发行，主打歌〈Deja Vu〉，代表香气为雨后青草香。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.etnews.com/20250702000144",
+        "https://en.wikipedia.org/wiki/Rescene"
+      ]
+    },
+    {
+      "id": "release-lip-bomb",
+      "date": "2025-11-25",
+      "summary": "💿 《lip bomb》发行纪念",
+      "description": "2025 年：第三张迷你专辑《lip bomb》发行，主打歌〈Bloom〉，先行曲〈Heart Drop〉，以五种莓果香为主题。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/article/202511251712003",
+        "https://en.wikipedia.org/wiki/Rescene"
+      ]
+    },
+    {
+      "id": "release-pretty-girl",
+      "date": "2026-07-08",
+      "summary": "💿 〈Pretty Girl〉发行纪念",
+      "description": "2026 年：特别单曲〈Pretty Girl〉发行，翻唱 KARA 2008 年同名歌曲，代表香气为葡萄柚。此曲为她们拿下出道后首个音乐节目一位。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://mobile.newsis.com/view/NISX20260707_0003699841",
+        "https://www.marieclaire.com.tw/entertainment/news/94707"
+      ]
+    },
+    {
+      "id": "release-pulse",
+      "date": "2026-11-03",
+      "summary": "💿 《PULSE》发行纪念",
+      "description": "2026 年：第四张迷你专辑《PULSE》发行，主打歌〈With〉，代表香气为麝香（musk），收录 5 首歌。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/en/article/202611031611007",
+        "https://en.wikipedia.org/wiki/Rescene"
+      ]
+    },
+    {
+      "id": "first-win",
+      "date": "2026-07-14",
+      "summary": "🏆 RESCENE 首个音乐节目一位",
+      "description": "2026 年：凭〈Pretty Girl〉在 SBS Life《THE SHOW》获得出道后首个音乐节目一位，成员当场落泪。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/article/202607150729003",
+        "https://www.dailian.co.kr/news/view/1671083/"
+      ]
+    },
+    {
+      "id": "love-attack-melon-no1",
+      "date": "2026-07-08",
+      "summary": "✨ 〈LOVE ATTACK〉逆袭登顶 Melon",
+      "description": "2026 年：发行近两年的〈LOVE ATTACK〉逆袭登上 Melon TOP100 第一名（报道为当晚 22 时榜单），成员集体落泪。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://mobile.newsis.com/view/NISX20260709_0003701750",
+        "https://www.marieclaire.com.tw/entertainment/news/94707"
+      ]
+    },
+    {
+      "id": "love-attack-inkigayo",
+      "date": "2026-07-26",
+      "summary": "🏆 〈LOVE ATTACK〉人气歌谣一位",
+      "description": "2026 年：〈LOVE ATTACK〉在 SBS《人气歌谣》拿下一位，距发行近两年，是团体第三座音乐节目奖杯（前一天刚以〈Pretty Girl〉拿下《Show! 音乐中心》一位）。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/article/202607261742003",
+        "https://www.dailian.co.kr/news/view/1671083/"
+      ]
+    },
+    {
+      "id": "brand-reputation-no1",
+      "date": "2026-08-30",
+      "summary": "✨ 明星品牌声誉榜综合第一",
+      "description": "2026 年：韩国企业声誉研究所公布 8 月明星品牌声誉排名，RESCENE 超越 BTS、林英雄登上综合第一。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/en/article/202608301145007"
+      ]
+    },
+    {
+      "id": "mma-2026",
+      "date": "2026-11-14",
+      "summary": "🏆 MMA 2026 三冠",
+      "description": "2026 年：在首尔高尺巨蛋举行的 Melon Music Awards 2026 上获得 Global Top 10、Hot Trend 等三个奖项（非大赏）。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://isplus.com/article/view/isp202611150010"
+      ]
+    },
+    {
+      "id": "concert-presale-2026-12-10",
+      "date": "2026-12-10",
+      "summary": "🎫 RESCENE 首场单独演唱会粉丝预售",
+      "description": "《2027 RESCENE CONCERT 〈NOTES : BLOOMING〉 IN SEOUL》粉丝俱乐部 REMINE 预售，韩国时间 20:00 于 Coupang Play App 开启（需 Coupang WOW 会员并完成粉丝验证）。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://zdnet.co.kr/view/?no=20261123153152",
+        "https://www.dailian.co.kr/news/view/1718401/%EB%A6%AC%EC%84%BC%EB%8A%90-%EB%8D%B0%EB%B7%94-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8%EC%BF%A0%ED%8C%A1%ED%94%8C%EB%A0%88%EC%9D%B4-2026"
+      ],
+      "once": true
+    },
+    {
+      "id": "concert-general-sale-2026-12-11",
+      "date": "2026-12-11",
+      "summary": "🎫 RESCENE 首场单独演唱会一般预售",
+      "description": "首尔演唱会一般预售，韩国时间 20:00 于 Coupang Play App 开启，面向全体 Coupang WOW 会员，每场每人限购 2 张。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://zdnet.co.kr/view/?no=20261123153152",
+        "https://www.dailian.co.kr/news/view/1718401/%EB%A6%AC%EC%84%BC%EB%8A%90-%EB%8D%B0%EB%B7%94-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8%EC%BF%A0%ED%8C%A1%ED%94%8C%EB%A0%88%EC%9D%B4-2026"
+      ],
+      "once": true
+    },
+    {
+      "id": "sbs-gayo-2026",
+      "date": "2026-12-24",
+      "summary": "🎫 2026 SBS 歌谣大战（Day 1）",
+      "description": "RESCENE 确认出演 2026 SBS 歌谣大战第一天（12 月 24 日），地点京畿道高阳市一山 KINTEX。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.kbcs.kr/news/article.html?no=464559",
+        "https://www.slist.kr/news/articleView.html?idxno=775875"
+      ],
+      "once": true
+    },
+    {
+      "id": "golden-disc-2027",
+      "date": "2027-01-09",
+      "summary": "🏆 第 41 届金唱片奖（河内）",
+      "description": "RESCENE 入选第 41 届金唱片奖首轮出演阵容，为首次登上该舞台。颁奖礼于 2027 年 1 月 9–10 日在越南河内 VEC 举行，RESCENE 具体出演哪一天尚未公布（此处暂标 1 月 9 日）。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.topstarnews.net/news/articleView.html?idxno=16286931",
+        "https://www.koreadaily.com/article/20261125225121099"
+      ],
+      "once": true
+    },
+    {
+      "id": "concert-seoul-2027-02-19",
+      "date": "2027-02-19",
+      "summary": "🎫 RESCENE 首尔演唱会 NOTES : BLOOMING（第 1 场）",
+      "description": "出道后首场单独演唱会《2027 RESCENE CONCERT 〈NOTES : BLOOMING〉 IN SEOUL》第 1 天，地点首尔松坡区奥林匹克公园奥林匹克大厅（Olympic Hall）。开演时间以官方公告为准。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.hankookilbo.com/news/article/A2026111110380003755",
+        "https://zdnet.co.kr/view/?no=20261123153152"
+      ],
+      "once": true
+    },
+    {
+      "id": "concert-seoul-2027-02-20",
+      "date": "2027-02-20",
+      "summary": "🎫 RESCENE 首尔演唱会 NOTES : BLOOMING（第 2 场）",
+      "description": "《2027 RESCENE CONCERT 〈NOTES : BLOOMING〉 IN SEOUL》第 2 天，首尔奥林匹克大厅。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.hankookilbo.com/news/article/A2026111110380003755",
+        "https://www.dailian.co.kr/news/view/1718401/%EB%A6%AC%EC%84%BC%EB%8A%90-%EB%8D%B0%EB%B7%94-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8%EC%BF%A0%ED%8C%A1%ED%94%8C%EB%A0%88%EC%9D%B4-2026"
+      ],
+      "once": true
+    },
+    {
+      "id": "concert-seoul-2027-02-21",
+      "date": "2027-02-21",
+      "summary": "🎫 RESCENE 首尔演唱会 NOTES : BLOOMING（第 3 场）",
+      "description": "《2027 RESCENE CONCERT 〈NOTES : BLOOMING〉 IN SEOUL》第 3 天（终场），首尔奥林匹克大厅。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.hankookilbo.com/news/article/A2026111110380003755",
+        "https://www.dailian.co.kr/news/view/1718401/%EB%A6%AC%EC%84%BC%EB%8A%90-%EB%8D%B0%EB%B7%94-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8%EC%BF%A0%ED%8C%A1%ED%94%8C%EB%A0%88%EC%9D%B4-2026"
+      ],
+      "once": true
+    }
+  ]
+}

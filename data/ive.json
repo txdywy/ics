@@ -1,0 +1,478 @@
+{
+  "slug": "ive",
+  "file": "ive_cn.ics",
+  "calendar": {
+    "name": "IVE 纪念日",
+    "description": "IVE 六位成员的生日、出道与 DIVE DAY、代表作发行日、大赏和巡演里程碑，以及已官宣的年末舞台和安可演唱会。",
+    "prodid": "-//ics.hackx64.eu.org//IVE Milestones CN//ZH",
+    "color": "#E35C8C",
+    "timezone": "Asia/Seoul"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Ive (group) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ive_(group)"
+    },
+    {
+      "title": "Ive discography - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ive_discography"
+    },
+    {
+      "title": "Soompi: IVE announces official fan club name",
+      "url": "https://www.soompi.com/article/1502944wpp/watch-starships-new-girl-group-ive-announces-their-official-fan-club-name"
+    },
+    {
+      "title": "Sports Kyunghyang: IVE 5th anniversary live & upcoming schedule",
+      "url": "https://sports.khan.co.kr/en/article/202612022105007"
+    },
+    {
+      "title": "Sports Kyunghyang: SHOW WHAT I AM encore at KSPO Dome",
+      "url": "https://sports.khan.co.kr/en/article/202611202333007/"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程（演唱会、颁奖礼等）只在当年出现。",
+  "events": [
+    {
+      "id": "birthday-gaeul",
+      "date": "2002-09-24",
+      "summary": "🎂 秋天（Gaeul）生日",
+      "description": "2002 年：IVE 成员 Gaeul（本名金秋天 김가을）出生于韩国仁川，团内担任 Rapper，是团内最年长的成员。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gaeul_(singer)"
+      ]
+    },
+    {
+      "id": "birthday-yujin",
+      "date": "2003-09-01",
+      "summary": "🎂 安宥真生日",
+      "description": "2003 年：IVE 队长安宥真（안유진）出生于韩国大田，曾为 IZ*ONE 成员。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/An_Yu-jin"
+      ]
+    },
+    {
+      "id": "birthday-rei",
+      "date": "2004-02-03",
+      "summary": "🎂 直井怜（Rei）生日",
+      "description": "2004 年：IVE 日本成员 Rei（本名直井怜）出生于日本爱知县名古屋，团内担任 Rapper 与 Vocal。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rei_(singer)"
+      ]
+    },
+    {
+      "id": "birthday-wonyoung",
+      "date": "2004-08-31",
+      "summary": "🎂 张员瑛生日",
+      "description": "2004 年：IVE 成员张员瑛（장원영）出生，曾为 IZ*ONE 成员。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jang_Won-young"
+      ]
+    },
+    {
+      "id": "birthday-liz",
+      "date": "2004-11-21",
+      "summary": "🎂 Liz（金志垣）生日",
+      "description": "2004 年：IVE 主唱 Liz（本名金志垣 김지원）出生于韩国济州岛。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Liz_(South_Korean_singer)"
+      ]
+    },
+    {
+      "id": "birthday-leeseo",
+      "date": "2007-02-21",
+      "summary": "🎂 李瑞（Leeseo）生日",
+      "description": "2007 年：IVE 忙内 Leeseo（艺名李瑞，本名李贤瑞 이현서）出生。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Leeseo"
+      ]
+    },
+    {
+      "id": "debut",
+      "date": "2021-12-01",
+      "summary": "🎤 IVE 出道纪念日",
+      "description": "2021 年：Starship Entertainment 旗下六人女团 IVE 以单曲专辑《Eleven》及同名主打〈Eleven〉正式出道。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ive_(group)",
+        "https://www.starnewskorea.com/en/star/2026/12/02/2026120218084894004"
+      ]
+    },
+    {
+      "id": "first-win",
+      "date": "2021-12-08",
+      "summary": "🏆 IVE 首个音乐节目一位",
+      "description": "2021 年：出道仅一周，IVE 凭〈Eleven〉在 MBC M《Show Champion》拿下首个音乐节目一位。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ive_(group)"
+      ]
+    },
+    {
+      "id": "dive-day",
+      "date": "2021-12-09",
+      "summary": "💜 DIVE DAY（粉丝名公布纪念日）",
+      "description": "2021 年：IVE 公布官方粉丝名 DIVE，取自团体问候语“DIVE into IVE”。每年 12 月 9 日为“DIVE DAY”，2026 年 IVE 预告当天通过 Berriz 与官方社交媒体送上特别礼物。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1502944wpp/watch-starships-new-girl-group-ive-announces-their-official-fan-club-name",
+        "https://sports.khan.co.kr/en/article/202612022105007"
+      ]
+    },
+    {
+      "id": "release-love-dive",
+      "date": "2022-04-05",
+      "summary": "💿 《LOVE DIVE》发行纪念",
+      "description": "2022 年：第二张单曲专辑《Love Dive》发行，主打〈Love Dive〉成为代表曲，并在 MMA、MAMA、金唱片等多个颁奖礼获年度歌曲。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ive_(group)",
+        "https://en.wikipedia.org/wiki/Ive_discography"
+      ]
+    },
+    {
+      "id": "release-after-like",
+      "date": "2022-08-22",
+      "summary": "💿 《After Like》发行纪念",
+      "description": "2022 年：第三张单曲专辑《After Like》发行，主打〈After Like〉，专辑销量突破百万（KMCA Million 认证）。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ive_(group)",
+        "https://en.wikipedia.org/wiki/Ive_discography"
+      ]
+    },
+    {
+      "id": "first-daesang",
+      "date": "2022-11-26",
+      "summary": "🏆 IVE 首个大赏",
+      "description": "2022 年：IVE 凭〈Love Dive〉在 Melon Music Awards（MMA）获得“年度歌曲”大赏，是团体首个大赏。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ive_(group)"
+      ]
+    },
+    {
+      "id": "release-ive-ive",
+      "date": "2023-04-10",
+      "summary": "💿 首张正规专辑《I've IVE》发行纪念",
+      "description": "2023 年：首张正规专辑《I've IVE》发行，主打〈I AM〉，先行曲〈Kitsch〉于 3 月 27 日公开。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ive_(group)",
+        "https://en.wikipedia.org/wiki/Ive_discography"
+      ]
+    },
+    {
+      "id": "tour-show-what-i-have",
+      "date": "2023-10-07",
+      "summary": "🎫 首次世界巡演开幕",
+      "description": "2023 年：首次世界巡演《SHOW WHAT I HAVE》在首尔蚕室室内体育馆开幕（10 月 7–8 日），巡演于 2024 年 9 月在东京巨蛋收官，总观众约 44 万人次。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Show_What_I_Have_World_Tour",
+        "https://www.koreajoongangdaily.com/entertainment/concert-ive-embarks-on-first-world-tour-to-show-what-they-have/12258353"
+      ]
+    },
+    {
+      "id": "release-ive-mine",
+      "date": "2023-10-13",
+      "summary": "💿 《I've Mine》发行纪念",
+      "description": "2023 年：首张迷你专辑《I've Mine》发行，收录〈Either Way〉〈Off the Record〉〈Baddie〉三首主打，销量获 KMCA 2× Million 认证。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ive_(group)",
+        "https://en.wikipedia.org/wiki/Ive_discography"
+      ]
+    },
+    {
+      "id": "lollapalooza-chicago",
+      "date": "2024-08-03",
+      "summary": "✨ 登上芝加哥 Lollapalooza",
+      "description": "2024 年：IVE 登上美国芝加哥 Lollapalooza 音乐节舞台。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ive_(group)"
+      ]
+    },
+    {
+      "id": "tokyo-dome-first",
+      "date": "2024-09-04",
+      "summary": "✨ 首次登上东京巨蛋",
+      "description": "2024 年：IVE 在东京巨蛋连开两场（9 月 4–5 日），为首次世界巡演《SHOW WHAT I HAVE》收官。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Show_What_I_Have_World_Tour"
+      ]
+    },
+    {
+      "id": "release-ive-empathy",
+      "date": "2025-02-03",
+      "summary": "💿 《IVE EMPATHY》发行纪念",
+      "description": "2025 年：第三张迷你专辑《IVE EMPATHY》发行，收录〈Rebel Heart〉（1 月 13 日先行公开）与〈Attitude〉。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ive_Empathy",
+        "https://en.wikipedia.org/wiki/Ive_discography"
+      ]
+    },
+    {
+      "id": "release-ive-secret",
+      "date": "2025-08-25",
+      "summary": "💿 《IVE SECRET》发行纪念",
+      "description": "2025 年：第四张迷你专辑《IVE SECRET》发行，主打〈XOXZ〉，为团体第六张百万销量专辑。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ive_Secret",
+        "https://en.wikipedia.org/wiki/Ive_discography"
+      ]
+    },
+    {
+      "id": "tour-show-what-i-am",
+      "date": "2025-10-31",
+      "summary": "🎫 第二次世界巡演开幕",
+      "description": "2025 年：第二次世界巡演《SHOW WHAT I AM》在首尔 KSPO DOME 开幕（10 月 31 日–11 月 2 日，三场全部售罄），六位成员首次公开个人 solo 舞台。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://v.daum.net/v/20251031103539726",
+        "https://www.allkpop.com/article/2025/11/ive-opens-up-show-what-i-am-world-tour-with-sold-out-seoul-shows-first-ever-solo-stages"
+      ]
+    },
+    {
+      "id": "release-bang-bang",
+      "date": "2026-02-09",
+      "summary": "💿 〈BANG BANG〉发行纪念",
+      "description": "2026 年：第二张正规专辑先行曲〈Bang Bang〉公开，后凭此曲获得 2026 MMA 年度歌曲大赏并入围格莱美。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Revive%2B",
+        "https://sports.khan.co.kr/en/article/202611160821007"
+      ]
+    },
+    {
+      "id": "release-revive-plus",
+      "date": "2026-02-23",
+      "summary": "💿 第二张正规专辑《REVIVE+》发行纪念",
+      "description": "2026 年：第二张正规专辑《REVIVE+》发行，主打〈Blackhole〉，先行曲为〈Bang Bang〉。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Revive%2B",
+        "https://en.wikipedia.org/wiki/Ive_discography"
+      ]
+    },
+    {
+      "id": "release-looks-can-kill",
+      "date": "2026-10-26",
+      "summary": "💿 《Looks Can Kill》发行纪念",
+      "description": "2026 年：迷你专辑《Looks Can Kill》于 10 月 26 日下午 6 点发行，共 6 首歌，同名主打〈Looks Can Kill〉于 10 月 19 日先行公开。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.starnewskorea.com/en/star/2026/10/26/2026102608083735161",
+        "https://news.sbs.co.kr/english/article.do?news_id=N1008772822"
+      ]
+    },
+    {
+      "id": "mma-2026-daesang",
+      "date": "2026-11-15",
+      "summary": "🏆 〈BANG BANG〉获 MMA 年度歌曲大赏",
+      "description": "2026 年：IVE 在首尔高尺天空巨蛋举行的 Melon Music Awards 上凭〈Bang Bang〉获“年度歌曲”大赏，是继 2022 年〈Love Dive〉后再次获得该奖，当晚共获五项奖。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/en/article/202611160821007"
+      ]
+    },
+    {
+      "id": "grammy-nomination",
+      "date": "2026-11-16",
+      "summary": "✨ 首次入围格莱美",
+      "description": "2026 年：IVE 凭〈Bang Bang〉入围第 69 届格莱美新设奖项“最佳亚洲流行音乐表演”（Best Asian Pop Music Performance）。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://koreajoongangdaily.com/entertainment/jennie-ive-and-kiiikiii-earn-grammy-nominations/12973440"
+      ]
+    },
+    {
+      "id": "mbgf-2026-tokyo",
+      "date": "2026-12-13",
+      "summary": "🎫 2026 Music Bank Global Festival（东京）",
+      "description": "IVE 确认出演 2026 Music Bank Global Festival in Japan 第二天（12 月 13 日）演出，地点为东京日本国立竞技场；张员瑛担任当天主持。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1880199wpp/?p=1880199"
+      ],
+      "once": true
+    },
+    {
+      "id": "encore-presale-2026",
+      "date": "2026-12-16",
+      "summary": "🎫 安可演唱会粉丝会预售",
+      "description": "《SHOW WHAT I AM》安可演唱会门票在 Melon Ticket 开售：粉丝会预售 12 月 16–17 日，一般售票 12 月 18 日。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/en/article/202611202333007/",
+        "https://www.topstarnews.net/news/articleView.html?idxno=16281497"
+      ],
+      "once": true
+    },
+    {
+      "id": "sbs-gayo-2026",
+      "date": "2026-12-24",
+      "summary": "🎤 2026 SBS 歌谣大战",
+      "description": "IVE 确认出演 2026 SBS 歌谣大战（30 周年，首次连办两天）12 月 24 日平安夜场，地点为京畿道高阳一山 KINTEX。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.stardailynews.co.kr/news/articleView.html?idxno=601702",
+        "https://www.topstarnews.net/news/articleView.html?idxno=16256213"
+      ],
+      "once": true
+    },
+    {
+      "id": "encore-swia-2027-01-29",
+      "date": "2027-01-29",
+      "summary": "🎫 IVE《SHOW WHAT I AM》安可演唱会第一场",
+      "description": "IVE WORLD TOUR〈SHOW WHAT I AM〉ENCORE 于 2027 年 1 月 29–31 日在首尔奥林匹克公园 KSPO DOME 连开三场，本日为第一场。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/en/article/202611202333007/",
+        "https://www.newsen.com/news_view.php?uid=202611201642510410"
+      ],
+      "once": true
+    },
+    {
+      "id": "encore-swia-2027-01-30",
+      "date": "2027-01-30",
+      "summary": "🎫 IVE《SHOW WHAT I AM》安可演唱会第二场",
+      "description": "IVE WORLD TOUR〈SHOW WHAT I AM〉ENCORE 于 2027 年 1 月 29–31 日在首尔奥林匹克公园 KSPO DOME 连开三场，本日为第二场。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/en/article/202611202333007/",
+        "https://www.newsen.com/news_view.php?uid=202611201642510410"
+      ],
+      "once": true
+    },
+    {
+      "id": "encore-swia-2027-01-31",
+      "date": "2027-01-31",
+      "summary": "🎫 IVE《SHOW WHAT I AM》安可演唱会第三场",
+      "description": "IVE WORLD TOUR〈SHOW WHAT I AM〉ENCORE 于 2027 年 1 月 29–31 日在首尔奥林匹克公园 KSPO DOME 连开三场，本日为第三场。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/en/article/202611202333007/",
+        "https://www.newsen.com/news_view.php?uid=202611201642510410"
+      ],
+      "once": true
+    },
+    {
+      "id": "grammy-2027",
+      "date": "2027-02-07",
+      "summary": "🏆 第 69 届格莱美颁奖典礼",
+      "description": "IVE 以〈Bang Bang〉入围“最佳亚洲流行音乐表演”，颁奖典礼于 2027 年 2 月 7 日在洛杉矶 Crypto.com Arena 举行（美国当地时间；IVE 是否到场演出尚未公布）。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://koreajoongangdaily.com/entertainment/jennie-ive-and-kiiikiii-earn-grammy-nominations/12973440"
+      ],
+      "once": true
+    }
+  ]
+}

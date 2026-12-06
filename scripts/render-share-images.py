@@ -353,6 +353,7 @@ MOTIFS = {
     "cute": ["heart", "sparkle", "heart", "dot"],
     "fantasy": ["star", "sparkle", "moon", "star"],
     "music": ["note", "sparkle", "note", "dot"],
+    "kpop": ["heart", "note", "sparkle", "heart"],
     "game": ["sparkle", "star", "sparkle", "dot"],
     "site": ["heart", "star", "note", "sparkle"],
 }
@@ -505,7 +506,7 @@ def brand(img, cx, baseline, accent, size=30):
 
 def meta_line(spec):
     if spec["slug"] == "site":
-        return f"{len(spec['highlights'])} 份日历 · {spec['eventCount']} 个纪念日"
+        return f"{spec.get('calendarCount', len(spec['highlights']))} 份日历 · {spec['eventCount']} 个纪念日"
     return f"{spec['eventCount']} 个纪念日 · 每年自动循环"
 
 

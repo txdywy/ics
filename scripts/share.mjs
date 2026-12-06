@@ -43,6 +43,30 @@ export const SHARE_CONFIG = {
     slug: 'genshin',
     highlights: ['派蒙生日', '公测', '雷电将军生日', '胡桃生日', '温迪生日'],
   },
+  'blackpink_cn.ics': {
+    slug: 'blackpink',
+    highlights: ['BLACKPINK 出道纪念日', 'JISOO', 'JENNIE', 'ROSÉ', 'LISA'],
+  },
+  'ive_cn.ics': {
+    slug: 'ive',
+    highlights: ['IVE 出道纪念日', 'DIVE DAY', '安宥真生日', '张员瑛生日', 'LOVE DIVE'],
+  },
+  'aespa_cn.ics': {
+    slug: 'aespa',
+    highlights: ['aespa 出道纪念日', 'Karina', 'Giselle', 'Winter', 'Ningning'],
+  },
+  'le_sserafim_cn.ics': {
+    slug: 'le-sserafim',
+    highlights: ['LE SSERAFIM 出道纪念日', 'FEARNOT', 'SAKURA', '金采源生日', 'SPAGHETTI'],
+  },
+  'illit_cn.ics': {
+    slug: 'illit',
+    highlights: ['ILLIT 出道纪念日', 'GLLIT', 'YUNAH', 'MINJU', 'WONHEE'],
+  },
+  'rescene_cn.ics': {
+    slug: 'rescene',
+    highlights: ['RESCENE 出道纪念日', 'LOVE ATTACK', 'Woni', 'Minami', 'Zena'],
+  },
 };
 
 // Bump when the poster layout changes, so committed images count as stale.
@@ -57,6 +81,12 @@ const POSTER_LINES = {
   star: '旅行者，生日别错过！',
   boba: '三分糖，七分旋律',
   guitar: '一起跳，一起唱！',
+  heartpop: '粉墨就位，BLINK 集合！',
+  swan: 'DIVE，一起潜入快乐',
+  chip: '信号接入，MY 请就位',
+  flame: 'FEARNOT，无所畏惧！',
+  magnet: '好日子都被我吸过来啦',
+  perfume: '每张专辑都有自己的香气',
 };
 
 // A mascot as a standalone SVG document, for the image renderer.
@@ -168,6 +198,24 @@ export function calendarShareSpec(calendar) {
   });
 }
 
+// The site poster has room for six rows; past that, five calendars and a
+// row that says how many more are on the site.
+function siteRows(calendars, room = 6) {
+  const rows = calendars.map(calendar => ({
+    date: `${calendar.eventCount} 个`,
+    summary: `${calendar.visual?.emoji ?? '🗓️'} ${calendar.title}`,
+    mascot: mascotFor(calendar),
+    accent: calendar.visual?.accent ?? '#c7486c',
+  }));
+  if (rows.length <= room) return rows;
+  return [...rows.slice(0, room - 1), {
+    date: `+${rows.length - room + 1} 份`,
+    summary: '✨ 更多日历都在网站里',
+    mascot: 'pagey',
+    accent: '#c7486c',
+  }];
+}
+
 export function siteShareSpec(index, baseUrl) {
   const info = mascotInfo('pagey');
   const rowMascots = index.calendars.map(calendar => mascotFor(calendar));
@@ -185,12 +233,8 @@ export function siteShareSpec(index, baseUrl) {
     colors: ['#ffd9e4', '#fff0b9'],
     accent: '#c7486c',
     eventCount: index.totalEvents ?? 0,
-    highlights: index.calendars.map(calendar => ({
-      date: `${calendar.eventCount} 个`,
-      summary: `${calendar.visual?.emoji ?? '🗓️'} ${calendar.title}`,
-      mascot: mascotFor(calendar),
-      accent: calendar.visual?.accent ?? '#c7486c',
-    })).slice(0, 6),
+    calendarCount: index.calendars.length,
+    highlights: siteRows(index.calendars),
     url: baseUrl,
     displayUrl: displayUrl(baseUrl),
   });

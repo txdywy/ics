@@ -1,0 +1,388 @@
+{
+  "slug": "le-sserafim",
+  "file": "le_sserafim_cn.ics",
+  "calendar": {
+    "name": "LE SSERAFIM 纪念日",
+    "description": "LE SSERAFIM 五位成员的生日、出道与 FEARNOT 纪念日、代表作、东京巨蛋等里程碑，以及已官宣的演出。",
+    "prodid": "-//ics.hackx64.eu.org//LE SSERAFIM Milestones CN//ZH",
+    "color": "#E0632B",
+    "timezone": "Asia/Seoul"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Le Sserafim - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Le_Sserafim"
+    },
+    {
+      "title": "Pureflow Tour - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pureflow_Tour"
+    },
+    {
+      "title": "All Le Sserafim Members, Ages, and Birthdays - We Got This Covered",
+      "url": "https://wegotthiscovered.com/music/all-le-sserafim-members-ages-and-birthdays/"
+    },
+    {
+      "title": "LE SSERAFIM JAPAN OFFICIAL - 日本デビュー4周年 Celebration Greeting",
+      "url": "https://le-sserafim.jp/news/555c78286abe"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程（演唱会、颁奖礼等）只在当年出现。",
+  "events": [
+    {
+      "id": "birthday-sakura",
+      "date": "1998-03-19",
+      "summary": "🎂 SAKURA（宫胁咲良）生日",
+      "description": "1998 年：LE SSERAFIM 成员 SAKURA（宫胁咲良，日本籍）出生于日本鹿儿岛。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sakura_Miyawaki",
+        "https://wegotthiscovered.com/music/all-le-sserafim-members-ages-and-birthdays/"
+      ]
+    },
+    {
+      "id": "birthday-chaewon",
+      "date": "2000-08-01",
+      "summary": "🎂 金采源生日",
+      "description": "2000 年：LE SSERAFIM 队长金采源（KIM CHAEWON）出生。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kim_Chae-won_(singer,_born_2000)",
+        "https://wegotthiscovered.com/music/all-le-sserafim-members-ages-and-birthdays/"
+      ]
+    },
+    {
+      "id": "birthday-yunjin",
+      "date": "2001-10-08",
+      "summary": "🎂 许允真生日",
+      "description": "2001 年：LE SSERAFIM 成员许允真（HUH YUNJIN，英文名 Jennifer Huh）出生，在美国长大。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Huh_Yun-jin",
+        "https://wegotthiscovered.com/music/all-le-sserafim-members-ages-and-birthdays/"
+      ]
+    },
+    {
+      "id": "birthday-kazuha",
+      "date": "2003-08-09",
+      "summary": "🎂 KAZUHA（中村一叶）生日",
+      "description": "2003 年：LE SSERAFIM 成员 KAZUHA（中村一叶，日本籍）出生。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kazuha_(singer)",
+        "https://wegotthiscovered.com/music/all-le-sserafim-members-ages-and-birthdays/"
+      ]
+    },
+    {
+      "id": "birthday-eunchae",
+      "date": "2006-11-10",
+      "summary": "🎂 洪恩採生日",
+      "description": "2006 年：LE SSERAFIM 忙内洪恩採（HONG EUNCHAE）出生。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hong_Eun-chae",
+        "https://wegotthiscovered.com/music/all-le-sserafim-members-ages-and-birthdays/"
+      ]
+    },
+    {
+      "id": "debut-anniversary",
+      "date": "2022-05-02",
+      "summary": "🎤 LE SSERAFIM 出道纪念日",
+      "description": "2022 年：HYBE 旗下 Source Music 女团 LE SSERAFIM 以首张迷你专辑《FEARLESS》出道，主打曲〈FEARLESS〉。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Le_Sserafim",
+        "https://en.wikipedia.org/wiki/Fearless_(Le_Sserafim_song)"
+      ]
+    },
+    {
+      "id": "first-music-show-win",
+      "date": "2022-05-10",
+      "summary": "🏆 LE SSERAFIM 首个音乐节目一位",
+      "description": "2022 年：出道第 8 天，凭〈FEARLESS〉在 SBS MTV《The Show》拿下首个音乐节目一位。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://soompi.com/article/1525674wpp/watch-le-sserafim-takes-1st-ever-win-on-the-show-with-fearless-performances-by-woodz-classy-and-more",
+        "https://en.wikipedia.org/wiki/Fearless_(Le_Sserafim_song)"
+      ]
+    },
+    {
+      "id": "fandom-fearnot",
+      "date": "2022-08-08",
+      "summary": "💜 粉丝名 FEARNOT 公布纪念日",
+      "description": "2022 年：8 月 8 日零点（韩国时间）公开官方粉丝名 FEARNOT 及标志影像，寓意“不惧怕（fear not）”地支持 LE SSERAFIM，韩语发音近“开花”。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1539592wpp/watch-le-sserafim-announces-official-fan-club-name-with-logo-video"
+      ]
+    },
+    {
+      "id": "release-antifragile",
+      "date": "2022-10-17",
+      "summary": "💿 《ANTIFRAGILE》发行纪念",
+      "description": "2022 年：发行第二张迷你专辑《ANTIFRAGILE》，主打曲〈ANTIFRAGILE〉；专辑首次登上美国 Billboard 200（第 14 名）。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Antifragile_(EP)",
+        "https://en.wikipedia.org/wiki/Le_Sserafim"
+      ]
+    },
+    {
+      "id": "japan-debut",
+      "date": "2023-01-25",
+      "summary": "🎤 LE SSERAFIM 日本出道纪念日",
+      "description": "2023 年：发行日本首张单曲〈FEARLESS〉，正式在日本出道。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Le_Sserafim",
+        "https://global.topstarnews.net/en/articleView.html?idxno=16276594"
+      ]
+    },
+    {
+      "id": "release-unforgiven",
+      "date": "2023-05-01",
+      "summary": "💿 首张正规专辑《UNFORGIVEN》发行纪念",
+      "description": "2023 年：发行首张正规专辑《UNFORGIVEN》，主打曲〈UNFORGIVEN (feat. Nile Rodgers)〉；为团体首张进入 Billboard 200 前十、首张登顶 Circle 专辑榜的作品。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.broadwayworld.com/bwwmusic/article/Le-Sserafim-Return-With-Their-First-Studio-Album-Unforgiven-20230501",
+        "https://en.wikipedia.org/wiki/Le_Sserafim"
+      ]
+    },
+    {
+      "id": "flame-rises-tour-opening",
+      "date": "2023-08-12",
+      "summary": "🎫 首次巡演 FLAME RISES 首演纪念",
+      "description": "2023 年：首次巡回演唱会“FLAME RISES”在首尔蚕室室内体育馆（Jamsil Arena）开幕。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flame_Rises_Tour",
+        "https://en.wikipedia.org/wiki/Le_Sserafim"
+      ]
+    },
+    {
+      "id": "release-perfect-night",
+      "date": "2023-10-27",
+      "summary": "💿 〈Perfect Night〉发行纪念",
+      "description": "2023 年：与游戏《守望先锋 2》合作的英文数字单曲〈Perfect Night〉发行，成为团体首个 Circle 数字榜冠军，累计 6 周（非连续）登顶。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Perfect_Night_(Le_Sserafim_song)",
+        "https://en.wikipedia.org/wiki/Le_Sserafim"
+      ]
+    },
+    {
+      "id": "release-easy",
+      "date": "2024-02-19",
+      "summary": "💿 《EASY》发行纪念",
+      "description": "2024 年：发行第三张迷你专辑《EASY》，主打曲〈EASY〉；专辑登上 Billboard 200 第 8 名，〈EASY〉首次打入 Billboard Hot 100（第 99 名）。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Easy_(EP)",
+        "https://en.wikipedia.org/wiki/Le_Sserafim"
+      ]
+    },
+    {
+      "id": "coachella-2024",
+      "date": "2024-04-13",
+      "summary": "✨ LE SSERAFIM 首登 Coachella",
+      "description": "2024 年：在美国加州 Indio 的 Coachella 音乐节 Sahara 舞台首次演出（当地时间），Nile Rodgers 登台合作，并首唱新曲；第二周末于 4 月 20 日再度演出。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://view.asiae.co.kr/en/article/2024041503021663569",
+        "https://en.wikipedia.org/wiki/Le_Sserafim"
+      ]
+    },
+    {
+      "id": "first-daesang-aaa",
+      "date": "2024-12-27",
+      "summary": "🏆 LE SSERAFIM 首个大赏",
+      "description": "2024 年：在泰国曼谷举行的 2024 Asia Artist Awards 上获得“年度表演（Performance of the Year）”大赏，为团体首个大赏。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1712809wpp/winners-of-the-2024-asia-artist-awards",
+        "https://kpopping.com/news/2024/Dec/28/LE-SSERAFIM-earns-their-first-Daesang-for-Performance-Of-The-Year-at-the-9th-Asia-Artist-Awards"
+      ]
+    },
+    {
+      "id": "release-spaghetti",
+      "date": "2025-10-24",
+      "summary": "💿 〈SPAGHETTI〉发行纪念",
+      "description": "2025 年：发行首张单曲专辑《SPAGHETTI》，主打曲〈SPAGHETTI (feat. j-hope of BTS)〉；该曲登上 Billboard Hot 100 第 50 名、Global 200 第 6 名，均为团体最高纪录，并登顶 Oricon 周榜，11 月 23 日获《人气歌谣》一位。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Spaghetti_(song)",
+        "https://www.allkpop.com/article/2025/11/le-sserafim-earns-their-highest-entry-on-billboards-hot-100-with-spaghetti-feat-j-hope-of-bts"
+      ]
+    },
+    {
+      "id": "first-tokyo-dome",
+      "date": "2025-11-18",
+      "summary": "🎫 LE SSERAFIM 首登东京巨蛋",
+      "description": "2025 年：“EASY CRAZY HOT” 巡演安可场首次登上东京巨蛋（11 月 18–19 日两场），两天约 8 万人到场。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Easy_Crazy_Hot_Tour",
+        "https://www.dipe.co.kr/2347383"
+      ]
+    },
+    {
+      "id": "release-celebration",
+      "date": "2026-04-24",
+      "summary": "💿 〈CELEBRATION〉先行发行纪念",
+      "description": "2026 年：第二张正规专辑的先行单曲〈CELEBRATION〉发行。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pureflow_Pt._1",
+        "https://en.wikipedia.org/wiki/Le_Sserafim"
+      ]
+    },
+    {
+      "id": "release-pureflow-pt1",
+      "date": "2026-05-22",
+      "summary": "💿 第二张正规专辑《PUREFLOW pt.1》发行纪念",
+      "description": "2026 年：发行第二张正规专辑《PUREFLOW pt.1》，主打曲〈BOOMPALA〉；专辑登顶 Circle 专辑周榜，登上 Billboard 200 第 10 名（团体第 5 张前十专辑）。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pureflow_Pt._1",
+        "https://en.wikipedia.org/wiki/Le_Sserafim"
+      ]
+    },
+    {
+      "id": "release-made-my-night",
+      "date": "2026-09-11",
+      "summary": "💿 〈Made My Night〉发行纪念",
+      "description": "2026 年：发行第二张单曲专辑《Made My Night》，主打曲〈Made My Night〉，MV 为继〈Perfect Night〉后与《守望先锋》的第二次合作。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.koreatimes.co.kr/entertainment/k-pop/20260911/le-sserafim-drops-new-single-made-my-night",
+        "https://en.wikipedia.org/wiki/Le_Sserafim"
+      ]
+    },
+    {
+      "id": "pureflow-tour-osaka-kyocera-dome-day1-2026",
+      "date": "2026-12-19",
+      "summary": "🎫 PUREFLOW 巡演 大阪京瓷巨蛋 Day 1",
+      "description": "2026 LE SSERAFIM TOUR 'PUREFLOW' 日本加场：大阪京瓷巨蛋（Kyocera Dome Osaka），团体首次在该场馆开唱，也是目前公布的巡演收官站。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pureflow_Tour",
+        "https://www.dipe.co.kr/2347383",
+        "https://ground.news/article/le-seraphim-makes-first-entry-into-kyocera-dome-in-december-unstoppable-global-march"
+      ],
+      "once": true
+    },
+    {
+      "id": "pureflow-tour-osaka-kyocera-dome-day2-2026",
+      "date": "2026-12-20",
+      "summary": "🎫 PUREFLOW 巡演 大阪京瓷巨蛋 Day 2（收官）",
+      "description": "2026 LE SSERAFIM TOUR 'PUREFLOW' 大阪京瓷巨蛋第二场，按目前公布日程为巡演最终场。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pureflow_Tour",
+        "https://www.dipe.co.kr/2347383",
+        "https://ground.news/article/le-seraphim-makes-first-entry-into-kyocera-dome-in-december-unstoppable-global-march"
+      ],
+      "once": true
+    },
+    {
+      "id": "japan-4th-anniversary-greeting-osaka-2027",
+      "date": "2027-01-23",
+      "summary": "💜 日本出道 4 周年 Celebration Greeting（大阪）",
+      "description": "“LE SSERAFIM 日本デビュー4周年 Celebration Greeting”大阪场（大阪市内，具体场馆仅通知中签者）；面向日本单曲《Made My Night》指定版购买者抽选招待，含小型谈话与合影环节。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://le-sserafim.jp/news/555c78286abe",
+        "https://global.topstarnews.net/en/articleView.html?idxno=16276594"
+      ],
+      "once": true
+    },
+    {
+      "id": "japan-4th-anniversary-greeting-tokyo-2027",
+      "date": "2027-01-24",
+      "summary": "💜 日本出道 4 周年 Celebration Greeting（东京）",
+      "description": "“LE SSERAFIM 日本デビュー4周年 Celebration Greeting”东京场（东京都内，具体场馆仅通知中签者）；面向《Made My Night》指定版购买者抽选招待。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://le-sserafim.jp/news/555c78286abe",
+        "https://global.topstarnews.net/en/articleView.html?idxno=16276594"
+      ],
+      "once": true
+    }
+  ]
+}

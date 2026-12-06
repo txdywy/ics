@@ -1,0 +1,344 @@
+{
+  "slug": "blackpink",
+  "file": "blackpink_cn.ics",
+  "calendar": {
+    "name": "BLACKPINK 纪念日",
+    "description": "BLACKPINK 四位成员的生日、出道与 BLINK 纪念日、代表作发行日、Coachella 和世界巡演等里程碑。",
+    "prodid": "-//ics.hackx64.eu.org//BLACKPINK Milestones CN//ZH",
+    "color": "#E8447A",
+    "timezone": "Asia/Seoul"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Blackpink - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Blackpink"
+    },
+    {
+      "title": "Deadline (EP) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Deadline_(EP)"
+    },
+    {
+      "title": "Deadline World Tour - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Deadline_World_Tour"
+    },
+    {
+      "title": "Square One (single album) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Square_One_(single_album)"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程（演唱会、颁奖礼等）只在当年出现。",
+  "events": [
+    {
+      "id": "birthday-jisoo",
+      "date": "1995-01-03",
+      "summary": "🎂 JISOO（金智秀）生日",
+      "description": "1995 年：BLACKPINK 成员 JISOO（本名金智秀）出生于韩国京畿道军浦。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jisoo"
+      ]
+    },
+    {
+      "id": "birthday-jennie",
+      "date": "1996-01-16",
+      "summary": "🎂 JENNIE（金智妮）生日",
+      "description": "1996 年：BLACKPINK 成员 JENNIE（本名 Jennie Kim，김제니）出生于韩国京畿道城南市盆唐。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jennie_(singer)"
+      ]
+    },
+    {
+      "id": "birthday-rose",
+      "date": "1997-02-11",
+      "summary": "🎂 ROSÉ（朴彩英）生日",
+      "description": "1997 年：BLACKPINK 成员 ROSÉ（本名 Roseanne Park，朴彩英）出生于新西兰奥克兰。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ros%C3%A9_(singer)"
+      ]
+    },
+    {
+      "id": "birthday-lisa",
+      "date": "1997-03-27",
+      "summary": "🎂 LISA 生日",
+      "description": "1997 年：BLACKPINK 成员 LISA（本名 Lalisa Manobal，出生名 Pranpriya）出生于泰国武里南府。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lisa_(rapper)"
+      ]
+    },
+    {
+      "id": "debut-anniversary",
+      "date": "2016-08-08",
+      "summary": "🎤 BLACKPINK 出道纪念日",
+      "description": "2016 年：BLACKPINK 以单曲专辑《Square One》出道，双主打〈Whistle〉与〈BOOMBAYAH〉。2026 年出道十周年当天，团体在韩国国立中央博物馆举办了小型粉丝见面活动。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Blackpink",
+        "https://en.wikipedia.org/wiki/Square_One_(single_album)"
+      ]
+    },
+    {
+      "id": "first-music-show-win",
+      "date": "2016-08-21",
+      "summary": "🏆 首个音乐节目一位",
+      "description": "2016 年：凭〈Whistle〉在 SBS《人气歌谣》拿下出道后首个音乐节目一位。维基百科团体条目称“出道后 14 天”（约 8 月 22 日），但《Square One》条目明确记为 8 月 21 日（周日，人气歌谣播出日），此处采用 8 月 21 日。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Square_One_(single_album)",
+        "https://en.wikipedia.org/wiki/Blackpink"
+      ]
+    },
+    {
+      "id": "release-square-two",
+      "date": "2016-11-01",
+      "summary": "💿 《Square Two》发行纪念",
+      "description": "2016 年：第二张单曲专辑《Square Two》发行，主打〈Playing with Fire〉（玩火），另收录〈Stay〉。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Blackpink"
+      ]
+    },
+    {
+      "id": "fandom-blink",
+      "date": "2017-01-17",
+      "summary": "💜 粉丝名 BLINK 公布",
+      "description": "2017 年：官方粉丝名定为 BLINK（取自 Black 与 Pink）。官方 Instagram 于 1 月 14 日先发出“BLINK”图片，JENNIE 在 1 月 17 日的生日留言中确认；维基百科记为 1 月 17 日。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Blackpink",
+        "https://www.soompi.com/article/938379wpp/blackpinks-jennie-confirms-fan-club-name-sweet-birthday-message-fans"
+      ]
+    },
+    {
+      "id": "release-as-if-its-your-last",
+      "date": "2017-06-22",
+      "summary": "💿 〈As If It's Your Last〉发行纪念",
+      "description": "2017 年：数字单曲〈As If It's Your Last〉（像最后一样）发行。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Blackpink"
+      ]
+    },
+    {
+      "id": "release-square-up",
+      "date": "2018-06-15",
+      "summary": "💿 《SQUARE UP》发行纪念",
+      "description": "2018 年：首张迷你专辑《SQUARE UP》发行，主打〈DDU-DU DDU-DU〉（뚜두뚜두）。专辑以第 40 名首次登上 Billboard 200，创下当时韩国女团最高纪录。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Square_Up_(EP)",
+        "https://en.wikipedia.org/wiki/Blackpink"
+      ]
+    },
+    {
+      "id": "first-world-tour-opening",
+      "date": "2018-11-10",
+      "summary": "🎫 首次世界巡演开幕",
+      "description": "2018 年：首次世界巡演 IN YOUR AREA 在首尔奥林匹克公园体操竞技场开幕，也是团体首场单独演唱会。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/In_Your_Area_World_Tour",
+        "https://www.allkpop.com/article/2018/11/black-pink-successfully-open-their-first-ever-solo-concert-in-seoul"
+      ]
+    },
+    {
+      "id": "release-kill-this-love",
+      "date": "2019-04-05",
+      "summary": "💿 《KILL THIS LOVE》发行纪念",
+      "description": "2019 年：迷你专辑《KILL THIS LOVE》发行，同名主打〈Kill This Love〉。维基百科将同名单曲记为 4 月 4 日、专辑记为 4 月 5 日。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kill_This_Love_(EP)",
+        "https://en.wikipedia.org/wiki/Blackpink"
+      ]
+    },
+    {
+      "id": "coachella-2019",
+      "date": "2019-04-12",
+      "summary": "✨ 首登 Coachella",
+      "description": "2019 年：BLACKPINK 首次登上美国 Coachella 音乐节舞台（4 月 12 日与 19 日两个周末演出）。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Blackpink"
+      ]
+    },
+    {
+      "id": "release-how-you-like-that",
+      "date": "2020-06-26",
+      "summary": "💿 〈How You Like That〉发行纪念",
+      "description": "2020 年：先行单曲〈How You Like That〉发行，为首张正规专辑预热。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Album_(Blackpink_album)"
+      ]
+    },
+    {
+      "id": "release-the-album",
+      "date": "2020-10-02",
+      "summary": "💿 首张正规专辑《THE ALBUM》发行纪念",
+      "description": "2020 年：首张正规专辑《THE ALBUM》发行，主打〈Lovesick Girls〉，收录〈How You Like That〉〈Ice Cream〉（与 Selena Gomez 合作）。专辑登上 Billboard 200 第 2 名。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Album_(Blackpink_album)",
+        "https://en.wikipedia.org/wiki/Blackpink"
+      ]
+    },
+    {
+      "id": "release-pink-venom",
+      "date": "2022-08-19",
+      "summary": "💿 〈Pink Venom〉发行纪念",
+      "description": "2022 年：第二张正规专辑先行单曲〈Pink Venom〉发行。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Born_Pink"
+      ]
+    },
+    {
+      "id": "release-born-pink",
+      "date": "2022-09-16",
+      "summary": "💿 《BORN PINK》发行纪念",
+      "description": "2022 年：第二张正规专辑《BORN PINK》发行，主打〈Shut Down〉。专辑空降 Billboard 200 第 1 名，成为首个登顶该榜的韩国女团，也是 2008 年以来首个登顶的女子组合。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Born_Pink",
+        "https://www.udiscovermusic.com/news/blackpink-first-us-no-1-album-first-girl-group-top-chart-14-years/"
+      ]
+    },
+    {
+      "id": "born-pink-tour-opening",
+      "date": "2022-10-15",
+      "summary": "🎫 BORN PINK 世界巡演开幕",
+      "description": "2022 年：BORN PINK 世界巡演在首尔开幕。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Blackpink"
+      ]
+    },
+    {
+      "id": "coachella-2023-headline",
+      "date": "2023-04-15",
+      "summary": "✨ Coachella 首位韩国头牌",
+      "description": "2023 年：BLACKPINK 作为头牌（Headliner）登上 Coachella 音乐节，成为首个担任该音乐节头牌的韩国艺人（4 月 15 日与 22 日两场）。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://abc7.com/post/coachella-indio-blackpink-korean/13135070/",
+        "https://en.wikipedia.org/wiki/Blackpink"
+      ]
+    },
+    {
+      "id": "group-contract-renewal",
+      "date": "2023-12-06",
+      "summary": "✨ 四人续约团体活动",
+      "description": "2023 年：YG 宣布四位成员全员续签团体活动合约。韩国时间 12 月 6 日公布（维基百科按美国时间记为 12 月 5 日）。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.abs-cbn.com/2023/12/6/blackpink-members-renew-contracts-for-group-activities-with-yg-entertainment-1551",
+        "https://en.wikipedia.org/wiki/Blackpink"
+      ]
+    },
+    {
+      "id": "deadline-tour-opening",
+      "date": "2025-07-05",
+      "summary": "🎫 DEADLINE 世界巡演开幕",
+      "description": "2025 年：DEADLINE 世界巡演在韩国高阳综合运动场开幕，现场首唱新歌〈JUMP〉。巡演共 33 场，于 2026 年 1 月 26 日在香港启德主场馆收官。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Deadline_World_Tour",
+        "https://en.wikipedia.org/wiki/Deadline_(EP)"
+      ]
+    },
+    {
+      "id": "release-jump",
+      "date": "2025-07-11",
+      "summary": "💿 〈JUMP〉发行纪念",
+      "description": "2025 年：单曲〈JUMP〉发行，空降 Billboard Global 200 第 1 名，并成为团体第 10 首 Billboard Hot 100 上榜曲（第 28 名）。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Deadline_(EP)"
+      ]
+    },
+    {
+      "id": "release-deadline",
+      "date": "2026-02-27",
+      "summary": "💿 《DEADLINE》发行纪念",
+      "description": "2026 年：第三张迷你专辑《DEADLINE》发行，主打〈GO〉，为《BORN PINK》后约 3 年 5 个月的完整体回归。韩国 Hanteo 首日销量 1,461,785 张，创女团纪录；Billboard 200 第 8 名。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Deadline_(EP)",
+        "https://www.hankyung.com/article/202601151860H"
+      ]
+    }
+  ]
+}

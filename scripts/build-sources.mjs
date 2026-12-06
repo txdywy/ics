@@ -65,6 +65,8 @@ export function validateSource(source, file = 'data') {
     if (event.rrule !== undefined && !/^FREQ=YEARLY(;[A-Z]+=[-0-9A-Z,]+)*$/.test(event.rrule)) {
       throw new Error(where(`事件 ${label} 的 rrule 只支持每年循环`));
     }
+    if (event.once !== undefined && typeof event.once !== 'boolean') throw new Error(where(`事件 ${label} 的 once 须为 true 或 false`));
+    if (event.once && event.rrule !== undefined) throw new Error(where(`事件 ${label} 是一次性日程，不能再写 rrule`));
   }
   return source;
 }
@@ -96,7 +98,9 @@ export function renderSource(source) {
       `DTSTAMP:${dtstamp}`,
       `DTSTART;VALUE=DATE:${compact(start)}`,
       `DTEND;VALUE=DATE:${compact(end)}`,
-      `RRULE:${event.rrule ?? 'FREQ=YEARLY'}`,
+      // One-off dates (an announced concert, an award show) happen once;
+      // everything else is a yearly anniversary.
+      ...(event.once ? [] : [`RRULE:${event.rrule ?? 'FREQ=YEARLY'}`]),
       `SUMMARY:${escapeText(event.summary.trim())}`,
       ...(event.description ? [`DESCRIPTION:${escapeText(event.description.trim())}`] : []),
       ...(event.categories?.length ? [`CATEGORIES:${event.categories.map(escapeText).join(',')}`] : []),

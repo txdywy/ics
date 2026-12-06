@@ -1532,6 +1532,12 @@ body.is-compact-view .card__footer {
   --pat-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M11 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%2317917f' opacity='.35'/%3E%3Cpath d='M34 26l1.4 4 4 1.4-4 1.4L34 37l-1.4-4.2-4-1.4 4-1.4z' fill='%23e0a91c' opacity='.5'/%3E%3C/svg%3E");
   --pat-boba: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M13 24V9l9-3v14' stroke='%23b26d12' stroke-width='2' fill='none' opacity='.38'/%3E%3Ccircle cx='10.5' cy='24' r='3' fill='%23b26d12' opacity='.38'/%3E%3Ccircle cx='19.5' cy='20' r='3' fill='%23b26d12' opacity='.38'/%3E%3Ccircle cx='35' cy='36' r='3.2' fill='%236b4430' opacity='.28'/%3E%3C/svg%3E");
   --pat-guitar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M11 4l2.1 4.4 4.9.7-3.5 3.4.8 4.8-4.3-2.3-4.3 2.3.8-4.8L4 9.1l4.9-.7z' fill='%23e8b400' opacity='.5'/%3E%3Cpath d='M37 23c4-3 8 1 6 5L31 40c-2 2-4 0-3-2z' fill='%23ff8a2a' opacity='.3'/%3E%3Cpath d='M39 23c-1-5 2-8 4-7 1 3-1 6-4 7zm2 2c3-4 7-4 7-2-2 3-5 3-7 2z' fill='%235cbf5a' opacity='.36'/%3E%3C/svg%3E");
+  --pat-heartpop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M12 20c-6-4-9-7-9-11 0-3 2-5 5-5 2 0 3 1 4 3 1-2 2-3 4-3 3 0 5 2 5 5 0 4-3 7-9 11z' fill='%23ff4f8b' opacity='.32'/%3E%3Cpath d='M34 28l-6-4v8zm0 0l6-4v8z' fill='%232b2230' opacity='.32'/%3E%3C/svg%3E");
+  --pat-swan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M10 6l2 5h5l-4 3 1.5 5L10 16l-4.5 3L7 14l-4-3h5z' fill='%23e8b400' opacity='.42'/%3E%3Cpath d='M26 38q4-3 8 0t8 0' stroke='%233f9ee8' stroke-width='2' fill='none' opacity='.38'/%3E%3Ccircle cx='38' cy='14' r='2.4' fill='%23ff7aa8' opacity='.4'/%3E%3C/svg%3E");
+  --pat-chip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M11 4l1.6 5.4L18 11l-5.4 1.6L11 18l-1.6-5.4L4 11l5.4-1.6z' fill='%237b5ce0' opacity='.38'/%3E%3Crect x='28' y='27' width='12' height='12' rx='3' fill='none' stroke='%233fb6e8' stroke-width='2' opacity='.42'/%3E%3Ccircle cx='34' cy='33' r='2' fill='%233fb6e8' opacity='.42'/%3E%3C/svg%3E");
+  --pat-flame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M12 3c3 5 8 7 8 13 0 4-3 7-8 7s-8-3-8-7c0-4 3-6 4-9 1 2 2 3 3 4 0-3 0-6 1-8z' fill='%23ff7a3d' opacity='.34'/%3E%3Cpath d='M30 34c4-6 10-6 12-4-3 5-8 6-12 4z' fill='%23e8a000' opacity='.36'/%3E%3C/svg%3E");
+  --pat-magnet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M5 5v8a7 7 0 0 0 14 0V5h-5v8a2 2 0 0 1-4 0V5z' fill='%23ff5aa5' opacity='.34'/%3E%3Cpath d='M34 26l1.4 4 4 1.4-4 1.4L34 37l-1.4-4.2-4-1.4 4-1.4z' fill='%23e8b400' opacity='.5'/%3E%3C/svg%3E");
+  --pat-perfume: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Crect x='5' y='8' width='12' height='13' rx='4' fill='%232e957a' opacity='.3'/%3E%3Crect x='8' y='4' width='6' height='4' rx='1' fill='%232e957a' opacity='.36'/%3E%3Ccircle cx='34' cy='32' r='3' fill='%23ff8fb0' opacity='.42'/%3E%3Ccircle cx='39' cy='35' r='3' fill='%23ff8fb0' opacity='.42'/%3E%3Ccircle cx='34' cy='38' r='3' fill='%23ff8fb0' opacity='.42'/%3E%3Ccircle cx='29' cy='35' r='3' fill='%23ff8fb0' opacity='.42'/%3E%3C/svg%3E");
   --theme-pattern: var(--pat-pagey);
 }
 
@@ -1542,6 +1548,12 @@ body.is-compact-view .card__footer {
 .calendar-card[data-mascot="star"] { --pattern: var(--pat-star); }
 .calendar-card[data-mascot="boba"] { --pattern: var(--pat-boba); }
 .calendar-card[data-mascot="guitar"] { --pattern: var(--pat-guitar); }
+.calendar-card[data-mascot="heartpop"] { --pattern: var(--pat-heartpop); }
+.calendar-card[data-mascot="swan"] { --pattern: var(--pat-swan); }
+.calendar-card[data-mascot="chip"] { --pattern: var(--pat-chip); }
+.calendar-card[data-mascot="flame"] { --pattern: var(--pat-flame); }
+.calendar-card[data-mascot="magnet"] { --pattern: var(--pat-magnet); }
+.calendar-card[data-mascot="perfume"] { --pattern: var(--pat-perfume); }
 
 /* Site skins: the picker in the hero swaps accent colours, glows and the
    hero's motif. Each has a light and a dark set. */
@@ -1579,6 +1591,40 @@ body.is-compact-view .card__footer {
   --tea: #23417f;
 }
 
+:root[data-theme="heartpop"] {
+  --theme-pattern: var(--pat-heartpop);
+  --bg-glow-1: rgba(255, 196, 218, 0.82); --bg-glow-2: rgba(232, 222, 236, 0.6); --bg-glow-3: rgba(255, 214, 230, 0.5);
+  --accent: #c92f68; --accent-strong: #c92f68; --accent-glow: rgba(201, 47, 104, 0.28); --accent-ink: #6e1838; --accent-soft: #ffe0ec; --butter: #f6eef4;
+  --tea: #3a2230;
+}
+:root[data-theme="swan"] {
+  --theme-pattern: var(--pat-swan);
+  --bg-glow-1: rgba(255, 214, 230, 0.8); --bg-glow-2: rgba(200, 228, 255, 0.6); --bg-glow-3: rgba(255, 236, 170, 0.45);
+  --accent: #c4426f; --accent-strong: #c4426f; --accent-glow: rgba(196, 66, 111, 0.28); --accent-ink: #6a1e3a; --accent-soft: #ffe3ee; --butter: #eef6ff;
+}
+:root[data-theme="chip"] {
+  --theme-pattern: var(--pat-chip);
+  --bg-glow-1: rgba(222, 212, 255, 0.82); --bg-glow-2: rgba(196, 234, 255, 0.6); --bg-glow-3: rgba(230, 230, 245, 0.5);
+  --accent: #5f43cc; --accent-strong: #5f43cc; --accent-glow: rgba(95, 67, 204, 0.28); --accent-ink: #2e1f75; --accent-soft: #ebe5ff; --butter: #e3f6ff;
+  --tea: #3a2c7a;
+}
+:root[data-theme="flame"] {
+  --theme-pattern: var(--pat-flame);
+  --bg-glow-1: rgba(255, 210, 180, 0.82); --bg-glow-2: rgba(255, 236, 170, 0.6); --bg-glow-3: rgba(255, 200, 190, 0.45);
+  --accent: #c44a14; --accent-strong: #c44a14; --accent-glow: rgba(196, 74, 20, 0.28); --accent-ink: #6b2508; --accent-soft: #ffe6d6; --butter: #fff2c8;
+  --tea: #6b2f12;
+}
+:root[data-theme="magnet"] {
+  --theme-pattern: var(--pat-magnet);
+  --bg-glow-1: rgba(255, 206, 230, 0.82); --bg-glow-2: rgba(255, 240, 180, 0.55); --bg-glow-3: rgba(255, 220, 240, 0.5);
+  --accent: #cc3f86; --accent-strong: #cc3f86; --accent-glow: rgba(204, 63, 134, 0.28); --accent-ink: #701d47; --accent-soft: #ffe2f0; --butter: #fff4cc;
+}
+:root[data-theme="perfume"] {
+  --theme-pattern: var(--pat-perfume);
+  --bg-glow-1: rgba(196, 238, 222, 0.82); --bg-glow-2: rgba(255, 220, 232, 0.55); --bg-glow-3: rgba(230, 246, 236, 0.5);
+  --accent: #21836a; --accent-strong: #21836a; --accent-glow: rgba(33, 131, 106, 0.28); --accent-ink: #0f4a3b; --accent-soft: #d9f4ea; --butter: #ffeef3;
+  --tea: #1f5a4b;
+}
 @media (prefers-color-scheme: dark) {
   :root[data-theme="dango"] { --bg-glow-1: rgba(255, 143, 181, 0.16); --bg-glow-2: rgba(150, 210, 130, 0.1); --accent: #ff9fbf; --accent-ink: #ffd3e1; --accent-soft: rgba(255, 159, 191, 0.18); --butter: rgba(255, 228, 140, 0.14); }
   :root[data-theme="bunny"] { --bg-glow-1: rgba(255, 110, 130, 0.17); --bg-glow-2: rgba(255, 170, 200, 0.1); --accent: #ff8a96; --accent-ink: #ffd0d5; --accent-soft: rgba(255, 138, 150, 0.18); --butter: rgba(255, 200, 220, 0.1); }
@@ -1586,6 +1632,12 @@ body.is-compact-view .card__footer {
   :root[data-theme="star"] { --bg-glow-1: rgba(80, 210, 185, 0.16); --bg-glow-2: rgba(110, 150, 240, 0.12); --accent: #5fd9c4; --accent-strong: #138c7a; --accent-ink: #c7f5ec; --accent-soft: rgba(95, 217, 196, 0.16); --butter: rgba(255, 220, 120, 0.12); --tea: #a9eadf; }
   :root[data-theme="boba"] { --bg-glow-1: rgba(240, 170, 80, 0.16); --bg-glow-2: rgba(200, 160, 120, 0.1); --accent: #f0b45a; --accent-strong: #b06d14; --accent-ink: #ffe2b8; --accent-soft: rgba(240, 180, 90, 0.16); --butter: rgba(240, 210, 170, 0.1); }
   :root[data-theme="guitar"] { --bg-glow-1: rgba(90, 140, 255, 0.2); --bg-glow-2: rgba(255, 150, 70, 0.12); --accent: #8fb0ff; --accent-strong: #3a6ff0; --accent-ink: #d8e3ff; --accent-soft: rgba(143, 176, 255, 0.18); --butter: rgba(255, 230, 120, 0.12); --tea: #c4d4ff; }
+  :root[data-theme="heartpop"] { --bg-glow-1: rgba(255, 79, 139, 0.18); --bg-glow-2: rgba(200, 180, 210, 0.1); --accent: #ff8fb5; --accent-strong: #d63c74; --accent-ink: #ffd0e1; --accent-soft: rgba(255, 143, 181, 0.18); --butter: rgba(255, 200, 225, 0.1); --tea: #ffd0e1; }
+  :root[data-theme="swan"] { --bg-glow-1: rgba(255, 140, 180, 0.16); --bg-glow-2: rgba(120, 180, 255, 0.12); --accent: #ff9cc0; --accent-strong: #c4426f; --accent-ink: #ffd6e6; --accent-soft: rgba(255, 156, 192, 0.17); --butter: rgba(170, 210, 255, 0.1); }
+  :root[data-theme="chip"] { --bg-glow-1: rgba(140, 110, 255, 0.22); --bg-glow-2: rgba(80, 190, 240, 0.14); --accent: #b4a0ff; --accent-strong: #6a4fd8; --accent-ink: #e0d8ff; --accent-soft: rgba(180, 160, 255, 0.18); --butter: rgba(120, 210, 255, 0.12); --tea: #d3c8ff; }
+  :root[data-theme="flame"] { --bg-glow-1: rgba(255, 120, 60, 0.2); --bg-glow-2: rgba(255, 190, 70, 0.12); --accent: #ff9a63; --accent-strong: #d4561f; --accent-ink: #ffd9c4; --accent-soft: rgba(255, 154, 99, 0.17); --butter: rgba(255, 210, 120, 0.12); --tea: #ffcfb0; }
+  :root[data-theme="magnet"] { --bg-glow-1: rgba(255, 110, 180, 0.18); --bg-glow-2: rgba(255, 220, 120, 0.1); --accent: #ff92c6; --accent-strong: #e0559a; --accent-ink: #ffd3e8; --accent-soft: rgba(255, 146, 198, 0.18); --butter: rgba(255, 228, 140, 0.12); }
+  :root[data-theme="perfume"] { --bg-glow-1: rgba(70, 200, 160, 0.17); --bg-glow-2: rgba(255, 150, 180, 0.1); --accent: #6fd6b6; --accent-strong: #2e957a; --accent-ink: #c8f2e4; --accent-soft: rgba(111, 214, 182, 0.16); --butter: rgba(255, 190, 210, 0.1); --tea: #b6ecd9; }
 }
 
 .hero::before {
@@ -2023,6 +2075,15 @@ body.is-compact-view .card__footer {
 @keyframes drift {
   0%, 100% { transform: translate(0, 0); opacity: 0.9; }
   50% { transform: translate(3px, -4px); opacity: 0.55; }
+}
+
+/* Wider screens: wrap the skin picker so every mascot shows without a
+   hidden sideways scroll. Phones keep the swipeable strip. */
+@media (min-width: 641px) {
+  .theme-picker__options {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 }
 
 /* ---------- Phones ---------- */
