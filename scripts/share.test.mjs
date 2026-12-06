@@ -1,0 +1,65 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import { SHARE_CONFIG, shareSlug, pickHighlights, renderSharePage, shareSpecs, checkShareImages, calendarShareSpec } from './share.mjs';
+import { generateCalendarIndex, DEFAULT_BASE_URL } from './generate-calendars.mjs';
+
+const root = new URL('../', import.meta.url);
+const rootPath = root.pathname;
+
+test('every published calendar has a unique, URL-safe share page', async () => {
+  const files = (await readdir(root)).filter(f => f.endsWith('.ics'));
+  const slugs = files.map(shareSlug);
+  assert.ok(slugs.every(Boolean), `missing share slug: ${files.filter(f => !shareSlug(f)).join(', ')}`);
+  assert.equal(new Set(slugs).size, slugs.length);
+  assert.ok(Object.keys(SHARE_CONFIG).every(f => files.includes(f)), 'share config names a missing calendar');
+  assert.equal(shareSlug('unknown.ics'), '');
+});
+
+test('highlights keep the configured events, in calendar order, and top up when names change', () => {
+  const events = [
+    {summary: '🎂 生日', date: '2027-01-18'}, {summary: '🎂 生日', date: '2028-01-18'},
+    {summary: '💿 专辑', date: '2027-09-14'}, {summary: '🎬 电影', date: '2027-06-23'},
+    {summary: '🎤 首场', date: '2027-05-17'},
+  ];
+  assert.deepEqual(pickHighlights(events, ['专辑', '生日'], 2), [
+    {date: '1月18日', summary: '🎂 生日'}, {date: '9月14日', summary: '💿 专辑'}]);
+  assert.equal(pickHighlights(events, ['不存在'], 3).length, 3);
+  assert.equal(new Set(pickHighlights(events, [], 4).map(e => e.summary)).size, 4);
+});
+
+test('share pages describe their calendar for link previews and escape the text', () => {
+  const html = '<title>站点</title><meta name="description" content="d"><meta property="og:title" content="t">' +
+    '<meta property="og:description" content="d"><meta property="og:url" content="u"><meta property="og:image" content="i">' +
+    '<link rel="canonical" href="c"><body>';
+  const page = renderSharePage(html, {title: 'A "<b>" & B', eventCount: 3, visual: {emoji: '⭐'},
+    share: {slug: 'demo', url: 'https://ics.hackx64.eu.org/demo.html'}}, 'https://ics.hackx64.eu.org/');
+  assert.match(page, /<title>⭐ A "&lt;b&gt;" &amp; B · 一键订阅进手机日历<\/title>/);
+  assert.match(page, /og:title" content="⭐ A &quot;&lt;b&gt;&quot; &amp; B/);
+  assert.match(page, /og:url" content="https:\/\/ics\.hackx64\.eu\.org\/demo\.html"/);
+  assert.match(page, /og:image" content="https:\/\/ics\.hackx64\.eu\.org\/assets\/share\/demo-og\.jpg"/);
+  assert.match(page, /<link rel="canonical" href="https:\/\/ics\.hackx64\.eu\.org\/demo\.html">/);
+  assert.match(page, /<body data-calendar="demo">/);
+  assert.throws(() => renderSharePage('<p>', {title: 'x', share: {slug: 'x', url: 'u'}}, 'b'), /title/);
+});
+
+test('the real index page has every tag a share page replaces', async () => {
+  const html = await readFile(new URL('index.html', root), 'utf8');
+  const index = await generateCalendarIndex(rootPath, DEFAULT_BASE_URL, '2026-12-06T00:00:00Z');
+  for (const calendar of index.calendars) assert.ok(renderSharePage(html, calendar, DEFAULT_BASE_URL).includes(calendar.share.url));
+});
+
+test('posters and preview images are committed for the site and every calendar', async () => {
+  const index = await generateCalendarIndex(rootPath, DEFAULT_BASE_URL, '2026-12-06T00:00:00Z');
+  const specs = shareSpecs(index, DEFAULT_BASE_URL);
+  assert.equal(specs.length, index.calendars.length + 1);
+  const {missing, stale} = await checkShareImages(rootPath, specs);
+  assert.deepEqual(missing, []);
+  if (stale.length) console.warn(`share images out of date: ${stale.join(', ')}`);
+  const genshin = calendarShareSpec(index.calendars.find(c => c.share.slug === 'genshin'));
+  assert.equal(genshin.highlights.length, 5);
+  assert.ok(genshin.highlights.some(h => h.summary.includes('派蒙')));
+  // Highlights and hashes do not depend on the year the index is built in.
+  const later = await generateCalendarIndex(rootPath, DEFAULT_BASE_URL, '2027-03-01T00:00:00Z');
+  assert.deepEqual(shareSpecs(later, DEFAULT_BASE_URL).map(s => s.hash), specs.map(s => s.hash));
+});

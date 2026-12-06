@@ -1131,6 +1131,11 @@ function createActions(calendar) {
   });
   more.append(copyButton);
 
+  const shareButton = createButton(calendar.share ? '分享 · 海报' : '分享');
+  shareButton.className = 'link-button share-button';
+  shareButton.addEventListener('click', () => openShareSheet(calendar, shareButton, state.siteShare?.url));
+  more.prepend(shareButton);
+
   return wrapper;
 }
 
@@ -1375,6 +1380,267 @@ function renderLoadError(error) {
   grid.replaceChildren(empty);
 }
 
+// ---------- Sharing ----------
+// Inside WeChat (and QQ, Weibo…) a page cannot hand a link card or a file to
+// the chat, and without an official-account JS-SDK the "···" menu only shares
+// the page title. What always works there is a real image: long-press it to
+// send it to a friend or save it, and the QR code on it opens the calendar.
+// Elsewhere the Web Share API shares the poster or the link, and copying the
+// link is the fallback everywhere.
+export function isWeChat(userAgent = '') {
+  return /MicroMessenger/i.test(userAgent);
+}
+
+const SHARE_POSTER_PATTERN = /^assets\/share\/[a-z0-9]+(?:-[a-z0-9]+)*\.jpg$/;
+export function sanitizeSharePoster(value) {
+  return typeof value === 'string' && SHARE_POSTER_PATTERN.test(value) ? value : '';
+}
+
+export function shareDetails(calendar, siteUrl = '') {
+  const url = sanitizeAbsoluteUrl(normalizeCalendarUrl(calendar?.share?.url ?? ''), SAFE_DOWNLOAD_PROTOCOLS) ||
+    sanitizeAbsoluteUrl(normalizeCalendarUrl(siteUrl), SAFE_DOWNLOAD_PROTOCOLS);
+  const title = `${calendar?.visual?.emoji ?? '🗓️'} ${calendar?.title ?? 'ICS Calendar Shelf'}`.trim();
+  const count = calendar?.eventCount ? `${calendar.eventCount} 个纪念日，` : '';
+  return {
+    url,
+    title,
+    text: `${title}：${count}一键订阅进手机日历，每年自动提醒。`,
+    poster: sanitizeSharePoster(calendar?.share?.poster),
+    fileName: `${String(calendar?.title ?? '日历').replace(/[\\/:*?"<>|\s]+/g, '')}-日历分享.jpg`,
+  };
+}
+
+// Which ways of sharing to offer, from what this browser can actually do.
+export function shareCapabilities(userAgent = '', nav = {}) {
+  const inApp = isInAppBrowser(userAgent);
+  const mobile = /Android|iPhone|iPad|iPod|HarmonyOS|Mobile/i.test(userAgent) || (nav.maxTouchPoints ?? 0) > 1;
+  return {
+    inApp,
+    wechat: isWeChat(userAgent),
+    mobile,
+    nativeShare: !inApp && typeof nav.share === 'function',
+    // In-app browsers block downloads; long-press is the way there.
+    download: !inApp,
+  };
+}
+
+async function copyText(text, fallbackParent) {
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    let field = fallbackParent.querySelector('.share-sheet__copy-field');
+    if (!field) {
+      field = document.createElement('textarea');
+      field.readOnly = true;
+      field.rows = 2;
+      field.className = 'share-sheet__copy-field';
+      field.setAttribute('aria-label', '分享文字和链接，手动复制');
+      fallbackParent.append(field);
+    }
+    field.value = text;
+    field.focus();
+    field.select();
+    try {
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    }
+  }
+}
+
+let activeShare = null;
+
+function closeShareSheet() {
+  if (!activeShare) return;
+  const {overlay, opener, onKey} = activeShare;
+  activeShare = null;
+  document.removeEventListener('keydown', onKey, true);
+  document.documentElement.classList.remove('has-share-sheet');
+  overlay.remove();
+  opener?.focus?.({preventScroll: true});
+}
+
+function setTemporaryLabel(button, label, reset) {
+  button.textContent = label;
+  clearTimeout(button.resetTimer);
+  button.resetTimer = setTimeout(() => { button.textContent = reset; }, 2200);
+}
+
+export function openShareSheet(calendar, opener, siteUrl = '') {
+  closeShareSheet();
+  const details = shareDetails(calendar, siteUrl);
+  if (!details.url) return;
+  const caps = shareCapabilities(navigator.userAgent, navigator);
+
+  const overlay = document.createElement('div');
+  overlay.className = 'share-overlay';
+  const sheet = document.createElement('div');
+  sheet.className = 'share-sheet';
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+  sheet.setAttribute('aria-labelledby', 'share-sheet-title');
+  overlay.append(sheet);
+
+  const header = document.createElement('div');
+  header.className = 'share-sheet__header';
+  appendText(header, 'h2', `分享「${calendar?.title ?? 'ICS Calendar Shelf'}」`).id = 'share-sheet-title';
+  const close = createButton('关闭');
+  close.className = 'share-sheet__close';
+  close.setAttribute('aria-label', '关闭分享');
+  close.addEventListener('click', closeShareSheet);
+  header.append(close);
+  sheet.append(header);
+
+  let file = null;
+  if (details.poster) {
+    const figure = document.createElement('figure');
+    figure.className = 'share-sheet__poster';
+    const image = document.createElement('img');
+    image.src = details.poster;
+    image.alt = `${calendar?.title ?? '日历'}分享图，带二维码`;
+    image.decoding = 'async';
+    image.width = 1080;
+    image.height = 1440;
+    figure.append(image);
+    const tip = caps.inApp
+      ? (caps.wechat ? '长按上面的图片，选「发送给朋友」或「保存图片」。朋友长按图里的二维码就能打开这个日历。' : '长按上面的图片可以发送给朋友或保存，图里的二维码能直接打开这个日历。')
+      : caps.mobile ? '长按图片也能保存或转发，图里的二维码能直接打开这个日历。'
+        : '用手机扫图里的二维码就能打开这个日历；也可以保存图片发到微信。';
+    appendText(figure, 'figcaption', tip, caps.inApp ? 'share-sheet__tip share-sheet__tip--strong' : 'share-sheet__tip');
+    sheet.append(figure);
+    // Fetch the poster now so the share button can pass it straight to the
+    // system sheet while the tap still counts as a user gesture (Safari).
+    if (caps.nativeShare && typeof File === 'function') {
+      fetch(details.poster).then(response => response.ok ? response.blob() : null).then(blob => {
+        if (!blob) return;
+        const candidate = new File([blob], details.fileName, {type: 'image/jpeg'});
+        if (navigator.canShare?.({files: [candidate]})) {
+          file = candidate;
+          imageShare.hidden = false;
+        }
+      }).catch(() => {});
+    }
+  }
+
+  const actions = document.createElement('div');
+  actions.className = 'share-sheet__actions';
+  sheet.append(actions);
+
+  const imageShare = createButton('分享图片');
+  imageShare.className = 'button button--primary';
+  imageShare.hidden = true;
+  imageShare.addEventListener('click', async () => {
+    if (!file) return;
+    try {
+      await navigator.share({files: [file], title: details.title, text: `${details.text}\n${details.url}`});
+    } catch (error) {
+      if (error?.name !== 'AbortError') setTemporaryLabel(imageShare, '这里不支持分享图片', '分享图片');
+    }
+  });
+  actions.append(imageShare);
+
+  if (caps.nativeShare) {
+    const linkShare = createButton('分享链接');
+    linkShare.className = details.poster ? 'button' : 'button button--primary';
+    linkShare.addEventListener('click', async () => {
+      try {
+        await navigator.share({title: details.title, text: details.text, url: details.url});
+      } catch (error) {
+        if (error?.name !== 'AbortError') setTemporaryLabel(linkShare, '分享没成功，试试复制链接', '分享链接');
+      }
+    });
+    actions.append(linkShare);
+  }
+
+  const copy = createButton('复制链接');
+  copy.className = 'button';
+  copy.addEventListener('click', async () => {
+    const copied = await copyText(`${details.text}\n${details.url}`, sheet);
+    setTemporaryLabel(copy, copied ? '已复制，去粘贴给朋友吧' : '请手动复制下面的文字', '复制链接');
+  });
+  actions.append(copy);
+
+  if (details.poster && caps.download) {
+    const save = document.createElement('a');
+    save.className = 'button';
+    save.href = details.poster;
+    save.download = details.fileName;
+    save.textContent = '保存图片';
+    actions.append(save);
+  }
+
+  if (caps.wechat) {
+    appendText(sheet, 'p', '也可以点右上角「···」→「发送给朋友」，但微信只显示标题和链接，不带图片。', 'share-sheet__note');
+  }
+  appendText(sheet, 'p', details.url.replace(/^https?:\/\//, ''), 'share-sheet__url');
+
+  const onKey = (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeShareSheet();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = [...sheet.querySelectorAll('button:not([hidden]), a[href], textarea')].filter(el => !el.hidden);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay) closeShareSheet();
+  });
+  document.addEventListener('keydown', onKey, true);
+  document.documentElement.classList.add('has-share-sheet');
+  document.body.append(overlay);
+  activeShare = {overlay, opener, onKey};
+  close.focus({preventScroll: true});
+}
+
+// Share pages (genshin.html …) and #c=<slug> links open on that calendar.
+export function sharedSlug(bodySlug = '', hash = '') {
+  const fromHash = /^#c=([a-z0-9-]+)$/.exec(hash)?.[1] ?? '';
+  return /^[a-z0-9-]+$/.test(bodySlug) ? bodySlug : fromHash;
+}
+
+function renderSharedCalendar() {
+  const slug = sharedSlug(document.body?.dataset.calendar ?? '', location.hash);
+  const calendar = slug && state.calendars.find(item => item.share?.slug === slug);
+  if (!calendar) return;
+  const section = document.createElement('section');
+  section.className = 'shared-calendar';
+  section.setAttribute('aria-labelledby', 'shared-calendar-title');
+  const heading = document.createElement('div');
+  heading.className = 'shared-calendar__header';
+  appendText(heading, 'h2', `📮 朋友分享给你：${calendar.title}`).id = 'shared-calendar-title';
+  const all = document.createElement('a');
+  all.href = '#calendar-grid';
+  all.textContent = `看看全部 ${state.calendars.length} 份日历`;
+  heading.append(all);
+  section.append(heading, createCard(calendar));
+  // Above the hero, so a friend opening the link sees the calendar first.
+  const hero = document.querySelector('.hero');
+  if (hero) hero.before(section);
+  else document.querySelector('main')?.prepend(section);
+}
+
+function bindSiteShare() {
+  const button = document.getElementById('share-site');
+  button?.addEventListener('click', () => {
+    const share = state.siteShare ?? {url: location.origin + location.pathname.replace(/[^/]*$/, '')};
+    openShareSheet({title: 'ICS Calendar Shelf', eventCount: state.calendars.reduce((sum, c) => sum + (c.eventCount ?? 0), 0),
+      visual: {emoji: '🗓️'}, share}, button, share.url);
+  });
+}
+
 function renderInAppNotice() {
   if (!isInAppBrowser(navigator.userAgent)) return;
   const notice = document.createElement('p');
@@ -1413,6 +1679,7 @@ async function init() {
   bindUpcoming();
   bindCardMascots();
   bindThemePicker();
+  bindSiteShare();
   renderInAppNotice();
 
   let index;
@@ -1429,6 +1696,7 @@ async function init() {
 
   state.calendars = Array.isArray(index.calendars) ? index.calendars : [];
   state.categories = Array.isArray(index.categories) ? index.categories : [];
+  state.siteShare = index.share && typeof index.share === 'object' ? index.share : null;
   state.monthEvents = groupEventsByDate(state.calendars);
   const range = document.getElementById('preview-range');
   if (range && index.previewYears) range.textContent =
@@ -1441,6 +1709,7 @@ async function init() {
   renderCalendars();
   renderThemePicker();
   renderTodayParty();
+  renderSharedCalendar();
 }
 
 if (hasDocument) {
