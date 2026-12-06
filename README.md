@@ -28,6 +28,10 @@ python3 -m http.server 8080 --directory dist
 | 周杰伦纪念日 | 生日、16 张专辑、金曲金马、电影、巡演首场 | `data/jay_chou.json`，逐条附出处 |
 | 原神角色生日 | 可玩角色生日、派蒙生日、公测纪念日 | `data/genshin.json`，游戏数据 + BWIKI 等交叉核对 |
 
+### 卡通形象和主题皮肤
+
+每个日历配一个原创绘制的 Q 版小伙伴（`assets/app.js` 里的 `MASCOTS`，纯 SVG，不使用任何官方角色图片），由 `scripts/generate-calendars.mjs` 的 `CALENDAR_VISUALS` 里的 `mascot` 指定；没有指定时按分类挑一个。首页可以点小伙伴切换整站主题皮肤（配色和底纹，深色模式各有一套），选择保存在本机浏览器里。卡片上的小伙伴点一下会跳起来说话，有纪念日的当天首页会撒花。所有动画都遵循系统的「减少动态效果」设置。
+
 ### 用数据文件维护的日历
 
 `data/*.json` 里每个事件都带 `sources` 出处。改数据后运行 `npm run sources` 重新生成对应的根目录 `.ics`；`npm test` 会检查两者是否一致。UID 由 `slug` 和事件 `id` 组成，改日期或文字不要改 `id`，订阅者的日历才会原地更新。2 月 29 日的生日用 `"rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"`，平年落在 2 月 28 日。

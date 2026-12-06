@@ -197,3 +197,48 @@ test('upcomingAcrossCalendars walks forward across months and stops at the limit
   assert.deepEqual(upcomingAcrossCalendars(grouped, '2026-12-29').map((e) => [e.summary, e.date, e.daysAway]), [['a', '2026-12-30', 1], ['b', '2027-01-02', 4], ['c', '2027-01-02', 4]]);
   assert.equal(upcomingAcrossCalendars(grouped, '2026-12-29', 14, 2).length, 2);
 });
+
+test('every calendar gets one of the drawn mascots, with a category fallback', async () => {
+  const { MASCOTS, mascotFor } = await import('./app.js');
+  const { CALENDAR_VISUALS } = await import('../scripts/generate-calendars.mjs');
+  for (const [file, visual] of Object.entries(CALENDAR_VISUALS)) {
+    assert.ok(Object.hasOwn(MASCOTS, visual.mascot), `${file} names an undrawn mascot`);
+  }
+  assert.equal(mascotFor({visual: {mascot: 'owl'}, category: {id: 'cute'}}), 'owl');
+  assert.equal(mascotFor({visual: {mascot: 'toString'}, category: {id: 'game'}}), 'star');
+  assert.equal(mascotFor({category: {id: 'music'}}), 'guitar');
+  assert.equal(mascotFor({}), 'pagey');
+});
+
+test('mascot art stays free of inline styles and scripts the CSP would block', async () => {
+  const { MASCOTS } = await import('./app.js');
+  for (const [id, mascot] of Object.entries(MASCOTS)) {
+    assert.doesNotMatch(mascot.art, /style=|<script|on[a-z]+=|href=/i, id);
+    assert.ok(mascot.name && mascot.theme && mascot.lines.length >= 2, id);
+  }
+});
+
+test('themeOptions lists the shelf mascot first and each mascot once', async () => {
+  const { themeOptions } = await import('./app.js');
+  const list = themeOptions([{visual: {mascot: 'owl'}}, {visual: {mascot: 'owl'}}, {category: {id: 'cute'}}]);
+  assert.deepEqual(list, ['pagey', 'owl', 'dango']);
+});
+
+test('pickLine never repeats the line just shown', async () => {
+  const { pickLine, MASCOTS } = await import('./app.js');
+  const first = MASCOTS.boba.lines[0];
+  for (const r of [0, 0.3, 0.6, 0.99]) assert.notEqual(pickLine('boba', first, () => r), first);
+  assert.ok(MASCOTS.pagey.lines.includes(pickLine('missing', '', () => 0)));
+});
+
+test('confettiPieces scatters a fixed number of finite pieces', async () => {
+  const { confettiPieces } = await import('./app.js');
+  let seed = 1;
+  const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const pieces = confettiPieces(20, random);
+  assert.equal(pieces.length, 20);
+  for (const piece of pieces) {
+    assert.ok([piece.x, piece.y, piece.rotate, piece.delay].every(Number.isFinite));
+    assert.match(piece.color, /^#[0-9a-f]{6}$/);
+  }
+});
