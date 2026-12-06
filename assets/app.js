@@ -1,4 +1,151 @@
 const hasDocument = typeof document !== 'undefined';
+
+// ---------- Mascots ----------
+// Original chibi characters, one per theme, each a nod to a calendar's world
+// without copying any official artwork. They live once in an inline SVG
+// sprite; every avatar on the page is a two-element <svg><use> clone.
+const INK = '#4a3226';
+const face = (y, gap = 13, blush = '#ffadc2') => `
+  <ellipse cx="${60 - gap}" cy="${y}" rx="4.4" ry="5.4" fill="${INK}" stroke="none"/>
+  <ellipse cx="${60 + gap}" cy="${y}" rx="4.4" ry="5.4" fill="${INK}" stroke="none"/>
+  <circle cx="${61.6 - gap}" cy="${y - 2}" r="1.6" fill="#fff" stroke="none"/>
+  <circle cx="${61.6 + gap}" cy="${y - 2}" r="1.6" fill="#fff" stroke="none"/>
+  <ellipse cx="${60 - gap - 10}" cy="${y + 9}" rx="6.5" ry="3.6" fill="${blush}" stroke="none" opacity=".85"/>
+  <ellipse cx="${60 + gap + 10}" cy="${y + 9}" rx="6.5" ry="3.6" fill="${blush}" stroke="none" opacity=".85"/>
+  <path d="M55 ${y + 8} q2.5 3.5 5 0 q2.5 3.5 5 0" fill="none" stroke-width="2.6"/>`;
+const sparkle = (x, y, s, color) =>
+  `<path d="M${x} ${y - s} L${x + s * 0.28} ${y - s * 0.28} L${x + s} ${y} L${x + s * 0.28} ${y + s * 0.28} L${x} ${y + s} L${x - s * 0.28} ${y + s * 0.28} L${x - s} ${y} L${x - s * 0.28} ${y - s * 0.28}Z" fill="${color}" stroke="none"/>`;
+
+export const MASCOTS = {
+  dango: {
+    name: '团团', theme: '软萌团子',
+    lines: ['软乎乎地订阅一下？', '今天也要好好吃饭哦', '纪念日到了我会冒出来提醒你！', '戳我也不会变扁的～'],
+    art: `<circle cx="38" cy="42" r="11" fill="#fff"/><circle cx="82" cy="42" r="11" fill="#fff"/>
+      <circle cx="38" cy="42" r="5" fill="#ffc7d6" stroke="none"/><circle cx="82" cy="42" r="5" fill="#ffc7d6" stroke="none"/>
+      <path d="M18 80 C18 50 36 36 60 36 C84 36 102 50 102 80 C102 102 86 110 60 110 C34 110 18 102 18 80Z" fill="#fff"/>
+      <path d="M60 36 C59 28 61 22 64 18" fill="none"/>
+      <path d="M63 21 C69 12 80 11 84 15 C80 22 70 25 63 21Z" fill="#9ad986"/>
+      ${face(74)}`,
+  },
+  bunny: {
+    name: '蝶结兔', theme: '蝴蝶结甜心',
+    lines: ['蝴蝶结系好啦，出发！', '生日要一起过呀', '把可爱装进日历里～', '今天的心情是草莓味的'],
+    art: `<path d="M42 50 C30 32 30 6 42 6 C54 6 56 30 54 50Z" fill="#fff"/>
+      <path d="M66 50 C64 30 66 6 78 6 C90 6 90 32 78 50Z" fill="#fff"/>
+      <path d="M43 44 C37 30 38 14 42 14 C47 14 48 30 48 44Z" fill="#ffc7d6" stroke="none"/>
+      <path d="M72 44 C72 30 73 14 78 14 C82 14 83 30 77 44Z" fill="#ffc7d6" stroke="none"/>
+      <ellipse cx="60" cy="78" rx="40" ry="32" fill="#fff"/>
+      <path d="M84 40 C72 26 62 34 67 45 C70 52 79 48 84 40Z" fill="#e0464f"/>
+      <path d="M84 40 C96 26 106 34 101 45 C98 52 89 48 84 40Z" fill="#e0464f"/>
+      <circle cx="84" cy="40" r="5" fill="#ff7a84"/>
+      ${face(78, 14)}
+      <ellipse cx="60" cy="85" rx="3.4" ry="2.4" fill="#ff8fa8" stroke="none"/>`,
+  },
+  owl: {
+    name: '咕咕博士', theme: '魔法学院',
+    lines: ['咕咕，猫头鹰邮差来送信啦', '魔杖一挥，日期记牢', '今晚也有星星作伴', '入学通知书？不，是纪念日提醒！'],
+    art: `<ellipse cx="60" cy="80" rx="36" ry="31" fill="#c08f61"/>
+      <path d="M26 76 C16 88 22 102 34 104" fill="#a8774b"/><path d="M94 76 C104 88 98 102 86 104" fill="#a8774b"/>
+      <ellipse cx="60" cy="92" rx="20" ry="16" fill="#f6e3c4" stroke="none"/>
+      <path d="M52 90 l3 3 l3 -3 M62 90 l3 3 l3 -3 M57 98 l3 3 l3 -3" fill="none" stroke-width="2"/>
+      <circle cx="46" cy="72" r="11.5" fill="#fff"/><circle cx="74" cy="72" r="11.5" fill="#fff"/>
+      <path d="M57.5 70 q2.5 -3 5 0" fill="none"/>
+      <circle cx="47" cy="73" r="5" fill="${INK}" stroke="none"/><circle cx="73" cy="73" r="5" fill="${INK}" stroke="none"/>
+      <circle cx="48.6" cy="71" r="1.7" fill="#fff" stroke="none"/><circle cx="74.6" cy="71" r="1.7" fill="#fff" stroke="none"/>
+      <path d="M55.5 82 L64.5 82 L60 90Z" fill="#f2b13c"/>
+      <path d="M32 52 L60 6 L88 52Z" fill="#5b45a8"/>
+      <ellipse cx="60" cy="52" rx="34" ry="7" fill="#4a3891"/>
+      ${sparkle(62, 30, 7, '#ffd75e')}`,
+  },
+  star: {
+    name: '星星仔', theme: '星海冒险',
+    lines: ['旅行者，生日别错过！', '每一位伙伴的生日我都记着', '今天也闪闪发光', '前方发现纪念日宝箱！'],
+    art: `<ellipse cx="60" cy="9" rx="15" ry="4.5" fill="none" stroke="#17917f" stroke-width="3.4"/>
+      <path d="M60 18 L75.3 41 L101.8 48.4 L84.7 70 L85.9 99 L60 88 L34.1 99 L35.3 70 L18.2 48.4 L44.7 41Z" fill="#ffd75e" stroke-width="3.6"/>
+      <path d="M44.7 41 L60 18 L75.3 41" fill="none" stroke="#fff6c9" stroke-width="2.5" opacity=".9"/>
+      ${face(62, 11, '#ff9f7a')}
+      ${sparkle(16, 22, 8, '#7fe0c9')}${sparkle(104, 20, 6, '#7fe0c9')}${sparkle(106, 96, 5, '#ffb3c7')}`,
+  },
+  boba: {
+    name: '啵啵', theme: '奶茶琴键',
+    lines: ['来一杯，听首歌', '三分糖，七分旋律', '这首歌我能单曲循环一整年', '琴键一响，纪念日到了'],
+    art: `<rect x="64" y="4" width="8" height="40" rx="3" transform="rotate(14 68 24)" fill="#e0464f"/>
+      <path d="M26 42 Q60 20 94 42Z" fill="#fff"/>
+      <rect x="22" y="40" width="76" height="9" rx="4.5" fill="#fff"/>
+      <path d="M28 49 L36 106 Q60 113 84 106 L92 49Z" fill="#f2d3a8"/>
+      <path d="M31 60 L89 60 L88 72 L32 72Z" fill="#fff"/>
+      <rect x="39" y="60" width="4.5" height="7" fill="${INK}" stroke="none"/><rect x="48" y="60" width="4.5" height="7" fill="${INK}" stroke="none"/>
+      <rect x="62" y="60" width="4.5" height="7" fill="${INK}" stroke="none"/><rect x="71" y="60" width="4.5" height="7" fill="${INK}" stroke="none"/>
+      <rect x="80" y="60" width="4.5" height="7" fill="${INK}" stroke="none"/>
+      ${face(84, 12)}
+      <circle cx="46" cy="102" r="4" fill="#6b4430" stroke="none"/><circle cx="56" cy="104" r="4" fill="#6b4430" stroke="none"/>
+      <circle cx="66" cy="104" r="4" fill="#6b4430" stroke="none"/><circle cx="75" cy="101" r="4" fill="#6b4430" stroke="none"/>
+      <circle cx="104" cy="36" r="5" fill="${INK}" stroke="none"/><path d="M108 36 V16 L116 20" fill="none" stroke-width="2.6"/>`,
+  },
+  guitar: {
+    name: '蓝吉他', theme: '蓝色海洋',
+    lines: ['一起跳，一起唱！', '蓝色荧光棒准备好了吗', '把青春写进日历', '下一首，献给今天的你'],
+    art: `<rect x="56" y="12" width="10" height="44" rx="3" fill="#c98b52"/>
+      <path d="M59 16 V52 M63 16 V52" fill="none" stroke="#fff3d6" stroke-width="1.3"/>
+      <rect x="51" y="2" width="20" height="14" rx="5" fill="#2f6bff"/>
+      <path d="M61 48 C40 42 25 54 32 70 C21 78 25 106 48 110 C56 112 66 112 74 110 C97 106 101 78 90 70 C97 54 82 42 61 48Z" fill="#5a8dff"/>
+      ${face(76, 12, '#ffb3c7')}
+      <circle cx="46" cy="99" r="2.6" fill="#ffe066" stroke="none"/><circle cx="76" cy="99" r="2.6" fill="#ffe066" stroke="none"/>
+      ${sparkle(100, 30, 9, '#ffe066')}${sparkle(20, 40, 5, '#ffe066')}`,
+  },
+  pagey: {
+    name: '日历本', theme: '暖心书架',
+    lines: ['点我换个主题吧', '每一天都值得纪念', '翻开新的一页吧', '我会把好日子都记下来'],
+    art: `<rect x="20" y="24" width="80" height="84" rx="14" fill="#fff"/>
+      <path d="M20 38 a14 14 0 0 1 14 -14 h52 a14 14 0 0 1 14 14 v8 h-80Z" fill="#ff8fb0"/>
+      <rect x="38" y="12" width="7" height="22" rx="3.5" fill="#fff"/><rect x="75" y="12" width="7" height="22" rx="3.5" fill="#fff"/>
+      ${face(74, 13)}`,
+  },
+};
+
+const CATEGORY_MASCOTS = {cute: 'dango', fantasy: 'owl', music: 'guitar', game: 'star'};
+
+export function mascotFor(calendar) {
+  const named = calendar?.visual?.mascot;
+  if (named && Object.hasOwn(MASCOTS, named)) return named;
+  return CATEGORY_MASCOTS[calendar?.category?.id] ?? 'pagey';
+}
+
+// Distinct mascots in calendar order, the shelf's own mascot first.
+export function themeOptions(calendars = []) {
+  return [...new Set(['pagey', ...calendars.map(mascotFor)])];
+}
+
+export function pickLine(id, previous = '', random = Math.random) {
+  const lines = MASCOTS[id]?.lines ?? MASCOTS.pagey.lines;
+  const choices = lines.length > 1 ? lines.filter(line => line !== previous) : lines;
+  return choices[Math.floor(random() * choices.length)] ?? lines[0];
+}
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function installMascotSprite() {
+  if (document.getElementById('mascot-sprite')) return;
+  const symbols = Object.entries(MASCOTS).map(([id, {art}]) =>
+    `<symbol id="mascot-${id}" viewBox="0 0 120 120"><g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${art}</g></symbol>`).join('');
+  const holder = document.createElement('div');
+  holder.innerHTML = `<svg id="mascot-sprite" xmlns="${SVG_NS}" width="0" height="0" aria-hidden="true" focusable="false">${symbols}</svg>`;
+  const sprite = holder.firstElementChild;
+  sprite.classList.add('mascot-sprite');
+  document.body.prepend(sprite);
+}
+
+function mascotSvg(id, className = 'mascot') {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 120 120');
+  svg.setAttribute('class', className);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const use = document.createElementNS(SVG_NS, 'use');
+  use.setAttribute('href', `#mascot-${Object.hasOwn(MASCOTS, id) ? id : 'pagey'}`);
+  svg.append(use);
+  return svg;
+}
+
 const today = new Date();
 const state = {
   calendars: [],
@@ -14,6 +161,7 @@ const state = {
   todayKey: toDateKey(today),
   monthEvents: new Map(),
   hiddenCalendars: new Set(),
+  theme: 'pagey',
 };
 
 // Viewer conveniences only: storage can be blocked (private mode, in-app
@@ -31,7 +179,7 @@ function savePrefs() {
   try {
     globalThis.localStorage?.setItem(PREFS_KEY, JSON.stringify({
       sortMode: state.sortMode, viewMode: state.viewMode, showPreview: state.showPreview,
-      hiddenCalendars: [...state.hiddenCalendars],
+      hiddenCalendars: [...state.hiddenCalendars], theme: state.theme,
     }));
   } catch {}
 }
@@ -437,6 +585,125 @@ function renderCategoryFilters() {
   container.replaceChildren(...chips);
 }
 
+const motionOK = () => hasDocument && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Restart a one-shot CSS animation class, even on a quick second tap.
+function replayClass(element, className, ms = 700) {
+  if (!element) return;
+  element.classList.remove(className);
+  void element.getBoundingClientRect();
+  element.classList.add(className);
+  clearTimeout(element[`${className}Timer`]);
+  element[`${className}Timer`] = setTimeout(() => element.classList.remove(className), ms);
+}
+
+const CONFETTI_COLORS = ['#ff8fb0', '#ffd75e', '#7fe0c9', '#8fb4ff', '#c9a7ff', '#ff9f7a'];
+// A small burst of paper confetti from a point on screen: plain spans with a
+// CSS transform animation, removed again after a second and a half.
+export function confettiPieces(count, random = Math.random) {
+  return Array.from({length: count}, (_, index) => {
+    const angle = (index / count) * Math.PI * 2 + random() * 0.6;
+    const distance = 70 + random() * 110;
+    return {
+      x: Math.round(Math.cos(angle) * distance),
+      y: Math.round(Math.sin(angle) * distance * 0.8 - 60 - random() * 60),
+      rotate: Math.round(random() * 720 - 360),
+      color: CONFETTI_COLORS[index % CONFETTI_COLORS.length],
+      round: random() < 0.35,
+      delay: Math.round(random() * 90),
+    };
+  });
+}
+
+function burstConfetti(origin, count = 26) {
+  if (!motionOK() || !origin) return;
+  const rect = origin.getBoundingClientRect();
+  if (!rect.width && !rect.height) return;
+  const layer = document.createElement('div');
+  layer.className = 'confetti';
+  layer.setAttribute('aria-hidden', 'true');
+  layer.style.setProperty('--cx', `${Math.round(rect.left + rect.width / 2)}px`);
+  layer.style.setProperty('--cy', `${Math.round(rect.top + rect.height / 2)}px`);
+  for (const piece of confettiPieces(count)) {
+    const bit = document.createElement('i');
+    if (piece.round) bit.className = 'is-round';
+    bit.style.setProperty('--x', `${piece.x}px`);
+    bit.style.setProperty('--y', `${piece.y}px`);
+    bit.style.setProperty('--r', `${piece.rotate}deg`);
+    bit.style.setProperty('--c', piece.color);
+    bit.style.setProperty('--d', `${piece.delay}ms`);
+    layer.append(bit);
+  }
+  document.body.append(layer);
+  setTimeout(() => layer.remove(), 1500);
+}
+
+function sayLine(bubble, id) {
+  if (!bubble) return;
+  bubble.textContent = pickLine(id, bubble.textContent);
+  bubble.hidden = false;
+  replayClass(bubble, 'is-popping', 400);
+  clearTimeout(bubble.hideTimer);
+  bubble.hideTimer = setTimeout(() => { bubble.hidden = true; }, 2600);
+}
+
+function applyTheme(id, origin) {
+  const theme = Object.hasOwn(MASCOTS, id) ? id : 'pagey';
+  const previous = state.theme;
+  state.theme = theme;
+  const change = () => {
+    if (theme === 'pagey') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = theme;
+    for (const button of document.querySelectorAll('#theme-options button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.theme === theme));
+    }
+  };
+  if (!origin || !motionOK() || !document.startViewTransition || theme === previous) {
+    change();
+    return;
+  }
+  const rect = origin.getBoundingClientRect();
+  const x = Math.round(rect.left + rect.width / 2);
+  const y = Math.round(rect.top + rect.height / 2);
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const transition = document.startViewTransition(change);
+  transition.ready?.then(() => {
+    document.documentElement.animate(
+      {clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${Math.ceil(radius)}px at ${x}px ${y}px)`]},
+      {duration: 520, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', pseudoElement: '::view-transition-new(root)'});
+  }).catch(() => {});
+}
+
+function renderThemePicker() {
+  const container = document.getElementById('theme-options');
+  if (!container) return;
+  container.replaceChildren(...themeOptions(state.calendars).map(id => {
+    const button = createButton('');
+    button.className = 'theme-option';
+    button.dataset.theme = id;
+    button.setAttribute('aria-pressed', String(id === state.theme));
+    button.setAttribute('aria-label', `${MASCOTS[id].theme}主题（${MASCOTS[id].name}）`);
+    button.append(mascotSvg(id, 'mascot theme-option__mascot'));
+    appendText(button, 'span', MASCOTS[id].name, 'theme-option__name');
+    return button;
+  }));
+}
+
+function bindThemePicker() {
+  const container = document.getElementById('theme-options');
+  const bubble = document.getElementById('mascot-bubble');
+  container?.addEventListener('click', event => {
+    const button = event.target.closest('button[data-theme]');
+    if (!button) return;
+    const id = button.dataset.theme;
+    applyTheme(id, button);
+    savePrefs();
+    replayClass(button, 'is-hopping');
+    sayLine(bubble, id);
+    if (bubble && !bubble.hidden) bubble.textContent = `${MASCOTS[id].name}：${bubble.textContent}`;
+  });
+}
+
 function createCover(calendar) {
   const cover = document.createElement('div');
   cover.className = 'card__cover';
@@ -450,8 +717,53 @@ function createCover(calendar) {
     cover.append(image);
   }
 
-  appendText(cover, 'span', calendar.visual?.emoji ?? '🗓️', 'card__emoji');
+  const id = mascotFor(calendar);
+  const mascot = createButton('');
+  mascot.className = 'card__mascot';
+  mascot.dataset.mascot = id;
+  mascot.setAttribute('aria-label', `和${MASCOTS[id].name}打个招呼`);
+  mascot.append(mascotSvg(id));
+  const bubble = appendText(cover, 'span', '', 'card__bubble');
+  bubble.hidden = true;
+  bubble.setAttribute('aria-live', 'polite');
+  cover.append(mascot);
   return cover;
+}
+
+// Tap a card's mascot: it hops and says something; five quick taps in a row
+// set off a little confetti easter egg.
+function bindCardMascots() {
+  document.getElementById('calendar-grid')?.addEventListener('click', event => {
+    const mascot = event.target.closest('.card__mascot');
+    if (!mascot) return;
+    replayClass(mascot, 'is-hopping');
+    sayLine(mascot.parentElement.querySelector('.card__bubble'), mascot.dataset.mascot);
+    const now = Date.now();
+    mascot.taps = now - (mascot.lastTap ?? 0) < 600 ? (mascot.taps ?? 0) + 1 : 1;
+    mascot.lastTap = now;
+    if (mascot.taps >= 5) {
+      mascot.taps = 0;
+      burstConfetti(mascot, 34);
+      const bubble = mascot.parentElement.querySelector('.card__bubble');
+      if (bubble) bubble.textContent = '被你发现啦！🎉';
+    }
+  });
+}
+
+function sleepingMascot(text) {
+  const box = document.createElement('div');
+  box.className = 'mascot-empty';
+  const art = document.createElement('span');
+  art.className = 'mascot-empty__art';
+  art.append(mascotSvg(state.theme, 'mascot mascot--sleepy'));
+  appendText(art, 'span', 'z z', 'mascot-empty__zz');
+  box.append(art);
+  appendText(box, 'p', text);
+  return box;
+}
+
+function miniMascot(calendarLike) {
+  return mascotSvg(mascotFor(calendarLike), 'mascot mascot--mini');
 }
 
 export function sanitizeImportUrl(value, quiet = false) {
@@ -643,7 +955,8 @@ function renderDayDetailEvent(event) {
   item.className = 'day-detail__event';
   appendText(item, 'h4', event.summary ?? '未命名事件');
   item.style.setProperty('--event-color', event.visual?.accent ?? event.visual?.colors?.[0] ?? '#c7486c');
-  appendText(item, 'p', `${event.visual?.emoji ?? ''} ${event.calendarTitle ?? '未知日历'}`.trim(), 'day-detail__calendar');
+  const from = appendText(item, 'p', event.calendarTitle ?? '未知日历', 'day-detail__calendar');
+  from.prepend(miniMascot(event));
   item.append(createMonthEventActions(event));
   return item;
 }
@@ -659,7 +972,7 @@ function renderSelectedDayDetail() {
   appendText(heading, 'small', events.length ? ` · ${events.length} 个事件` : '');
 
   if (events.length === 0) {
-    appendText(detail, 'p', '这一天还没有事件，适合发呆和喝奶茶。', 'day-detail__empty');
+    detail.append(sleepingMascot('这一天还没有事件，适合发呆和喝奶茶。'));
     return;
   }
 
@@ -732,8 +1045,14 @@ function initializeMonthControls() {
 
   const grid = document.getElementById('month-grid');
   grid?.addEventListener('click', event => {
-    const key = event.target.closest('button[data-date]')?.dataset.date;
-    if (key) selectDate(key);
+    const cell = event.target.closest('button[data-date]');
+    const key = cell?.dataset.date;
+    if (!key) return;
+    const fresh = key !== state.selectedDate;
+    selectDate(key);
+    if (fresh && visibleEvents(key).some(item => /生日|birthday/i.test(item.summary ?? ''))) {
+      burstConfetti(document.querySelector(`#month-grid [data-date="${key}"]`) ?? cell, 18);
+    }
   });
   grid?.addEventListener('keydown', event => {
     const key = event.target.closest('button[data-date]')?.dataset.date;
@@ -792,7 +1111,8 @@ function createActions(calendar) {
         throw new Error('Clipboard unavailable');
       }
       await navigator.clipboard.writeText(copyUrl);
-      copyButton.textContent = '已复制';
+      copyButton.textContent = '已复制 ✓';
+      replayClass(copyButton, 'is-done', 2000);
       clearTimeout(copyButton.resetTimer);
       copyButton.resetTimer = setTimeout(() => { copyButton.textContent = '复制订阅地址'; }, 2000);
     } catch {
@@ -823,6 +1143,7 @@ function cardPreview(calendar) {
 function createCard(calendar) {
   const card = document.createElement('article');
   card.className = 'calendar-card';
+  card.dataset.mascot = mascotFor(calendar);
   const colors = calendar.visual?.colors ?? calendar.category?.colors ?? [];
   card.style.setProperty('--card-accent', calendar.visual?.accent ?? '#c7486c');
   if (colors[0]) {
@@ -885,8 +1206,25 @@ function renderCalendars() {
   if (calendars.length === 0) {
     const empty = document.createElement('article');
     empty.className = 'empty-card';
+    const art = document.createElement('span');
+    art.className = 'empty-card__art';
+    art.append(mascotSvg(state.theme, 'mascot mascot--puzzled'));
+    appendText(art, 'span', '?', 'empty-card__q');
+    empty.append(art);
     appendText(empty, 'h2', '没有找到匹配的日历');
     appendText(empty, 'p', '请尝试清空搜索词或切换分类。');
+    const reset = createButton('清空搜索和分类');
+    reset.className = 'button button--primary empty-card__reset';
+    reset.addEventListener('click', () => {
+      state.query = '';
+      state.selectedCategory = 'all';
+      const search = document.getElementById('search-input');
+      if (search) search.value = '';
+      renderCategoryFilters();
+      renderCalendars();
+      search?.focus({preventScroll: true});
+    });
+    empty.append(reset);
     grid.replaceChildren(empty);
     setStatus('没有找到匹配的日历。');
     return;
@@ -908,6 +1246,7 @@ function bindControls() {
   if (['grid','compact'].includes(prefs.viewMode)) state.viewMode = prefs.viewMode;
   if (typeof prefs.showPreview === 'boolean') state.showPreview = prefs.showPreview;
   if (Array.isArray(prefs.hiddenCalendars)) state.hiddenCalendars = new Set(prefs.hiddenCalendars.filter(id => typeof id === 'string'));
+  if (typeof prefs.theme === 'string' && Object.hasOwn(MASCOTS, prefs.theme)) applyTheme(prefs.theme);
   if (sortSelect) sortSelect.value = state.sortMode;
   if (viewSelect) viewSelect.value = state.viewMode;
   if (previewToggle) previewToggle.checked = state.showPreview;
@@ -954,7 +1293,7 @@ function renderUpcoming() {
   if (!events.length) {
     const empty = document.createElement('li');
     empty.className = 'upcoming__empty';
-    empty.textContent = '接下来两周没有纪念日，适合发呆和喝奶茶。';
+    empty.append(sleepingMascot('接下来两周没有纪念日，适合发呆和喝奶茶。'));
     list.replaceChildren(empty);
     return;
   }
@@ -967,7 +1306,8 @@ function renderUpcoming() {
     const when = event.daysAway === 0 ? '今天' : event.daysAway === 1 ? '明天' : formatDayLabel(event.date).split(' ')[0];
     appendText(button, 'span', when, 'upcoming__when');
     appendText(button, 'span', event.summary ?? '未命名事件', 'upcoming__title');
-    appendText(button, 'span', `${event.visual?.emoji ?? ''} ${event.calendarTitle ?? ''}`.trim(), 'upcoming__calendar');
+    appendText(button, 'span', event.calendarTitle ?? '', 'upcoming__calendar').prepend(miniMascot(event));
+    if (event.daysAway === 0) button.classList.add('is-today');
     item.append(button);
     return item;
   }));
@@ -982,6 +1322,40 @@ function bindUpcoming() {
     section?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
     document.querySelector(`#month-grid [data-date="${key}"]`)?.focus({preventScroll:true});
   });
+}
+
+// On a day with anniversaries the hero shows a small party banner and throws
+// confetti once per day; the banner's button throws more on request.
+function renderTodayParty() {
+  const banner = document.getElementById('today-party');
+  if (!banner) return;
+  const events = state.monthEvents.get(state.todayKey) ?? [];
+  if (!events.length) {
+    banner.hidden = true;
+    return;
+  }
+  const names = events.slice(0, 2).map(event => String(event.summary ?? '').replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, ''));
+  const art = document.createElement('span');
+  art.className = 'today-party__art';
+  art.append(mascotSvg(mascotFor(events[0]), 'mascot'));
+  appendText(art, 'span', '🎂', 'today-party__cake');
+  const text = document.createElement('p');
+  appendText(text, 'strong', '今天是');
+  text.append(` ${names.join('、')}${events.length > 2 ? ` 等 ${events.length} 个纪念日` : ''}`);
+  const button = createButton('撒花 🎉');
+  button.className = 'today-party__button';
+  button.addEventListener('click', () => {
+    burstConfetti(button, 32);
+    replayClass(art, 'is-hopping');
+  });
+  banner.replaceChildren(art, text, button);
+  banner.hidden = false;
+  let seen = '';
+  try { seen = globalThis.localStorage?.getItem('ics-shelf:party') ?? ''; } catch {}
+  if (seen !== state.todayKey) {
+    setTimeout(() => burstConfetti(art, 30), 600);
+    try { globalThis.localStorage?.setItem('ics-shelf:party', state.todayKey); } catch {}
+  }
 }
 
 function renderLoadError(error) {
@@ -1033,9 +1407,12 @@ async function loadIndex() {
 }
 
 async function init() {
+  installMascotSprite();
   bindControls();
   initializeMonthControls();
   bindUpcoming();
+  bindCardMascots();
+  bindThemePicker();
   renderInAppNotice();
 
   let index;
@@ -1045,6 +1422,7 @@ async function init() {
     renderMonthCalendar();
     renderStats({ totalCalendars: 0, totalEvents: 0 });
     renderCategoryFilters();
+    renderThemePicker();
     renderLoadError(error);
     return;
   }
@@ -1061,6 +1439,8 @@ async function init() {
   renderUpcoming();
   renderCategoryFilters();
   renderCalendars();
+  renderThemePicker();
+  renderTodayParty();
 }
 
 if (hasDocument) {

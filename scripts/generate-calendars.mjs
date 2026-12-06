@@ -17,14 +17,15 @@ export const CATEGORIES = {
 
 // Per-calendar look: each feed gets its own emoji and colours so that two
 // calendars in the same category stay apart in the month view. The accent is
-// the strong colour used for month-view dots and pills.
+// the strong colour used for month-view dots and pills; the mascot names the
+// original character drawn for it in assets/app.js (MASCOTS).
 export const CALENDAR_VISUALS = {
-  'Chiikawa小可爱主题日历_中文版_Apple兼容.ics': { emoji: '🐹', colors: ['#ffd6e7', '#fff0b8'], accent: '#e0719a' },
-  'hp_birthdays_cn_ios_strict.ics': { emoji: '🪄', colors: ['#d9ccff', '#b8e6ff'], accent: '#7a5cc9' },
-  'mayday_ios_icloud_named_calendar.ics': { emoji: '🎸', colors: ['#cfe0ff', '#ffe680'], accent: '#2f6bff' },
-  'sanrio_birthdays_cn.ics': { emoji: '🎀', colors: ['#ffd0d6', '#ffe9f3'], accent: '#e0464f' },
-  'jay_chou_cn.ics': { emoji: '🎹', colors: ['#ffe3b3', '#e8d9c9'], accent: '#c27a12' },
-  'genshin_birthdays_cn.ics': { emoji: '⭐', colors: ['#c9f0e6', '#d9e4ff'], accent: '#17917f' },
+  'Chiikawa小可爱主题日历_中文版_Apple兼容.ics': { emoji: '🐹', colors: ['#ffd6e7', '#fff0b8'], accent: '#e0719a', mascot: 'dango' },
+  'hp_birthdays_cn_ios_strict.ics': { emoji: '🪄', colors: ['#d9ccff', '#b8e6ff'], accent: '#7a5cc9', mascot: 'owl' },
+  'mayday_ios_icloud_named_calendar.ics': { emoji: '🎸', colors: ['#cfe0ff', '#ffe680'], accent: '#2f6bff', mascot: 'guitar' },
+  'sanrio_birthdays_cn.ics': { emoji: '🎀', colors: ['#ffd0d6', '#ffe9f3'], accent: '#e0464f', mascot: 'bunny' },
+  'jay_chou_cn.ics': { emoji: '🎹', colors: ['#ffe3b3', '#e8d9c9'], accent: '#c27a12', mascot: 'boba' },
+  'genshin_birthdays_cn.ics': { emoji: '⭐', colors: ['#c9f0e6', '#d9e4ff'], accent: '#17917f', mascot: 'star' },
 };
 
 function getGeneratedYear(generatedAt) {
