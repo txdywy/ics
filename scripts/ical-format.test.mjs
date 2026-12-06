@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile, readdir, writeFile, mkdtemp, rm, cp} from 'node:fs/promises';
+import {readFile, readdir, writeFile, mkdtemp, rm, cp, stat} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {editableCopy, parseCalendar, previewEvents, validatePublishedCalendar, countCalendarAlarms} from './ical-format.mjs';
-import {buildSite, generateCalendarIndex} from './generate-calendars.mjs';
+import {buildSite, generateCalendarIndex, renderIndexHtml, inlineJson} from './generate-calendars.mjs';
 
 const root = new URL('../',import.meta.url);
 const fixture = (...events) => ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ICS//TEST//EN',...events.flatMap(lines=>['BEGIN:VEVENT',...lines,'END:VEVENT']),'END:VCALENDAR',''].join('\r\n');
@@ -98,4 +98,35 @@ test('publish validation rejects scheduling methods, bad timestamps, duplicate I
   assert.throws(()=>validatePublishedCalendar(good.replaceAll('\r\n','\n')),/CRLF/);
   assert.throws(()=>validatePublishedCalendar('\uFEFF'+good),/BOM/);
   assert.throws(()=>validatePublishedCalendar(good.replace('SUMMARY:demo','SUMMARY:'+('喵'.repeat(80)))),/折行/);
+});
+
+test('built page embeds the index safely and cache-busts assets by content', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(),'ics-page-'));
+  try {
+    for (const name of ['index.html','favicon.svg','CNAME','assets']) await cp(new URL(name,root),path.join(dir,name),{recursive:true});
+    await writeFile(path.join(dir,'example.ics'),fixture(dated('</script><!--','20270101')));
+    const dist = path.join(dir,'dist');
+    await buildSite(dir,dist);
+    assert.equal((await stat(dist)).mode & 0o777, 0o755);
+    const html = await readFile(path.join(dist,'index.html'),'utf8');
+    const json = await readFile(path.join(dist,'calendars.json'),'utf8');
+    const embedded = /<script id="calendar-data" type="application\/json">([^<]*)<\/script>/.exec(html);
+    assert.ok(embedded, 'index is embedded without a raw < inside the data block');
+    assert.deepEqual(JSON.parse(embedded[1]),JSON.parse(json));
+    assert.ok(html.indexOf('id="calendar-data"') < html.indexOf('type="module"'));
+    for (const asset of ['assets/app.js','assets/styles.css']) {
+      assert.match(html,new RegExp(asset.replace('.','\\.')+'\\?v=[0-9a-f]{10}"'));
+    }
+  } finally { await rm(dir,{recursive:true,force:true}); }
+});
+
+test('page rendering changes the version whenever an asset changes and refuses a page without it', () => {
+  const html = '<link href="assets/styles.css?v=3"><script type="module" src="assets/app.js"></script>';
+  const a = renderIndexHtml(html,{assets:{'assets/app.js':'one','assets/styles.css':'x'}});
+  const b = renderIndexHtml(html,{assets:{'assets/app.js':'two','assets/styles.css':'x'}});
+  assert.notEqual(a,b);
+  assert.doesNotMatch(a,/\?v=3"/);
+  assert.throws(()=>renderIndexHtml('<p></p>',{assets:{'assets/app.js':'one'}}),/app\.js/);
+  assert.equal(inlineJson('{"a":"</script>&\u2028"}'),'{"a":"\\u003c/script\\u003e\\u0026\\u2028"}');
+  assert.ok(renderIndexHtml(html,{dataJson:'{"a":"$`$\'"}'}).includes('{"a":"$`$\'"}</script>'));
 });

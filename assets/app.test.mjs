@@ -139,3 +139,38 @@ test('quiet download can only use its own local directory', async () => {
   assert.equal(sanitizeImportUrl('./import/a.ics',true),'');
   assert.equal(sanitizeImportUrl('./import-quiet/%2Fa.ics',true),'');
 });
+
+test('card previews show what comes next, falling back to the built preview', async () => {
+  const {upcomingEvents} = await import('./app.js');
+  const calendar = {previewEvents:[{summary:'Old',date:'2026-01-01'}],eventSeries:[['B','2026120620270101'],['A','2026120120261206']]};
+  assert.deepEqual(upcomingEvents(calendar,'2026-12-02',2),{upcoming:true,events:[
+    {summary:'A',date:'2026-12-06'},{summary:'B',date:'2026-12-06'}]});
+  assert.deepEqual(upcomingEvents(calendar,'2030-01-01'),{upcoming:false,events:[{summary:'Old',date:'2026-01-01'}]});
+});
+
+test('in-app browsers that block calendar links are recognised', async () => {
+  const {isInAppBrowser} = await import('./app.js');
+  assert.ok(isInAppBrowser('Mozilla/5.0 (iPhone) Mobile/15E148 MicroMessenger/8.0.50 NetType/WIFI'));
+  assert.ok(isInAppBrowser('Mozilla/5.0 (Linux; Android 13) MQQBrowser/6.2 TBS/046 Mobile Safari/537.36 QQ/9.0.0'));
+  assert.ok(!isInAppBrowser('Mozilla/5.0 (Linux; Android 13) MQQBrowser/13.6 Mobile Safari/537.36'));
+  assert.ok(!isInAppBrowser('Mozilla/5.0 (iPhone) Version/17.0 Mobile/15E148 Safari/604.1'));
+});
+
+test('keyboard navigation moves by day, week, week edge and month', async () => {
+  const {nextKeyboardDate} = await import('./app.js');
+  assert.equal(nextKeyboardDate('2026-12-31','ArrowRight'),'2027-01-01');
+  assert.equal(nextKeyboardDate('2026-12-03','ArrowUp'),'2026-11-26');
+  assert.equal(nextKeyboardDate('2026-12-03','Home'),'2026-11-30');
+  assert.equal(nextKeyboardDate('2026-12-03','End'),'2026-12-06');
+  assert.equal(nextKeyboardDate('2027-01-31','PageDown'),'2027-02-28');
+  assert.equal(nextKeyboardDate('2027-03-31','PageUp'),'2027-02-28');
+  assert.equal(nextKeyboardDate('2027-03-31','Enter'),'');
+});
+
+test('embedded index is used only when it is a valid calendar index', async () => {
+  const {readEmbeddedIndex} = await import('./app.js');
+  assert.deepEqual(readEmbeddedIndex({textContent:'{"calendars":[]}'}),{calendars:[]});
+  assert.equal(readEmbeddedIndex({textContent:'{"calendars":'}),null);
+  assert.equal(readEmbeddedIndex({textContent:'[]'}),null);
+  assert.equal(readEmbeddedIndex(null),null);
+});

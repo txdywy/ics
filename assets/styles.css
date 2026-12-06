@@ -292,6 +292,7 @@ main {
   border-radius: calc(var(--radius-lg) + 2px);
   background: rgba(255, 253, 247, 0.82);
   box-shadow: var(--shadow-tight);
+  -webkit-backdrop-filter: blur(18px) saturate(1.08);
   backdrop-filter: blur(18px) saturate(1.08);
 }
 
@@ -664,31 +665,8 @@ main {
   overflow-wrap: anywhere;
 }
 
-.card__detail-link {
-  position: relative;
-  display: inline-flex;
-  max-width: 100%;
-  align-items: center;
-  gap: 0.35rem;
-  border-radius: 999px;
-  padding: 0.2rem 0.58rem;
-  color: #7a2d43;
-  background: linear-gradient(135deg, rgba(255, 217, 228, 0.82), rgba(255, 232, 144, 0.72));
-  box-shadow: 0 6px 14px rgba(105, 69, 43, 0.08);
-  font-weight: 950;
-  text-decoration: none;
-  transition: transform 170ms ease, box-shadow 170ms ease, background 170ms ease;
-}
 
-.card__detail-link::before {
-  content: "↗";
-  font-size: 0.78em;
-}
 
-.card__detail-link:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 20px rgba(105, 69, 43, 0.14);
-}
 
 .card__actions {
   display: grid;
@@ -877,28 +855,7 @@ main {
   align-items: start;
 }
 
-.section-kicker {
-  display: inline-flex;
-  width: fit-content;
-  align-items: center;
-  gap: 0.42rem;
-  margin: 0 0 0.45rem;
-  padding: 0.36rem 0.66rem;
-  border: 1px solid rgba(199, 72, 108, 0.16);
-  border-radius: 999px;
-  color: var(--berry);
-  background: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 8px 18px rgba(199, 72, 108, 0.08);
-  font-size: 0.76rem;
-  font-weight: 950;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
 
-.section-kicker::before {
-  color: var(--caramel);
-  content: "✦";
-}
 
 .month-overview h2 {
   max-width: 12ch;
@@ -1117,11 +1074,6 @@ main {
   letter-spacing: -0.03em;
 }
 
-.month-day__events {
-  display: grid;
-  gap: 0.28rem;
-  min-width: 0;
-}
 
 .month-event-pill {
   position: relative;
@@ -1129,10 +1081,13 @@ main {
   min-width: 0;
   padding: 0.28rem 0.42rem 0.28rem 0.58rem;
   overflow: hidden;
+  border: 1px solid var(--event-color, var(--berry));
   border: 1px solid color-mix(in srgb, var(--event-color, var(--berry)) 42%, white);
   border-left-width: 0.32rem;
   border-radius: 0.72rem;
+  color: var(--ink);
   color: color-mix(in srgb, var(--event-color, var(--berry)) 52%, var(--ink));
+  background: rgba(255, 255, 255, 0.82);
   background:
     linear-gradient(90deg, color-mix(in srgb, var(--event-color, var(--berry)) 15%, white), rgba(255, 255, 255, 0.76));
   box-shadow: 0 4px 10px color-mix(in srgb, var(--event-color, var(--berry)) 13%, transparent);
@@ -1579,3 +1534,106 @@ main {
 #calendar-help { scroll-margin-top:1rem; }
 #preview-range:empty { display:none; }
 .hero { animation:none; }
+
+/* In-app browser hint (WeChat, QQ, Weibo…): adding a calendar needs a real browser. */
+.in-app-notice {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(179, 107, 60, 0.3);
+  border-radius: var(--radius-md);
+  color: #7c3d19;
+  background: #fff4d6;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.card__events-title {
+  margin: 0 0 -0.2rem;
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+}
+
+/* Four buttons (subscribe, editable, no-alarm, copy) read better as 2 × 2 than 3 + 1. */
+@media (min-width: 761px) {
+  .card__actions:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  /* Keep the three numbers on one row so the calendar starts on the first screen. */
+  .hero__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .hero__stats div {
+    min-height: 0;
+    padding: 0.7rem 0.75rem;
+    border-radius: var(--radius-md);
+  }
+
+  .hero__stats div::after {
+    display: none;
+  }
+
+  .hero__stats dt {
+    font-size: 0.72rem;
+  }
+
+  .hero__stats dd {
+    font-size: clamp(1.15rem, 5.4vw, 2rem);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 680px) {
+  /* Previous and next sit side by side, then the pickers, then "today". */
+  .month-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "prev next"
+      "year month"
+      "today today";
+  }
+
+  #month-prev { grid-area: prev; }
+  #month-next { grid-area: next; }
+  .month-controls label[for="month-year"] { grid-area: year; }
+  .month-controls label[for="month-select"] { grid-area: month; }
+  #month-today { grid-area: today; }
+
+  /* Wrap labels onto two lines instead of truncating them to "…". */
+  .month-event-pill {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 1.12;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+  }
+
+  /* The coloured edge already shows which calendar an event belongs to. */
+  .month-event-pill__emoji {
+    display: none;
+  }
+}
+
+@media (max-width: 460px) {
+  .hero__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero__stats div:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.guide a {
+  color: #7a2d43;
+  text-decoration-color: rgba(199, 72, 108, 0.45);
+  text-underline-offset: 0.2em;
+}

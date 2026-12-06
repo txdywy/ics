@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, chmod, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {
@@ -92,14 +92,13 @@ test('buildCalendarRecord encodes filenames as URL path segments', () => {
 });
 
 test('generateCalendarIndex keeps failed calendar records with parse warnings', async () => {
+  // Use unparseable content rather than file permissions: permission tricks
+  // do nothing when the tests run as root (as many CI containers do).
   const tempDir = await mkdtemp(path.join(os.tmpdir(), 'calendar-index-'));
-  const validPath = path.join(tempDir, 'valid.ics');
-  const unreadablePath = path.join(tempDir, 'broken#1.ics');
 
   try {
-    await writeFile(validPath, maydayIcs, 'utf8');
-    await writeFile(unreadablePath, maydayIcs, 'utf8');
-    await chmod(unreadablePath, 0o000);
+    await writeFile(path.join(tempDir, 'valid.ics'), maydayIcs, 'utf8');
+    await writeFile(path.join(tempDir, 'broken#1.ics'), 'BEGIN:VCALENDAR\nthis line is broken\nEND:VCALENDAR\n', 'utf8');
 
     const index = await generateCalendarIndex(tempDir, 'https://example.com/ics/');
     const validRecord = index.calendars.find((calendar) => calendar.fileName === 'valid.ics');
@@ -115,9 +114,8 @@ test('generateCalendarIndex keeps failed calendar records with parse warnings', 
     assert.deepEqual(brokenRecord.dateRange, { start: null, end: null });
     assert.deepEqual(brokenRecord.previewEvents, []);
     assert.deepEqual(brokenRecord.keywords, []);
-    assert.match(brokenRecord.parseWarning, /EACCES|permission/i);
+    assert.match(brokenRecord.parseWarning, /invalid line/);
   } finally {
-    await chmod(unreadablePath, 0o600).catch(() => {});
     await rm(tempDir, { recursive: true, force: true });
   }
 });

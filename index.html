@@ -3,9 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ICS Calendar Shelf</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>ICS Calendar Shelf · 可订阅主题日历</title>
+  <meta name="description" content="浏览、订阅或下载公开的主题日历，加入 iPhone、Mac、Google、Outlook 或华为日历。">
+  <meta name="theme-color" content="#fff9ec">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ICS Calendar Shelf · 可订阅主题日历">
+  <meta property="og:description" content="浏览、订阅或下载公开的主题日历，加入你常用的日历 App。">
+  <meta property="og:url" content="https://ics.hackx64.eu.org/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=3">
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
   <header class="hero">
@@ -128,6 +137,7 @@
       </label>
     </section>
 
+    <noscript><p class="status">需要开启 JavaScript 才能浏览日历；也可以直接打开仓库中的 .ics 文件。</p></noscript>
     <section id="status" class="status" role="status" aria-live="polite">正在加载日历……</section>
 
     <section id="calendar-grid" class="calendar-grid" aria-label="日历列表"></section>
@@ -159,6 +169,6 @@
     </section>
   </main>
 
-  <script type="module" src="assets/app.js?v=4"></script>
+  <script type="module" src="assets/app.js"></script>
 </body>
 </html>

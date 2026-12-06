@@ -11,6 +11,7 @@ const state = {
   monthYear: today.getFullYear(),
   month: today.getMonth() + 1,
   selectedDate: toDateKey(today),
+  todayKey: toDateKey(today),
   monthEvents: new Map(),
 };
 
@@ -144,6 +145,26 @@ function* calendarEvents(calendar) {
     return;
   }
   yield* calendar.events ?? calendar.previewEvents ?? [];
+}
+
+const compareEvents = (a, b) => String(a.date ?? '').localeCompare(String(b.date ?? '')) ||
+  String(a.summary ?? '').localeCompare(String(b.summary ?? ''), 'zh-CN');
+
+// Cards preview what is coming next for the visitor, not the first events of
+// the year the index happened to be built in.
+export function upcomingEvents(calendar, fromKey = toDateKey(new Date()), limit = 5) {
+  const upcoming = [];
+  for (const event of calendarEvents(calendar)) {
+    if (String(event.date ?? '') >= fromKey) upcoming.push(event);
+  }
+  if (!upcoming.length) return {events: (calendar.previewEvents ?? []).slice(0, limit), upcoming: false};
+  return {events: upcoming.sort(compareEvents).slice(0, limit), upcoming: true};
+}
+
+// WeChat, QQ and similar in-app browsers block webcal: links and file
+// downloads, so both ways of adding a calendar silently fail there.
+export function isInAppBrowser(userAgent = '') {
+  return /MicroMessenger|\bQQ\/|Weibo|DingTalk|AlipayClient/i.test(userAgent);
 }
 
 export function groupEventsByDate(calendars) {
@@ -352,6 +373,7 @@ function renderCategoryFilters() {
 
   for (const category of state.categories) {
     const count = state.calendars.filter((calendar) => calendar.category?.id === category.id).length;
+    if (!count && state.selectedCategory !== category.id) continue;
     const button = createButton(`${category.emoji ?? ''} ${category.label} (${count})`.trim());
     button.dataset.category = category.id;
     button.className = state.selectedCategory === category.id ? 'chip is-active' : 'chip';
@@ -466,7 +488,8 @@ function renderMonthEventPill(event) {
   const eventColor = event.visual?.colors?.[0] ?? event.category?.colors?.[0] ?? '#c7486c';
   pill.className = 'month-event-pill';
   pill.style.setProperty('--event-color', eventColor);
-  pill.textContent = `${event.visual?.emoji ?? event.category?.emoji ?? '•'} ${event.summary ?? '未命名事件'}`;
+  appendText(pill, 'span', `${event.visual?.emoji ?? event.category?.emoji ?? '•'} `, 'month-event-pill__emoji');
+  pill.append(event.summary ?? '未命名事件');
   return pill;
 }
 
@@ -583,6 +606,24 @@ function renderMonthCalendar() {
   updateDayDetail();
 }
 
+// Arrow keys move by day or week, Home/End to the week's ends and
+// PageUp/PageDown by month (clamped to the month's last day).
+export function nextKeyboardDate(key, pressed) {
+  const current = new Date(`${key}T12:00:00`);
+  const weekday = (current.getDay() + 6) % 7;
+  const step = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,Home:-weekday,End:6-weekday}[pressed];
+  if (step !== undefined) {
+    current.setDate(current.getDate() + step);
+    return toDateKey(current);
+  }
+  const months = {PageUp:-1,PageDown:1}[pressed];
+  if (!months) return '';
+  const target = new Date(current.getFullYear(), current.getMonth() + months, 1, 12);
+  const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+  target.setDate(Math.min(current.getDate(), lastDay));
+  return toDateKey(target);
+}
+
 function initializeMonthControls() {
   const prevButton = document.getElementById('month-prev');
   const nextButton = document.getElementById('month-next');
@@ -597,12 +638,10 @@ function initializeMonthControls() {
   });
   grid?.addEventListener('keydown', event => {
     const key = event.target.closest('button[data-date]')?.dataset.date;
-    const move = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[event.key];
-    if (!key || !move) return;
+    const next = key && nextKeyboardDate(key, event.key);
+    if (!next) return;
     event.preventDefault();
-    const next = new Date(`${key}T12:00:00`);
-    next.setDate(next.getDate()+move);
-    selectDate(toDateKey(next),true);
+    selectDate(next,true);
   });
 
   syncMonthSelects();
@@ -649,6 +688,8 @@ function createActions(calendar) {
       }
       await navigator.clipboard.writeText(copyUrl);
       copyButton.textContent = '已复制';
+      clearTimeout(copyButton.resetTimer);
+      copyButton.resetTimer = setTimeout(() => { copyButton.textContent = '复制订阅地址'; }, 2000);
     } catch {
       let field = actions.querySelector('input');
       if (!field) {
@@ -665,6 +706,12 @@ function createActions(calendar) {
   actions.append(copyButton);
 
   return actions;
+}
+
+const previewCache = new WeakMap();
+function cardPreview(calendar) {
+  if (!previewCache.has(calendar)) previewCache.set(calendar, upcomingEvents(calendar, state.todayKey));
+  return previewCache.get(calendar);
 }
 
 function createCard(calendar) {
@@ -695,10 +742,12 @@ function createCard(calendar) {
     appendText(body, 'p', `解析提示：${calendar.parseWarning}`, 'card__warning');
   }
 
-  if (state.showPreview && calendar.previewEvents?.length) {
+  const preview = state.showPreview ? cardPreview(calendar) : null;
+  if (preview?.events.length) {
+    appendText(body, 'p', preview.upcoming ? '接下来' : '事件预览', 'card__events-title');
     const list = document.createElement('ul');
     list.className = 'card__events';
-    for (const event of calendar.previewEvents) {
+    for (const event of preview.events) {
       const item = document.createElement('li');
       appendText(item, 'time', event.date ?? '日期待整理');
       appendText(item, 'span', event.summary ?? '未命名事件');
@@ -801,36 +850,64 @@ function renderLoadError(error) {
   grid.replaceChildren(empty);
 }
 
+function renderInAppNotice() {
+  if (!isInAppBrowser(navigator.userAgent)) return;
+  const notice = document.createElement('p');
+  notice.className = 'in-app-notice';
+  notice.setAttribute('role', 'note');
+  notice.textContent = '你正在 App 内置浏览器里浏览，这里通常无法订阅或下载日历。请点右上角「···」，选择「在浏览器打开」后再添加。';
+  document.querySelector('main')?.prepend(notice);
+}
+
+// The production build embeds the index in the page; calendars.json stays
+// as the fallback for local previews and older cached pages.
+export function readEmbeddedIndex(element) {
+  if (!element?.textContent) return null;
+  try {
+    const index = JSON.parse(element.textContent);
+    return index && typeof index === 'object' && Array.isArray(index.calendars) ? index : null;
+  } catch {
+    return null;
+  }
+}
+
+async function loadIndex() {
+  const embedded = readEmbeddedIndex(document.getElementById('calendar-data'));
+  if (embedded) return embedded;
+  const response = await fetch('calendars.json', { cache: 'no-cache' });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  return response.json();
+}
+
 async function init() {
   bindControls();
+  initializeMonthControls();
+  renderInAppNotice();
 
+  let index;
   try {
-    const response = await fetch('calendars.json', { cache: 'no-cache' });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    const index = await response.json();
-    state.calendars = Array.isArray(index.calendars) ? index.calendars : [];
-    state.categories = Array.isArray(index.categories) ? index.categories : [];
-    state.monthEvents = groupEventsByDate(state.calendars);
-    const range = document.getElementById('preview-range');
-    if (range && index.previewYears) range.textContent =
-      `循环事件预览：${index.previewYears.start}–${index.previewYears.end} 年。下载和订阅不受此范围限制。`;
-    initializeMonthControls();
-    renderMonthCalendar();
-    renderStats(index);
-    renderCategoryFilters();
-    renderCalendars();
+    index = await loadIndex();
   } catch (error) {
-    state.calendars = [];
-    state.categories = [];
-    state.monthEvents = new Map();
-    initializeMonthControls();
     renderMonthCalendar();
     renderStats({ totalCalendars: 0, totalEvents: 0 });
     renderCategoryFilters();
     renderLoadError(error);
+    return;
   }
+
+  state.calendars = Array.isArray(index.calendars) ? index.calendars : [];
+  state.categories = Array.isArray(index.categories) ? index.categories : [];
+  state.monthEvents = groupEventsByDate(state.calendars);
+  const range = document.getElementById('preview-range');
+  if (range && index.previewYears) range.textContent =
+    `循环事件预览：${index.previewYears.start}–${index.previewYears.end} 年。下载和订阅不受此范围限制。`;
+  syncMonthSelects();
+  renderMonthCalendar();
+  renderStats(index);
+  renderCategoryFilters();
+  renderCalendars();
 }
 
 if (hasDocument) {
