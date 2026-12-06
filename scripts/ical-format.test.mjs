@@ -12,9 +12,9 @@ const fixture = (...events) => ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ICS//
 const dated = (uid,date,extra=[]) => ['UID:'+uid,'DTSTAMP:20261206T000000Z','DTSTART;VALUE=DATE:'+date,'SUMMARY:'+uid,...extra];
 const eventsOf = (s) => parseCalendar(s).getAllSubcomponents('vevent').map(x=>x.toJSON());
 
-test('all three editable copies preserve event identities, alarms, dates and recurrence', async () => {
+test('every editable copy preserve event identities, alarms, dates and recurrence', async () => {
   const files = (await readdir(root)).filter(f=>f.endsWith('.ics'));
-  assert.equal(files.length,3);
+  assert.equal(files.length,6);
   let count = 0;
   for (const file of files) {
     const raw = await readFile(new URL(encodeURIComponent(file),root),'utf8');
@@ -27,7 +27,7 @@ test('all three editable copies preserve event identities, alarms, dates and rec
     assert.ok(copy.split('\r\n').every(line=>Buffer.byteLength(line)<=75));
     assert.doesNotMatch(copy,/^METHOD:|^X-WR-RELCALID:|^X-PUBLISHED-TTL:/m);
   }
-  assert.equal(count,79);
+  assert.equal(count,260);
 });
 
 test('recurrence respects start year, leap day, exclusions, cancellations, count and moved dates', () => {
@@ -48,7 +48,7 @@ test('recurrence respects start year, leap day, exclusions, cancellations, count
 test('one-time events remain at original dates and future recurrence previews roll across New Year', async () => {
   const data = await generateCalendarIndex(fileURLToPath(root),undefined,'2027-01-01T00:00:00Z');
   assert.deepEqual(data.previewYears,{start:2026,end:2030});
-  assert.equal(data.totalEvents,79);
+  assert.equal(data.totalEvents,260);
   assert.ok(data.calendars.every(c=>c.events.some(e=>e.date.startsWith('2027-'))));
   const once = parseCalendar(fixture(dated('once','20230101')));
   assert.deepEqual(previewEvents(once,2027,2028),[{summary:'once',date:'2023-01-01'}]);
@@ -57,7 +57,7 @@ test('one-time events remain at original dates and future recurrence previews ro
 test('build publishes unchanged feeds and cleanly prunes obsolete downloads on rebuild', async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(),'ics-build-'));
   try {
-    for (const name of ['index.html','favicon.svg','CNAME','assets']) await cp(new URL(name,root),path.join(dir,name),{recursive:true});
+    for (const name of ['index.html','favicon.svg','CNAME','manifest.webmanifest','assets']) await cp(new URL(name,root),path.join(dir,name),{recursive:true});
     const file = path.join(dir,'example.ics');
     const raw = fixture(dated('original','20270101',['RRULE:FREQ=YEARLY']));
     await writeFile(file,raw);
@@ -103,7 +103,7 @@ test('publish validation rejects scheduling methods, bad timestamps, duplicate I
 test('built page embeds the index safely and cache-busts assets by content', async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(),'ics-page-'));
   try {
-    for (const name of ['index.html','favicon.svg','CNAME','assets']) await cp(new URL(name,root),path.join(dir,name),{recursive:true});
+    for (const name of ['index.html','favicon.svg','CNAME','manifest.webmanifest','assets']) await cp(new URL(name,root),path.join(dir,name),{recursive:true});
     await writeFile(path.join(dir,'example.ics'),fixture(dated('</script><!--','20270101')));
     const dist = path.join(dir,'dist');
     await buildSite(dir,dist);

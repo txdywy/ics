@@ -1,0 +1,486 @@
+{
+  "slug": "jay-chou",
+  "file": "jay_chou_cn.ics",
+  "calendar": {
+    "name": "周杰伦纪念日",
+    "description": "周杰伦的生日、16 张录音室专辑发行日、金曲奖与金马奖、电影上映和巡回演唱会首场等纪念日。",
+    "prodid": "-//ics.hackx64.eu.org//Jay Chou Milestones CN//ZH",
+    "color": "#C27A12",
+    "timezone": "Asia/Taipei"
+  },
+  "dtstamp": "20261206T000000Z",
+  "sources": [
+    {
+      "title": "Jay Chou albums discography (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography"
+    },
+    {
+      "title": "Jay Chou (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Jay_Chou"
+    },
+    {
+      "title": "List of Jay Chou concert tours (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/List_of_Jay_Chou_concert_tours"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；来源说法不一的日期写在描述里。",
+  "events": [
+    {
+      "id": "birthday-19790118",
+      "date": "1979-01-18",
+      "summary": "🎂 周杰伦生日",
+      "description": "周杰伦生于台湾台北县林口乡（今新北市林口区）。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_Chou"
+      ]
+    },
+    {
+      "id": "album-20001107",
+      "date": "2000-11-07",
+      "summary": "💿 《Jay》发行",
+      "description": "2000 年：首张专辑，阿尔发音乐出品，亦作出道纪念日；次年获第12届金曲奖最佳流行音乐演唱专辑。\n今日适合重听：〈可爱女人〉、〈星晴〉、〈龙卷风〉。\n也是周杰伦的出道纪念日。部分大陆媒体记作 11 月 6 日。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_(album)",
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://news.ifeng.com/c/7fcTicPh5sh"
+      ]
+    },
+    {
+      "id": "award-20010505",
+      "date": "2001-05-05",
+      "summary": "🏆 首座金曲奖（第12届）",
+      "description": "2001 年：凭《Jay》获第12届金曲奖最佳流行音乐演唱专辑，典礼首度移师高雄。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/12th_Golden_Melody_Awards",
+        "https://taipeitimes.com/News/feat/archives/2001/05/06/0000084649"
+      ]
+    },
+    {
+      "id": "album-20010914",
+      "date": "2001-09-14",
+      "summary": "💿 《范特西》发行",
+      "description": "2001 年：第二张专辑，获第13届金曲奖最佳流行音乐演唱专辑等五项大奖。\n今日适合重听：〈简单爱〉、〈双截棍〉、〈安静〉。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Fantasy_(Jay_Chou_album)",
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://news.ifeng.com/c/7fcTicPh5sh"
+      ]
+    },
+    {
+      "id": "award-20020504",
+      "date": "2002-05-04",
+      "summary": "🏆 《范特西》横扫第13届金曲奖",
+      "description": "2002 年：《范特西》获最佳流行音乐演唱专辑、最佳作曲人、最佳专辑制作人等多项金曲奖。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/13th_Golden_Melody_Awards",
+        "https://www.taipeitimes.com/News/feat/archives/2002/05/05/134755",
+        "https://en.wikipedia.org/wiki/Fantasy_(Jay_Chou_album)"
+      ]
+    },
+    {
+      "id": "album-20020718",
+      "date": "2002-07-18",
+      "summary": "💿 《八度空间》发行",
+      "description": "2002 年：第三张专辑，〈半兽人〉为《魔兽争霸III：冰封王座》中文主题曲。\n今日适合重听：〈半岛铁盒〉、〈最后的战役〉、〈暗号〉。\n部分媒体记作 7 月 19 日。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Eight_Dimensions",
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://news.ifeng.com/c/7fcTicPh5sh"
+      ]
+    },
+    {
+      "id": "tour-20020928",
+      "date": "2002-09-28",
+      "summary": "🎤 The One 演唱会首场",
+      "description": "2002 年：在台北市立体育场举行的 The One 世界巡回演唱会首场，同名现场专辑为其首张 live 专辑。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_One_Concert",
+        "https://en.wikipedia.org/wiki/Jay_Chou",
+        "https://en.wikipedia.org/wiki/List_of_Jay_Chou_concert_tours"
+      ]
+    },
+    {
+      "id": "album-20030731",
+      "date": "2003-07-31",
+      "summary": "💿 《叶惠美》发行",
+      "description": "2003 年：以母亲名字命名的第四张专辑，获第15届金曲奖最佳流行音乐演唱专辑。\n今日适合重听：〈以父之名〉、〈东风破〉、〈晴天〉。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://news.ifeng.com/c/7fcTicPh5sh",
+        "https://www.taipeitimes.com/News/feat/archives/2004/05/09/2003154808"
+      ]
+    },
+    {
+      "id": "album-20040803",
+      "date": "2004-08-03",
+      "summary": "💿 《七里香》发行",
+      "description": "2004 年：第五张专辑。\n今日适合重听：〈七里香〉、〈搁浅〉、〈借口〉。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://news.ifeng.com/c/7fcTicPh5sh"
+      ]
+    },
+    {
+      "id": "film-20050623",
+      "date": "2005-06-23",
+      "summary": "🎬 《头文字D》上映",
+      "description": "2005 年：首部主演电影，于亚洲多地同步上映。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Initial_D_(film)"
+      ]
+    },
+    {
+      "id": "album-20051101",
+      "date": "2005-11-01",
+      "summary": "💿 《十一月的萧邦》发行",
+      "description": "2005 年：第六张专辑。\n今日适合重听：〈夜曲〉、〈发如雪〉、〈枫〉。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://news.ifeng.com/c/7fcTicPh5sh"
+      ]
+    },
+    {
+      "id": "award-20051113",
+      "date": "2005-11-13",
+      "summary": "🏆 金马奖最佳新演员",
+      "description": "2005 年：凭电影《头文字D》获第42届金马奖最佳新演员（基隆文化中心）。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/42nd_Golden_Horse_Awards",
+        "https://www.epochtimes.com/b5/5/11/14/n1119100.htm"
+      ]
+    },
+    {
+      "id": "album-20060905",
+      "date": "2006-09-05",
+      "summary": "💿 《依然范特西》发行",
+      "description": "2006 年：第七张专辑，〈千里之外〉与费玉清合唱。\n今日适合重听：〈千里之外〉、〈菊花台〉、〈听妈妈的话〉。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://news.ifeng.com/c/7fcTicPh5sh"
+      ]
+    },
+    {
+      "id": "film-20070727",
+      "date": "2007-07-27",
+      "summary": "🎬 《不能说的秘密》台湾上映",
+      "description": "2007 年：自编自导自演的首部电影，获金马奖年度台湾杰出电影、最佳原创电影歌曲。\n中国大陆于 2007-07-31 上映。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Secret_(2007_film)",
+        "https://www.boxofficemojo.com/release/rl2053014785"
+      ]
+    },
+    {
+      "id": "album-20071102",
+      "date": "2007-11-02",
+      "summary": "💿 《我很忙》发行",
+      "description": "2007 年：第八张专辑，〈青花瓷〉后获金曲奖最佳作词。\n今日适合重听：〈青花瓷〉、〈牛仔很忙〉、〈彩虹〉。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://news.ifeng.com/c/7fcTicPh5sh"
+      ]
+    },
+    {
+      "id": "album-20081014",
+      "date": "2008-10-14",
+      "summary": "💿 《魔杰座》发行",
+      "description": "2008 年：第九张专辑，原定10月9日因歌曲外泄延至10月14日；〈稻香〉获金曲奖年度歌曲。\n今日适合重听：〈稻香〉、〈说好的幸福呢〉、〈给我一首歌的时间〉。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Capricorn_(Jay_Chou_album)",
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://news.ifeng.com/c/7fcTicPh5sh"
+      ]
+    },
+    {
+      "id": "album-20100518",
+      "date": "2010-05-18",
+      "summary": "💿 《跨时代》发行",
+      "description": "2010 年：第十张专辑，获第22届金曲奖最佳国语专辑、最佳国语男歌手。\n今日适合重听：〈跨时代〉、〈超人不会飞〉、〈烟花易冷〉。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://news.ifeng.com/c/7fcTicPh5sh",
+        "https://www.taipeitimes.com/News/feat/archives/2011/06/20/2003506213"
+      ]
+    },
+    {
+      "id": "tour-20100611",
+      "date": "2010-06-11",
+      "summary": "🎤 超时代世界巡回演唱会首场",
+      "description": "2010 年：The Era 世界巡回演唱会于台北小巨蛋连开三场揭幕（6月11–13日）。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_Chou",
+        "https://en.wikipedia.org/wiki/List_of_Jay_Chou_concert_tours"
+      ]
+    },
+    {
+      "id": "award-20110618",
+      "date": "2011-06-18",
+      "summary": "🏆 《跨时代》获第22届金曲奖歌王",
+      "description": "2011 年：凭《跨时代》获最佳国语专辑、最佳国语男歌手（另有最佳编曲人），台北小巨蛋。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/22nd_Golden_Melody_Awards",
+        "https://www.taipeitimes.com/News/feat/archives/2011/06/20/2003506213"
+      ]
+    },
+    {
+      "id": "album-20111111",
+      "date": "2011-11-11",
+      "summary": "💿 《惊叹号》发行",
+      "description": "2011 年：第十一张专辑。\n今日适合重听：〈惊叹号〉、〈水手怕水〉、〈超跑女神〉。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://news.ifeng.com/c/7fcTicPh5sh"
+      ]
+    },
+    {
+      "id": "album-20121228",
+      "date": "2012-12-28",
+      "summary": "💿 《十二新作》发行",
+      "description": "2012 年：第十二张专辑，首张转投环球（Universal）发行。\n今日适合重听：〈红尘客栈〉、〈明明就〉、〈大笨钟〉。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Opus_12",
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://news.ifeng.com/c/7fcTicPh5sh"
+      ]
+    },
+    {
+      "id": "tour-20130517",
+      "date": "2013-05-17",
+      "summary": "🎤 魔天伦世界巡回演唱会首场",
+      "description": "2013 年：Opus Jay 世界巡回演唱会于上海梅赛德斯-奔驰文化中心揭幕。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_Chou",
+        "https://en.wikipedia.org/wiki/List_of_Jay_Chou_concert_tours"
+      ]
+    },
+    {
+      "id": "album-20141226",
+      "date": "2014-12-26",
+      "summary": "💿 《哎呦，不错哦》发行",
+      "description": "2014 年：第十三张专辑。\n今日适合重听：〈鞋子特大号〉、〈听爸爸的话〉、〈算什么男人〉。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://news.ifeng.com/c/7fcTicPh5sh"
+      ]
+    },
+    {
+      "id": "wedding-20150117",
+      "date": "2015-01-17",
+      "summary": "💍 与昆凌结婚",
+      "description": "2015 年：在英国塞尔比修道院（Selby Abbey）举行婚礼；2月9日另于台北宴客。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://www.rmzxw.com.cn/sqmy/nywy/2015/01/18/432856.shtml",
+        "https://en.wikipedia.org/wiki/Jay_Chou"
+      ]
+    },
+    {
+      "id": "album-20160624",
+      "date": "2016-06-24",
+      "summary": "💿 《周杰伦的床边故事》发行",
+      "description": "2016 年：第十四张专辑。\n今日适合重听：〈床边故事〉、〈告白气球〉、〈不该〉。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://news.ifeng.com/c/7fcTicPh5sh"
+      ]
+    },
+    {
+      "id": "tour-20160630",
+      "date": "2016-06-30",
+      "summary": "🎤 地表最强世界巡回演唱会首场",
+      "description": "2016 年：The Invincible 世界巡回演唱会于上海梅赛德斯-奔驰文化中心揭幕。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_Chou",
+        "https://en.wikipedia.org/wiki/List_of_Jay_Chou_concert_tours"
+      ]
+    },
+    {
+      "id": "single-20190916",
+      "date": "2019-09-16",
+      "summary": "🎵 《说好不哭》（with 五月天阿信）发行",
+      "description": "2019 年：与五月天阿信合唱的单曲，上线当晚数字销量破两百万张。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://www.36kr.com/p/1724364881921",
+        "https://en.wikipedia.org/wiki/Jay_Chou"
+      ]
+    },
+    {
+      "id": "tour-20191017",
+      "date": "2019-10-17",
+      "summary": "🎤 嘉年华世界巡回演唱会首场",
+      "description": "2019 年：Carnival 世界巡回演唱会在上海开跑，此后在全球巡演上百场。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://www.nownews.com/news/6741432",
+        "https://en.wikipedia.org/wiki/Jay_Chou"
+      ]
+    },
+    {
+      "id": "single-20200612",
+      "date": "2020-06-12",
+      "summary": "🎵 《Mojito》发行",
+      "description": "2020 年：零点上线后数字销量迅速破百万。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://www.yicai.com/news/100670161.html",
+        "https://en.wikipedia.org/wiki/Jay_Chou"
+      ]
+    },
+    {
+      "id": "album-20220715",
+      "date": "2022-07-15",
+      "summary": "💿 《最伟大的作品》发行",
+      "description": "2022 年：相隔六年的第十五张专辑。\n今日适合重听：〈最伟大的作品〉、〈说好不哭〉、〈Mojito〉。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://www.chinanews.com.cn/cj/2022/07-06/9797323.shtml",
+        "https://www.marieclaire.com.tw/entertainment/music/66790"
+      ]
+    },
+    {
+      "id": "album-20260325",
+      "date": "2026-03-25",
+      "summary": "💿 《太阳之子》发行",
+      "description": "2026 年：第十六张录音室专辑，台湾时间零点全球数字发行，实体专辑 4 月 10 日推出。\n今日适合重听：〈太阳之子〉、〈掏金小镇〉、〈女儿殿下〉。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jay_Chou_albums_discography",
+        "https://www.bella.tw/articles/music/56825/jay-chou-16th-album",
+        "https://www.tatlerasia.com/lifestyle/entertainment/jay-chou-album-children-of-the-sun-zh-hant"
+      ]
+    },
+    {
+      "id": "tour-20260403",
+      "date": "2026-04-03",
+      "summary": "🎤 嘉年华II世界巡回演唱会首场",
+      "description": "2026 年：「烟花杭州嘉年华II」于杭州奥体中心体育场连开三场，首唱新专辑歌曲。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://www.worldjournal.com/wj/amp/story/121234/9422174",
+        "https://en.wikipedia.org/wiki/List_of_Jay_Chou_concert_tours"
+      ]
+    }
+  ]
+}

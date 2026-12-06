@@ -6,38 +6,48 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>ICS Calendar Shelf · 可订阅主题日历</title>
-  <meta name="description" content="浏览、订阅或下载公开的主题日历，加入 iPhone、Mac、Google、Outlook 或华为日历。">
-  <meta name="theme-color" content="#fff9ec">
+  <meta name="description" content="订阅或下载主题纪念日日历：三丽鸥、Chiikawa、哈利·波特、原神、五月天、周杰伦……加入 iPhone、Mac、Google、Outlook 或华为日历。">
+  <meta name="theme-color" content="#fff9ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1512" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
   <meta name="format-detection" content="telephone=no">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ICS Calendar Shelf · 可订阅主题日历">
   <meta property="og:description" content="浏览、订阅或下载公开的主题日历，加入你常用的日历 App。">
   <meta property="og:url" content="https://ics.hackx64.eu.org/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#calendar-grid">跳到日历列表</a>
   <header class="hero">
-    <p class="eyebrow">可订阅日历收藏架</p>
-    <h1>ICS Calendar Shelf</h1>
-    <p class="hero__lede">浏览、筛选并订阅公开的 .ics 日历文件，把喜欢的主题日历加入你的常用日历 App。</p>
-    <dl class="hero__stats" aria-label="日历统计">
-      <div>
-        <dt>日历</dt>
-        <dd id="stat-calendars">—</dd>
-      </div>
-      <div>
-        <dt>事件</dt>
-        <dd id="stat-events">—</dd>
-      </div>
-      <div>
-        <dt>更新</dt>
-        <dd id="stat-updated">—</dd>
-      </div>
-    </dl>
+    <div class="hero__intro">
+      <p class="eyebrow">可订阅日历收藏架</p>
+      <h1>ICS Calendar Shelf</h1>
+      <p class="hero__lede">把喜欢的角色、乐队和作品的纪念日，一键订阅进 iPhone、Mac、Google、Outlook 或华为日历。</p>
+      <dl class="hero__stats" aria-label="日历统计">
+        <div>
+          <dt>日历</dt>
+          <dd id="stat-calendars">—</dd>
+        </div>
+        <div>
+          <dt>事件</dt>
+          <dd id="stat-events">—</dd>
+        </div>
+        <div>
+          <dt>更新</dt>
+          <dd id="stat-updated">—</dd>
+        </div>
+      </dl>
+    </div>
+    <section class="upcoming" aria-labelledby="upcoming-title">
+      <h2 id="upcoming-title">接下来两周</h2>
+      <ol id="upcoming-list" class="upcoming__list"><li class="upcoming__empty">正在加载……</li></ol>
+    </section>
   </header>
 
-  <main>
+<main>
     <section class="calendar-mode" aria-labelledby="calendar-mode-title">
       <div class="calendar-mode__header">
         <h2 id="calendar-mode-title">怎么加到我的日历？</h2>
@@ -59,7 +69,7 @@
       <div class="month-overview__header">
         <div>
           <h2 id="month-title">当月日历总览</h2>
-          <p>按月份查看所有主题日历事件，点击日期可以查看当天的完整事件和添加入口。</p>
+          <p>点日期看当天的纪念日和添加入口；点下方日历名可以在月历中隐藏或显示它。</p>
           <p id="preview-range"></p>
         </div>
         <div class="month-controls" aria-label="月份切换">
@@ -89,7 +99,12 @@
           <button id="month-next" type="button" aria-label="下个月">下一月</button>
         </div>
       </div>
-      <h3 id="month-heading" aria-live="polite"></h3>
+      <div class="month-overview__title-row">
+        <h3 id="month-heading" aria-live="polite"></h3>
+        <div id="month-legend" class="month-legend" role="group" aria-label="在月历中显示的日历"></div>
+      </div>
+      <div class="month-board">
+      <div class="month-main">
       <div class="month-weekdays" aria-hidden="true">
         <span>周一</span>
         <span>周二</span>
@@ -100,7 +115,9 @@
         <span>周日</span>
       </div>
       <div id="month-grid" class="month-grid" role="group" aria-labelledby="month-heading"></div>
+      </div>
       <aside id="day-detail" class="day-detail" aria-live="polite"></aside>
+      </div>
     </section>
 
     <section class="controls" aria-label="筛选和显示选项">
@@ -132,8 +149,8 @@
       </label>
 
       <label class="toggle" for="preview-toggle">
-        <input id="preview-toggle" type="checkbox" checked>
-        显示事件预览
+        <input id="preview-toggle" type="checkbox" role="switch" checked>
+        <span>事件预览</span>
       </label>
     </section>
 
@@ -168,6 +185,10 @@
       </article>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <p>日历内容整理自公开资料，角色与作品版权归各自权利方所有。发现日期有误？欢迎到 <a href="https://github.com/txdywy/ics">GitHub 仓库</a> 提出。</p>
+  </footer>
 
   <script type="module" src="assets/app.js"></script>
 </body>

@@ -1,0 +1,11 @@
+{
+  "name": "ICS Calendar Shelf · 可订阅主题日历",
+  "short_name": "日历收藏架",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff9ec",
+  "theme_color": "#fff9ec",
+  "icons": [{"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}
