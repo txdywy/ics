@@ -1,0 +1,1717 @@
+const hasDocument = typeof document !== 'undefined';
+
+// ---------- Mascots ----------
+// Original chibi characters, one per theme, each a nod to a calendar's world
+// without copying any official artwork. They live once in an inline SVG
+// sprite; every avatar on the page is a two-element <svg><use> clone.
+const INK = '#4a3226';
+const face = (y, gap = 13, blush = '#ffadc2') => `
+  <ellipse cx="${60 - gap}" cy="${y}" rx="4.4" ry="5.4" fill="${INK}" stroke="none"/>
+  <ellipse cx="${60 + gap}" cy="${y}" rx="4.4" ry="5.4" fill="${INK}" stroke="none"/>
+  <circle cx="${61.6 - gap}" cy="${y - 2}" r="1.6" fill="#fff" stroke="none"/>
+  <circle cx="${61.6 + gap}" cy="${y - 2}" r="1.6" fill="#fff" stroke="none"/>
+  <ellipse cx="${60 - gap - 10}" cy="${y + 9}" rx="6.5" ry="3.6" fill="${blush}" stroke="none" opacity=".85"/>
+  <ellipse cx="${60 + gap + 10}" cy="${y + 9}" rx="6.5" ry="3.6" fill="${blush}" stroke="none" opacity=".85"/>
+  <path d="M55 ${y + 8} q2.5 3.5 5 0 q2.5 3.5 5 0" fill="none" stroke-width="2.6"/>`;
+const sparkle = (x, y, s, color) =>
+  `<path d="M${x} ${y - s} L${x + s * 0.28} ${y - s * 0.28} L${x + s} ${y} L${x + s * 0.28} ${y + s * 0.28} L${x} ${y + s} L${x - s * 0.28} ${y + s * 0.28} L${x - s} ${y} L${x - s * 0.28} ${y - s * 0.28}Z" fill="${color}" stroke="none"/>`;
+
+export const MASCOTS = {
+  dango: {
+    name: '团团', theme: '软萌团子',
+    lines: ['软乎乎地订阅一下？', '今天也要好好吃饭哦', '纪念日到了我会冒出来提醒你！', '戳我也不会变扁的～'],
+    art: `<circle cx="38" cy="42" r="11" fill="#fff"/><circle cx="82" cy="42" r="11" fill="#fff"/>
+      <circle cx="38" cy="42" r="5" fill="#ffc7d6" stroke="none"/><circle cx="82" cy="42" r="5" fill="#ffc7d6" stroke="none"/>
+      <path d="M18 80 C18 50 36 36 60 36 C84 36 102 50 102 80 C102 102 86 110 60 110 C34 110 18 102 18 80Z" fill="#fff"/>
+      <path d="M60 36 C59 28 61 22 64 18" fill="none"/>
+      <path d="M63 21 C69 12 80 11 84 15 C80 22 70 25 63 21Z" fill="#9ad986"/>
+      ${face(74)}`,
+  },
+  bunny: {
+    name: '蝶结兔', theme: '蝴蝶结甜心',
+    lines: ['蝴蝶结系好啦，出发！', '生日要一起过呀', '把可爱装进日历里～', '今天的心情是草莓味的'],
+    art: `<path d="M42 50 C30 32 30 6 42 6 C54 6 56 30 54 50Z" fill="#fff"/>
+      <path d="M66 50 C64 30 66 6 78 6 C90 6 90 32 78 50Z" fill="#fff"/>
+      <path d="M43 44 C37 30 38 14 42 14 C47 14 48 30 48 44Z" fill="#ffc7d6" stroke="none"/>
+      <path d="M72 44 C72 30 73 14 78 14 C82 14 83 30 77 44Z" fill="#ffc7d6" stroke="none"/>
+      <ellipse cx="60" cy="78" rx="40" ry="32" fill="#fff"/>
+      <path d="M84 40 C72 26 62 34 67 45 C70 52 79 48 84 40Z" fill="#e0464f"/>
+      <path d="M84 40 C96 26 106 34 101 45 C98 52 89 48 84 40Z" fill="#e0464f"/>
+      <circle cx="84" cy="40" r="5" fill="#ff7a84"/>
+      ${face(78, 14)}
+      <ellipse cx="60" cy="85" rx="3.4" ry="2.4" fill="#ff8fa8" stroke="none"/>`,
+  },
+  owl: {
+    name: '咕咕博士', theme: '魔法学院',
+    lines: ['咕咕，猫头鹰邮差来送信啦', '魔杖一挥，日期记牢', '今晚也有星星作伴', '入学通知书？不，是纪念日提醒！'],
+    art: `<ellipse cx="60" cy="80" rx="36" ry="31" fill="#c08f61"/>
+      <path d="M26 76 C16 88 22 102 34 104" fill="#a8774b"/><path d="M94 76 C104 88 98 102 86 104" fill="#a8774b"/>
+      <ellipse cx="60" cy="92" rx="20" ry="16" fill="#f6e3c4" stroke="none"/>
+      <path d="M52 90 l3 3 l3 -3 M62 90 l3 3 l3 -3 M57 98 l3 3 l3 -3" fill="none" stroke-width="2"/>
+      <circle cx="46" cy="72" r="11.5" fill="#fff"/><circle cx="74" cy="72" r="11.5" fill="#fff"/>
+      <path d="M57.5 70 q2.5 -3 5 0" fill="none"/>
+      <circle cx="47" cy="73" r="5" fill="${INK}" stroke="none"/><circle cx="73" cy="73" r="5" fill="${INK}" stroke="none"/>
+      <circle cx="48.6" cy="71" r="1.7" fill="#fff" stroke="none"/><circle cx="74.6" cy="71" r="1.7" fill="#fff" stroke="none"/>
+      <path d="M55.5 82 L64.5 82 L60 90Z" fill="#f2b13c"/>
+      <path d="M32 52 L60 6 L88 52Z" fill="#5b45a8"/>
+      <ellipse cx="60" cy="52" rx="34" ry="7" fill="#4a3891"/>
+      ${sparkle(62, 30, 7, '#ffd75e')}`,
+  },
+  star: {
+    name: '星星仔', theme: '星海冒险',
+    lines: ['旅行者，生日别错过！', '每一位伙伴的生日我都记着', '今天也闪闪发光', '前方发现纪念日宝箱！'],
+    art: `<ellipse cx="60" cy="9" rx="15" ry="4.5" fill="none" stroke="#17917f" stroke-width="3.4"/>
+      <path d="M60 18 L75.3 41 L101.8 48.4 L84.7 70 L85.9 99 L60 88 L34.1 99 L35.3 70 L18.2 48.4 L44.7 41Z" fill="#ffd75e" stroke-width="3.6"/>
+      <path d="M44.7 41 L60 18 L75.3 41" fill="none" stroke="#fff6c9" stroke-width="2.5" opacity=".9"/>
+      ${face(62, 11, '#ff9f7a')}
+      ${sparkle(16, 22, 8, '#7fe0c9')}${sparkle(104, 20, 6, '#7fe0c9')}${sparkle(106, 96, 5, '#ffb3c7')}`,
+  },
+  boba: {
+    name: '啵啵', theme: '奶茶琴键',
+    lines: ['来一杯，听首歌', '三分糖，七分旋律', '这首歌我能单曲循环一整年', '琴键一响，纪念日到了'],
+    art: `<rect x="64" y="4" width="8" height="40" rx="3" transform="rotate(14 68 24)" fill="#e0464f"/>
+      <path d="M26 42 Q60 20 94 42Z" fill="#fff"/>
+      <rect x="22" y="40" width="76" height="9" rx="4.5" fill="#fff"/>
+      <path d="M28 49 L36 106 Q60 113 84 106 L92 49Z" fill="#f2d3a8"/>
+      <path d="M31 60 L89 60 L88 72 L32 72Z" fill="#fff"/>
+      <rect x="39" y="60" width="4.5" height="7" fill="${INK}" stroke="none"/><rect x="48" y="60" width="4.5" height="7" fill="${INK}" stroke="none"/>
+      <rect x="62" y="60" width="4.5" height="7" fill="${INK}" stroke="none"/><rect x="71" y="60" width="4.5" height="7" fill="${INK}" stroke="none"/>
+      <rect x="80" y="60" width="4.5" height="7" fill="${INK}" stroke="none"/>
+      ${face(84, 12)}
+      <circle cx="46" cy="102" r="4" fill="#6b4430" stroke="none"/><circle cx="56" cy="104" r="4" fill="#6b4430" stroke="none"/>
+      <circle cx="66" cy="104" r="4" fill="#6b4430" stroke="none"/><circle cx="75" cy="101" r="4" fill="#6b4430" stroke="none"/>
+      <circle cx="104" cy="36" r="5" fill="${INK}" stroke="none"/><path d="M108 36 V16 L116 20" fill="none" stroke-width="2.6"/>`,
+  },
+  guitar: {
+    name: '蓝吉他', theme: '蓝色海洋',
+    lines: ['一起跳，一起唱！', '蓝色荧光棒准备好了吗', '把青春写进日历', '下一首，献给今天的你'],
+    art: `<rect x="56" y="12" width="10" height="44" rx="3" fill="#c98b52"/>
+      <path d="M59 16 V52 M63 16 V52" fill="none" stroke="#fff3d6" stroke-width="1.3"/>
+      <rect x="51" y="2" width="20" height="14" rx="5" fill="#2f6bff"/>
+      <path d="M61 48 C40 42 25 54 32 70 C21 78 25 106 48 110 C56 112 66 112 74 110 C97 106 101 78 90 70 C97 54 82 42 61 48Z" fill="#5a8dff"/>
+      ${face(76, 12, '#ffb3c7')}
+      <circle cx="46" cy="99" r="2.6" fill="#ffe066" stroke="none"/><circle cx="76" cy="99" r="2.6" fill="#ffe066" stroke="none"/>
+      ${sparkle(100, 30, 9, '#ffe066')}${sparkle(20, 40, 5, '#ffe066')}`,
+  },
+  pagey: {
+    name: '日历本', theme: '暖心书架',
+    lines: ['点我换个主题吧', '每一天都值得纪念', '翻开新的一页吧', '我会把好日子都记下来'],
+    art: `<rect x="20" y="24" width="80" height="84" rx="14" fill="#fff"/>
+      <path d="M20 38 a14 14 0 0 1 14 -14 h52 a14 14 0 0 1 14 14 v8 h-80Z" fill="#ff8fb0"/>
+      <rect x="38" y="12" width="7" height="22" rx="3.5" fill="#fff"/><rect x="75" y="12" width="7" height="22" rx="3.5" fill="#fff"/>
+      ${face(74, 13)}`,
+  },
+};
+
+const CATEGORY_MASCOTS = {cute: 'dango', fantasy: 'owl', music: 'guitar', game: 'star'};
+
+export function mascotFor(calendar) {
+  const named = calendar?.visual?.mascot;
+  if (named && Object.hasOwn(MASCOTS, named)) return named;
+  return CATEGORY_MASCOTS[calendar?.category?.id] ?? 'pagey';
+}
+
+// Distinct mascots in calendar order, the shelf's own mascot first.
+export function themeOptions(calendars = []) {
+  return [...new Set(['pagey', ...calendars.map(mascotFor)])];
+}
+
+export function pickLine(id, previous = '', random = Math.random) {
+  const lines = MASCOTS[id]?.lines ?? MASCOTS.pagey.lines;
+  const choices = lines.length > 1 ? lines.filter(line => line !== previous) : lines;
+  return choices[Math.floor(random() * choices.length)] ?? lines[0];
+}
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function installMascotSprite() {
+  if (document.getElementById('mascot-sprite')) return;
+  const symbols = Object.entries(MASCOTS).map(([id, {art}]) =>
+    `<symbol id="mascot-${id}" viewBox="0 0 120 120"><g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${art}</g></symbol>`).join('');
+  const holder = document.createElement('div');
+  holder.innerHTML = `<svg id="mascot-sprite" xmlns="${SVG_NS}" width="0" height="0" aria-hidden="true" focusable="false">${symbols}</svg>`;
+  const sprite = holder.firstElementChild;
+  sprite.classList.add('mascot-sprite');
+  document.body.prepend(sprite);
+}
+
+function mascotSvg(id, className = 'mascot') {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 120 120');
+  svg.setAttribute('class', className);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const use = document.createElementNS(SVG_NS, 'use');
+  use.setAttribute('href', `#mascot-${Object.hasOwn(MASCOTS, id) ? id : 'pagey'}`);
+  svg.append(use);
+  return svg;
+}
+
+const today = new Date();
+const state = {
+  calendars: [],
+  categories: [],
+  selectedCategory: 'all',
+  query: '',
+  sortMode: 'eventCount',
+  viewMode: 'grid',
+  showPreview: true,
+  monthYear: today.getFullYear(),
+  month: today.getMonth() + 1,
+  selectedDate: toDateKey(today),
+  todayKey: toDateKey(today),
+  monthEvents: new Map(),
+  hiddenCalendars: new Set(),
+  theme: 'pagey',
+};
+
+// Viewer conveniences only: storage can be blocked (private mode, in-app
+// browsers), so every access is optional and the page works without it.
+const PREFS_KEY = 'ics-shelf:prefs';
+function readPrefs() {
+  try {
+    const prefs = JSON.parse(globalThis.localStorage?.getItem(PREFS_KEY) ?? 'null');
+    return prefs && typeof prefs === 'object' ? prefs : {};
+  } catch {
+    return {};
+  }
+}
+function savePrefs() {
+  try {
+    globalThis.localStorage?.setItem(PREFS_KEY, JSON.stringify({
+      sortMode: state.sortMode, viewMode: state.viewMode, showPreview: state.showPreview,
+      hiddenCalendars: [...state.hiddenCalendars], theme: state.theme,
+    }));
+  } catch {}
+}
+
+const searchIndex = new WeakMap();
+function toSearchText(value) {
+  return String(value ?? '').normalize('NFKC').toLocaleLowerCase();
+}
+
+function appendText(parent, tagName, text, className) {
+  const element = document.createElement(tagName);
+  if (className) {
+    element.className = className;
+  }
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+
+function setStatus(message) {
+  const status = document.getElementById('status');
+  if (status) {
+    status.textContent = message;
+  }
+}
+
+export function filterCalendars(calendars, { category = 'all', query = '' } = {}) {
+  const normalizedQuery = toSearchText(query).trim();
+
+  return calendars.filter((calendar) => {
+    const categoryId = calendar.category?.id ?? 'other';
+    if (category && category !== 'all' && categoryId !== category) {
+      return false;
+    }
+
+    if (!normalizedQuery) {
+      return true;
+    }
+
+    if (!searchIndex.has(calendar)) {
+      searchIndex.set(calendar, [...new Set([
+        calendar.title, calendar.description, calendar.category?.label, ...(calendar.keywords ?? []),
+        ...(calendar.eventSeries ? calendar.eventSeries.map(([summary])=>summary)
+          : (calendar.events ?? calendar.previewEvents ?? []).map(event => event.summary)),
+      ].map(toSearchText))]);
+    }
+    return searchIndex.get(calendar).some(value => value.includes(normalizedQuery));
+
+  });
+}
+
+export function sortCalendars(calendars, sortMode = 'eventCount') {
+  const sorted = [...calendars];
+
+  if (sortMode === 'name') {
+    return sorted.sort((a, b) => String(a.title ?? '').localeCompare(String(b.title ?? ''), 'zh-CN'));
+  }
+
+  if (sortMode === 'theme') {
+    return sorted.sort((a, b) => {
+      const categoryCompare = String(a.category?.label ?? '').localeCompare(String(b.category?.label ?? ''), 'zh-CN');
+      return categoryCompare || String(a.title ?? '').localeCompare(String(b.title ?? ''), 'zh-CN');
+    });
+  }
+
+  return sorted.sort((a, b) => {
+    const countCompare = (b.eventCount ?? 0) - (a.eventCount ?? 0);
+    return countCompare || String(a.title ?? '').localeCompare(String(b.title ?? ''), 'zh-CN');
+  });
+}
+
+export function formatDateRange(dateRange) {
+  if (!dateRange?.start && !dateRange?.end) {
+    return '日期待整理';
+  }
+
+  if (dateRange.start && dateRange.end) {
+    return `${dateRange.start} → ${dateRange.end}`;
+  }
+
+  return dateRange.start ?? dateRange.end;
+}
+
+export function toDateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function isValidDateKey(value) {
+  const match = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) {
+    return false;
+  }
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(0);
+  date.setFullYear(year, month - 1, day);
+  date.setHours(0, 0, 0, 0);
+
+  return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
+}
+
+export function buildMonthGrid(year, month) {
+  const firstOfMonth = new Date(year, month - 1, 1);
+  const mondayOffset = (firstOfMonth.getDay() + 6) % 7;
+  const start = new Date(year, month - 1, 1 - mondayOffset);
+  const todayKey = toDateKey(new Date());
+
+  return Array.from({ length: 42 }, (_, index) => {
+    const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + index);
+    return {
+      date: toDateKey(date),
+      day: date.getDate(),
+      weekday: (date.getDay() + 6) % 7,
+      isCurrentMonth: date.getMonth() === month - 1,
+      isToday: toDateKey(date) === todayKey,
+    };
+  });
+}
+
+function* calendarEvents(calendar) {
+  if (Array.isArray(calendar.eventSeries)) {
+    for (const [summary, dates] of calendar.eventSeries) {
+      for (let i = 0; i + 8 <= dates.length; i += 8) {
+        yield {summary, date:`${dates.slice(i,i+4)}-${dates.slice(i+4,i+6)}-${dates.slice(i+6,i+8)}`};
+      }
+    }
+    return;
+  }
+  yield* calendar.events ?? calendar.previewEvents ?? [];
+}
+
+const compareEvents = (a, b) => String(a.date ?? '').localeCompare(String(b.date ?? '')) ||
+  String(a.summary ?? '').localeCompare(String(b.summary ?? ''), 'zh-CN');
+
+// Cards preview what is coming next for the visitor, not the first events of
+// the year the index happened to be built in.
+export function upcomingEvents(calendar, fromKey = toDateKey(new Date()), limit = 5) {
+  const upcoming = [];
+  for (const event of calendarEvents(calendar)) {
+    if (String(event.date ?? '') >= fromKey) upcoming.push(event);
+  }
+  if (!upcoming.length) return {events: (calendar.previewEvents ?? []).slice(0, limit), upcoming: false};
+  return {events: upcoming.sort(compareEvents).slice(0, limit), upcoming: true};
+}
+
+// WeChat, QQ and similar in-app browsers block webcal: links and file
+// downloads, so both ways of adding a calendar silently fail there.
+export function isInAppBrowser(userAgent = '') {
+  return /MicroMessenger|\bQQ\/|Weibo|DingTalk|AlipayClient/i.test(userAgent);
+}
+
+// Google Calendar has no webcal handler on Android; its "add by URL" page
+// takes the feed address as cid and subscribes the signed-in account.
+export function createGoogleCalendarUrl(webcalUrl) {
+  const feed = sanitizeCopyUrl(webcalUrl);
+  if (!feed) return '';
+  return `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(feed.replace(/^https?:\/\//i, 'webcal://'))}`;
+}
+
+const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+export function formatDayLabel(key) {
+  if (!isValidDateKey(String(key ?? ''))) return String(key ?? '');
+  const date = new Date(`${key}T12:00:00`);
+  return `${date.getMonth() + 1}月${date.getDate()}日 ${WEEKDAYS[date.getDay()]}`;
+}
+
+// Events of every calendar in the next few days, for the "coming up" list.
+export function upcomingAcrossCalendars(grouped, fromKey, days = 14, limit = 6) {
+  const start = new Date(`${fromKey}T12:00:00`);
+  const result = [];
+  for (let offset = 0; offset < days && result.length < limit; offset += 1) {
+    const day = new Date(start);
+    day.setDate(start.getDate() + offset);
+    const key = toDateKey(day);
+    for (const event of grouped.get(key) ?? []) {
+      if (result.length >= limit) break;
+      result.push({...event, date: key, daysAway: offset});
+    }
+  }
+  return result;
+}
+
+export function groupEventsByDate(calendars) {
+  const grouped = new Map();
+
+  for (const calendar of calendars) {
+    for (const event of calendarEvents(calendar)) {
+      const date = String(event.date ?? '');
+      if (!isValidDateKey(date)) {
+        continue;
+      }
+
+      const enrichedEvent = {
+        ...event,
+        calendarId: event.calendarId ?? calendar.id,
+        calendarTitle: event.calendarTitle ?? calendar.title,
+        category: event.category ?? calendar.category,
+        visual: event.visual ?? calendar.visual,
+        googleUrl: createGoogleCalendarUrl(calendar.webcalUrl),
+        downloadUrl: calendar.downloadUrl,
+        importUrl: calendar.importUrl,
+        quietUrl: calendar.quietUrl,
+        webcalUrl: calendar.webcalUrl,
+      };
+      if (!grouped.has(date)) {
+        grouped.set(date, []);
+      }
+      grouped.get(date).push(enrichedEvent);
+    }
+  }
+
+  for (const events of grouped.values()) {
+    events.sort((a, b) => String(a.calendarTitle ?? '').localeCompare(String(b.calendarTitle ?? ''), 'zh-CN') || String(a.summary ?? '').localeCompare(String(b.summary ?? ''), 'zh-CN'));
+  }
+
+  return grouped;
+}
+
+export function getYearOptions(calendars, currentYear = new Date().getFullYear(), grouped = groupEventsByDate(calendars)) {
+  const years = new Set([...grouped.keys()].map(date => Number(date.slice(0,4))));
+
+  if (years.size === 0) {
+    return [currentYear - 2, currentYear - 1, currentYear, currentYear + 1, currentYear + 2];
+  }
+
+  const min = Math.min(...years, currentYear);
+  const max = Math.max(...years, currentYear);
+  return Array.from({ length: max - min + 1 }, (_, index) => min + index);
+}
+
+const CONTROL_CHARACTER_PATTERN = /[\u0000-\u001f\u007f]/;
+const ABSOLUTE_SCHEME_PATTERN = /^[a-z][a-z0-9+.-]*:/i;
+const SAFE_DOWNLOAD_PROTOCOLS = new Set(['http:', 'https:']);
+const SAFE_COPY_PROTOCOLS = new Set(['http:', 'https:', 'webcal:']);
+
+function normalizeCalendarUrl(value) {
+  if (typeof value !== 'string') {
+    return '';
+  }
+
+  if (CONTROL_CHARACTER_PATTERN.test(value)) {
+    return '';
+  }
+
+  return value.trim();
+}
+
+function splitPath(url) {
+  return url.split(/[?#]/, 1)[0];
+}
+
+function hasUnsafePathSegment(path) {
+  return path.split('/').some((segment) => {
+    if (!segment) {
+      return false;
+    }
+
+    try {
+      const decodedSegment = decodeURIComponent(segment);
+      return decodedSegment === '.' || decodedSegment === '..' || decodedSegment.includes('/') || decodedSegment.includes('\\');
+    } catch {
+      return true;
+    }
+  });
+}
+
+function isSafeRelativeIcsPath(url) {
+  if (!url || url.startsWith('//') || url.startsWith('?') || url.startsWith('#') || url.includes('\\') || ABSOLUTE_SCHEME_PATTERN.test(url)) {
+    return false;
+  }
+
+  const path = splitPath(url);
+  if (!path || !path.toLocaleLowerCase().endsWith('.ics')) {
+    return false;
+  }
+
+  if (path.startsWith('./')) {
+    const sameDirectoryPath = path.slice(2);
+    return Boolean(sameDirectoryPath) && !sameDirectoryPath.includes('/') && !hasUnsafePathSegment(sameDirectoryPath);
+  }
+
+  if (!path.startsWith('/') && path.includes('/')) {
+    return false;
+  }
+
+  return !hasUnsafePathSegment(path);
+}
+
+function sanitizeAbsoluteUrl(value, allowedProtocols) {
+  try {
+    const url = new URL(value);
+    if (!allowedProtocols.has(url.protocol)) {
+      return '';
+    }
+    if (url.protocol === 'webcal:' && !value.toLocaleLowerCase().startsWith('webcal://')) {
+      return '';
+    }
+    return url.href;
+  } catch {
+    return '';
+  }
+}
+
+export function sanitizeDownloadUrl(value) {
+  const url = normalizeCalendarUrl(value);
+  if (!url) {
+    return '';
+  }
+
+  if (isSafeRelativeIcsPath(url)) {
+    return url;
+  }
+
+  return sanitizeAbsoluteUrl(url, SAFE_DOWNLOAD_PROTOCOLS);
+}
+
+export function sanitizeCopyUrl(value) {
+  const url = normalizeCalendarUrl(value);
+  if (!url) {
+    return '';
+  }
+
+  if (isSafeRelativeIcsPath(url)) {
+    return url;
+  }
+
+  return sanitizeAbsoluteUrl(url, SAFE_COPY_PROTOCOLS);
+}
+
+function isSafeHttpUrl(value) {
+  return Boolean(sanitizeAbsoluteUrl(value, SAFE_DOWNLOAD_PROTOCOLS));
+}
+
+export function createSubscriptionUrl(downloadUrl) {
+  const safeDownloadUrl = sanitizeDownloadUrl(downloadUrl);
+  if (!safeDownloadUrl || !isSafeHttpUrl(safeDownloadUrl)) {
+    return '';
+  }
+
+  return safeDownloadUrl.replace(/^https?:\/\//i, 'webcal://');
+}
+
+export function sanitizeSubscriptionUrl(webcalUrl, downloadUrl) {
+  const safeWebcalUrl = sanitizeCopyUrl(webcalUrl);
+  if (safeWebcalUrl && safeWebcalUrl.toLocaleLowerCase().startsWith('webcal://')) {
+    return safeWebcalUrl;
+  }
+
+  return createSubscriptionUrl(downloadUrl);
+}
+
+function createButton(label, type = 'button') {
+  const button = document.createElement('button');
+  button.type = type;
+  button.textContent = label;
+  return button;
+}
+
+function renderStats(index) {
+  const statCalendars = document.getElementById('stat-calendars');
+  const statEvents = document.getElementById('stat-events');
+  const statUpdated = document.getElementById('stat-updated');
+
+  if (statCalendars) {
+    statCalendars.textContent = String(index.totalCalendars ?? state.calendars.length);
+  }
+  if (statEvents) {
+    statEvents.textContent = String(index.totalEvents ?? state.calendars.reduce((sum, calendar) => sum + (calendar.eventCount ?? 0), 0));
+  }
+  if (statUpdated) {
+    statUpdated.textContent = index.generatedAt ? new Date(index.generatedAt).toLocaleDateString('zh-CN') : '未知';
+  }
+}
+
+function renderCategoryFilters() {
+  const container = document.getElementById('category-filters');
+  if (!container) {
+    return;
+  }
+
+  const chips = [];
+  const allButton = createButton(`全部 (${state.calendars.length})`);
+  allButton.dataset.category = 'all';
+  allButton.className = state.selectedCategory === 'all' ? 'chip is-active' : 'chip';
+  allButton.setAttribute('aria-pressed', String(state.selectedCategory === 'all'));
+  chips.push(allButton);
+
+  for (const category of state.categories) {
+    const count = state.calendars.filter((calendar) => calendar.category?.id === category.id).length;
+    if (!count && state.selectedCategory !== category.id) continue;
+    const button = createButton(`${category.emoji ?? ''} ${category.label} (${count})`.trim());
+    button.dataset.category = category.id;
+    button.className = state.selectedCategory === category.id ? 'chip is-active' : 'chip';
+    button.setAttribute('aria-pressed', String(state.selectedCategory === category.id));
+    chips.push(button);
+  }
+
+  container.replaceChildren(...chips);
+}
+
+const motionOK = () => hasDocument && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Restart a one-shot CSS animation class, even on a quick second tap.
+function replayClass(element, className, ms = 700) {
+  if (!element) return;
+  element.classList.remove(className);
+  void element.getBoundingClientRect();
+  element.classList.add(className);
+  clearTimeout(element[`${className}Timer`]);
+  element[`${className}Timer`] = setTimeout(() => element.classList.remove(className), ms);
+}
+
+const CONFETTI_COLORS = ['#ff8fb0', '#ffd75e', '#7fe0c9', '#8fb4ff', '#c9a7ff', '#ff9f7a'];
+// A small burst of paper confetti from a point on screen: plain spans with a
+// CSS transform animation, removed again after a second and a half.
+export function confettiPieces(count, random = Math.random) {
+  return Array.from({length: count}, (_, index) => {
+    const angle = (index / count) * Math.PI * 2 + random() * 0.6;
+    const distance = 70 + random() * 110;
+    return {
+      x: Math.round(Math.cos(angle) * distance),
+      y: Math.round(Math.sin(angle) * distance * 0.8 - 60 - random() * 60),
+      rotate: Math.round(random() * 720 - 360),
+      color: CONFETTI_COLORS[index % CONFETTI_COLORS.length],
+      round: random() < 0.35,
+      delay: Math.round(random() * 90),
+    };
+  });
+}
+
+function burstConfetti(origin, count = 26) {
+  if (!motionOK() || !origin) return;
+  const rect = origin.getBoundingClientRect();
+  if (!rect.width && !rect.height) return;
+  const layer = document.createElement('div');
+  layer.className = 'confetti';
+  layer.setAttribute('aria-hidden', 'true');
+  layer.style.setProperty('--cx', `${Math.round(rect.left + rect.width / 2)}px`);
+  layer.style.setProperty('--cy', `${Math.round(rect.top + rect.height / 2)}px`);
+  for (const piece of confettiPieces(count)) {
+    const bit = document.createElement('i');
+    if (piece.round) bit.className = 'is-round';
+    bit.style.setProperty('--x', `${piece.x}px`);
+    bit.style.setProperty('--y', `${piece.y}px`);
+    bit.style.setProperty('--r', `${piece.rotate}deg`);
+    bit.style.setProperty('--c', piece.color);
+    bit.style.setProperty('--d', `${piece.delay}ms`);
+    layer.append(bit);
+  }
+  document.body.append(layer);
+  setTimeout(() => layer.remove(), 1500);
+}
+
+function sayLine(bubble, id) {
+  if (!bubble) return;
+  bubble.textContent = pickLine(id, bubble.textContent);
+  bubble.hidden = false;
+  replayClass(bubble, 'is-popping', 400);
+  clearTimeout(bubble.hideTimer);
+  bubble.hideTimer = setTimeout(() => { bubble.hidden = true; }, 2600);
+}
+
+function applyTheme(id, origin) {
+  const theme = Object.hasOwn(MASCOTS, id) ? id : 'pagey';
+  const previous = state.theme;
+  state.theme = theme;
+  const change = () => {
+    if (theme === 'pagey') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = theme;
+    for (const button of document.querySelectorAll('#theme-options button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.theme === theme));
+    }
+  };
+  if (!origin || !motionOK() || !document.startViewTransition || theme === previous) {
+    change();
+    return;
+  }
+  const rect = origin.getBoundingClientRect();
+  const x = Math.round(rect.left + rect.width / 2);
+  const y = Math.round(rect.top + rect.height / 2);
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const transition = document.startViewTransition(change);
+  transition.ready?.then(() => {
+    document.documentElement.animate(
+      {clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${Math.ceil(radius)}px at ${x}px ${y}px)`]},
+      {duration: 520, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', pseudoElement: '::view-transition-new(root)'});
+  }).catch(() => {});
+}
+
+function renderThemePicker() {
+  const container = document.getElementById('theme-options');
+  if (!container) return;
+  container.replaceChildren(...themeOptions(state.calendars).map(id => {
+    const button = createButton('');
+    button.className = 'theme-option';
+    button.dataset.theme = id;
+    button.setAttribute('aria-pressed', String(id === state.theme));
+    button.setAttribute('aria-label', `${MASCOTS[id].theme}主题（${MASCOTS[id].name}）`);
+    button.append(mascotSvg(id, 'mascot theme-option__mascot'));
+    appendText(button, 'span', MASCOTS[id].name, 'theme-option__name');
+    return button;
+  }));
+}
+
+function bindThemePicker() {
+  const container = document.getElementById('theme-options');
+  const bubble = document.getElementById('mascot-bubble');
+  container?.addEventListener('click', event => {
+    const button = event.target.closest('button[data-theme]');
+    if (!button) return;
+    const id = button.dataset.theme;
+    applyTheme(id, button);
+    savePrefs();
+    replayClass(button, 'is-hopping');
+    sayLine(bubble, id);
+    if (bubble && !bubble.hidden) bubble.textContent = `${MASCOTS[id].name}：${bubble.textContent}`;
+  });
+}
+
+function createCover(calendar) {
+  const cover = document.createElement('div');
+  cover.className = 'card__cover';
+
+  if (calendar.visual?.image) {
+    const image = document.createElement('img');
+    image.src = calendar.visual.image;
+    image.alt = '';
+    image.loading = 'lazy';
+    image.addEventListener('error', () => image.remove(), { once: true });
+    cover.append(image);
+  }
+
+  const id = mascotFor(calendar);
+  const mascot = createButton('');
+  mascot.className = 'card__mascot';
+  mascot.dataset.mascot = id;
+  mascot.setAttribute('aria-label', `和${MASCOTS[id].name}打个招呼`);
+  mascot.append(mascotSvg(id));
+  const bubble = appendText(cover, 'span', '', 'card__bubble');
+  bubble.hidden = true;
+  bubble.setAttribute('aria-live', 'polite');
+  cover.append(mascot);
+  return cover;
+}
+
+// Tap a card's mascot: it hops and says something; five quick taps in a row
+// set off a little confetti easter egg.
+function bindCardMascots() {
+  document.getElementById('calendar-grid')?.addEventListener('click', event => {
+    const mascot = event.target.closest('.card__mascot');
+    if (!mascot) return;
+    replayClass(mascot, 'is-hopping');
+    sayLine(mascot.parentElement.querySelector('.card__bubble'), mascot.dataset.mascot);
+    const now = Date.now();
+    mascot.taps = now - (mascot.lastTap ?? 0) < 600 ? (mascot.taps ?? 0) + 1 : 1;
+    mascot.lastTap = now;
+    if (mascot.taps >= 5) {
+      mascot.taps = 0;
+      burstConfetti(mascot, 34);
+      const bubble = mascot.parentElement.querySelector('.card__bubble');
+      if (bubble) bubble.textContent = '被你发现啦！🎉';
+    }
+  });
+}
+
+function sleepingMascot(text) {
+  const box = document.createElement('div');
+  box.className = 'mascot-empty';
+  const art = document.createElement('span');
+  art.className = 'mascot-empty__art';
+  art.append(mascotSvg(state.theme, 'mascot mascot--sleepy'));
+  appendText(art, 'span', 'z z', 'mascot-empty__zz');
+  box.append(art);
+  appendText(box, 'p', text);
+  return box;
+}
+
+function miniMascot(calendarLike) {
+  return mascotSvg(mascotFor(calendarLike), 'mascot mascot--mini');
+}
+
+export function sanitizeImportUrl(value, quiet = false) {
+  const url = normalizeCalendarUrl(value);
+  const prefix = quiet ? './import-quiet/' : './import/';
+  const file = url.startsWith(prefix) ? url.slice(prefix.length) : '';
+  return file && !file.includes('/') && !/[?#]/.test(file) && isSafeRelativeIcsPath(file) ? url : '';
+}
+
+function makeCalendarLink(url, label, description, download = false, className = 'button') {
+  if (!url) return null;
+  const link = document.createElement('a');
+  link.href = url;
+  link.className = className;
+  link.textContent = label;
+  link.setAttribute('aria-describedby', 'calendar-mode-help');
+  link.title = description;
+  if (download) link.download = '';
+  return link;
+}
+
+function appendCalendarLinks(actions, calendar, more = actions) {
+  const subscriptionSource = sanitizeDownloadUrl(calendar.downloadUrl) || sanitizeDownloadUrl(calendar.url);
+  const subscription = makeCalendarLink(
+    sanitizeSubscriptionUrl(calendar.webcalUrl, subscriptionSource), '订阅（只读）', '自动同步，不能逐条删除；可取消订阅', false, 'button button--primary');
+  const editable = makeCalendarLink(
+    sanitizeImportUrl(calendar.importUrl), '下载可编辑版 .ics', '下载整份，导入自己新建的日历；可逐条删除，不会随源文件更新', true);
+  if (subscription) actions.append(subscription);
+  if (editable) actions.append(editable);
+  const google = makeCalendarLink(
+    createGoogleCalendarUrl(subscriptionSource && calendar.webcalUrl), 'Google 日历订阅', '在 Google 日历网页中添加这份订阅，Android 手机会随帐号同步', false, 'link-button');
+  if (google) {
+    google.target = '_blank';
+    google.rel = 'noopener';
+    more.append(google);
+  }
+  const quiet = makeCalendarLink(
+    sanitizeImportUrl(calendar.quietUrl,true), '无提醒版 .ics', '同一份可编辑日历，只移除文件自带提醒', true, 'link-button');
+  if (quiet) {
+    quiet.download = decodeURIComponent(quiet.getAttribute('href').split('/').at(-1)).replace(/\.ics$/i,'-无提醒.ics');
+    more.append(quiet);
+  }
+  return {subscriptionSource};
+}
+
+function createMonthEventActions(event) {
+  const actions = document.createElement('div');
+  actions.className = 'day-detail__actions';
+  appendCalendarLinks(actions,event);
+  return actions;
+}
+
+function shiftMonth(offset) {
+  const date = new Date(state.monthYear, state.month - 1 + offset, 1);
+  state.monthYear = date.getFullYear();
+  state.month = date.getMonth() + 1;
+  state.selectedDate = toDateKey(new Date(state.monthYear, state.month - 1, 1));
+  syncMonthSelects();
+  renderMonthCalendar();
+}
+
+function syncMonthSelects() {
+  const yearSelect = document.getElementById('month-year');
+  const monthSelect = document.getElementById('month-select');
+
+  if (yearSelect) {
+    const years = getYearOptions(state.calendars, state.monthYear, state.monthEvents);
+    const yearsKey = years.join(',');
+    if (yearSelect.dataset.years !== yearsKey) {
+      yearSelect.dataset.years = yearsKey;
+      yearSelect.replaceChildren(...years.map((year) => {
+      const option = document.createElement('option');
+      option.value = String(year);
+      option.textContent = `${year}年`;
+      return option;
+      }));
+    }
+    yearSelect.value = String(state.monthYear);
+  }
+
+  if (monthSelect) {
+    monthSelect.value = String(state.month);
+  }
+}
+
+const STARTS_WITH_EMOJI = /^\p{Extended_Pictographic}/u;
+
+function renderMonthEventPill(event) {
+  const pill = document.createElement('span');
+  const eventColor = event.visual?.accent ?? event.visual?.colors?.[0] ?? event.category?.colors?.[0] ?? '#c7486c';
+  pill.className = 'month-event-pill';
+  pill.style.setProperty('--event-color', eventColor);
+  const summary = String(event.summary ?? '未命名事件');
+  // Most titles already open with their own emoji; only add the calendar's when they don't.
+  if (!STARTS_WITH_EMOJI.test(summary)) {
+    appendText(pill, 'span', `${event.visual?.emoji ?? event.category?.emoji ?? '•'} `, 'month-event-pill__emoji');
+  }
+  appendText(pill, 'span', summary, 'month-event-pill__text');
+  return pill;
+}
+
+function visibleEvents(key) {
+  const events = state.monthEvents.get(key) ?? [];
+  return state.hiddenCalendars.size ? events.filter(event => !state.hiddenCalendars.has(event.calendarId)) : events;
+}
+
+function renderMonthLegend() {
+  const legend = document.getElementById('month-legend');
+  if (!legend) return;
+  if (state.calendars.length < 2) {
+    legend.replaceChildren();
+    return;
+  }
+  legend.replaceChildren(...state.calendars.map(calendar => {
+    const shown = !state.hiddenCalendars.has(calendar.id);
+    const button = createButton('');
+    button.className = 'legend-chip';
+    button.dataset.calendar = calendar.id;
+    button.setAttribute('aria-pressed', String(shown));
+    button.style.setProperty('--event-color', calendar.visual?.accent ?? calendar.visual?.colors?.[0] ?? '#c7486c');
+    appendText(button, 'span', calendar.visual?.emoji ?? '•', 'legend-chip__emoji');
+    appendText(button, 'span', calendar.title ?? '未命名日历');
+    return button;
+  }));
+}
+
+function renderMonthDayCell(day) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'month-day';
+  button.dataset.date = day.date;
+  button.tabIndex = day.date === state.selectedDate ? 0 : -1;
+  button.setAttribute('aria-pressed', String(day.date === state.selectedDate));
+
+  if (!day.isCurrentMonth) {
+    button.classList.add('is-outside-month');
+  }
+  if (day.isToday) {
+    button.classList.add('is-today');
+  }
+  if (day.date === state.selectedDate) {
+    button.classList.add('is-selected');
+  }
+
+  const events = visibleEvents(day.date);
+  button.setAttribute('aria-label', `${formatDayLabel(day.date)}，${events.length ? `${events.length} 个事件` : '无事件'}`);
+  if (events.length) button.classList.add('has-events');
+  appendText(button, 'span', String(day.day), 'month-day__number');
+
+  for (const event of events.slice(0, 3)) {
+    button.append(renderMonthEventPill(event));
+  }
+
+  if (events.length > 3) {
+    appendText(button, 'span', `+${events.length - 3} 更多`, 'month-day__more');
+  }
+
+
+  return button;
+}
+
+function selectDate(key, keyboard = false) {
+  const previous = state.selectedDate;
+  const selected = new Date(`${key}T12:00:00`);
+  const changedMonth = selected.getFullYear() !== state.monthYear || selected.getMonth() + 1 !== state.month;
+  state.selectedDate = key;
+  state.monthYear = selected.getFullYear();
+  state.month = selected.getMonth() + 1;
+  if (changedMonth) {
+    const restoreFocus = keyboard || document.activeElement?.matches('#month-grid button');
+    syncMonthSelects();
+    renderMonthCalendar();
+    if (restoreFocus) document.querySelector(`#month-grid [data-date="${key}"]`)?.focus({preventScroll:true});
+  } else if (previous !== key) {
+    for (const [date, active] of [[previous, false],[key, true]]) {
+      const cell = document.querySelector(`#month-grid [data-date="${date}"]`);
+      if (!cell) continue;
+      cell.tabIndex = active ? 0 : -1;
+      cell.classList.toggle('is-selected', active);
+      cell.setAttribute('aria-pressed', String(active));
+      if (active && keyboard) cell.focus({preventScroll:true});
+    }
+    updateDayDetail();
+  }
+}
+
+function renderDayDetailEvent(event) {
+  const item = document.createElement('article');
+  item.className = 'day-detail__event';
+  appendText(item, 'h4', event.summary ?? '未命名事件');
+  item.style.setProperty('--event-color', event.visual?.accent ?? event.visual?.colors?.[0] ?? '#c7486c');
+  const from = appendText(item, 'p', event.calendarTitle ?? '未知日历', 'day-detail__calendar');
+  from.prepend(miniMascot(event));
+  item.append(createMonthEventActions(event));
+  return item;
+}
+
+function renderSelectedDayDetail() {
+  const detail = document.getElementById('day-detail');
+  if (!detail) {
+    return;
+  }
+
+  const events = visibleEvents(state.selectedDate);
+  const heading = appendText(detail, 'h3', formatDayLabel(state.selectedDate));
+  appendText(heading, 'small', events.length ? ` · ${events.length} 个事件` : '');
+
+  if (events.length === 0) {
+    detail.append(sleepingMascot('这一天还没有事件，适合发呆和喝奶茶。'));
+    return;
+  }
+
+  const list = document.createElement('div');
+  list.className = 'day-detail__list';
+  for (const event of events) {
+    list.append(renderDayDetailEvent(event));
+  }
+  detail.append(list);
+}
+
+function updateDayDetail() {
+  document.getElementById('day-detail')?.replaceChildren();
+  renderSelectedDayDetail();
+}
+
+function renderMonthCalendar() {
+  const heading = document.getElementById('month-heading');
+  const grid = document.getElementById('month-grid');
+  if (!grid) {
+    updateDayDetail();
+    return;
+  }
+
+  if (heading) {
+    heading.textContent = `${state.monthYear}年${state.month}月`;
+  }
+
+  const cells = buildMonthGrid(state.monthYear, state.month).map(renderMonthDayCell);
+  grid.replaceChildren(...cells);
+  renderMonthLegend();
+
+  updateDayDetail();
+}
+
+// Arrow keys move by day or week, Home/End to the week's ends and
+// PageUp/PageDown by month (clamped to the month's last day).
+export function nextKeyboardDate(key, pressed) {
+  const current = new Date(`${key}T12:00:00`);
+  const weekday = (current.getDay() + 6) % 7;
+  const step = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,Home:-weekday,End:6-weekday}[pressed];
+  if (step !== undefined) {
+    current.setDate(current.getDate() + step);
+    return toDateKey(current);
+  }
+  const months = {PageUp:-1,PageDown:1}[pressed];
+  if (!months) return '';
+  const target = new Date(current.getFullYear(), current.getMonth() + months, 1, 12);
+  const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+  target.setDate(Math.min(current.getDate(), lastDay));
+  return toDateKey(target);
+}
+
+function initializeMonthControls() {
+  const prevButton = document.getElementById('month-prev');
+  const nextButton = document.getElementById('month-next');
+  const todayButton = document.getElementById('month-today');
+  const yearSelect = document.getElementById('month-year');
+  const monthSelect = document.getElementById('month-select');
+
+  document.getElementById('month-legend')?.addEventListener('click', event => {
+    const id = event.target.closest('button[data-calendar]')?.dataset.calendar;
+    if (!id) return;
+    if (state.hiddenCalendars.has(id)) state.hiddenCalendars.delete(id);
+    else state.hiddenCalendars.add(id);
+    savePrefs();
+    renderMonthCalendar();
+    document.querySelector(`#month-legend [data-calendar="${CSS.escape(id)}"]`)?.focus({preventScroll:true});
+  });
+
+  const grid = document.getElementById('month-grid');
+  grid?.addEventListener('click', event => {
+    const cell = event.target.closest('button[data-date]');
+    const key = cell?.dataset.date;
+    if (!key) return;
+    const fresh = key !== state.selectedDate;
+    selectDate(key);
+    if (fresh && visibleEvents(key).some(item => /生日|birthday/i.test(item.summary ?? ''))) {
+      burstConfetti(document.querySelector(`#month-grid [data-date="${key}"]`) ?? cell, 18);
+    }
+  });
+  grid?.addEventListener('keydown', event => {
+    const key = event.target.closest('button[data-date]')?.dataset.date;
+    const next = key && nextKeyboardDate(key, event.key);
+    if (!next) return;
+    event.preventDefault();
+    selectDate(next,true);
+  });
+
+  syncMonthSelects();
+
+  prevButton?.addEventListener('click', () => shiftMonth(-1));
+  nextButton?.addEventListener('click', () => shiftMonth(1));
+  todayButton?.addEventListener('click', () => {
+    const now = new Date();
+    state.monthYear = now.getFullYear();
+    state.month = now.getMonth() + 1;
+    state.selectedDate = toDateKey(now);
+    syncMonthSelects();
+    renderMonthCalendar();
+  });
+  yearSelect?.addEventListener('change', (event) => {
+    state.monthYear = Number(event.currentTarget.value);
+    state.selectedDate = toDateKey(new Date(state.monthYear, state.month - 1, 1));
+    renderMonthCalendar();
+  });
+  monthSelect?.addEventListener('change', (event) => {
+    state.month = Number(event.currentTarget.value);
+    state.selectedDate = toDateKey(new Date(state.monthYear, state.month - 1, 1));
+    renderMonthCalendar();
+  });
+}
+
+function createActions(calendar) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'card__footer';
+  const actions = document.createElement('div');
+  actions.className = 'card__actions';
+  const more = document.createElement('div');
+  more.className = 'card__more';
+  wrapper.append(actions, more);
+
+  const {subscriptionSource} = appendCalendarLinks(actions,calendar,more);
+  const copyUrl = sanitizeCopyUrl(subscriptionSource);
+
+  const copyButton = createButton(copyUrl ? '复制订阅地址' : '订阅地址不可用');
+  copyButton.className = 'link-button';
+  copyButton.disabled = !copyUrl;
+  copyButton.addEventListener('click', async () => {
+    if (!copyUrl) {
+      return;
+    }
+
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard unavailable');
+      }
+      await navigator.clipboard.writeText(copyUrl);
+      copyButton.textContent = '已复制 ✓';
+      replayClass(copyButton, 'is-done', 2000);
+      clearTimeout(copyButton.resetTimer);
+      copyButton.resetTimer = setTimeout(() => { copyButton.textContent = '复制订阅地址'; }, 2000);
+    } catch {
+      let field = wrapper.querySelector('input');
+      if (!field) {
+        field = document.createElement('input');
+        field.readOnly = true;
+        field.className = 'card__copy-field';
+        field.setAttribute('aria-label','订阅地址，手动复制');
+        wrapper.append(field);
+      }
+      field.value = copyUrl;
+      field.focus();
+      field.select();
+    }
+  });
+  more.append(copyButton);
+
+  const shareButton = createButton(calendar.share ? '分享 · 海报' : '分享');
+  shareButton.className = 'link-button share-button';
+  shareButton.addEventListener('click', () => openShareSheet(calendar, shareButton, state.siteShare?.url));
+  more.prepend(shareButton);
+
+  return wrapper;
+}
+
+const previewCache = new WeakMap();
+function cardPreview(calendar) {
+  if (!previewCache.has(calendar)) previewCache.set(calendar, upcomingEvents(calendar, state.todayKey));
+  return previewCache.get(calendar);
+}
+
+function createCard(calendar) {
+  const card = document.createElement('article');
+  card.className = 'calendar-card';
+  card.dataset.mascot = mascotFor(calendar);
+  const colors = calendar.visual?.colors ?? calendar.category?.colors ?? [];
+  card.style.setProperty('--card-accent', calendar.visual?.accent ?? '#c7486c');
+  if (colors[0]) {
+    card.style.setProperty('--card-a', colors[0]);
+  }
+  if (colors[1]) {
+    card.style.setProperty('--card-b', colors[1]);
+  }
+
+  card.append(createCover(calendar));
+
+  const body = document.createElement('div');
+  body.className = 'card__body';
+
+  const header = document.createElement('div');
+  header.className = 'card__header';
+  appendText(header, 'h2', calendar.title ?? calendar.fileName ?? '未命名日历');
+  appendText(header, 'p', calendar.category?.label ?? '其他', 'card__tag');
+  body.append(header);
+
+  appendText(body, 'p', `${calendar.eventCount ?? 0} 个事件 · 每年循环`, 'card__meta');
+  if (calendar.description) appendText(body, 'p', calendar.description, 'card__description');
+
+  if (calendar.parseWarning) {
+    appendText(body, 'p', `解析提示：${calendar.parseWarning}`, 'card__warning');
+  }
+
+  const preview = state.showPreview ? cardPreview(calendar) : null;
+  if (preview?.events.length) {
+    appendText(body, 'p', preview.upcoming ? '接下来' : '事件预览', 'card__events-title');
+    const list = document.createElement('ul');
+    list.className = 'card__events';
+    for (const event of preview.events) {
+      const item = document.createElement('li');
+      appendText(item, 'time', event.date ?? '日期待整理');
+      appendText(item, 'span', event.summary ?? '未命名事件');
+      list.append(item);
+    }
+    body.append(list);
+  }
+
+  body.append(createActions(calendar));
+  card.append(body);
+  return card;
+}
+
+function renderCalendars() {
+  const grid = document.getElementById('calendar-grid');
+  if (!grid) {
+    return;
+  }
+
+  const calendars = sortCalendars(filterCalendars(state.calendars, {
+    category: state.selectedCategory,
+    query: state.query,
+  }), state.sortMode);
+
+  document.body?.classList.toggle('is-compact-view', state.viewMode === 'compact');
+
+  if (calendars.length === 0) {
+    const empty = document.createElement('article');
+    empty.className = 'empty-card';
+    const art = document.createElement('span');
+    art.className = 'empty-card__art';
+    art.append(mascotSvg(state.theme, 'mascot mascot--puzzled'));
+    appendText(art, 'span', '?', 'empty-card__q');
+    empty.append(art);
+    appendText(empty, 'h2', '没有找到匹配的日历');
+    appendText(empty, 'p', '请尝试清空搜索词或切换分类。');
+    const reset = createButton('清空搜索和分类');
+    reset.className = 'button button--primary empty-card__reset';
+    reset.addEventListener('click', () => {
+      state.query = '';
+      state.selectedCategory = 'all';
+      const search = document.getElementById('search-input');
+      if (search) search.value = '';
+      renderCategoryFilters();
+      renderCalendars();
+      search?.focus({preventScroll: true});
+    });
+    empty.append(reset);
+    grid.replaceChildren(empty);
+    setStatus('没有找到匹配的日历。');
+    return;
+  }
+
+  grid.replaceChildren(...calendars.map(createCard));
+  setStatus(`已显示 ${calendars.length} 个日历。`);
+}
+
+function bindControls() {
+  const searchInput = document.getElementById('search-input');
+  const categoryFilters = document.getElementById('category-filters');
+  const sortSelect = document.getElementById('sort-select');
+  const viewSelect = document.getElementById('view-select');
+  const previewToggle = document.getElementById('preview-toggle');
+
+  const prefs = readPrefs();
+  if (['eventCount','name','theme'].includes(prefs.sortMode)) state.sortMode = prefs.sortMode;
+  if (['grid','compact'].includes(prefs.viewMode)) state.viewMode = prefs.viewMode;
+  if (typeof prefs.showPreview === 'boolean') state.showPreview = prefs.showPreview;
+  if (Array.isArray(prefs.hiddenCalendars)) state.hiddenCalendars = new Set(prefs.hiddenCalendars.filter(id => typeof id === 'string'));
+  if (typeof prefs.theme === 'string' && Object.hasOwn(MASCOTS, prefs.theme)) applyTheme(prefs.theme);
+  if (sortSelect) sortSelect.value = state.sortMode;
+  if (viewSelect) viewSelect.value = state.viewMode;
+  if (previewToggle) previewToggle.checked = state.showPreview;
+
+  searchInput?.addEventListener('input', (event) => {
+    state.query = event.currentTarget.value;
+    renderCalendars();
+  });
+
+  categoryFilters?.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-category]');
+    if (!button) {
+      return;
+    }
+    state.selectedCategory = button.dataset.category ?? 'all';
+    renderCategoryFilters();
+    [...categoryFilters.querySelectorAll('button[data-category]')].find(el => el.dataset.category === state.selectedCategory)?.focus({preventScroll:true});
+    renderCalendars();
+  });
+
+  sortSelect?.addEventListener('change', (event) => {
+    state.sortMode = event.currentTarget.value;
+    savePrefs();
+    renderCalendars();
+  });
+
+  viewSelect?.addEventListener('change', (event) => {
+    state.viewMode = event.currentTarget.value;
+    savePrefs();
+    renderCalendars();
+  });
+
+  previewToggle?.addEventListener('change', (event) => {
+    state.showPreview = event.currentTarget.checked;
+    savePrefs();
+    renderCalendars();
+  });
+}
+
+function renderUpcoming() {
+  const list = document.getElementById('upcoming-list');
+  if (!list) return;
+  const events = upcomingAcrossCalendars(state.monthEvents, state.todayKey);
+  if (!events.length) {
+    const empty = document.createElement('li');
+    empty.className = 'upcoming__empty';
+    empty.append(sleepingMascot('接下来两周没有纪念日，适合发呆和喝奶茶。'));
+    list.replaceChildren(empty);
+    return;
+  }
+  list.replaceChildren(...events.map(event => {
+    const item = document.createElement('li');
+    const button = createButton('');
+    button.className = 'upcoming__item';
+    button.dataset.date = event.date;
+    button.style.setProperty('--event-color', event.visual?.accent ?? event.visual?.colors?.[0] ?? '#c7486c');
+    const when = event.daysAway === 0 ? '今天' : event.daysAway === 1 ? '明天' : formatDayLabel(event.date).split(' ')[0];
+    appendText(button, 'span', when, 'upcoming__when');
+    appendText(button, 'span', event.summary ?? '未命名事件', 'upcoming__title');
+    appendText(button, 'span', event.calendarTitle ?? '', 'upcoming__calendar').prepend(miniMascot(event));
+    if (event.daysAway === 0) button.classList.add('is-today');
+    item.append(button);
+    return item;
+  }));
+}
+
+function bindUpcoming() {
+  document.getElementById('upcoming-list')?.addEventListener('click', event => {
+    const key = event.target.closest('button[data-date]')?.dataset.date;
+    if (!key) return;
+    selectDate(key);
+    const section = document.querySelector('.month-overview');
+    section?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+    document.querySelector(`#month-grid [data-date="${key}"]`)?.focus({preventScroll:true});
+  });
+}
+
+// On a day with anniversaries the hero shows a small party banner and throws
+// confetti once per day; the banner's button throws more on request.
+function renderTodayParty() {
+  const banner = document.getElementById('today-party');
+  if (!banner) return;
+  const events = state.monthEvents.get(state.todayKey) ?? [];
+  if (!events.length) {
+    banner.hidden = true;
+    return;
+  }
+  const names = events.slice(0, 2).map(event => String(event.summary ?? '').replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, ''));
+  const art = document.createElement('span');
+  art.className = 'today-party__art';
+  art.append(mascotSvg(mascotFor(events[0]), 'mascot'));
+  appendText(art, 'span', '🎂', 'today-party__cake');
+  const text = document.createElement('p');
+  appendText(text, 'strong', '今天是');
+  text.append(` ${names.join('、')}${events.length > 2 ? ` 等 ${events.length} 个纪念日` : ''}`);
+  const button = createButton('撒花 🎉');
+  button.className = 'today-party__button';
+  button.addEventListener('click', () => {
+    burstConfetti(button, 32);
+    replayClass(art, 'is-hopping');
+  });
+  banner.replaceChildren(art, text, button);
+  banner.hidden = false;
+  let seen = '';
+  try { seen = globalThis.localStorage?.getItem('ics-shelf:party') ?? ''; } catch {}
+  if (seen !== state.todayKey) {
+    setTimeout(() => burstConfetti(art, 30), 600);
+    try { globalThis.localStorage?.setItem('ics-shelf:party', state.todayKey); } catch {}
+  }
+}
+
+function renderLoadError(error) {
+  setStatus('暂时无法加载 calendars.json，请稍后刷新页面。');
+  const grid = document.getElementById('calendar-grid');
+  if (!grid) {
+    return;
+  }
+
+  const empty = document.createElement('article');
+  empty.className = 'empty-card';
+  appendText(empty, 'h2', '日历数据加载失败');
+  appendText(empty, 'p', '请检查网络连接，或直接下载仓库中的 .ics 文件。');
+  if (error) {
+    appendText(empty, 'p', `错误信息：${error.message ?? error}`, 'card__warning');
+  }
+  grid.replaceChildren(empty);
+}
+
+// ---------- Sharing ----------
+// Inside WeChat (and QQ, Weibo…) a page cannot hand a link card or a file to
+// the chat, and without an official-account JS-SDK the "···" menu only shares
+// the page title. What always works there is a real image: long-press it to
+// send it to a friend or save it, and the QR code on it opens the calendar.
+// Elsewhere the Web Share API shares the poster or the link, and copying the
+// link is the fallback everywhere.
+export function isWeChat(userAgent = '') {
+  return /MicroMessenger/i.test(userAgent);
+}
+
+const SHARE_POSTER_PATTERN = /^assets\/share\/[a-z0-9]+(?:-[a-z0-9]+)*\.jpg$/;
+export function sanitizeSharePoster(value) {
+  return typeof value === 'string' && SHARE_POSTER_PATTERN.test(value) ? value : '';
+}
+
+export function shareDetails(calendar, siteUrl = '') {
+  const url = sanitizeAbsoluteUrl(normalizeCalendarUrl(calendar?.share?.url ?? ''), SAFE_DOWNLOAD_PROTOCOLS) ||
+    sanitizeAbsoluteUrl(normalizeCalendarUrl(siteUrl), SAFE_DOWNLOAD_PROTOCOLS);
+  const title = `${calendar?.visual?.emoji ?? '🗓️'} ${calendar?.title ?? 'ICS Calendar Shelf'}`.trim();
+  const count = calendar?.eventCount ? `${calendar.eventCount} 个纪念日，` : '';
+  return {
+    url,
+    title,
+    text: `${title}：${count}一键订阅进手机日历，每年自动提醒。`,
+    poster: sanitizeSharePoster(calendar?.share?.poster),
+    fileName: `${String(calendar?.title ?? '日历').replace(/[\\/:*?"<>|\s]+/g, '')}-日历分享.jpg`,
+  };
+}
+
+// Which ways of sharing to offer, from what this browser can actually do.
+export function shareCapabilities(userAgent = '', nav = {}) {
+  const inApp = isInAppBrowser(userAgent);
+  const mobile = /Android|iPhone|iPad|iPod|HarmonyOS|Mobile/i.test(userAgent) || (nav.maxTouchPoints ?? 0) > 1;
+  return {
+    inApp,
+    wechat: isWeChat(userAgent),
+    mobile,
+    nativeShare: !inApp && typeof nav.share === 'function',
+    // In-app browsers block downloads; long-press is the way there.
+    download: !inApp,
+  };
+}
+
+async function copyText(text, fallbackParent) {
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    let field = fallbackParent.querySelector('.share-sheet__copy-field');
+    if (!field) {
+      field = document.createElement('textarea');
+      field.readOnly = true;
+      field.rows = 2;
+      field.className = 'share-sheet__copy-field';
+      field.setAttribute('aria-label', '分享文字和链接，手动复制');
+      fallbackParent.append(field);
+    }
+    field.value = text;
+    field.focus();
+    field.select();
+    try {
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    }
+  }
+}
+
+let activeShare = null;
+
+function closeShareSheet() {
+  if (!activeShare) return;
+  const {overlay, opener, onKey} = activeShare;
+  activeShare = null;
+  document.removeEventListener('keydown', onKey, true);
+  document.documentElement.classList.remove('has-share-sheet');
+  overlay.remove();
+  opener?.focus?.({preventScroll: true});
+}
+
+function setTemporaryLabel(button, label, reset) {
+  button.textContent = label;
+  clearTimeout(button.resetTimer);
+  button.resetTimer = setTimeout(() => { button.textContent = reset; }, 2200);
+}
+
+export function openShareSheet(calendar, opener, siteUrl = '') {
+  closeShareSheet();
+  const details = shareDetails(calendar, siteUrl);
+  if (!details.url) return;
+  const caps = shareCapabilities(navigator.userAgent, navigator);
+
+  const overlay = document.createElement('div');
+  overlay.className = 'share-overlay';
+  const sheet = document.createElement('div');
+  sheet.className = 'share-sheet';
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+  sheet.setAttribute('aria-labelledby', 'share-sheet-title');
+  overlay.append(sheet);
+
+  const header = document.createElement('div');
+  header.className = 'share-sheet__header';
+  appendText(header, 'h2', `分享「${calendar?.title ?? 'ICS Calendar Shelf'}」`).id = 'share-sheet-title';
+  const close = createButton('关闭');
+  close.className = 'share-sheet__close';
+  close.setAttribute('aria-label', '关闭分享');
+  close.addEventListener('click', closeShareSheet);
+  header.append(close);
+  sheet.append(header);
+
+  let file = null;
+  if (details.poster) {
+    const figure = document.createElement('figure');
+    figure.className = 'share-sheet__poster';
+    const image = document.createElement('img');
+    image.src = details.poster;
+    image.alt = `${calendar?.title ?? '日历'}分享图，带二维码`;
+    image.decoding = 'async';
+    image.width = 1080;
+    image.height = 1440;
+    figure.append(image);
+    const tip = caps.inApp
+      ? (caps.wechat ? '长按上面的图片，选「发送给朋友」或「保存图片」。朋友长按图里的二维码就能打开这个日历。' : '长按上面的图片可以发送给朋友或保存，图里的二维码能直接打开这个日历。')
+      : caps.mobile ? '长按图片也能保存或转发，图里的二维码能直接打开这个日历。'
+        : '用手机扫图里的二维码就能打开这个日历；也可以保存图片发到微信。';
+    appendText(figure, 'figcaption', tip, caps.inApp ? 'share-sheet__tip share-sheet__tip--strong' : 'share-sheet__tip');
+    sheet.append(figure);
+    // Fetch the poster now so the share button can pass it straight to the
+    // system sheet while the tap still counts as a user gesture (Safari).
+    if (caps.nativeShare && typeof File === 'function') {
+      fetch(details.poster).then(response => response.ok ? response.blob() : null).then(blob => {
+        if (!blob) return;
+        const candidate = new File([blob], details.fileName, {type: 'image/jpeg'});
+        if (navigator.canShare?.({files: [candidate]})) {
+          file = candidate;
+          imageShare.hidden = false;
+        }
+      }).catch(() => {});
+    }
+  }
+
+  const actions = document.createElement('div');
+  actions.className = 'share-sheet__actions';
+  sheet.append(actions);
+
+  const imageShare = createButton('分享图片');
+  imageShare.className = 'button button--primary';
+  imageShare.hidden = true;
+  imageShare.addEventListener('click', async () => {
+    if (!file) return;
+    try {
+      await navigator.share({files: [file], title: details.title, text: `${details.text}\n${details.url}`});
+    } catch (error) {
+      if (error?.name !== 'AbortError') setTemporaryLabel(imageShare, '这里不支持分享图片', '分享图片');
+    }
+  });
+  actions.append(imageShare);
+
+  if (caps.nativeShare) {
+    const linkShare = createButton('分享链接');
+    linkShare.className = details.poster ? 'button' : 'button button--primary';
+    linkShare.addEventListener('click', async () => {
+      try {
+        await navigator.share({title: details.title, text: details.text, url: details.url});
+      } catch (error) {
+        if (error?.name !== 'AbortError') setTemporaryLabel(linkShare, '分享没成功，试试复制链接', '分享链接');
+      }
+    });
+    actions.append(linkShare);
+  }
+
+  const copy = createButton('复制链接');
+  copy.className = 'button';
+  copy.addEventListener('click', async () => {
+    const copied = await copyText(`${details.text}\n${details.url}`, sheet);
+    setTemporaryLabel(copy, copied ? '已复制，去粘贴给朋友吧' : '请手动复制下面的文字', '复制链接');
+  });
+  actions.append(copy);
+
+  if (details.poster && caps.download) {
+    const save = document.createElement('a');
+    save.className = 'button';
+    save.href = details.poster;
+    save.download = details.fileName;
+    save.textContent = '保存图片';
+    actions.append(save);
+  }
+
+  if (caps.wechat) {
+    appendText(sheet, 'p', '也可以点右上角「···」→「发送给朋友」，但微信只显示标题和链接，不带图片。', 'share-sheet__note');
+  }
+  appendText(sheet, 'p', details.url.replace(/^https?:\/\//, ''), 'share-sheet__url');
+
+  const onKey = (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeShareSheet();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = [...sheet.querySelectorAll('button:not([hidden]), a[href], textarea')].filter(el => !el.hidden);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay) closeShareSheet();
+  });
+  document.addEventListener('keydown', onKey, true);
+  document.documentElement.classList.add('has-share-sheet');
+  document.body.append(overlay);
+  activeShare = {overlay, opener, onKey};
+  close.focus({preventScroll: true});
+}
+
+// Share pages (genshin.html …) and #c=<slug> links open on that calendar.
+export function sharedSlug(bodySlug = '', hash = '') {
+  const fromHash = /^#c=([a-z0-9-]+)$/.exec(hash)?.[1] ?? '';
+  return /^[a-z0-9-]+$/.test(bodySlug) ? bodySlug : fromHash;
+}
+
+function renderSharedCalendar() {
+  const slug = sharedSlug(document.body?.dataset.calendar ?? '', location.hash);
+  const calendar = slug && state.calendars.find(item => item.share?.slug === slug);
+  if (!calendar) return;
+  const section = document.createElement('section');
+  section.className = 'shared-calendar';
+  section.setAttribute('aria-labelledby', 'shared-calendar-title');
+  const heading = document.createElement('div');
+  heading.className = 'shared-calendar__header';
+  appendText(heading, 'h2', `📮 朋友分享给你：${calendar.title}`).id = 'shared-calendar-title';
+  const all = document.createElement('a');
+  all.href = '#calendar-grid';
+  all.textContent = `看看全部 ${state.calendars.length} 份日历`;
+  heading.append(all);
+  section.append(heading, createCard(calendar));
+  // Above the hero, so a friend opening the link sees the calendar first.
+  const hero = document.querySelector('.hero');
+  if (hero) hero.before(section);
+  else document.querySelector('main')?.prepend(section);
+}
+
+function bindSiteShare() {
+  const button = document.getElementById('share-site');
+  button?.addEventListener('click', () => {
+    const share = state.siteShare ?? {url: location.origin + location.pathname.replace(/[^/]*$/, '')};
+    openShareSheet({title: 'ICS Calendar Shelf', eventCount: state.calendars.reduce((sum, c) => sum + (c.eventCount ?? 0), 0),
+      visual: {emoji: '🗓️'}, share}, button, share.url);
+  });
+}
+
+function renderInAppNotice() {
+  if (!isInAppBrowser(navigator.userAgent)) return;
+  const notice = document.createElement('p');
+  notice.className = 'in-app-notice';
+  notice.setAttribute('role', 'note');
+  notice.textContent = '你正在 App 内置浏览器里浏览，这里通常无法订阅或下载日历。请点右上角「···」，选择「在浏览器打开」后再添加。';
+  document.querySelector('main')?.prepend(notice);
+}
+
+// The production build embeds the index in the page; calendars.json stays
+// as the fallback for local previews and older cached pages.
+export function readEmbeddedIndex(element) {
+  if (!element?.textContent) return null;
+  try {
+    const index = JSON.parse(element.textContent);
+    return index && typeof index === 'object' && Array.isArray(index.calendars) ? index : null;
+  } catch {
+    return null;
+  }
+}
+
+async function loadIndex() {
+  const embedded = readEmbeddedIndex(document.getElementById('calendar-data'));
+  if (embedded) return embedded;
+  const response = await fetch('calendars.json', { cache: 'no-cache' });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  return response.json();
+}
+
+async function init() {
+  installMascotSprite();
+  bindControls();
+  initializeMonthControls();
+  bindUpcoming();
+  bindCardMascots();
+  bindThemePicker();
+  bindSiteShare();
+  renderInAppNotice();
+
+  let index;
+  try {
+    index = await loadIndex();
+  } catch (error) {
+    renderMonthCalendar();
+    renderStats({ totalCalendars: 0, totalEvents: 0 });
+    renderCategoryFilters();
+    renderThemePicker();
+    renderLoadError(error);
+    return;
+  }
+
+  state.calendars = Array.isArray(index.calendars) ? index.calendars : [];
+  state.categories = Array.isArray(index.categories) ? index.categories : [];
+  state.siteShare = index.share && typeof index.share === 'object' ? index.share : null;
+  state.monthEvents = groupEventsByDate(state.calendars);
+  const range = document.getElementById('preview-range');
+  if (range && index.previewYears) range.textContent =
+    `循环事件预览：${index.previewYears.start}–${index.previewYears.end} 年。下载和订阅不受此范围限制。`;
+  syncMonthSelects();
+  renderMonthCalendar();
+  renderStats(index);
+  renderUpcoming();
+  renderCategoryFilters();
+  renderCalendars();
+  renderThemePicker();
+  renderTodayParty();
+  renderSharedCalendar();
+}
+
+if (hasDocument) {
+  init();
+}
