@@ -36,8 +36,30 @@
   --gutter: clamp(16px, 4vw, 32px);
   --max-width: 1240px;
   --tap: 44px;
-  --body-font: "Avenir Next Rounded", "Avenir Next", "PingFang SC", "Hiragino Maru Gothic ProN", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", system-ui, sans-serif;
-  --display-font: "Cooper Black", "Hiragino Mincho ProN", "Songti SC", "Noto Serif SC", Georgia, serif;
+  /* Chinese type: system fonts only (no web-font download, fast first paint
+     from mainland China). Each platform gets its own polished Simplified
+     Chinese face: PingFang SC on Apple, HarmonyOS Sans SC on Huawei, MiSans /
+     OPPO Sans / vivo Sans / HONOR Sans on Android phones that expose them,
+     Microsoft YaHei UI on Windows, Noto Sans CJK SC elsewhere. Latin letters
+     and digits come first so they keep the platform's own UI font; system-ui
+     sits after the Chinese list so a Japanese-locale system font never draws
+     Chinese text. */
+  --cjk-font: "PingFang SC", "HarmonyOS Sans SC", "HarmonyOS Sans", "MiSans", "MiSans VF", "OPPO Sans", "vivo Sans", "HONOR Sans CN", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Hiragino Sans GB", "WenQuanYi Micro Hei";
+  --body-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, var(--cjk-font), system-ui, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  /* Headings: rounded Latin where the system has one (SF Rounded on Apple),
+     same Chinese faces as the body, so headings never fall back to a
+     Japanese Mincho or a missing serif font. */
+  --display-font: ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, var(--cjk-font), system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  /* Weights stop at bold: PingFang tops out at Semibold and YaHei at Bold,
+     while Noto/HarmonyOS have Black, so 800-900 looked blotchy on Android. */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --lh-body: 1.6;
+  --lh-text: 1.72;
+  --lh-tight: 1.3;
+  --lh-heading: 1.22;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -81,10 +103,22 @@ html {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--body-font);
-  line-height: 1.55;
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  font-kerning: normal;
+  font-synthesis-style: none; /* never fake-italic Chinese */
+  /* Chinese line breaking: no 。，、 at the start of a line, a little air
+     between Chinese and Latin/digits where the browser supports it, and long
+     URLs can still wrap. */
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-autospace: normal;
+  text-spacing-trim: normal;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   scroll-padding-top: 1rem;
 }
 
@@ -115,6 +149,29 @@ ol,
 ul {
   padding: 0;
   list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: var(--lh-heading);
+  text-wrap: balance;
+}
+
+/* Running Chinese text: roomier leading and no lone character on the last line. */
+p {
+  text-wrap: pretty;
+}
+
+.hero__lede,
+.calendar-mode__choice p,
+.month-overview__header p,
+.card__description,
+.guide p,
+.day-detail__event p,
+.site-footer p {
+  line-height: var(--lh-text);
 }
 
 button,
@@ -166,7 +223,7 @@ a {
   border-radius: 999px;
   color: #fff;
   background: var(--accent-strong);
-  font-weight: 800;
+  font-weight: var(--fw-semibold);
 }
 
 .skip-link:focus {
@@ -231,8 +288,8 @@ main,
   color: var(--accent);
   background: var(--surface-3);
   font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.06em;
 }
 
 .eyebrow::before {
@@ -248,17 +305,20 @@ main,
 .hero h1 {
   color: var(--tea);
   font-family: var(--display-font);
-  font-size: clamp(2.6rem, 7.2vw, 5.4rem);
-  line-height: 0.9;
-  letter-spacing: -0.055em;
+  font-size: clamp(2.5rem, 7vw, 5.2rem);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 .hero__lede {
   max-width: 38rem;
   color: var(--ink-soft);
-  font-size: clamp(1rem, 1.6vw, 1.15rem);
-  font-weight: 600;
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-text);
+  letter-spacing: 0.01em;
   text-wrap: pretty;
 }
 
@@ -281,15 +341,16 @@ main,
 .hero__stats dt {
   color: var(--ink-muted);
   font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.04em;
 }
 
 .hero__stats dd {
   margin: 0;
   color: var(--tea);
   font-family: var(--display-font);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
+  font-weight: var(--fw-bold);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
@@ -310,8 +371,8 @@ main,
 .upcoming h2 {
   color: var(--ink-soft);
   font-size: 0.85rem;
-  font-weight: 900;
-  letter-spacing: 0.1em;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
 }
 
 .upcoming__list {
@@ -341,14 +402,14 @@ main,
   align-self: center;
   color: var(--ink-soft);
   font-size: 0.82rem;
-  font-weight: 900;
+  font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;
 }
 
 .upcoming__title {
   grid-area: title;
   overflow: hidden;
-  font-weight: 800;
+  font-weight: var(--fw-semibold);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -382,7 +443,7 @@ main {
   border-radius: var(--radius-md);
   color: var(--ink);
   background: var(--butter);
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 
 .calendar-mode,
@@ -451,7 +512,7 @@ main {
   place-items: center;
   border-radius: 10px;
   background: var(--surface-solid);
-  font-weight: 900;
+  font-weight: var(--fw-bold);
 }
 
 .calendar-mode__choice h3 {
@@ -492,9 +553,10 @@ main {
 .month-overview h2 {
   color: var(--tea);
   font-family: var(--display-font);
-  font-size: clamp(1.9rem, 4.4vw, 3.1rem);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  font-size: clamp(1.75rem, 4.2vw, 2.8rem);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  letter-spacing: 0.01em;
 }
 
 .month-overview__header p {
@@ -532,7 +594,7 @@ main {
   gap: 0.3rem;
   color: var(--ink-muted);
   font-size: 0.74rem;
-  font-weight: 900;
+  font-weight: var(--fw-bold);
   letter-spacing: 0.06em;
 }
 
@@ -544,7 +606,7 @@ main {
   border-radius: 999px;
   color: var(--accent-ink);
   background: linear-gradient(135deg, var(--accent-soft), var(--butter));
-  font-weight: 900;
+  font-weight: var(--fw-bold);
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
@@ -598,8 +660,11 @@ select {
 #month-heading {
   color: var(--tea);
   font-family: var(--display-font);
-  font-size: clamp(1.45rem, 3vw, 2.1rem);
-  letter-spacing: -0.03em;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
 }
 
 .month-legend {
@@ -621,7 +686,7 @@ select {
   background: var(--surface-solid);
   background: color-mix(in srgb, var(--event-color) 13%, var(--surface-solid));
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: var(--fw-semibold);
   transition: opacity 160ms ease, background 160ms ease;
 }
 
@@ -670,7 +735,7 @@ select {
 .month-weekdays span {
   color: var(--ink-muted);
   font-size: 0.75rem;
-  font-weight: 900;
+  font-weight: var(--fw-bold);
   letter-spacing: 0.06em;
   text-align: center;
 }
@@ -712,7 +777,7 @@ select {
   place-items: center;
   border-radius: 999px;
   font-size: 0.88rem;
-  font-weight: 900;
+  font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -742,7 +807,7 @@ select {
   background: var(--surface-2);
   background: color-mix(in srgb, var(--event-color) 14%, var(--surface-solid));
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
   line-height: 1.3;
 }
 
@@ -760,7 +825,7 @@ select {
 .month-day__more {
   color: var(--ink-muted);
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: var(--fw-semibold);
 }
 
 /* Narrow grids (phones, split view): coloured dots in the cells, details in
@@ -834,13 +899,13 @@ select {
 .day-detail h3 {
   color: var(--tea);
   font-size: 1.1rem;
-  font-weight: 900;
+  font-weight: var(--fw-bold);
 }
 
 .day-detail h3 small {
   color: var(--ink-muted);
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: var(--fw-semibold);
 }
 
 .day-detail__empty {
@@ -878,7 +943,7 @@ select {
 .day-detail__calendar {
   color: var(--ink-muted);
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: var(--fw-semibold);
 }
 
 .day-detail__actions {
@@ -965,7 +1030,7 @@ input::placeholder {
   color: var(--tea);
   background: var(--field);
   font-size: 0.88rem;
-  font-weight: 800;
+  font-weight: var(--fw-semibold);
   white-space: nowrap;
   transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
 }
@@ -1029,7 +1094,7 @@ input::placeholder {
   margin-top: -0.25rem;
   color: var(--ink-muted);
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 
 /* ---------- Calendar cards ---------- */
@@ -1116,9 +1181,10 @@ input::placeholder {
   flex: 1 1 100%;
   color: var(--tea);
   font-family: var(--display-font);
-  font-size: clamp(1.35rem, 7cqi, 1.75rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.3rem, 6.6cqi, 1.65rem);
+  font-weight: var(--fw-bold);
+  line-height: 1.28;
+  letter-spacing: 0.01em;
   text-wrap: balance;
 }
 
@@ -1128,15 +1194,15 @@ input::placeholder {
   color: var(--accent-ink);
   background: var(--accent-soft);
   background: color-mix(in srgb, var(--card-accent) 14%, var(--surface-solid));
-  font-size: 0.74rem;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
   letter-spacing: 0.04em;
 }
 
 .card__meta {
   color: var(--ink-muted);
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: var(--fw-semibold);
 }
 
 .card__description {
@@ -1155,14 +1221,14 @@ input::placeholder {
   color: #8a2b20;
   background: #ffe1da;
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 
 .card__events-title {
   color: var(--ink-muted);
-  font-size: 0.76rem;
-  font-weight: 900;
-  letter-spacing: 0.1em;
+  font-size: 0.78rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.06em;
 }
 
 .card__events {
@@ -1187,7 +1253,7 @@ input::placeholder {
 .card__events time {
   color: var(--ink-muted);
   font-size: 0.8rem;
-  font-weight: 900;
+  font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1245,7 +1311,7 @@ input::placeholder {
   color: var(--tea);
   background: var(--field);
   font-size: 0.88rem;
-  font-weight: 800;
+  font-weight: var(--fw-semibold);
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
@@ -1270,7 +1336,7 @@ input::placeholder {
   color: var(--ink-soft);
   background: transparent;
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: var(--fw-semibold);
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
   text-underline-offset: 0.25em;
@@ -1419,8 +1485,10 @@ body.is-compact-view .card__footer {
   grid-column: 1 / -1;
   color: var(--tea);
   font-family: var(--display-font);
-  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
-  letter-spacing: -0.035em;
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  letter-spacing: 0.01em;
 }
 
 .guide article {
@@ -1443,7 +1511,7 @@ body.is-compact-view .card__footer {
 }
 
 .guide a {
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 
 .site-footer {
@@ -1567,8 +1635,8 @@ body.is-compact-view .card__footer {
 .theme-picker__label {
   color: var(--ink-muted);
   font-size: 0.78rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.05em;
 }
 
 .theme-picker__options {
@@ -1609,8 +1677,8 @@ body.is-compact-view .card__footer {
 
 .theme-option__name {
   color: var(--ink-soft);
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
   white-space: nowrap;
 }
 
@@ -1635,7 +1703,7 @@ body.is-compact-view .card__footer {
   background: var(--surface-solid);
   box-shadow: var(--shadow-sm);
   font-size: 0.84rem;
-  font-weight: 800;
+  font-weight: var(--fw-semibold);
   line-height: 1.35;
   pointer-events: none;
 }
@@ -1718,7 +1786,7 @@ body.is-compact-view .card__footer {
   top: -0.35rem;
   right: -0.4rem;
   color: var(--accent);
-  font-weight: 900;
+  font-weight: var(--fw-bold);
   line-height: 1;
 }
 
@@ -1783,12 +1851,12 @@ body.is-compact-view .card__footer {
   min-width: 0;
   color: var(--ink);
   font-size: 0.93rem;
-  font-weight: 700;
+  font-weight: var(--fw-semibold);
 }
 
 .today-party strong {
   color: var(--accent-ink);
-  font-weight: 900;
+  font-weight: var(--fw-bold);
 }
 
 .today-party__button {
@@ -1801,7 +1869,7 @@ body.is-compact-view .card__footer {
   background: var(--accent-strong);
   box-shadow: 0 6px 14px var(--accent-glow);
   font-size: 0.85rem;
-  font-weight: 900;
+  font-weight: var(--fw-bold);
 }
 
 .upcoming__item.is-today {
@@ -2096,7 +2164,7 @@ body.is-compact-view .card__footer {
 
 .shared-calendar__header a {
   color: var(--accent);
-  font-weight: 800;
+  font-weight: var(--fw-semibold);
 }
 
 .shared-calendar .calendar-card {
@@ -2160,7 +2228,7 @@ body.is-compact-view .card__footer {
   border-radius: 999px;
   color: var(--ink-soft);
   background: var(--field);
-  font-weight: 800;
+  font-weight: var(--fw-semibold);
 }
 
 .share-sheet__poster {
@@ -2198,7 +2266,7 @@ body.is-compact-view .card__footer {
   border-radius: var(--radius-md);
   color: var(--ink);
   background: var(--butter);
-  font-weight: 800;
+  font-weight: var(--fw-semibold);
 }
 
 .share-sheet__actions {

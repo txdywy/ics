@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { MASCOTS, MASCOT_INK, mascotFor } from '../assets/app.js';
 
 export const SHARE_DIR = 'assets/share';
 export const SITE_SLUG = 'site';
@@ -43,6 +44,31 @@ export const SHARE_CONFIG = {
     highlights: ['派蒙生日', '公测', '雷电将军生日', '胡桃生日', '温迪生日'],
   },
 };
+
+// Bump when the poster layout changes, so committed images count as stale.
+export const POSTER_DESIGN = 2;
+
+// The line each mascot says in its speech bubble on a poster.
+const POSTER_LINES = {
+  pagey: '每一天都值得纪念',
+  dango: '软乎乎地订阅一下？',
+  bunny: '生日要一起过呀',
+  owl: '咕咕，猫头鹰邮差来送信啦',
+  star: '旅行者，生日别错过！',
+  boba: '三分糖，七分旋律',
+  guitar: '一起跳，一起唱！',
+};
+
+// A mascot as a standalone SVG document, for the image renderer.
+export function mascotSvg(id) {
+  const art = MASCOTS[id]?.art ?? MASCOTS.pagey.art;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><g stroke="${MASCOT_INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${art}</g></svg>`;
+}
+
+function mascotInfo(id) {
+  const key = Object.hasOwn(MASCOTS, id) ? id : 'pagey';
+  return {mascot: key, mascotName: MASCOTS[key].name, mascotLine: POSTER_LINES[key] ?? MASCOTS[key].lines[0]};
+}
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const RESERVED_SLUGS = new Set(['index', 'calendars', 'import', 'import-quiet', 'assets', SITE_SLUG]);
@@ -122,8 +148,13 @@ function withHash(spec) {
 export function calendarShareSpec(calendar) {
   if (!calendar.share) return null;
   const events = calendar.events ?? calendar.previewEvents ?? [];
+  const info = mascotInfo(mascotFor(calendar));
   return withHash({
+    design: POSTER_DESIGN,
     slug: calendar.share.slug,
+    categoryId: calendar.category?.id ?? 'other',
+    ...info,
+    mascots: {[info.mascot]: mascotSvg(info.mascot)},
     title: calendar.title,
     description: calendar.description ?? '',
     category: calendar.category?.label ?? '',
@@ -138,8 +169,15 @@ export function calendarShareSpec(calendar) {
 }
 
 export function siteShareSpec(index, baseUrl) {
+  const info = mascotInfo('pagey');
+  const rowMascots = index.calendars.map(calendar => mascotFor(calendar));
+  const ids = [...new Set([info.mascot, ...rowMascots])];
   return withHash({
+    design: POSTER_DESIGN,
     slug: SITE_SLUG,
+    categoryId: 'site',
+    ...info,
+    mascots: Object.fromEntries(ids.map(id => [id, mascotSvg(id)])),
     title: 'ICS Calendar Shelf',
     description: '把喜欢的角色、乐队和作品的纪念日，订阅进手机日历。',
     category: '可订阅主题日历',
@@ -150,6 +188,8 @@ export function siteShareSpec(index, baseUrl) {
     highlights: index.calendars.map(calendar => ({
       date: `${calendar.eventCount} 个`,
       summary: `${calendar.visual?.emoji ?? '🗓️'} ${calendar.title}`,
+      mascot: mascotFor(calendar),
+      accent: calendar.visual?.accent ?? '#c7486c',
     })).slice(0, 6),
     url: baseUrl,
     displayUrl: displayUrl(baseUrl),
