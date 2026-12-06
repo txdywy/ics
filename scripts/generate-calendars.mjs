@@ -203,6 +203,17 @@ export async function generateCalendarIndex(rootDir = process.cwd(), baseUrl = D
   };
 }
 
+export function serializeIndex(index) {
+  return JSON.stringify({...index, calendars:index.calendars.map(({events, ...calendar}) => {
+    const dates = new Map();
+    for (const {summary, date} of events) {
+      if (!dates.has(summary)) dates.set(summary, []);
+      dates.get(summary).push(date.replaceAll('-', ''));
+    }
+    return {...calendar, eventSeries:[...dates].map(([summary, keys])=>[summary,keys.join('')])};
+  })})+'\n';
+}
+
 export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) {
   const out = path.resolve(outputDir);
   const root = path.resolve(rootDir);
@@ -221,7 +232,7 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
       await copyFile(source,path.join(stage,fileName));
       await writeFile(path.join(stage,'import',fileName),editableCopy(await readFile(source,'utf8')),'utf8');
     }
-    await writeFile(path.join(stage,'calendars.json'),JSON.stringify(index)+'\n','utf8');
+    await writeFile(path.join(stage,'calendars.json'),serializeIndex(index),'utf8');
     // Never reuse artifacts for a deleted or renamed source calendar.
     await rm(out,{recursive:true,force:true});
     await rename(stage,out);
@@ -235,7 +246,7 @@ async function runCli() {
   const rootDir = process.cwd();
   const baseUrl = process.env.SITE_BASE_URL || DEFAULT_BASE_URL;
   if (process.argv.includes('--site')) await buildSite(rootDir, path.join(rootDir,'dist'), baseUrl);
-  else await writeFile(path.join(rootDir,'calendars.json'), JSON.stringify(await generateCalendarIndex(rootDir,baseUrl))+'\n','utf8');
+  else await writeFile(path.join(rootDir,'calendars.json'), serializeIndex(await generateCalendarIndex(rootDir,baseUrl)),'utf8');
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

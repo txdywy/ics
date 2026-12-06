@@ -52,7 +52,8 @@ export function filterCalendars(calendars, { category = 'all', query = '' } = {}
     if (!searchIndex.has(calendar)) {
       searchIndex.set(calendar, [...new Set([
         calendar.title, calendar.category?.label, ...(calendar.keywords ?? []),
-        ...(calendar.events ?? calendar.previewEvents ?? []).map(event => event.summary),
+        ...(calendar.eventSeries ? calendar.eventSeries.map(([summary])=>summary)
+          : (calendar.events ?? calendar.previewEvents ?? []).map(event => event.summary)),
       ].map(toSearchText))]);
     }
     return searchIndex.get(calendar).some(value => value.includes(normalizedQuery));
@@ -133,12 +134,23 @@ export function buildMonthGrid(year, month) {
   });
 }
 
+function* calendarEvents(calendar) {
+  if (Array.isArray(calendar.eventSeries)) {
+    for (const [summary, dates] of calendar.eventSeries) {
+      for (let i = 0; i + 8 <= dates.length; i += 8) {
+        yield {summary, date:`${dates.slice(i,i+4)}-${dates.slice(i+4,i+6)}-${dates.slice(i+6,i+8)}`};
+      }
+    }
+    return;
+  }
+  yield* calendar.events ?? calendar.previewEvents ?? [];
+}
+
 export function groupEventsByDate(calendars) {
   const grouped = new Map();
 
   for (const calendar of calendars) {
-    const sourceEvents = Array.isArray(calendar.events) ? calendar.events : (calendar.previewEvents ?? []);
-    for (const event of sourceEvents) {
+    for (const event of calendarEvents(calendar)) {
       const date = String(event.date ?? '');
       if (!isValidDateKey(date)) {
         continue;
@@ -481,26 +493,31 @@ function renderMonthDayCell(day) {
     appendText(button, 'span', `+${events.length - 3} 更多`, 'month-day__more');
   }
 
-  const selectDate = (key, focus) => {
-    state.selectedDate = key;
-    const selected = new Date(`${key}T00:00:00`);
-    state.monthYear = selected.getFullYear();
-    state.month = selected.getMonth() + 1;
-    syncMonthSelects();
-    renderMonthCalendar();
-    if (focus) document.querySelector(`#month-grid [data-date="${key}"]`)?.focus({preventScroll:true});
-  };
-  button.addEventListener('click', () => selectDate(day.date,true));
-  button.addEventListener('keydown', event => {
-    const move = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[event.key];
-    if (!move) return;
-    event.preventDefault();
-    const next = new Date(`${day.date}T12:00:00`);
-    next.setDate(next.getDate() + move);
-    selectDate(toDateKey(next),true);
-  });
 
   return button;
+}
+
+function selectDate(key) {
+  const previous = state.selectedDate;
+  const selected = new Date(`${key}T12:00:00`);
+  const changedMonth = selected.getFullYear() !== state.monthYear || selected.getMonth() + 1 !== state.month;
+  state.selectedDate = key;
+  state.monthYear = selected.getFullYear();
+  state.month = selected.getMonth() + 1;
+  if (changedMonth) {
+    syncMonthSelects();
+    renderMonthCalendar();
+  } else if (previous !== key) {
+    for (const [date, active] of [[previous, false],[key, true]]) {
+      const cell = document.querySelector(`#month-grid [data-date="${date}"]`);
+      if (!cell) continue;
+      cell.tabIndex = active ? 0 : -1;
+      cell.classList.toggle('is-selected', active);
+      cell.setAttribute('aria-pressed', String(active));
+    }
+    updateDayDetail();
+  }
+  document.querySelector(`#month-grid [data-date="${key}"]`)?.focus({preventScroll:true});
 }
 
 function renderDayDetailEvent(event) {
@@ -534,11 +551,16 @@ function renderSelectedDayDetail() {
   detail.append(list);
 }
 
+function updateDayDetail() {
+  document.getElementById('day-detail')?.replaceChildren();
+  renderSelectedDayDetail();
+}
+
 function renderMonthCalendar() {
   const heading = document.getElementById('month-heading');
   const grid = document.getElementById('month-grid');
   if (!grid) {
-    renderSelectedDayDetail();
+    updateDayDetail();
     return;
   }
 
@@ -549,11 +571,7 @@ function renderMonthCalendar() {
   const cells = buildMonthGrid(state.monthYear, state.month).map(renderMonthDayCell);
   grid.replaceChildren(...cells);
 
-  const detail = document.getElementById('day-detail');
-  if (detail) {
-    detail.replaceChildren();
-  }
-  renderSelectedDayDetail();
+  updateDayDetail();
 }
 
 function initializeMonthControls() {
@@ -562,6 +580,21 @@ function initializeMonthControls() {
   const todayButton = document.getElementById('month-today');
   const yearSelect = document.getElementById('month-year');
   const monthSelect = document.getElementById('month-select');
+
+  const grid = document.getElementById('month-grid');
+  grid?.addEventListener('click', event => {
+    const key = event.target.closest('button[data-date]')?.dataset.date;
+    if (key) selectDate(key);
+  });
+  grid?.addEventListener('keydown', event => {
+    const key = event.target.closest('button[data-date]')?.dataset.date;
+    const move = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[event.key];
+    if (!key || !move) return;
+    event.preventDefault();
+    const next = new Date(`${key}T12:00:00`);
+    next.setDate(next.getDate()+move);
+    selectDate(toDateKey(next));
+  });
 
   syncMonthSelects();
 

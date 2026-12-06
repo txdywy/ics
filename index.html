@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ICS Calendar Shelf</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=2">
+  <link rel="stylesheet" href="assets/styles.css?v=3">
 </head>
 <body>
   <header class="hero">
@@ -29,9 +29,23 @@
   </header>
 
   <main>
-    <aside class="calendar-mode" aria-label="选择添加方式">
-      <p id="calendar-mode-help"><strong>只想保留部分事件？</strong> 选「下载可编辑版 .ics」，导入自己新建的空白日历，可逐条删除。选「订阅（只读）」会自动同步，但只能取消整份订阅。<a href="#calendar-help">撤销与清理方法</a></p>
-    </aside>
+    <section class="calendar-mode" aria-labelledby="calendar-mode-title">
+      <div class="calendar-mode__header">
+        <h2 id="calendar-mode-title">怎么加到我的日历？</h2>
+        <a href="#calendar-help">撤销与清理方法</a>
+      </div>
+      <div class="calendar-mode__choices" id="calendar-mode-help">
+        <div class="calendar-mode__choice">
+          <span aria-hidden="true">↻</span>
+          <div><h3>订阅（只读）</h3><p>跟着原日历更新。不能逐条删除，可以取消整份订阅。</p></div>
+        </div>
+        <div class="calendar-mode__choice calendar-mode__choice--edit">
+          <span aria-hidden="true">↓</span>
+          <div><h3>导入可编辑版</h3><p>下载后导入一份新建的空白日历。可逐条删除，不会自动更新。</p></div>
+        </div>
+      </div>
+    </section>
+
     <section class="month-overview" aria-labelledby="month-title">
       <div class="month-overview__header">
         <div>
@@ -138,6 +152,6 @@
     </section>
   </main>
 
-  <script type="module" src="assets/app.js?v=2"></script>
+  <script type="module" src="assets/app.js?v=3"></script>
 </body>
 </html>

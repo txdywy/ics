@@ -123,3 +123,11 @@ test('search covers events beyond the preview and normalizes width', () => {
   const calendar = {title:'Public calendar',previewEvents:[{summary:'Other'}],events:[{summary:'ＡＢＣ 纪念日'}]};
   assert.deepEqual(filterCalendars([calendar],{query:'abc'}),[calendar]);
 });
+
+test('compressed index expands dates with matching summaries and editable links', () => {
+  const c = {id:'a', title:'Example', importUrl:'./import/a.ics',eventSeries:[['生日','202701012028010120280101']]};
+  const dates = groupEventsByDate([c]);
+  assert.equal(dates.get('2027-01-01')[0].importUrl,'./import/a.ics');
+  assert.equal(dates.get('2028-01-01').length,2);
+  assert.deepEqual(filterCalendars([c],{query:'生日'}),[c]);
+});
