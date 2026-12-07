@@ -3,8 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-faAUaZ1/KxAQE006JcjBVQvWV8THsZxQ/p9+ZZwLSn4=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- The CSP hash covers this Google Analytics bootstrap. -->
+  <script>
+    (() => {
+      if (location.origin !== 'https://ics.hackx64.eu.org') return;
+
+      const measurementId = 'G-W1R34K9YM1';
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', measurementId, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      document.head.append(tag);
+    })();
+  </script>
   <title>ICS Calendar Shelf · 可订阅主题日历</title>
   <meta name="description" content="订阅或下载主题纪念日日历：三丽鸥、Chiikawa、哈利·波特、原神、五月天、周杰伦、宝可梦、奥特曼、灌篮高手、塞尔达、哆啦A梦、名侦探柯南、星球大战、BLACKPINK、TWICE、IVE、aespa、苹果、OpenAI、特斯拉……加入 iPhone、Mac、Google、Outlook 或华为日历。">
   <meta name="theme-color" content="#fff9ec" media="(prefers-color-scheme: light)">
