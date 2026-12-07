@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterCalendars, sortCalendars, formatDateRange, createSubscriptionUrl, sanitizeDownloadUrl, sanitizeSubscriptionUrl, sanitizeCopyUrl, buildMonthGrid, groupEventsByDate, getYearOptions, toDateKey, createGoogleCalendarUrl, formatDayLabel, upcomingAcrossCalendars, upcomingEvents, formatEventDate, daysBetween, relativeDayLabel, anniversaryOf, dayShareDetails, sharedDayKey, dayPosterEvents, mascotMarkup } from './app.js';
+import { filterCalendars, sortCalendars, formatDateRange, createSubscriptionUrl, sanitizeDownloadUrl, sanitizeSubscriptionUrl, sanitizeCopyUrl, buildMonthGrid, groupEventsByDate, getYearOptions, toDateKey, createGoogleCalendarUrl, formatDayLabel, upcomingAcrossCalendars, upcomingEvents, formatEventDate, daysBetween, relativeDayLabel, anniversaryOf, dayShareDetails, sharedDayKey, dayPosterEvents, mascotMarkup, todayCardSummary } from './app.js';
 
 const calendars = [
   { title: 'Chiikawa 小可爱主题日历', category: { id: 'cute', label: '角色 / 萌系' }, eventCount: 3, keywords: ['Chiikawa', '生日'], previewEvents: [{ summary: 'Chiikawa 生日', date: '2026-05-01' }], dateRange: { start: '2026-05-01', end: '2026-06-01' }, downloadUrl: 'https://example.com/Chiikawa.ics' },
@@ -372,4 +372,20 @@ test('mascot markup is a standalone SVG document', () => {
   const svg = mascotMarkup('boba');
   assert.match(svg, /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 120 120"/);
   assert.equal(mascotMarkup('nope'), mascotMarkup('pagey'));
+});
+
+test('todayCardSummary names up to two events and counts the rest', () => {
+  const empty = todayCardSummary([]);
+  assert.equal(empty.title, '今天没有纪念日');
+  assert.match(empty.text, /放空日/);
+
+  const events = [
+    {summary: '🎬 《电影》上映', since: 2013, date: '2026-12-07'},
+    {summary: '🎮 游戏发售'},
+    {summary: '🎂 某某生日'},
+  ];
+  const summary = todayCardSummary(events, anniversaryOf);
+  assert.equal(summary.title, '今天有 3 个纪念日');
+  assert.equal(summary.text, '《电影》上映（13 周年）、游戏发售 等 3 个');
+  assert.equal(todayCardSummary(events.slice(1, 2)).text, '游戏发售');
 });
