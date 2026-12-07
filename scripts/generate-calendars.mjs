@@ -9,7 +9,7 @@ export const DEFAULT_BASE_URL = 'https://ics.hackx64.eu.org/';
 
 export const CATEGORIES = {
   cute: { id: 'cute', label: '角色 / 萌系', emoji: '🌸', colors: ['#ffd6e7', '#fff0b8'] },
-  fantasy: { id: 'fantasy', label: '影视 / 魔法', emoji: '✨', colors: ['#d9ccff', '#b8e6ff'] },
+  fantasy: { id: 'fantasy', label: '欧美影视', emoji: '🎬', colors: ['#d9ccff', '#b8e6ff'] },
   music: { id: 'music', label: '音乐 / 演出', emoji: '🎵', colors: ['#ffd1ba', '#ffe680'] },
   kpop: { id: 'kpop', label: 'K-pop 女团', emoji: '💖', colors: ['#ffd6ea', '#e2dcff'] },
   anime: { id: 'anime', label: '动漫 / 特摄', emoji: '📺', colors: ['#ffe0d2', '#dfe8ff'] },
@@ -38,6 +38,14 @@ export const CALENDAR_VISUALS = {
   'rescene_cn.ics': { emoji: '🌸', colors: ['#cff0e4', '#ffe2ec'], accent: '#2e957a', mascot: 'perfume' },
   'pokemon_cn.ics': { emoji: '⚡', colors: ['#fff1a8', '#d6f0ff'], accent: '#b07800', mascot: 'capsule' },
   'zelda_cn.ics': { emoji: '🗡️', colors: ['#d6f0d6', '#f5ecc4'], accent: '#2e8b57', mascot: 'sprout' },
+  'doraemon_cn.ics': { emoji: '🔔', colors: ['#d6ecff', '#fff1b8'], accent: '#1e7fd6', mascot: 'bell' },
+  'chibi_maruko_cn.ics': { emoji: '🍒', colors: ['#ffe0e3', '#fff3c4'], accent: '#d9434f', mascot: 'cherry' },
+  'crayon_shinchan_cn.ics': { emoji: '🖍️', colors: ['#fff1c2', '#ffe0d0'], accent: '#c46f00', mascot: 'crayon' },
+  'conan_cn.ics': { emoji: '🔍', colors: ['#dbe5ff', '#f3e8d6'], accent: '#2c4f9e', mascot: 'sleuth' },
+  'saint_seiya_cn.ics': { emoji: '🌌', colors: ['#fff0c2', '#dcdcff'], accent: '#9c7a0c', mascot: 'cosmo' },
+  'transformers_cn.ics': { emoji: '🤖', colors: ['#ffd6d6', '#dfe6ef'], accent: '#b71c1c', mascot: 'gearbot' },
+  'avengers_cn.ics': { emoji: '🦸', colors: ['#ffd9d9', '#dde3ff'], accent: '#8e1b1b', mascot: 'cape' },
+  'star_wars_cn.ics': { emoji: '🪐', colors: ['#dfe2ff', '#fff3c4'], accent: '#3a3f8f', mascot: 'planet' },
   'ultraman_cn.ics': { emoji: '🌟', colors: ['#ffd9dc', '#e4e9f2'], accent: '#d7263d', mascot: 'hero' },
   'slam_dunk_cn.ics': { emoji: '🏀', colors: ['#ffdcc4', '#ffe9a8'], accent: '#d0451b', mascot: 'hoop' },
   'twice_cn.ics': { emoji: '🍭', colors: ['#ffe2cc', '#ffd8ec'], accent: '#d83f87', mascot: 'candy' },
@@ -125,6 +133,10 @@ export function extractCalendarDescription(icsContent) {
 // Company calendars mention products like Apple Music or Google Play, so
 // they are matched by file name before any keyword.
 const TECH_FILES = new Set(['apple_cn.ics', 'openai_cn.ics', 'anthropic_cn.ics', 'google_cn.ics', 'microsoft_cn.ics', 'tesla_cn.ics', 'spacex_cn.ics']);
+// Franchise calendars whose event text (films, birthdays, music) would
+// otherwise pull them onto the wrong shelf.
+const ANIME_FILES = new Set(['ultraman_cn.ics', 'slam_dunk_cn.ics', 'doraemon_cn.ics', 'chibi_maruko_cn.ics', 'crayon_shinchan_cn.ics', 'conan_cn.ics', 'saint_seiya_cn.ics']);
+const FILM_FILES = new Set(['transformers_cn.ics', 'avengers_cn.ics', 'star_wars_cn.ics']);
 
 export function inferCategory(fileName, icsContent) {
   const title = extractCalendarTitle(fileName, icsContent);
@@ -132,6 +144,14 @@ export function inferCategory(fileName, icsContent) {
 
   if (TECH_FILES.has(fileName)) {
     return CATEGORIES.tech;
+  }
+
+  if (ANIME_FILES.has(fileName)) {
+    return CATEGORIES.anime;
+  }
+
+  if (FILM_FILES.has(fileName)) {
+    return CATEGORIES.fantasy;
   }
 
   // Named franchises first: their event text mentions music, birthdays and

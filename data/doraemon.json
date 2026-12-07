@@ -1,0 +1,451 @@
+{
+  "slug": "doraemon",
+  "file": "doraemon_cn.ics",
+  "calendar": {
+    "name": "哆啦A梦纪念日",
+    "description": "收录《哆啦A梦》漫画连载、TV 动画、历年剧场版、作者藤子·F·不二雄生辰忌日及哆啦A梦、大雄生日等纪念日。",
+    "prodid": "-//ics.hackx64.eu.org//Doraemon Milestones CN//ZH",
+    "color": "#1E88E5",
+    "timezone": "Asia/Tokyo"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Doraemon - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Doraemon"
+    },
+    {
+      "title": "ドラえもん - Wikipedia（日文）",
+      "url": "https://ja.wikipedia.org/wiki/ドラえもん"
+    },
+    {
+      "title": "List of Doraemon films - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Doraemon_films"
+    },
+    {
+      "title": "藤子・F・不二雄 - Wikipedia（日文）",
+      "url": "https://ja.wikipedia.org/wiki/藤子・F・不二雄"
+    },
+    {
+      "title": "Doraemon (1979 TV series) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Doraemon_(1979_anime)"
+    },
+    {
+      "title": "HugKum（小学馆）：ドラえもん キャラクター紹介",
+      "url": "https://hugkum.sho.jp/33617"
+    },
+    {
+      "title": "映画ドラえもん 公式サイト（2027）",
+      "url": "https://doraeiga.com/2027/"
+    },
+    {
+      "title": "外务省：Inauguration Ceremony of Anime Ambassador",
+      "url": "https://www.mofa.go.jp/announce/announce/2008/3/0319-3.html"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程只在当年出现。播出、发售与上映日期一律采用日本日期，另单列《哆啦A梦：伴我同行》中国内地上映日。",
+  "events": [
+    {
+      "id": "fujiko-f-birthday",
+      "date": "1933-12-01",
+      "summary": "🎂 藤子·F·不二雄生日",
+      "description": "1933 年：《哆啦A梦》作者藤子·F·不二雄（本名藤本弘）出生于日本富山县高冈市。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/藤子・F・不二雄",
+        "https://hugkum.sho.jp/33617"
+      ]
+    },
+    {
+      "id": "birthday-nobita",
+      "date": "1969-08-07",
+      "summary": "🎂 大雄生日",
+      "description": "小学馆官方介绍：大雄（野比大雄）的生日是 8 月 7 日。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://hugkum.sho.jp/391633",
+        "https://hugkum.sho.jp/33617"
+      ]
+    },
+    {
+      "id": "birthday-doraemon",
+      "date": "1969-09-03",
+      "summary": "🎂 哆啦A梦生日",
+      "description": "设定上，哆啦A梦生于 2112 年 9 月 3 日，是来自 22 世纪的猫型机器人。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://hugkum.sho.jp/33617",
+        "https://hugkum.sho.jp/402802"
+      ]
+    },
+    {
+      "id": "manga-serialization-start",
+      "date": "1969-12-01",
+      "summary": "📖 漫画连载开始纪念",
+      "description": "1969 年：《哆啦A梦》在小学馆《小学一年生》等 6 本学年志的 1970 年 1 月号上开始连载，各刊于当天发售。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://twiman.net/user/447837321/1200342822898958336",
+        "https://ja.wikipedia.org/wiki/ドラえもん",
+        "https://en.wikipedia.org/wiki/Doraemon"
+      ]
+    },
+    {
+      "id": "anime-ntv-1973",
+      "date": "1973-04-01",
+      "summary": "📺 首部 TV 动画开播纪念",
+      "description": "1973 年：首部《哆啦A梦》TV 动画在日本电视台开播，同年 9 月 30 日播完 26 集。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Doraemon_(1973_TV_series)",
+        "https://en.wikipedia.org/wiki/Doraemon"
+      ]
+    },
+    {
+      "id": "tc-volume-1",
+      "date": "1974-07-31",
+      "summary": "📚 单行本第 1 卷发售纪念",
+      "description": "1974 年：瓢虫漫画（てんとう虫コミックス）版《哆啦A梦》第 1 卷发售。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Doraemon",
+        "https://ja.wikipedia.org/wiki/ドラえもん"
+      ]
+    },
+    {
+      "id": "anime-tv-asahi-1979",
+      "date": "1979-04-02",
+      "summary": "📺 朝日电视台版动画开播",
+      "description": "1979 年：由新锐动画制作的《哆啦A梦》在朝日电视台开播，此后长期播出成为国民动画。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Doraemon_(1979_anime)",
+        "https://en.wikipedia.org/wiki/Doraemon"
+      ]
+    },
+    {
+      "id": "film-1980-dinosaur",
+      "date": "1980-03-15",
+      "summary": "🎬 首部剧场版上映纪念",
+      "description": "1980 年：首部剧场版《哆啦A梦：大雄的恐龙》在日本上映，开启每年春季一部新电影的传统。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Doraemon_films"
+      ]
+    },
+    {
+      "id": "film-1981-spaceblazer",
+      "date": "1981-03-14",
+      "summary": "🎬 《大雄的宇宙开拓史》上映",
+      "description": "1981 年：第 2 部剧场版《哆啦A梦：大雄的宇宙开拓史》在日本上映。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Doraemon_films"
+      ]
+    },
+    {
+      "id": "film-1986-steel-troops",
+      "date": "1986-03-15",
+      "summary": "🎬 《大雄与铁人兵团》上映",
+      "description": "1986 年：第 7 部剧场版《哆啦A梦：大雄与铁人兵团》在日本上映。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Doraemon_films"
+      ]
+    },
+    {
+      "id": "game-famicom-1986",
+      "date": "1986-12-12",
+      "summary": "🎮 FC 游戏《哆啦A梦》发售",
+      "description": "1986 年：任天堂 FC（红白机）平台游戏《哆啦A梦》在日本发售。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Doraemon"
+      ]
+    },
+    {
+      "id": "film-1996-galaxy-express",
+      "date": "1996-03-02",
+      "summary": "🎬 《大雄与银河超特急》上映",
+      "description": "1996 年：第 17 部剧场版《哆啦A梦：大雄与银河超特急》在日本上映，也是藤子·F·不二雄生前最后一部上映的剧场版。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Doraemon_films"
+      ]
+    },
+    {
+      "id": "tc-volume-45",
+      "date": "1996-04-26",
+      "summary": "📚 单行本第 45 卷发售",
+      "description": "1996 年：瓢虫漫画版《哆啦A梦》第 45 卷发售，成为原作者生前单行本的最终卷。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Doraemon"
+      ]
+    },
+    {
+      "id": "fujiko-f-memorial",
+      "date": "1996-09-23",
+      "summary": "🕯️ 藤子·F·不二雄忌日",
+      "description": "1996 年：藤子·F·不二雄在东京逝世，终年 62 岁，《哆啦A梦》未留下正式结局。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/藤子・F・不二雄",
+        "https://ja.wikipedia.org/wiki/ドラえもん"
+      ]
+    },
+    {
+      "id": "time-asian-heroes",
+      "date": "2002-04-22",
+      "summary": "🏅 入选《时代》亚洲英雄",
+      "description": "2002 年：美国《时代》杂志亚洲版将哆啦A梦评为“亚洲英雄”之一。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Doraemon"
+      ]
+    },
+    {
+      "id": "anime-renewal-2005",
+      "date": "2005-04-15",
+      "summary": "📺 2005 年新版动画开播",
+      "description": "2005 年：《哆啦A梦》TV 动画全面翻新，换上水田山葵等新声优阵容开播。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://www.wikiwand.com/en/Doraemon_(2005_anime)",
+        "https://en.wikipedia.org/wiki/Doraemon"
+      ]
+    },
+    {
+      "id": "film-2006-dinosaur",
+      "date": "2006-03-04",
+      "summary": "🎬 《大雄的恐龙2006》上映",
+      "description": "2006 年：2005 年动画翻新后的首部剧场版《哆啦A梦：大雄的恐龙2006》在日本上映。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Doraemon_films"
+      ]
+    },
+    {
+      "id": "anime-ambassador-2008",
+      "date": "2008-03-19",
+      "summary": "🌏 就任日本“动漫大使”",
+      "description": "2008 年：日本外务省举行仪式，任命哆啦A梦为首位“动漫文化大使”。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://www.mofa.go.jp/announce/announce/2008/3/0319-3.html"
+      ]
+    },
+    {
+      "id": "fujiko-f-museum",
+      "date": "2011-09-03",
+      "summary": "🏛️ 藤子·F·不二雄博物馆开馆",
+      "description": "2011 年：藤子·F·不二雄博物馆在川崎市开馆，这一天恰逢哆啦A梦的生日。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/藤子・F・不二雄",
+        "https://en.wikipedia.org/wiki/Doraemon"
+      ]
+    },
+    {
+      "id": "kawasaki-residence",
+      "date": "2012-09-03",
+      "summary": "🏠 获川崎市“特别居民”登记",
+      "description": "2012 年：在哆啦A梦“出生前 100 年”的这一天，川崎市为其办理了特别居民登记。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Doraemon"
+      ]
+    },
+    {
+      "id": "film-2013-gadget-museum",
+      "date": "2013-03-09",
+      "summary": "🎬 《大雄的秘密道具博物馆》上映",
+      "description": "2013 年：剧场版《哆啦A梦：大雄的秘密道具博物馆》在日本上映。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Doraemon_films"
+      ]
+    },
+    {
+      "id": "film-stand-by-me",
+      "date": "2014-08-08",
+      "summary": "🎬 《哆啦A梦：伴我同行》上映",
+      "description": "2014 年：首部 3DCG 电影《哆啦A梦：伴我同行》（STAND BY ME）在日本上映。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Doraemon_films",
+        "https://en.wikipedia.org/wiki/Doraemon"
+      ]
+    },
+    {
+      "id": "stand-by-me-china",
+      "date": "2015-05-28",
+      "summary": "🇨🇳 《伴我同行》内地上映",
+      "description": "2015 年：《哆啦A梦：伴我同行》在中国内地公映，票房突破 4 亿元人民币。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://www.thepaper.cn/newsDetail_forward_1339419"
+      ]
+    },
+    {
+      "id": "film-2019-moon",
+      "date": "2019-03-01",
+      "summary": "🎬 《大雄的月球探险记》上映",
+      "description": "2019 年：剧场版《哆啦A梦：大雄的月球探险记》在日本上映。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Doraemon_films"
+      ]
+    },
+    {
+      "id": "tc-volume-0",
+      "date": "2019-11-27",
+      "summary": "📚 漫画“第 0 卷”发售",
+      "description": "2019 年：为纪念连载 50 周年，《哆啦A梦》单行本“第 0 卷”发售。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://www.oricon.co.jp/news/2149577/full/",
+        "https://en.wikipedia.org/wiki/Doraemon"
+      ]
+    },
+    {
+      "id": "film-2020-new-dinosaur",
+      "date": "2020-08-07",
+      "summary": "🎬 《大雄的新恐龙》上映",
+      "description": "2020 年：50 周年纪念作《哆啦A梦：大雄的新恐龙》在日本上映。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Doraemon_films"
+      ]
+    },
+    {
+      "id": "film-stand-by-me-2",
+      "date": "2020-11-20",
+      "summary": "🎬 《哆啦A梦：伴我同行2》上映",
+      "description": "2020 年：3DCG 续作《哆啦A梦：伴我同行2》在日本上映。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Doraemon_films",
+        "https://en.wikipedia.org/wiki/Doraemon"
+      ]
+    },
+    {
+      "id": "film-2023-sky-utopia",
+      "date": "2023-03-03",
+      "summary": "🎬 《大雄与天空的理想乡》上映",
+      "description": "2023 年：剧场版《哆啦A梦：大雄与天空的理想乡》在日本上映。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Doraemon_films"
+      ]
+    },
+    {
+      "id": "film-2024-earth-symphony",
+      "date": "2024-03-01",
+      "summary": "🎬 《大雄的地球交响乐》上映",
+      "description": "2024 年：剧场版《哆啦A梦：大雄的地球交响乐》在日本上映。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Doraemon_films",
+        "https://www.gcores.com/articles/180217"
+      ]
+    },
+    {
+      "id": "film-2025-art-world",
+      "date": "2025-03-07",
+      "summary": "🎬 《大雄的绘画奇遇记》上映",
+      "description": "2025 年：剧场版 45 周年纪念作《哆啦A梦：大雄的绘画奇遇记》在日本上映。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Doraemon_films",
+        "https://www.ithome.com/0/851/706.htm"
+      ]
+    },
+    {
+      "id": "film-2026-undersea",
+      "date": "2026-02-27",
+      "summary": "🎬 《新·大雄的海底鬼岩城》上映",
+      "description": "2026 年：重制剧场版《哆啦A梦：新·大雄的海底鬼岩城》在日本上映。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Doraemon_films"
+      ]
+    },
+    {
+      "id": "film-2027-steam-time-train",
+      "date": "2027-03-05",
+      "summary": "🎬 《大雄的蒸汽时间车》日本上映",
+      "description": "2027 年：剧场版新作《映画ドラえもん のび太の蒸気時間車》（中文名暂译）在日本上映，故事舞台为 19 世纪伦敦。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://doraeiga.com/2027/",
+        "https://press.moviewalker.jp/news/article/1440953/"
+      ],
+      "once": true
+    }
+  ]
+}

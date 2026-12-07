@@ -1,0 +1,425 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ics.hackx64.eu.org//Transformers Milestones CN//ZH
+CALSCALE:GREGORIAN
+X-WR-CALNAME:变形金刚纪念日
+NAME:变形金刚纪念日
+X-WR-CALDESC:收录变形金刚系列漫画创刊、历代动画开播、
+ 动画与真人电影上映、内地上映等纪念日。
+DESCRIPTION:收录变形金刚系列漫画创刊、历代动画开播、动
+ 画与真人电影上映、内地上映等纪念日。
+X-WR-TIMEZONE:America/Los_Angeles
+X-APPLE-CALENDAR-COLOR:#B71C1C
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:transformers-film-bumblebee-cn@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20190104
+DTEND;VALUE=DATE:20190105
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《大黄蜂》内地上映纪念
+DESCRIPTION:2019 年：电影《大黄蜂》在中国内地上映。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://m.jiemian.com/article/2789464.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-tv-rid-2015@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20150314
+DTEND;VALUE=DATE:20150315
+RRULE:FREQ=YEARLY
+SUMMARY:📺 2015 版《RID》动画开播
+DESCRIPTION:2015 年：动画《Transformers: Robots in Disguise》在美
+ 国卡通频道以黄金时段特别首播开播，大黄蜂担任主角
+ 。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Transformers:_Robots_in_Disguise_(2015_TV
+ _series)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-comic-marvel-1@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19840508
+DTEND;VALUE=DATE:19840509
+RRULE:FREQ=YEARLY
+SUMMARY:📚 漫威《变形金刚》漫画创刊
+DESCRIPTION:1984 年：漫威漫画《变形金刚》第 1 期发售（封
+ 面日期为 1984 年 9 月），原定 4 期的迷你刊后来扩展为
+ 长篇连载。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/The_Transformers_(Marvel_Comics)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-film-rotb@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20230609
+DTEND;VALUE=DATE:20230610
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《变形金刚：超能勇士崛起》上映
+DESCRIPTION:2023 年：《变形金刚：超能勇士崛起》在美国与
+ 中国内地同步上映，猩猩队长等超能勇士登上大银幕。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Transformers:_Rise_of_the_Beasts
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-film-tlk@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20170621
+DTEND;VALUE=DATE:20170622
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《变形金刚5：最后的骑士》上映
+DESCRIPTION:2017 年：《变形金刚5：最后的骑士》在美国上映
+ （较原定 6 月 23 日提前）。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Transformers:_The_Last_Knight
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-film-rotf@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20090624
+DTEND;VALUE=DATE:20090625
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《变形金刚2：堕落者的复仇》上映
+DESCRIPTION:2009 年：《变形金刚2：堕落者的复仇》在美国上
+ 映。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Transformers:_Revenge_of_the_Fallen
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-film-aoe@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20140627
+DTEND;VALUE=DATE:20140628
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《变形金刚4：绝迹重生》上映
+DESCRIPTION:2014 年：《变形金刚4：绝迹重生》在美国与中国
+ 内地同日上映，并一度成为中国内地票房冠军。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Transformers:_Age_of_Extinction
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-film-dotm@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20110629
+DTEND;VALUE=DATE:20110630
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《变形金刚3：月黑之时》上映
+DESCRIPTION:2011 年：《变形金刚3：月黑之时》在美国上映（
+ 较原定 7 月 1 日提前）。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Transformers:_Dark_of_the_Moon
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-film-2007@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20070703
+DTEND;VALUE=DATE:20070704
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 真人电影《变形金刚》上映纪念
+DESCRIPTION:2007 年：迈克尔·贝执导的首部真人电影《变形
+ 金刚》在美国上映，彼得·库伦再度为擎天柱配音。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Transformers_(film)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-tv-g1-japan@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19850706
+DTEND;VALUE=DATE:19850707
+RRULE:FREQ=YEARLY
+SUMMARY:📺 日本版 G1 动画开播
+DESCRIPTION:1985 年：G1 动画以《战斗！超机械生命体变形金
+ 刚》之名在日本电视台开播（日本时间）。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://ja.wikipedia.org/wiki/%E6%88%A6%E3%81%88!%E8%B6%85%E3%83%AD%E3%
+ 83%9C%E3%83%83%E3%83%88%E7%94%9F%E5%91%BD%E4%BD%93%E3%83%88%E3%83%A9%E3%83
+ %B3%E3%82%B9%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%BC
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-film-2007-cn@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20070711
+DTEND;VALUE=DATE:20070712
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《变形金刚》内地上映纪念
+DESCRIPTION:2007 年：真人电影《变形金刚》在中国内地上映
+ ，约比北美晚一周。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Transformers_(film)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-tv-china-1988@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19880730
+DTEND;VALUE=DATE:19880731
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《变形金刚》中国首播纪念
+DESCRIPTION:1988 年：上海电视台首播由上海音像资料馆译制
+ 的《变形金刚》动画，掀起一代人的“变形金刚热”。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://m.thepaper.cn/newsDetail_forward_2323486
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-tv-wfc-siege@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20200730
+DTEND;VALUE=DATE:20200731
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《赛博坦之战：围城》上线
+DESCRIPTION:2020 年：Netflix 动画《变形金刚：赛博坦之战三
+ 部曲》首部《围城》上线。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Transformers
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-movie-1986@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19860808
+DTEND;VALUE=DATE:19860809
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《变形金刚大电影》上映纪念
+DESCRIPTION:1986 年：动画电影《变形金刚大电影》在美国上
+ 映，擎天柱在片中牺牲，领导模块传给补天士。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/The_Transformers:_The_Movie
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-tv-armada@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20020823
+DTEND;VALUE=DATE:20020824
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《变形金刚：雷霆舰队》开播
+DESCRIPTION:2002 年：《变形金刚：雷霆舰队》（Armada）在美
+ 国卡通频道 Toonami 时段以 90 分钟特别篇首播。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Transformers:_Armada
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-tv-cyberverse@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20180901
+DTEND;VALUE=DATE:20180902
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《Cyberverse》开播
+DESCRIPTION:2018 年：动画《Transformers: Cyberverse》在美国卡通
+ 频道开播。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Transformers
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-tv-g1-season3@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19860915
+DTEND;VALUE=DATE:19860916
+RRULE:FREQ=YEARLY
+SUMMARY:📺 G1 第三季开播
+DESCRIPTION:1986 年：G1 动画第三季开播，故事承接大电影，
+ 进入补天士领导汽车人的未来时代。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/The_Transformers_(TV_series)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-tv-beast-wars@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19960916
+DTEND;VALUE=DATE:19960917
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《超能勇士》开播纪念
+DESCRIPTION:1996 年：全 CG 动画《超能勇士》（Beast Wars）开
+ 播，猩猩队长与威震天率领的变形兽展开对决。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Beast_Wars:_Transformers
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-tv-g1-premiere@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19840917
+DTEND;VALUE=DATE:19840918
+RRULE:FREQ=YEARLY
+SUMMARY:📺 初代 G1 动画开播纪念
+DESCRIPTION:1984 年：美国动画《变形金刚》以三集迷你剧开
+ 播，擎天柱率领的汽车人与威震天的霸天虎之战由此登
+ 上荧屏。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/The_Transformers_(TV_series)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-tv-beast-machines@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19990918
+DTEND;VALUE=DATE:19990919
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《Beast Machines》开播
+DESCRIPTION:1999 年：《超能勇士》续篇《Beast Machines》在美
+ 国 Fox Kids 开播。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Beast_Machines
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-film-one@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20240920
+DTEND;VALUE=DATE:20240921
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《变形金刚：起源》上映纪念
+DESCRIPTION:2024 年：动画电影《变形金刚：起源》在美国上
+ 映，讲述奥利安·派克斯与 D-16 如何成为擎天柱与威震天
+ 。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Transformers_One
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-film-one-cn@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20240927
+DTEND;VALUE=DATE:20240928
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《变形金刚：起源》内地上映
+DESCRIPTION:2024 年：《变形金刚：起源》在中国内地上映。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.ithome.com/0/798/740.htm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-tv-earthspark@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20221111
+DTEND;VALUE=DATE:20221112
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《EarthSpark》开播
+DESCRIPTION:2022 年：动画《Transformers: EarthSpark》在 Paramount+ 
+ 首播，同日登陆尼克国际儿童频道。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Transformers:_EarthSpark
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-tv-g1-finale@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19871111
+DTEND;VALUE=DATE:19871112
+RRULE:FREQ=YEARLY
+SUMMARY:📺 G1 动画美国完结
+DESCRIPTION:1987 年：G1 动画在美国播出最后一集，第四季仅
+ 三集，全剧至此收官。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/The_Transformers_(TV_series)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-tv-prime@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20101126
+DTEND;VALUE=DATE:20101127
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《变形金刚：领袖之证》开播
+DESCRIPTION:2010 年：CG 动画《变形金刚：领袖之证》（Prime
+ ）在美国 The Hub 频道以感恩节特别预映首播前两集。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Transformers:_Prime
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-film-bumblebee@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20181221
+DTEND;VALUE=DATE:20181222
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 电影《大黄蜂》上映纪念
+DESCRIPTION:2018 年：首部衍生电影《大黄蜂》在美国上映，
+ 故事回到 1987 年的地球。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Bumblebee_(film)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:transformers-tv-animated@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20071226
+DTEND;VALUE=DATE:20071227
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《变形金刚 Animated》开播
+DESCRIPTION:2007 年：卡通风格的《Transformers Animated》在美国
+ 卡通频道开播，首日连播三集试播篇。
+CATEGORIES:变形金刚
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Transformers:_Animated
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

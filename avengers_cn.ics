@@ -1,0 +1,513 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ics.hackx64.eu.org//Avengers Milestones CN//ZH
+CALSCALE:GREGORIAN
+X-WR-CALNAME:复仇者联盟纪念日
+NAME:复仇者联盟纪念日
+X-WR-CALDESC:收录《复仇者联盟》漫画创刊、两位创作者诞
+ 辰、漫威电影宇宙主要电影的北美上映纪念日，以及已
+ 官宣的《复仇者联盟》新作上映日。
+DESCRIPTION:收录《复仇者联盟》漫画创刊、两位创作者诞辰
+ 、漫威电影宇宙主要电影的北美上映纪念日，以及已官
+ 宣的《复仇者联盟》新作上映日。
+X-WR-TIMEZONE:America/Los_Angeles
+X-APPLE-CALENDAR-COLOR:#8E1B1B
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:avengers-film-captain-america-4@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20250214
+DTEND;VALUE=DATE:20250215
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《美国队长4》上映纪念
+DESCRIPTION:2025 年：《美国队长4》（美国队长：美丽新世界
+ ）在北美上映，山姆·威尔逊正式接过盾牌。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-black-panther@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20180216
+DTEND;VALUE=DATE:20180217
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《黑豹》上映纪念
+DESCRIPTION:2018 年：《黑豹》在北美上映，查德维克·博斯
+ 曼饰演瓦坎达国王特查拉。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-captain-marvel@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20190308
+DTEND;VALUE=DATE:20190309
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《惊奇队长》上映纪念
+DESCRIPTION:2019 年：《惊奇队长》在北美上映，布丽·拉尔
+ 森饰演卡罗尔·丹弗斯。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-captain-america-2@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20140404
+DTEND;VALUE=DATE:20140405
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《美国队长2》上映纪念
+DESCRIPTION:2014 年：《美国队长2：冬日战士》在北美上映。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-avengers-endgame@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20190426
+DTEND;VALUE=DATE:20190427
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《复仇者联盟4：终局之战》上映纪念
+DESCRIPTION:2019 年：《复仇者联盟4：终局之战》在北美上映
+ ，为“无限传奇”画上句号。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-avengers-infinity-war@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20180427
+DTEND;VALUE=DATE:20180428
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《复仇者联盟3：无限战争》上映纪念
+DESCRIPTION:2018 年：《复仇者联盟3：无限战争》在北美上映
+ ，灭霸集齐无限宝石。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-avengers-age-of-ultron@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20150501
+DTEND;VALUE=DATE:20150502
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《复仇者联盟2：奥创纪元》上映纪念
+DESCRIPTION:2015 年：《复仇者联盟2：奥创纪元》在北美上映
+ ，幻视、旺达与快银加入战局。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-iron-man@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20080502
+DTEND;VALUE=DATE:20080503
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《钢铁侠》上映纪念
+DESCRIPTION:2008 年：《钢铁侠》在北美上映，小罗伯特·唐
+ 尼饰演托尼·斯塔克，漫威电影宇宙由此开篇。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-thunderbolts@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20250502
+DTEND;VALUE=DATE:20250503
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《雷霆特攻队*》上映纪念
+DESCRIPTION:2025 年：《雷霆特攻队*》在北美上映，为漫威电
+ 影宇宙第五阶段收官。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-iron-man-3@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20130503
+DTEND;VALUE=DATE:20130504
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《钢铁侠3》上映纪念
+DESCRIPTION:2013 年：《钢铁侠3》在北美上映，开启漫威电影
+ 宇宙第二阶段。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-avengers@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20120504
+DTEND;VALUE=DATE:20120505
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《复仇者联盟》上映纪念
+DESCRIPTION:2012 年：《复仇者联盟》在北美上映，六位英雄
+ 首次在大银幕集结，为漫威电影宇宙第一阶段收官。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-captain-america-civil-war@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20160506
+DTEND;VALUE=DATE:20160507
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《美国队长3》上映纪念
+DESCRIPTION:2016 年：《美国队长3：英雄内战》在北美上映，
+ 复仇者内部分裂，黑豹与蜘蛛侠加入漫威电影宇宙。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-thor@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20110506
+DTEND;VALUE=DATE:20110507
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《雷神》上映纪念
+DESCRIPTION:2011 年：《雷神》在北美上映，克里斯·海姆斯
+ 沃斯首次饰演雷神索尔。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-iron-man-2@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20100507
+DTEND;VALUE=DATE:20100508
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《钢铁侠2》上映纪念
+DESCRIPTION:2010 年：《钢铁侠2》在北美上映，黑寡妇首次登
+ 场。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-incredible-hulk@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20080613
+DTEND;VALUE=DATE:20080614
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《无敌浩克》上映纪念
+DESCRIPTION:2008 年：《无敌浩克》在北美上映，是漫威电影
+ 宇宙的第二部作品。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-comic-avengers-1@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19630702
+DTEND;VALUE=DATE:19630703
+RRULE:FREQ=YEARLY
+SUMMARY:📖 《复仇者联盟》漫画第 1 期面世
+DESCRIPTION:1963 年：斯坦·李与杰克·科比创作的《复仇者联
+ 盟》第 1 期上市（封面日期为同年 9 月），钢铁侠、雷
+ 神、浩克、蚁人与黄蜂女首次组队。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.marvel.com/articles/culture-lifestyle/this-week-in-marvel-h
+ istory-june-28-july-4
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-spider-man-far-from-home@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20190702
+DTEND;VALUE=DATE:20190703
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《蜘蛛侠：英雄远征》上映纪念
+DESCRIPTION:2019 年：《蜘蛛侠：英雄远征》在北美上映，为
+ 漫威电影宇宙第三阶段收官。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-spider-man-homecoming@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20170707
+DTEND;VALUE=DATE:20170708
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《蜘蛛侠：英雄归来》上映纪念
+DESCRIPTION:2017 年：《蜘蛛侠：英雄归来》在北美上映，汤
+ 姆·赫兰德主演的首部蜘蛛侠独立电影。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-black-widow@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20210709
+DTEND;VALUE=DATE:20210710
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《黑寡妇》上映纪念
+DESCRIPTION:2021 年：《黑寡妇》在北美上映，开启漫威电影
+ 宇宙第四阶段的电影部分。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-ant-man@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20150717
+DTEND;VALUE=DATE:20150718
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《蚁人》上映纪念
+DESCRIPTION:2015 年：《蚁人》在北美上映，为漫威电影宇宙
+ 第二阶段收官。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-captain-america@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20110722
+DTEND;VALUE=DATE:20110723
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《美国队长》上映纪念
+DESCRIPTION:2011 年：《美国队长》在北美上映，克里斯·埃
+ 文斯饰演史蒂夫·罗杰斯。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-fantastic-four-first-steps@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20250725
+DTEND;VALUE=DATE:20250726
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《神奇四侠：初露锋芒》上映纪念
+DESCRIPTION:2025 年：《神奇四侠：初露锋芒》在北美上映，
+ 开启漫威电影宇宙第六阶段。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-spider-man-brand-new-day@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20260731
+DTEND;VALUE=DATE:20260801
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《蜘蛛侠：崭新之日》上映纪念
+DESCRIPTION:2026 年：《蜘蛛侠：崭新之日》在北美上映，首
+ 周末票房刷新纪录。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-guardians-of-the-galaxy@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20140801
+DTEND;VALUE=DATE:20140802
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《银河护卫队》上映纪念
+DESCRIPTION:2014 年：《银河护卫队》在北美上映，星爵一行
+ 首次登场。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-birthday-jack-kirby@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19170828
+DTEND;VALUE=DATE:19170829
+RRULE:FREQ=YEARLY
+SUMMARY:🎂 杰克·科比诞辰
+DESCRIPTION:1917 年：“漫画之王”杰克·科比出生于纽约曼
+ 哈顿，他与斯坦·李共同创作了复仇者联盟、美国队长等
+ 角色。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Jack_Kirby
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-shang-chi@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20210903
+DTEND;VALUE=DATE:20210904
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《尚气与十环传奇》上映纪念
+DESCRIPTION:2021 年：《尚气与十环传奇》在北美上映，刘思
+ 慕饰演尚气。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-thor-ragnarok@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20171103
+DTEND;VALUE=DATE:20171104
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《雷神3：诸神黄昏》上映纪念
+DESCRIPTION:2017 年：《雷神3：诸神黄昏》在北美上映。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-doctor-strange@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20161104
+DTEND;VALUE=DATE:20161105
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《奇异博士》上映纪念
+DESCRIPTION:2016 年：《奇异博士》在北美上映，本尼迪克特
+ ·康伯巴奇饰演斯特兰奇。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-thor-dark-world@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20131108
+DTEND;VALUE=DATE:20131109
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《雷神2：黑暗世界》上映纪念
+DESCRIPTION:2013 年：《雷神2：黑暗世界》在北美上映。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-avengers-secret-wars@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271217
+DTEND;VALUE=DATE:20271218
+SUMMARY:🎬 《复仇者联盟：秘密战争》北美上映
+DESCRIPTION:2027 年 12 月 17 日：《复仇者联盟：秘密战争》
+ （中文片名暂译）定档北美上映（原定 2027 年 5 月 7 日
+ ，后官宣延期）。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://au.variety.com/2025/film/global/avengers-delayed-doomsday-secre
+ t-wars-december-22910/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-spider-man-no-way-home@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20211217
+DTEND;VALUE=DATE:20211218
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《蜘蛛侠：英雄无归》上映纪念
+DESCRIPTION:2021 年：《蜘蛛侠：英雄无归》在北美上映，多
+ 元宇宙的三代蜘蛛侠同框。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-avengers-doomsday@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:🎬 《复仇者联盟：毁灭日》北美上映
+DESCRIPTION:2026 年 12 月 18 日：《复仇者联盟：毁灭日》（
+ 中文片名暂译）在北美上映（原定 2026 年 5 月 1 日，后
+ 官宣延期）。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.marvel.com/movies/avengers-doomsday
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-birthday-stan-lee@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19221228
+DTEND;VALUE=DATE:19221229
+RRULE:FREQ=YEARLY
+SUMMARY:🎂 斯坦·李诞辰
+DESCRIPTION:1922 年：漫威传奇编剧、复仇者联盟联合创作者
+ 斯坦·李出生于纽约（2018 年 11 月 12 日辞世）。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Stan_Lee
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

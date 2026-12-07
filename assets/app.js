@@ -341,6 +341,100 @@ export const MASCOTS = {
       ${face(60, 9)}
       ${sparkle(102, 22, 7, '#ffd75e')}${sparkle(16, 30, 5, '#9fd0ff')}${sparkle(104, 104, 4, '#ffd75e')}`,
   },
+  bell: {
+    name: '铃铃', theme: '神奇口袋',
+    lines: ['叮铃，纪念日到啦', '口袋里装满了好日子', '9 月 3 日记得一起庆祝', '来块铜锣烧再出发'],
+    art: `<path d="M60 8 V22" fill="none"/>
+      <circle cx="60" cy="12" r="5" fill="#ffd75e"/>
+      <path d="M24 92 C24 52 38 24 60 24 C82 24 96 52 96 92Z" fill="#ffd23f"/>
+      <rect x="16" y="88" width="88" height="14" rx="7" fill="#f2a900"/>
+      <circle cx="60" cy="108" r="6" fill="#f2a900"/>
+      <path d="M36 52 C38 42 44 34 52 30" fill="none" stroke="#fff6c2" stroke-width="3.4"/>
+      ${face(64, 13, '#ff9f7a')}
+      <g transform="translate(100 30)"><ellipse cx="0" cy="-3" rx="13" ry="6" fill="#d9964f"/><rect x="-12" y="-1.5" width="24" height="4" fill="#7a3e2a" stroke="none"/><ellipse cx="0" cy="4" rx="13" ry="6" fill="#d9964f"/></g>
+      ${sparkle(16, 26, 8, '#6fc0ff')}${sparkle(14, 66, 5, '#ffd75e')}`,
+  },
+  cherry: {
+    name: '樱樱', theme: '樱桃小镇',
+    lines: ['今天也悠哉悠哉地过吧', '5 月 8 日是我的生日哦', '大家一起来跳舞吧', '作业明天再写也不迟'],
+    art: `<path d="M66 10 C62 22 60 32 60 40 M66 10 C78 30 90 50 96 70" fill="none" stroke="#4f8a3a" stroke-width="3"/>
+      <path d="M66 10 C74 2 88 3 92 9 C84 17 72 17 66 10Z" fill="#7fd36b"/>
+      <circle cx="98" cy="86" r="16" fill="#d9434f"/>
+      <circle cx="58" cy="74" r="36" fill="#ff5a64"/>
+      <path d="M36 60 C38 52 44 46 52 44" fill="none" stroke="#ffc2c6" stroke-width="3.4"/>
+      ${face(76, 13, '#ffd0a8')}
+      ${sparkle(18, 24, 7, '#ffd75e')}`,
+  },
+  crayon: {
+    name: '蜡蜡', theme: '涂鸦乐园',
+    lines: ['把好日子涂成彩色', '画个圈圈纪念一下', '春日部今天也是好天气', '涂鸦时间到！'],
+    art: `<path d="M42 30 L60 6 L78 30Z" fill="#ff7a3d"/>
+      <rect x="38" y="28" width="44" height="82" rx="8" fill="#ff9a5c"/>
+      <rect x="38" y="52" width="44" height="42" fill="#fff3d6"/>
+      <path d="M38 52 H82 M38 94 H82" fill="none" stroke-width="2.4"/>
+      ${face(70, 10, '#ffb38a')}
+      <path d="M90 102 q5 -8 10 0 t10 0" fill="none" stroke="#5aa8ff" stroke-width="3"/>
+      <path d="M8 96 q4 -10 10 -4 t10 -6" fill="none" stroke="#ff5fa2" stroke-width="3"/>
+      ${sparkle(102, 24, 8, '#ffd75e')}${sparkle(16, 30, 6, '#6fd3a0')}`,
+  },
+  sleuth: {
+    name: '侦侦', theme: '推理事务所',
+    lines: ['线索指向：今天是纪念日', '放大一下，好日子在这', '推理完毕，记得订阅', '每一个日期都是线索'],
+    art: `<path d="M86 84 L108 108" fill="none" stroke="#8a5a3c" stroke-width="11"/>
+      <circle cx="56" cy="62" r="40" fill="#2c4f9e"/>
+      <circle cx="56" cy="62" r="31" fill="#e6f1ff"/>
+      <path d="M36 50 C38 42 44 37 51 35" fill="none" stroke="#fff" stroke-width="3.4"/>
+      <path d="M28 28 C32 8 80 8 84 28Z" fill="#a07a4f"/>
+      <path d="M22 28 H90" fill="none" stroke-width="3"/>
+      ${face(66, 11, '#ffb3c7')}
+      ${sparkle(104, 18, 7, '#ffd75e')}`,
+  },
+  cosmo: {
+    name: '小宙', theme: '星座圣域',
+    lines: ['小宇宙燃烧起来啦', '星座守护着每个纪念日', '12 月 1 日，星光闪耀', '抬头看看今晚的星空'],
+    art: `<circle cx="60" cy="66" r="44" fill="#ffe9a8" stroke="none" opacity=".55"/>
+      <circle cx="60" cy="66" r="34" fill="#ffd86b"/>
+      <path d="M36 36 L46 50 L60 28 L74 50 L84 36 L80 56 H40Z" fill="#c9a227"/>
+      <path d="M40 66 C40 60 44 56 49 54" fill="none" stroke="#fff6c2" stroke-width="3.4"/>
+      ${face(72, 12, '#ff9f7a')}
+      <path d="M6 22 L18 12 L30 22 L24 34" fill="none" stroke-width="1.6"/>
+      <circle cx="6" cy="22" r="2.6" fill="#fff"/><circle cx="18" cy="12" r="2.6" fill="#fff"/><circle cx="30" cy="22" r="2.6" fill="#fff"/><circle cx="24" cy="34" r="2.6" fill="#fff"/>
+      ${sparkle(104, 20, 8, '#8f9bff')}${sparkle(108, 96, 5, '#ffd75e')}`,
+  },
+  gearbot: {
+    name: '齿齿', theme: '机械变形',
+    lines: ['变形，出发！', '齿轮转起来，纪念日到', '我能变成一个日历提醒', '新片上映日我替你记着'],
+    art: `<path d="M60 12 l4 6 h7 l-2 7 l5 5 l-7 2 l-1 7 l-6 -4 l-6 4 l-1 -7 l-7 -2 l5 -5 l-2 -7 h7Z" fill="#9aa6b8"/>
+      <circle cx="60" cy="27" r="4" fill="#e9edf5"/>
+      <rect x="12" y="58" width="14" height="26" rx="6" fill="#9aa6b8"/><rect x="94" y="58" width="14" height="26" rx="6" fill="#9aa6b8"/>
+      <rect x="24" y="40" width="72" height="60" rx="14" fill="#d64545"/>
+      <rect x="32" y="50" width="56" height="32" rx="10" fill="#e9edf5"/>
+      ${face(64, 11, '#ffb3c7')}
+      <circle cx="38" cy="106" r="9" fill="#3a3f4a"/><circle cx="82" cy="106" r="9" fill="#3a3f4a"/>
+      <path d="M50 90 H70" fill="none" stroke="#ffd75e" stroke-width="3"/>`,
+  },
+  cape: {
+    name: '披披', theme: '英雄集结',
+    lines: ['集结！纪念日出动', '英雄也要记得过生日', '一起守护每个好日子', '下一部上映日我替你记着'],
+    art: `<path d="M30 56 C14 78 16 100 24 112 H96 C104 100 106 78 90 56Z" fill="#a8232a"/>
+      <circle cx="60" cy="64" r="34" fill="#ffd9b0"/>
+      <path d="M27 50 C40 40 80 40 93 50 L92 56 C78 48 42 48 28 56Z" fill="#2d4a9a"/>
+      <path d="M93 52 L110 44 L106 60Z" fill="#2d4a9a"/>
+      ${face(68, 13, '#ff9f8a')}
+      ${sparkle(60, 104, 8, '#ffd75e')}
+      ${sparkle(14, 22, 7, '#ffd75e')}${sparkle(106, 22, 5, '#ff8a8a')}`,
+  },
+  planet: {
+    name: '星球球', theme: '遥远星系',
+    lines: ['愿好日子与你同在', '5 月 4 日，星战日快乐', '遥远的银河也有纪念日', '跃迁到下一个纪念日'],
+    art: `<circle cx="60" cy="58" r="36" fill="#6b7cff"/>
+      <path d="M36 42 C40 34 47 28 56 26" fill="none" stroke="#c9d0ff" stroke-width="3.4"/>
+      ${face(56, 13, '#ffadc2')}
+      <path d="M8 82 C30 96 92 92 112 70" fill="none" stroke="#ffd75e" stroke-width="6"/>
+      <circle cx="98" cy="22" r="4" fill="#fff"/>
+      <path d="M94 26 L78 42" fill="none" stroke="#ffd75e" stroke-width="2.4" opacity=".8"/>
+      ${sparkle(16, 20, 7, '#ffd75e')}${sparkle(18, 106, 5, '#9fdcff')}${sparkle(104, 104, 6, '#ffffff')}`,
+  },
   boxie: {
     name: '拆拆', theme: '精灵盲盒',
     lines: ['拆开看看，是纪念日哦', '隐藏款就是今天！', '摇一摇，猜猜里面是谁', '今天也想被你抽中～'],

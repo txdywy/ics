@@ -1,0 +1,420 @@
+{
+  "slug": "saint-seiya",
+  "file": "saint_seiya_cn.ics",
+  "calendar": {
+    "name": "圣斗士星矢纪念日",
+    "description": "收录《圣斗士星矢》漫画连载、TV 动画、历代剧场版、冥王哈迪斯篇 OVA、外传与真人电影等重要纪念日，以及作者车田正美和星矢的生日。",
+    "prodid": "-//ics.hackx64.eu.org//Saint Seiya Milestones CN//ZH",
+    "color": "#C9A227",
+    "timezone": "Asia/Tokyo"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Saint Seiya - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saint_Seiya"
+    },
+    {
+      "title": "聖闘士星矢 - Wikipedia（日文）",
+      "url": "https://ja.wikipedia.org/wiki/聖闘士星矢"
+    },
+    {
+      "title": "List of Saint Seiya chapters (series) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saint_Seiya_chapters_(series)"
+    },
+    {
+      "title": "東映アニメーション 作品ラインナップ：聖闘士星矢",
+      "url": "https://lineup.toei-anim.co.jp/en/tv/seiya/"
+    },
+    {
+      "title": "Saint Seiya: The Hades Chapter - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Saint_Seiya:_The_Hades_Chapter"
+    },
+    {
+      "title": "Masami Kurumada - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Masami_Kurumada"
+    },
+    {
+      "title": "マグミクス：『聖闘士星矢』黄金聖闘士になった星矢は「射手座」（Infoseekニュース）",
+      "url": "https://news.infoseek.co.jp/article/magmix_232135/"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程只在当年出现。发售、上映与播出日期一律采用日本日期（漫画连载以杂志实际发售日为准），角色生日年份按漫画开始连载的 1985 年记。",
+  "events": [
+    {
+      "id": "kurumada-birthday",
+      "date": "1953-12-06",
+      "summary": "🎂 车田正美生日",
+      "description": "1953 年：《圣斗士星矢》作者车田正美出生于日本东京都中央区月岛。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Masami_Kurumada"
+      ]
+    },
+    {
+      "id": "birthday-seiya",
+      "date": "1985-12-01",
+      "summary": "🎂 星矢生日",
+      "description": "天马座星矢的设定生日为 12 月 1 日（射手座）。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://news.infoseek.co.jp/article/magmix_232135/",
+        "https://dengekionline.com/articles/58846/",
+        "https://animeanime.jp/article/2019/11/29/50019.html"
+      ]
+    },
+    {
+      "id": "manga-serialization-start",
+      "date": "1985-12-03",
+      "summary": "📖 《周刊少年Jump》连载开始",
+      "description": "1985 年：《圣斗士星矢》在《周刊少年Jump》1986 年第 1・2 合并号开始连载，该期于当天发售。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya",
+        "https://ja.wikipedia.org/wiki/聖闘士星矢",
+        "https://en.wikipedia.org/wiki/List_of_Saint_Seiya_chapters_(series)"
+      ]
+    },
+    {
+      "id": "manga-volume-1",
+      "date": "1986-09-10",
+      "summary": "📚 单行本第 1 卷发售",
+      "description": "1986 年：集英社发行《圣斗士星矢》漫画单行本第 1 卷，全系列最终共 28 卷。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya",
+        "https://en.wikipedia.org/wiki/List_of_Saint_Seiya_chapters_(series)"
+      ]
+    },
+    {
+      "id": "tv-anime-start",
+      "date": "1986-10-11",
+      "summary": "📺 TV 动画开播纪念",
+      "description": "1986 年：东映动画制作的 TV 动画《圣斗士星矢》在朝日电视台开播，至 1989 年共播出 114 集。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya",
+        "https://ja.wikipedia.org/wiki/聖闘士星矢",
+        "https://lineup.toei-anim.co.jp/en/tv/seiya/"
+      ]
+    },
+    {
+      "id": "film-eris",
+      "date": "1987-07-18",
+      "summary": "🎬 剧场版《邪神厄里斯》上映",
+      "description": "1987 年：首部剧场版《圣斗士星矢：邪神厄里斯》在日本上映。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/聖闘士星矢"
+      ]
+    },
+    {
+      "id": "film-gods",
+      "date": "1988-03-12",
+      "summary": "🎬 剧场版《诸神的激斗》上映",
+      "description": "1988 年：第二部剧场版《圣斗士星矢：诸神的激斗》（神々の熱き戦い）在日本上映。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/聖闘士星矢"
+      ]
+    },
+    {
+      "id": "film-crimson-youth",
+      "date": "1988-07-23",
+      "summary": "🎬 剧场版《真红少年传说》上映",
+      "description": "1988 年：第三部剧场版《圣斗士星矢：真红少年传说》在日本上映。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/聖闘士星矢"
+      ]
+    },
+    {
+      "id": "film-last-holy-war",
+      "date": "1989-03-18",
+      "summary": "🎬 剧场版《最后的圣战战士》上映",
+      "description": "1989 年：第四部剧场版《圣斗士星矢：最后的圣战战士》在日本上映。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/聖闘士星矢"
+      ]
+    },
+    {
+      "id": "tv-anime-finale",
+      "date": "1989-04-01",
+      "summary": "📺 TV 动画完结纪念",
+      "description": "1989 年：TV 动画《圣斗士星矢》播出最终话，完成波塞冬篇。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya",
+        "https://ja.wikipedia.org/wiki/聖闘士星矢",
+        "https://lineup.toei-anim.co.jp/en/tv/seiya/"
+      ]
+    },
+    {
+      "id": "manga-serialization-end",
+      "date": "1990-11-19",
+      "summary": "📖 漫画原作连载完结",
+      "description": "1990 年：《圣斗士星矢》在《周刊少年Jump》结束连载，冥王哈迪斯篇画下句点。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Saint_Seiya_chapters_(series)",
+        "https://ja.wikipedia.org/wiki/聖闘士星矢"
+      ]
+    },
+    {
+      "id": "manga-volume-28",
+      "date": "1991-04-10",
+      "summary": "📚 单行本最终第 28 卷发售",
+      "description": "1991 年：《圣斗士星矢》漫画单行本最终卷第 28 卷发售。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Saint_Seiya_chapters_(series)"
+      ]
+    },
+    {
+      "id": "ova-hades-sanctuary",
+      "date": "2002-11-09",
+      "summary": "📀 冥王哈迪斯十二宫篇开播",
+      "description": "2002 年：OVA《圣斗士星矢 冥王哈迪斯十二宫篇》在 SKY PerfecTV! 付费频道首播，2003 年 1 月 25 日起发售 DVD。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya",
+        "https://en.wikipedia.org/wiki/Saint_Seiya:_The_Hades_Chapter",
+        "https://ja.wikipedia.org/wiki/聖闘士星矢"
+      ]
+    },
+    {
+      "id": "manga-episode-g",
+      "date": "2002-12-19",
+      "summary": "📖 《EPISODE.G》连载开始",
+      "description": "2002 年：冈田芽武作画的外传《圣斗士星矢 EPISODE.G》在《Champion RED》开始连载，以黄金圣斗士为主角。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya"
+      ]
+    },
+    {
+      "id": "film-heaven-overture",
+      "date": "2004-02-14",
+      "summary": "🎬 剧场版《天界篇 序奏》上映",
+      "description": "2004 年：剧场版《圣斗士星矢：天界篇 序奏～overture～》在日本上映。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/聖闘士星矢"
+      ]
+    },
+    {
+      "id": "ova-hades-inferno",
+      "date": "2005-12-17",
+      "summary": "📀 冥王哈迪斯冥界篇开播",
+      "description": "2005 年：OVA《圣斗士星矢 冥王哈迪斯冥界篇》前章首播。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya",
+        "https://en.wikipedia.org/wiki/Saint_Seiya:_The_Hades_Chapter",
+        "https://ja.wikipedia.org/wiki/聖闘士星矢"
+      ]
+    },
+    {
+      "id": "manga-next-dimension",
+      "date": "2006-04-27",
+      "summary": "📖 《冥王神话 ND》序章刊登",
+      "description": "2006 年：车田正美亲自执笔的续作《圣斗士星矢 NEXT DIMENSION 冥王神话》序章刊登于《周刊少年Champion》。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya",
+        "https://en.wikipedia.org/wiki/Saint_Seiya:_Next_Dimension"
+      ]
+    },
+    {
+      "id": "manga-lost-canvas",
+      "date": "2006-08-24",
+      "summary": "📖 《冥王神话 LC》连载开始",
+      "description": "2006 年：手代木史织创作的外传《圣斗士星矢 THE LOST CANVAS 冥王神话》在《周刊少年Champion》开始连载，描写 18 世纪的前代圣战。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya",
+        "https://en.wikipedia.org/wiki/Saint_Seiya:_The_Lost_Canvas"
+      ]
+    },
+    {
+      "id": "ova-hades-elysion",
+      "date": "2008-03-07",
+      "summary": "📀 冥王哈迪斯极乐净土篇开播",
+      "description": "2008 年：OVA《圣斗士星矢 冥王哈迪斯极乐净土篇》首播，冥王篇动画全部完结于同年。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya",
+        "https://en.wikipedia.org/wiki/Saint_Seiya:_The_Hades_Chapter"
+      ]
+    },
+    {
+      "id": "ova-lost-canvas",
+      "date": "2009-06-24",
+      "summary": "📀 《冥王神话 LC》OVA 推出",
+      "description": "2009 年：OVA《圣斗士星矢 THE LOST CANVAS 冥王神话》在日本推出，第二季于 2011 年推出。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya:_The_Lost_Canvas"
+      ]
+    },
+    {
+      "id": "tv-anime-omega",
+      "date": "2012-04-01",
+      "summary": "📺 《圣斗士星矢Ω》开播",
+      "description": "2012 年：新世代 TV 动画《圣斗士星矢Ω》在朝日电视台开播，播出至 2014 年。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya_Omega",
+        "https://ja.wikipedia.org/wiki/聖闘士星矢"
+      ]
+    },
+    {
+      "id": "manga-saintia-sho",
+      "date": "2013-08-19",
+      "summary": "📖 《圣斗少女翔》连载开始",
+      "description": "2013 年：外传漫画《圣斗士星矢 圣斗少女翔》在《Champion RED》开始连载，至 2021 年完结。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya",
+        "https://en.wikipedia.org/wiki/Saint_Seiya:_Saintia_Sh%C5%8D"
+      ]
+    },
+    {
+      "id": "film-legend-of-sanctuary",
+      "date": "2014-06-21",
+      "summary": "🎬 《圣斗士星矢：圣域传说》上映",
+      "description": "2014 年：全 3DCG 剧场版《圣斗士星矢：圣域传说》在日本上映，此前已于安纳西动画节首映。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya",
+        "https://ja.wikipedia.org/wiki/聖闘士星矢",
+        "https://en.wikipedia.org/wiki/Saint_Seiya:_Legend_of_Sanctuary"
+      ]
+    },
+    {
+      "id": "ona-soul-of-gold",
+      "date": "2015-04-11",
+      "summary": "📺 《黄金魂》网络配信开始",
+      "description": "2015 年：以黄金圣斗士为主角的动画《圣斗士星矢：黄金魂 -soul of gold-》开始网络配信，共 13 集。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya:_Soul_of_Gold",
+        "https://ja.wikipedia.org/wiki/聖闘士星矢"
+      ]
+    },
+    {
+      "id": "ona-saintia-sho",
+      "date": "2018-12-10",
+      "summary": "📺 《圣斗少女翔》动画开播",
+      "description": "2018 年：动画《圣斗士星矢 圣斗少女翔》开始播出，至 2019 年 2 月完结。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya:_Saintia_Sh%C5%8D"
+      ]
+    },
+    {
+      "id": "netflix-knights-of-the-zodiac",
+      "date": "2019-07-19",
+      "summary": "📺 Netflix 3DCG 动画上线",
+      "description": "2019 年：3DCG 重制动画《圣斗士星矢：Knights of the Zodiac》前 6 集在 Netflix 全球上线。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya",
+        "https://en.wikipedia.org/wiki/Knights_of_the_Zodiac:_Saint_Seiya"
+      ]
+    },
+    {
+      "id": "ona-battle-for-sanctuary",
+      "date": "2022-07-31",
+      "summary": "📺 《圣域之战》开播",
+      "description": "2022 年：3DCG 动画第二季《Knights of the Zodiac：Battle for Sanctuary》首播。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya",
+        "https://en.wikipedia.org/wiki/Knights_of_the_Zodiac:_Saint_Seiya"
+      ]
+    },
+    {
+      "id": "live-action-film",
+      "date": "2023-04-28",
+      "summary": "🎬 真人电影《圣斗士星矢》上映",
+      "description": "2023 年：新田真剑佑主演的好莱坞真人电影《圣斗士星矢》（Knights of the Zodiac）在日本率先上映，美国于 5 月 12 日上映。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya",
+        "https://ja.wikipedia.org/wiki/聖闘士星矢",
+        "https://en.wikipedia.org/wiki/Knights_of_the_Zodiac_(film)"
+      ]
+    },
+    {
+      "id": "manga-next-dimension-complete",
+      "date": "2024-07-04",
+      "summary": "📖 《冥王神话 ND》连载完结",
+      "description": "2024 年：车田正美的《圣斗士星矢 NEXT DIMENSION 冥王神话》完结，历时约 18 年。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Seiya",
+        "https://en.wikipedia.org/wiki/Saint_Seiya:_Next_Dimension"
+      ]
+    }
+  ]
+}
