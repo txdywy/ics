@@ -327,6 +327,8 @@ export function calendarShareSpec(calendar) {
     colors: calendar.visual?.colors ?? ['#ffd6e7', '#fff0b8'],
     accent: calendar.visual?.accent ?? '#c7486c',
     eventCount: calendar.eventCount ?? 0,
+    // Omit zero so annual-only posters keep their current fingerprint.
+    ...(calendar.oneOffCount > 0 ? {oneOffCount: calendar.oneOffCount} : {}),
     highlights: pickHighlights(events, SHARE_CONFIG[calendar.fileName]?.highlights ?? []),
     url: calendar.share.url,
     displayUrl: displayUrl(calendar.share.url),
@@ -413,13 +415,14 @@ export function renderSharePage(html, calendar, baseUrl) {
   const title = shareTitle(calendar);
   const description = shareDescription(calendar);
   const {og} = sharePaths(calendar.share.slug);
+  const imageSuffix = calendar.share.posterVersion ? `?v=${calendar.share.posterVersion}` : '';
   let page = html;
   page = replaceOnce(page, /<title>[^<]*<\/title>/, `<title>${escapeText(title)}</title>`, '<title>');
   page = replaceOnce(page, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeAttribute(description)}">`, 'description');
   page = replaceOnce(page, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${escapeAttribute(title)}">`, 'og:title');
   page = replaceOnce(page, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escapeAttribute(description)}">`, 'og:description');
   page = replaceOnce(page, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${escapeAttribute(calendar.share.url)}">`, 'og:url');
-  page = replaceOnce(page, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${escapeAttribute(baseUrl + og)}">`, 'og:image');
+  page = replaceOnce(page, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${escapeAttribute(baseUrl + og + imageSuffix)}">`, 'og:image');
   page = replaceOnce(page, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${escapeAttribute(calendar.share.url)}">`, 'canonical');
   page = replaceOnce(page, /<body>/, `<body data-calendar="${escapeAttribute(calendar.share.slug)}">`, '<body>');
   return page;

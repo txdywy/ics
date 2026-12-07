@@ -47,12 +47,29 @@
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#calendar-grid">跳到日历列表</a>
+  <a class="skip-link" href="#catalog-controls">跳到日历列表</a>
   <header class="hero">
     <div class="hero__intro">
       <p class="eyebrow">可订阅日历收藏架</p>
       <h1>ICS Calendar Shelf</h1>
       <p class="hero__lede">把喜欢的角色、乐队和作品的纪念日，一键订阅进 iPhone、Mac、Google、Outlook 或华为日历。</p>
+      <section class="quick-finder" aria-label="查找日历">
+      <label for="search-input">
+        搜索日历
+        <input id="search-input" type="search" placeholder="搜主题或事件，如吉伊卡哇" autocomplete="off">
+      </label>
+
+      <div class="control-group">
+        <span>分类</span>
+        <div id="category-filters" class="chip-row" role="group" aria-label="日历分类"></div>
+      </div>
+
+        <div class="quick-finder__results" id="quick-results" hidden></div>
+        <nav class="quick-finder__links" aria-label="快速浏览">
+          <a href="#catalog-controls">浏览全部日历 ↓</a>
+          <a href="#month-overview">查看月历</a>
+        </nav>
+      </section>
       <section id="today-party" class="today-party" aria-label="今天" hidden></section>
       <dl class="hero__stats" aria-label="日历统计">
         <div>
@@ -111,11 +128,11 @@
       </div>
     </section>
 
-    <section class="month-overview" aria-labelledby="month-title">
+    <section class="month-overview" id="month-overview" aria-labelledby="month-title">
       <div class="month-overview__header">
         <div>
           <h2 id="month-title">当月日历总览</h2>
-          <p>点日期看当天的纪念日和添加入口；用「挑选日历」决定月历里显示哪些。</p>
+          <p>点日期看当天的事件；可以添加它所属的整份日历；用「挑选日历」决定月历里显示哪些。</p>
           <p id="preview-range"></p>
         </div>
         <div class="month-controls" role="group" aria-label="月份切换">
@@ -174,17 +191,7 @@
       </div>
     </section>
 
-    <section class="controls" aria-label="筛选和显示选项">
-      <label for="search-input">
-        搜索日历
-        <input id="search-input" type="search" placeholder="搜索标题、分类、关键词或事件" autocomplete="off">
-      </label>
-
-      <div class="control-group">
-        <span>分类</span>
-        <div id="category-filters" class="chip-row" role="group" aria-label="日历分类"></div>
-      </div>
-
+    <section class="controls" id="catalog-controls" aria-label="日历列表显示选项">
       <label for="sort-select">
         排序
         <select id="sort-select">

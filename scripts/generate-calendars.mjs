@@ -213,7 +213,7 @@ export function buildCalendarRecord(fileName, icsContent, baseUrl = DEFAULT_BASE
     ...CALENDAR_VISUALS[fileName],
   };
   const description = extractCalendarDescription(icsContent);
-  const monthEvents = range ? previewEvents(calendar, range.start, range.end) : events;
+  const monthEvents = range ? previewEvents(calendar, range.start, range.end, {markOneOff:true}) : events;
   const active = calendar.getAllSubcomponents('vevent').filter(c =>
     !c.hasProperty('recurrence-id') && String(c.getFirstPropertyValue('status')).toUpperCase() !== 'CANCELLED');
   const eventCount = active.length;
@@ -401,6 +401,10 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
     if (images.stale.length) console.warn(`提示：分享图内容已过期（${images.stale.join('、')}），可运行 python3 scripts/render-share-images.py 重新生成。`);
     for (const file of (await readdir(path.join(root, SHARE_DIR))).filter(f=>f.endsWith('.jpg'))) {
       await copyFile(path.join(root, SHARE_DIR, file), path.join(stage, SHARE_DIR, file));
+    }
+    const ready = new Set(specs.filter(spec => spec.oneOffCount && !images.stale.includes(spec.slug)).map(spec => spec.slug));
+    for (const calendar of index.calendars.filter(c => ready.has(c.share?.slug))) {
+      calendar.share.posterVersion = contentVersion(await readFile(path.join(root,calendar.share.poster)));
     }
     const json = serializeIndex(index);
     await writeFile(path.join(stage,'calendars.json'),json,'utf8');
