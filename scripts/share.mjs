@@ -103,6 +103,10 @@ export const SHARE_CONFIG = {
     slug: 'loona',
     highlights: ['LOONA 出道纪念日', '企划开启', 'HeeJin', 'Chuu', '首次进入 Billboard 200'],
   },
+  'apple_cn.ics': {
+    slug: 'apple',
+    highlights: ['苹果公司创立', 'Macintosh 发布', 'iPod 发布', '📱 iPhone 发布', 'iPad 发布'],
+  },
 };
 
 // Bump when the poster layout changes, so committed images count as stale.
@@ -131,7 +135,7 @@ const POSTER_LINES = {
   monster: '嗷呜～纪念日到啦',
   bolt: '闪电出发，与众不同',
   card: '翻开看看，是纪念日哦',
-  moon: '月亮替你记住纪念日',
+  moon: '月亮替你记住纪念日',  gizmo: 'One more thing',
 };
 
 // A mascot as a standalone SVG document, for the image renderer.

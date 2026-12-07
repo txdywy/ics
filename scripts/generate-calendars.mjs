@@ -13,6 +13,7 @@ export const CATEGORIES = {
   music: { id: 'music', label: '音乐 / 演出', emoji: '🎵', colors: ['#ffd1ba', '#ffe680'] },
   kpop: { id: 'kpop', label: 'K-pop 女团', emoji: '💖', colors: ['#ffd6ea', '#e2dcff'] },
   anime: { id: 'anime', label: '动漫 / 特摄', emoji: '📺', colors: ['#ffe0d2', '#dfe8ff'] },
+  tech: { id: 'tech', label: '科技 / 数码', emoji: '💻', colors: ['#dce9fb', '#eef1f6'] },
   game: { id: 'game', label: '游戏 / 二次元', emoji: '🎮', colors: ['#c9f0e6', '#d9e4ff'] },
   birthday: { id: 'birthday', label: '生日 / 纪念日', emoji: '🎂', colors: ['#ffe2f2', '#d8f8e1'] },
   other: { id: 'other', label: '其他', emoji: '🗓️', colors: ['#dce8ff', '#f4e4ff'] },
@@ -44,6 +45,7 @@ export const CALENDAR_VISUALS = {
   'itzy_cn.ics': { emoji: '⚡', colors: ['#fff1b8', '#dbe8ff'], accent: '#2f6fd6', mascot: 'bolt' },
   'i_dle_cn.ics': { emoji: '🃏', colors: ['#ffd9e1', '#e7ddff'], accent: '#d6334f', mascot: 'card' },
   'loona_cn.ics': { emoji: '🌙', colors: ['#fff0c4', '#dfe3ff'], accent: '#4b5bc8', mascot: 'moon' },
+  'apple_cn.ics': { emoji: '📱', colors: ['#d8e7fb', '#eef1f6'], accent: '#0a62cf', mascot: 'gizmo' },
 };
 
 function getGeneratedYear(generatedAt) {
@@ -112,9 +114,17 @@ export function extractCalendarDescription(icsContent) {
   return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : '';
 }
 
+// Company calendars mention products like Apple Music or Google Play, so
+// they are matched by file name before any keyword.
+const TECH_FILES = new Set(['apple_cn.ics']);
+
 export function inferCategory(fileName, icsContent) {
   const title = extractCalendarTitle(fileName, icsContent);
   const haystack = `${fileName} ${title} ${icsContent}`.toLowerCase();
+
+  if (TECH_FILES.has(fileName)) {
+    return CATEGORIES.tech;
+  }
 
   // Named franchises first: their event text mentions music, birthdays and
   // films, which would otherwise pull them into the wrong shelf.

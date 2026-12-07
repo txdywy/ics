@@ -42,6 +42,7 @@ python3 -m http.server 8080 --directory dist
 | 奥特曼纪念日 | 奥特曼之日、历代 TV 作品开播日、圆谷英二诞辰与圆谷制作纪念，已官宣的新剧场版 | `data/ultraman.json`，逐条附出处 |
 | 灌篮高手纪念日 | 漫画连载起止、单行本、TV 动画、剧场版、《THE FIRST SLAM DUNK》与 2027 年重映、井上雄彦生日 | `data/slam_dunk.json`，逐条附出处；角色生日没有找到官方出处，暂不收录 |
 | 塞尔达传说纪念日 | 历代作品首发日（标明地区）、宫本茂与青沼英二生日，已官宣的 40 周年音乐会和真人电影 | `data/zelda.json`，逐条附出处 |
+| 苹果产品纪念日 | 苹果创立、Mac、iPod、iPhone、iPad、Apple Watch、AirPods、Vision Pro 等的发布和开卖日，App Store、首家 Apple Store 等里程碑 | `data/apple.json`，维基百科与 Apple Newsroom，逐条附出处 |
 
 ### 卡通形象和主题皮肤
 
@@ -68,7 +69,7 @@ python3 scripts/render-share-images.py
 
 ### 用数据文件维护的日历
 
-`data/*.json` 里每个事件都带 `sources` 出处。改数据后运行 `npm run sources` 重新生成对应的根目录 `.ics`；`npm test` 会检查两者是否一致。UID 由 `slug` 和事件 `id` 组成，改日期或文字不要改 `id`，订阅者的日历才会原地更新。已官宣的演唱会、颁奖礼等一次性日程写 `"once": true`，只在当天出现、不每年循环；传闻和未官宣的日程不收。K-pop 女团日历以 2026 年 12 月为准挑选（品牌声誉榜、Melon 和 Billboard 年终榜），之后按需加入 TWICE、BABYMONSTER、ITZY、i-dle 和本月少女；只收团体日程，成员个人的单独舞台不算。本月少女自 2023 年起没有团体活动，日历只收历史纪念日和成员生日，生日条目写明成员现在所属的团体或公司。成员或日程变动时直接改对应的 `data/*.json`。2 月 29 日的生日用 `"rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"`，平年落在 2 月 28 日。
+`data/*.json` 里每个事件都带 `sources` 出处。改数据后运行 `npm run sources` 重新生成对应的根目录 `.ics`；`npm test` 会检查两者是否一致。UID 由 `slug` 和事件 `id` 组成，改日期或文字不要改 `id`，订阅者的日历才会原地更新。已官宣的演唱会、颁奖礼等一次性日程写 `"once": true`，只在当天出现、不每年循环；传闻和未官宣的日程不收。K-pop 女团日历以 2026 年 12 月为准挑选（品牌声誉榜、Melon 和 Billboard 年终榜），之后按需加入 TWICE、BABYMONSTER、ITZY、i-dle 和本月少女；只收团体日程，成员个人的单独舞台不算。本月少女自 2023 年起没有团体活动，日历只收历史纪念日和成员生日，生日条目写明成员现在所属的团体或公司。成员或日程变动时直接改对应的 `data/*.json`。科技公司日历按事件发生地的当地日期记；发布会、开发者大会的日期公司正式公布后再以 `"once": true` 加入。2 月 29 日的生日用 `"rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"`，平年落在 2 月 28 日。
 
 根目录的 `.ics` 文件是正式订阅源。构建时原样保留其路径、字节和 UID；另在 `dist/import/` 下生成去掉订阅标记的导入副本，保留事件、时区、循环和提醒。含有提醒的源另生成 `dist/import-quiet/` 版本，仅移除事件的 `VALARM`；客户端若应用目标日历的默认通知，仍需在客户端关闭。源文件不使用 `METHOD:PUBLISH` 等日程投递指令。发布会检查 UTF-8、CRLF、行折叠、事件时间、UID 和提醒结构。添加或删除源文件后重新构建，已删除的文件不会进入新站点产物。订阅地址被移除不会远程删除已经导入的副本，客户端也可能保留旧缓存。
 

@@ -1,0 +1,504 @@
+{
+  "slug": "apple",
+  "file": "apple_cn.ics",
+  "calendar": {
+    "name": "苹果产品纪念日",
+    "description": "苹果公司创立，Mac、iPod、iPhone、iPad、Apple Watch、AirPods、Vision Pro 等产品的发布和开卖纪念日，以及 App Store、首家 Apple Store 等里程碑。日期按美国加州当地日期。",
+    "prodid": "-//ics.hackx64.eu.org//Apple Product Milestones CN//ZH",
+    "color": "#0A66D8",
+    "timezone": "America/Los_Angeles"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Apple Inc. (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Apple_Inc."
+    },
+    {
+      "title": "Timeline of Apple Inc. products (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_Apple_Inc._products"
+    },
+    {
+      "title": "Apple Newsroom",
+      "url": "https://www.apple.com/newsroom/"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处。WWDC 和秋季发布会的日期苹果通常只提前几天到几周公布（WWDC 一般在三月公布、六月上旬举行），正式公布后再以 once 事件加入；传闻日期不收。",
+  "events": [
+    {
+      "id": "founded-19760401",
+      "date": "1976-04-01",
+      "summary": "🍎 苹果公司创立",
+      "description": "1976 年 4 月 1 日，史蒂夫·乔布斯、史蒂夫·沃兹尼亚克和罗纳德·韦恩合伙创办苹果。2026 年是苹果 50 周年，苹果官网当天发布了纪念页面。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_Inc.",
+        "https://www.apple.com/au/newsroom/2026/03/apple-to-celebrate-50-years-of-thinking-different/"
+      ]
+    },
+    {
+      "id": "incorporated-19770103",
+      "date": "1977-01-03",
+      "summary": "🏢 Apple Computer 公司注册成立",
+      "description": "1977 年：Apple Computer, Inc. 正式注册为公司，合伙人之一韦恩此前已退出。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_Inc."
+      ]
+    },
+    {
+      "id": "apple-ii-19770610",
+      "date": "1977-06-10",
+      "summary": "🖥️ Apple II 开卖",
+      "description": "1977 年：Apple II 开始发售。它在当年 4 月 15–17 日的首届西海岸电脑展上首次亮相，具体哪一天各家说法不一。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_II",
+        "https://en.wikipedia.org/wiki/West_Coast_Computer_Faire"
+      ]
+    },
+    {
+      "id": "ad-1984-19840122",
+      "date": "1984-01-22",
+      "summary": "📺 「1984」广告播出",
+      "description": "1984 年：由雷德利·斯科特执导的「1984」广告在第 18 届超级碗转播中播出，预告两天后发布的 Macintosh。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Macintosh_128K"
+      ]
+    },
+    {
+      "id": "macintosh-19840124",
+      "date": "1984-01-24",
+      "summary": "💻 Macintosh 发布",
+      "description": "1984 年：乔布斯在股东大会上发布第一台 Macintosh，同日开卖，定价 2,495 美元。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Macintosh_128K"
+      ]
+    },
+    {
+      "id": "jobs-birthday-19550224",
+      "date": "1955-02-24",
+      "summary": "🎂 史蒂夫·乔布斯生日",
+      "description": "苹果联合创始人史蒂夫·乔布斯生于 1955 年 2 月 24 日，旧金山。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Steve_Jobs"
+      ]
+    },
+    {
+      "id": "woz-birthday-19500811",
+      "date": "1950-08-11",
+      "summary": "🎂 史蒂夫·沃兹尼亚克生日",
+      "description": "苹果联合创始人、Apple I 和 Apple II 的设计者沃兹尼亚克生于 1950 年 8 月 11 日，加州圣何塞。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Steve_Wozniak"
+      ]
+    },
+    {
+      "id": "next-19961220",
+      "date": "1996-12-20",
+      "summary": "🔄 收购 NeXT，乔布斯回归",
+      "description": "1996 年：苹果宣布收购乔布斯创办的 NeXT，交易于 1997 年 2 月完成，NeXT 的系统后来成了 Mac OS X 的基础。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/NeXT"
+      ]
+    },
+    {
+      "id": "interim-ceo-19970916",
+      "date": "1997-09-16",
+      "summary": "🧭 乔布斯出任临时 CEO",
+      "description": "1997 年：乔布斯被正式任命为苹果临时 CEO，同年推出「Think Different」广告。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Steve_Jobs",
+        "https://en.wikipedia.org/wiki/Apple_Inc."
+      ]
+    },
+    {
+      "id": "imac-19980506",
+      "date": "1998-05-06",
+      "summary": "🌈 iMac 发布",
+      "description": "1998 年：乔布斯发布邦迪蓝的一体机 iMac G3，同年 8 月 15 日开卖。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/IMac_G3"
+      ]
+    },
+    {
+      "id": "itunes-20010109",
+      "date": "2001-01-09",
+      "summary": "🎵 iTunes 发布",
+      "description": "2001 年：苹果在 Macworld 大会上发布音乐软件 iTunes。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/ITunes"
+      ]
+    },
+    {
+      "id": "macosx-20010324",
+      "date": "2001-03-24",
+      "summary": "🐆 Mac OS X 10.0 上市",
+      "description": "2001 年：基于 NeXT 技术的 Mac OS X 10.0「Cheetah（猎豹）」开始发售。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mac_OS_X_10.0"
+      ]
+    },
+    {
+      "id": "apple-store-20010519",
+      "date": "2001-05-19",
+      "summary": "🛍️ 首批 Apple Store 开业",
+      "description": "2001 年：弗吉尼亚州泰森角和加州格兰岱尔的两家 Apple Store 同日开门。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_Store"
+      ]
+    },
+    {
+      "id": "ipod-20011023",
+      "date": "2001-10-23",
+      "summary": "🎧 iPod 发布",
+      "description": "2001 年：「把 1000 首歌装进口袋」，第一代 iPod 发布，同年 11 月 10 日开卖。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/IPod_Classic"
+      ]
+    },
+    {
+      "id": "itunes-store-20030428",
+      "date": "2003-04-28",
+      "summary": "🎶 iTunes Music Store 上线",
+      "description": "2003 年：iTunes 音乐商店开张，单曲 99 美分。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/ITunes"
+      ]
+    },
+    {
+      "id": "intel-20050606",
+      "date": "2005-06-06",
+      "summary": "🔁 宣布 Mac 改用 Intel 芯片",
+      "description": "2005 年：乔布斯在 WWDC 宣布 Mac 从 PowerPC 转向 Intel 处理器。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mac_transition_to_Intel_processors"
+      ]
+    },
+    {
+      "id": "iphone-20070109",
+      "date": "2007-01-09",
+      "summary": "📱 iPhone 发布",
+      "description": "2007 年：乔布斯在 Macworld 发布第一代 iPhone，称它是「iPod、手机和互联网通信设备」合而为一。同一天 Apple Computer 改名 Apple Inc.。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+        "https://en.wikipedia.org/wiki/Apple_Inc."
+      ]
+    },
+    {
+      "id": "iphone-sale-20070629",
+      "date": "2007-06-29",
+      "summary": "📦 第一代 iPhone 开卖",
+      "description": "2007 年：第一代 iPhone 在美国开始发售。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/IPhone_(1st_generation)"
+      ]
+    },
+    {
+      "id": "macbook-air-20080115",
+      "date": "2008-01-15",
+      "summary": "✉️ MacBook Air 发布",
+      "description": "2008 年：乔布斯在 Macworld 上从牛皮纸信封里取出 MacBook Air，1 月 29 日开卖。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/MacBook_Air"
+      ]
+    },
+    {
+      "id": "app-store-20080710",
+      "date": "2008-07-10",
+      "summary": "🛒 App Store 上线",
+      "description": "2008 年：App Store 开张，首个周末下载量超过 1000 万次。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/App_Store_(Apple)",
+        "https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/"
+      ]
+    },
+    {
+      "id": "ipad-20100127",
+      "date": "2010-01-27",
+      "summary": "📲 iPad 发布",
+      "description": "2010 年：第一代 iPad 发布，Wi-Fi 版同年 4 月 3 日在美国开卖。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/IPad_(1st_generation)"
+      ]
+    },
+    {
+      "id": "cook-ceo-20110824",
+      "date": "2011-08-24",
+      "summary": "👔 蒂姆·库克接任 CEO",
+      "description": "2011 年：乔布斯辞去 CEO，董事会任命蒂姆·库克为 CEO。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://www.apple.com/newsroom/2011/08/24Steve-Jobs-Resigns-as-CEO-of-Apple/"
+      ]
+    },
+    {
+      "id": "siri-20111004",
+      "date": "2011-10-04",
+      "summary": "🗣️ iPhone 4S 与 Siri 发布",
+      "description": "2011 年：iPhone 4S 发布，语音助手 Siri 随之登场。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/IPhone_4S"
+      ]
+    },
+    {
+      "id": "swift-20140602",
+      "date": "2014-06-02",
+      "summary": "🕊️ Swift 编程语言发布",
+      "description": "2014 年：苹果在 WWDC 发布 Swift 编程语言。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Swift_(programming_language)"
+      ]
+    },
+    {
+      "id": "watch-20140909",
+      "date": "2014-09-09",
+      "summary": "⌚ Apple Watch 与 Apple Pay 发布",
+      "description": "2014 年：苹果在同一场发布会上推出 Apple Watch 和 Apple Pay。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_Watch",
+        "https://en.wikipedia.org/wiki/Apple_Pay"
+      ]
+    },
+    {
+      "id": "apple-pay-20141020",
+      "date": "2014-10-20",
+      "summary": "💳 Apple Pay 上线",
+      "description": "2014 年：Apple Pay 在美国开通。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_Pay"
+      ]
+    },
+    {
+      "id": "watch-sale-20150424",
+      "date": "2015-04-24",
+      "summary": "⌚ Apple Watch 开卖",
+      "description": "2015 年：第一代 Apple Watch 开始发售。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_Watch"
+      ]
+    },
+    {
+      "id": "apple-music-20150630",
+      "date": "2015-06-30",
+      "summary": "🎼 Apple Music 上线",
+      "description": "2015 年：流媒体服务 Apple Music 上线，当月 8 日在 WWDC 发布。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_Music"
+      ]
+    },
+    {
+      "id": "airpods-20160907",
+      "date": "2016-09-07",
+      "summary": "🎧 AirPods 发布",
+      "description": "2016 年：AirPods 随 iPhone 7 发布，同年 12 月 13 日开放网上订购。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/AirPods"
+      ]
+    },
+    {
+      "id": "iphone-x-20170912",
+      "date": "2017-09-12",
+      "summary": "😀 iPhone X 与面容 ID 发布",
+      "description": "2017 年：Apple Park 里的史蒂夫·乔布斯剧院迎来首场发布会，iPhone X 带来全面屏和面容 ID。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/IPhone_X"
+      ]
+    },
+    {
+      "id": "trillion-20180802",
+      "date": "2018-08-02",
+      "summary": "💰 市值首破 1 万亿美元",
+      "description": "2018 年：苹果成为第一家市值达到 1 万亿美元的美国上市公司。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_Inc.",
+        "https://fortune.com/2018/08/02/apple-trillion-dollar-stock-price/"
+      ]
+    },
+    {
+      "id": "apple-silicon-20200622",
+      "date": "2020-06-22",
+      "summary": "🔧 宣布 Mac 转向 Apple 芯片",
+      "description": "2020 年：苹果在 WWDC 宣布 Mac 将从 Intel 处理器转向自研的 Apple 芯片。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mac_transition_to_Apple_silicon"
+      ]
+    },
+    {
+      "id": "m1-20201110",
+      "date": "2020-11-10",
+      "summary": "⚡ M1 芯片发布",
+      "description": "2020 年：首款 Mac 用 Apple 芯片 M1 发布，搭载于 MacBook Air、13 英寸 MacBook Pro 和 Mac mini。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_M1"
+      ]
+    },
+    {
+      "id": "vision-pro-20230605",
+      "date": "2023-06-05",
+      "summary": "🥽 Apple Vision Pro 发布",
+      "description": "2023 年：苹果在 WWDC 发布头显 Vision Pro，2024 年 2 月 2 日在美国开卖。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_Vision_Pro"
+      ]
+    },
+    {
+      "id": "apple-intelligence-20240610",
+      "date": "2024-06-10",
+      "summary": "🧠 Apple Intelligence 发布",
+      "description": "2024 年：苹果在 WWDC 发布 Apple Intelligence。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_Intelligence"
+      ]
+    },
+    {
+      "id": "ternus-ceo-20260901",
+      "date": "2026-09-01",
+      "summary": "🤝 约翰·特努斯接任 CEO",
+      "description": "2026 年：苹果 4 月 20 日宣布，蒂姆·库克 9 月 1 日起转任执行董事长，约翰·特努斯接任 CEO。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/"
+      ]
+    }
+  ]
+}

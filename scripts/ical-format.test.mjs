@@ -14,7 +14,7 @@ const eventsOf = (s) => parseCalendar(s).getAllSubcomponents('vevent').map(x=>x.
 
 test('every editable copy preserve event identities, alarms, dates and recurrence', async () => {
   const files = (await readdir(root)).filter(f=>f.endsWith('.ics'));
-  assert.equal(files.length,21);
+  assert.equal(files.length,22);
   let count = 0;
   for (const file of files) {
     const raw = await readFile(new URL(encodeURIComponent(file),root),'utf8');
@@ -27,7 +27,7 @@ test('every editable copy preserve event identities, alarms, dates and recurrenc
     assert.ok(copy.split('\r\n').every(line=>Buffer.byteLength(line)<=75));
     assert.doesNotMatch(copy,/^METHOD:|^X-WR-RELCALID:|^X-PUBLISHED-TTL:/m);
   }
-  assert.equal(count,694);
+  assert.equal(count,730);
 });
 
 test('recurrence respects start year, leap day, exclusions, cancellations, count and moved dates', () => {
@@ -48,7 +48,7 @@ test('recurrence respects start year, leap day, exclusions, cancellations, count
 test('one-time events remain at original dates and future recurrence previews roll across New Year', async () => {
   const data = await generateCalendarIndex(fileURLToPath(root),undefined,'2027-01-01T00:00:00Z');
   assert.deepEqual(data.previewYears,{start:2026,end:2030});
-  assert.equal(data.totalEvents,694);
+  assert.equal(data.totalEvents,730);
   assert.ok(data.calendars.every(c=>c.events.some(e=>e.date.startsWith('2027-'))));
   const once = parseCalendar(fixture(dated('once','20230101')));
   assert.deepEqual(previewEvents(once,2027,2028),[{summary:'once',date:'2023-01-01'}]);
