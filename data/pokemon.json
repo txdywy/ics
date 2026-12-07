@@ -444,13 +444,14 @@
       "id": "game-champions",
       "date": "2026-04-08",
       "summary": "🎮 《Pokémon Champions》发售",
-      "description": "2026 年：对战游戏《Pokémon Champions》在 Switch 发售，手机版随后推出。",
+      "description": "2026 年：免费对战游戏《Pokémon Champions》在 Switch／Switch 2 上线，手机版于同年 6 月推出。",
       "categories": [
         "宝可梦"
       ],
       "sources": [
+        "https://press.pokemon.com/en/Pokemon-Champions-Launches-April-8-on-Nintendo-Switch",
         "https://www.rpgsite.net/news/19954-pokemon-champions-releases-on-april-8-for-nintendo-switch-and-switch-2",
-        "https://corporate.pokemon.co.jp/en/aboutus/history/"
+        "https://www.pocketgamer.biz/pokemon-champions-mobile-release-slated-for-june-17th/"
       ]
     },
     {
@@ -462,13 +463,12 @@
         "宝可梦"
       ],
       "sources": [
-        "https://worlds.pokemon.com/zh-hans",
         "https://www.bandwagon.asia/articles/pok-mon-world-championships-coming-to-singapore-for-the-first-time-in-august-2027",
         "https://www.malaymail.com/news/life/2026/08/31/latest-in-pokemon-news-trainers-pokemon-world-championships-coming-to-singapore-in-2027-new-animated-movie-and-z-mega-evolutions-come-to-pokemon-champions/233368"
       ],
       "once": true,
       "endDate": "2027-08-15",
-      "sequence": 1,
+      "sequence": 2,
       "modifiedAt": "20261207T000000Z"
     }
   ]

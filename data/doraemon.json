@@ -88,14 +88,15 @@
       "id": "manga-serialization-start",
       "date": "1969-12-01",
       "summary": "📖 漫画连载开始纪念",
-      "description": "1969 年：《哆啦A梦》在小学馆《小学一年生》等 6 本学年志的 1970 年 1 月号上开始连载，各刊于当天发售。",
+      "description": "1969 年：《哆啦A梦》在小学馆《小学一年生》《幼稚园》等 6 本学习杂志的 1970 年 1 月号上开始连载，这些刊物于当天发售。",
       "categories": [
         "哆啦A梦"
       ],
       "sources": [
         "https://twiman.net/user/447837321/1200342822898958336",
         "https://ja.wikipedia.org/wiki/ドラえもん",
-        "https://en.wikipedia.org/wiki/Doraemon"
+        "https://en.wikipedia.org/wiki/Doraemon",
+        "https://www.kosho.or.jp/special_topic/detail.php?topic_id=258"
       ]
     },
     {
@@ -177,7 +178,7 @@
       "id": "game-famicom-1986",
       "date": "1986-12-12",
       "summary": "🎮 FC 游戏《哆啦A梦》发售",
-      "description": "1986 年：任天堂 FC（红白机）平台游戏《哆啦A梦》在日本发售。",
+      "description": "1986 年：哈德森（Hudson）开发的 FC（红白机）游戏《哆啦A梦》在日本发售。",
       "categories": [
         "哆啦A梦"
       ],
@@ -437,7 +438,7 @@
       "id": "film-2027-steam-time-train",
       "date": "2027-03-05",
       "summary": "🎬 《大雄的蒸汽时间车》日本上映",
-      "description": "2027 年：剧场版新作《映画ドラえもん のび太の蒸気時間車》（中文名暂译）在日本上映，故事舞台为 19 世纪伦敦。",
+      "description": "2027 年：剧场版新作《哆啦A梦：大雄的蒸汽时间车》（暂译，日文《映画ドラえもん のび太の蒸気時間車》）在日本上映，故事舞台为 19 世纪的伦敦。",
       "categories": [
         "哆啦A梦"
       ],

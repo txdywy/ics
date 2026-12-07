@@ -135,7 +135,7 @@
       "id": "gpt-4-20230314",
       "date": "2023-03-14",
       "summary": "🧠 GPT-4 发布",
-      "description": "2023 年：GPT-4 发布，可以读图。",
+      "description": "2023 年：GPT-4 发布，支持图像输入。",
       "categories": [
         "OpenAI"
       ],
@@ -255,15 +255,28 @@
       ]
     },
     {
-      "id": "gpt-6-20261007",
-      "date": "2026-10-07",
-      "summary": "🌍 GPT-6 向全球用户推出",
-      "description": "2026 年：GPT-6 向全球 ChatGPT 用户推出，付费用户先用上，免费用户次日开放；一个月前已先向部分付费用户分批开放。",
+      "id": "gpt-6-astra-20260903",
+      "date": "2026-09-03",
+      "summary": "🚀 GPT-6 Astra 发布",
+      "description": "2026 年：OpenAI 发布 GPT-6 系列首款模型 GPT-6 Astra，先向少数机构开放，随后分批开放给 ChatGPT 付费用户和 API。",
       "categories": [
         "OpenAI"
       ],
       "sources": [
-        "https://openai.com/th-TH/index/gpt-6-for-everyone/"
+        "https://openai.com/index/gpt-6-astra/",
+        "https://9to5mac.com/2026/09/03/openai-releasing-major-upgrade-to-chatgpt-and-codex-with-gpt-6-astra-details-here/"
+      ]
+    },
+    {
+      "id": "gpt-6-20261007",
+      "date": "2026-10-07",
+      "summary": "🌍 GPT-6 向全球用户推出",
+      "description": "2026 年：GPT-6 带着「智能界面」向全球 ChatGPT 用户推出：Plus、Pro、Business、Enterprise 用户当天可用（GPT-6 Sol），Free 和 Go 用户次日开放（GPT-6 Luna）。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/gpt-6-for-everyone/"
       ]
     }
   ]

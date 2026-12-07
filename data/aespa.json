@@ -461,7 +461,7 @@
       "id": "tour-complaexity-milan",
       "date": "2027-01-29",
       "summary": "🎫 SYNK : COMPLæXITY 米兰站",
-      "description": "2027 年 1 月 29 日：巡演《SYNK : COMPLæXITY》欧洲站，米兰 Santa Giulia Arena。",
+      "description": "2027 年 1 月 29 日：巡演《SYNK : COMPLæXITY》欧洲站，米兰 Unipol Dome（圣朱利亚竞技场）。",
       "categories": [
         "aespa",
         "K-pop"
@@ -469,11 +469,12 @@
       "sources": [
         "https://weverse.io/aespa/notice/35317",
         "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
-        "https://en.wikipedia.org/wiki/Synk:_Complaexity"
+        "https://en.wikipedia.org/wiki/Synk:_Complaexity",
+        "https://www.ticketone.it/event/aespa-unipol-dome-milano-santa-giulia-21632122/"
       ],
       "once": true,
       "start": "20:00+01:00",
-      "sequence": 1,
+      "sequence": 2,
       "modifiedAt": "20261207T000000Z"
     },
     {
@@ -513,6 +514,20 @@
       "start": "20:00+01:00",
       "sequence": 1,
       "modifiedAt": "20261207T000000Z"
+    },
+    {
+      "id": "mma-2026-daesang",
+      "date": "2026-11-14",
+      "summary": "🏆 MMA 2026 Global-K 年度艺人大赏",
+      "description": "2026 年：Melon Music Awards 首次连办两天，aespa 在首日（首尔高尺天空巨蛋）获得新设大赏“Global-K Artist of the Year”，并入选 Global TOP10。",
+      "categories": [
+        "aespa",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1886965wpp/winners-of-melon-music-awards-2026-day-1",
+        "https://www.koreatimes.co.kr/path/A2026111509360001385"
+      ]
     }
   ]
 }

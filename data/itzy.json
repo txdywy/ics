@@ -163,7 +163,7 @@
       "id": "release-wannabe",
       "date": "2020-03-09",
       "summary": "💿 《IT'z ME》发行纪念",
-      "description": "2020 年：发行第二张迷你专辑《IT'z ME》，主打曲〈WANNABE〉获 8 个音乐节目一位及金唱片奖数字音源本赏，MV 为 ITZY 频道播放量最高的作品。",
+      "description": "2020 年：发行第二张迷你专辑《IT'z ME》，主打曲〈WANNABE〉获 8 个音乐节目一位及金唱片奖数字音源本赏，MV 为 ITZY 播放量最高的 MV。",
       "categories": [
         "ITZY",
         "K-pop"
@@ -413,12 +413,13 @@
         "K-pop"
       ],
       "sources": [
-        "https://news.sbs.co.kr/news/endPage.do?news_id=N1008837439",
         "https://global.topstarnews.net/en/articleView.html?idxno=16272135",
+        "https://www.soompi.com/article/1882479wpp/guide-to-2026-year-end-shows-and-upcoming-awards-shows-schedules-lineups-nominees-and-more",
+        "https://news.sbs.co.kr/news/endPage.do?news_id=N1008837439",
         "https://inmusicblog.com/k-pop/2026-sbs-gayo-daejeon-lineup/"
       ],
       "once": true,
-      "sequence": 1,
+      "sequence": 2,
       "modifiedAt": "20261207T000000Z"
     }
   ]

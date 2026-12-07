@@ -85,10 +85,10 @@ UID:duffy-miracosta-rooms-20270512@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270512
 DTEND;VALUE=DATE:20270513
-SUMMARY:🛏️ 东京迪士尼海洋观海景酒店达菲主题客房开
- 放
-DESCRIPTION:2027 年 5 月 12 日起，东京迪士尼海洋观海景酒店
- （MiraCosta）推出达菲和朋友们主题客房。
+SUMMARY:🛏️ 东京迪士尼海洋观海景大饭店达菲主题客房
+ 开放
+DESCRIPTION:2027 年 5 月 12 日起，东京迪士尼海洋观海景大饭
+ 店（MiraCosta）推出达菲和朋友们主题客房。
 CATEGORIES:迪士尼,达菲和朋友们
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -290,8 +290,8 @@ DTEND;VALUE=DATE:20051226
 RRULE:FREQ=YEARLY
 SUMMARY:🧸 达菲在东京迪士尼海洋登场
 DESCRIPTION:2005 年 12 月 25 日，东京迪士尼海洋推出以“达
- 菲”为名的小熊商品，同年晚些时候达菲也开始在园区
- 和游客见面。
+ 菲”为名的小熊商品，达菲此后也开始在园区和游客见
+ 面。
 CATEGORIES:迪士尼,达菲和朋友们,达菲
 CLASS:PUBLIC
 STATUS:CONFIRMED

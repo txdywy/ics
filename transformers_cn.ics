@@ -32,10 +32,10 @@ DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20150314
 DTEND;VALUE=DATE:20150315
 RRULE:FREQ=YEARLY
-SUMMARY:📺 2015 版《RID》动画开播
-DESCRIPTION:2015 年：动画《Transformers: Robots in Disguise》在美
- 国卡通频道以黄金时段特别首播开播，大黄蜂担任主角
- 。
+SUMMARY:📺 《变形金刚：领袖的挑战》开播
+DESCRIPTION:2015 年：《领袖之证》续作《变形金刚：领袖的
+ 挑战》（Robots in Disguise）在美国卡通频道以黄金时段特
+ 别首播开播，大黄蜂担任主角。
 CATEGORIES:变形金刚
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -208,7 +208,7 @@ DESCRIPTION:2020 年：Netflix 动画《变形金刚：赛博坦之战三
 CATEGORIES:变形金刚
 CLASS:PUBLIC
 STATUS:CONFIRMED
-URL:https://en.wikipedia.org/wiki/Transformers
+URL:https://en.wikipedia.org/wiki/Transformers:_War_for_Cybertron_Trilogy
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -248,12 +248,13 @@ DTSTART;VALUE=DATE:20180901
 DTEND;VALUE=DATE:20180902
 RRULE:FREQ=YEARLY
 SUMMARY:📺 《Cyberverse》开播
-DESCRIPTION:2018 年：动画《Transformers: Cyberverse》在美国卡通
- 频道开播。
+DESCRIPTION:2018 年：动画《Transformers: Cyberverse》（暂无大陆
+ 通行译名）在美国卡通频道电视首播，此前 8 月 27 日已
+ 在卡通频道 App 上线。
 CATEGORIES:变形金刚
 CLASS:PUBLIC
 STATUS:CONFIRMED
-URL:https://en.wikipedia.org/wiki/Transformers
+URL:https://en.wikipedia.org/wiki/Transformers:_Cyberverse
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -309,8 +310,8 @@ DTSTART;VALUE=DATE:19990918
 DTEND;VALUE=DATE:19990919
 RRULE:FREQ=YEARLY
 SUMMARY:📺 《Beast Machines》开播
-DESCRIPTION:1999 年：《超能勇士》续篇《Beast Machines》在美
- 国 Fox Kids 开播。
+DESCRIPTION:1999 年：《超能勇士》续篇《Beast Machines》（暂
+ 无大陆通行译名）在美国 Fox Kids 开播。
 CATEGORIES:变形金刚
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -354,8 +355,9 @@ DTSTART;VALUE=DATE:20221111
 DTEND;VALUE=DATE:20221112
 RRULE:FREQ=YEARLY
 SUMMARY:📺 《EarthSpark》开播
-DESCRIPTION:2022 年：动画《Transformers: EarthSpark》在 Paramount+ 
- 首播，同日登陆尼克国际儿童频道。
+DESCRIPTION:2022 年：动画《Transformers: EarthSpark》（暂无大陆
+ 通行译名）在 Paramount+ 首播，同日登陆尼克国际儿童频
+ 道。
 CATEGORIES:变形金刚
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -414,8 +416,9 @@ DTSTART;VALUE=DATE:20071226
 DTEND;VALUE=DATE:20071227
 RRULE:FREQ=YEARLY
 SUMMARY:📺 《变形金刚 Animated》开播
-DESCRIPTION:2007 年：卡通风格的《Transformers Animated》在美国
- 卡通频道开播，首日连播三集试播篇。
+DESCRIPTION:2007 年：卡通风格的《Transformers Animated》（内地
+ 通称《变形金刚2008》）在美国卡通频道开播，首日连播
+ 三集试播篇。
 CATEGORIES:变形金刚
 CLASS:PUBLIC
 STATUS:CONFIRMED

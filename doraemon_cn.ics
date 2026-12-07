@@ -111,9 +111,9 @@ DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:🎬 《大雄的蒸汽时间车》日本上映
-DESCRIPTION:2027 年：剧场版新作《映画ドラえもん のび太の
- 蒸気時間車》（中文名暂译）在日本上映，故事舞台为 1
- 9 世纪伦敦。
+DESCRIPTION:2027 年：剧场版新作《哆啦A梦：大雄的蒸汽时间
+ 车》（暂译，日文《映画ドラえもん のび太の蒸気時間
+ 車》）在日本上映，故事舞台为 19 世纪的伦敦。
 CATEGORIES:哆啦A梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -475,9 +475,9 @@ DTSTART;VALUE=DATE:19691201
 DTEND;VALUE=DATE:19691202
 RRULE:FREQ=YEARLY
 SUMMARY:📖 漫画连载开始纪念
-DESCRIPTION:1969 年：《哆啦A梦》在小学馆《小学一年生》等
-  6 本学年志的 1970 年 1 月号上开始连载，各刊于当天发
- 售。
+DESCRIPTION:1969 年：《哆啦A梦》在小学馆《小学一年生》《
+ 幼稚园》等 6 本学习杂志的 1970 年 1 月号上开始连载，
+ 这些刊物于当天发售。
 CATEGORIES:哆啦A梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -491,8 +491,8 @@ DTSTART;VALUE=DATE:19861212
 DTEND;VALUE=DATE:19861213
 RRULE:FREQ=YEARLY
 SUMMARY:🎮 FC 游戏《哆啦A梦》发售
-DESCRIPTION:1986 年：任天堂 FC（红白机）平台游戏《哆啦A梦
- 》在日本发售。
+DESCRIPTION:1986 年：哈德森（Hudson）开发的 FC（红白机）游
+ 戏《哆啦A梦》在日本发售。
 CATEGORIES:哆啦A梦
 CLASS:PUBLIC
 STATUS:CONFIRMED

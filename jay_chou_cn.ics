@@ -244,10 +244,10 @@ DTSTART;VALUE=DATE:20020718
 DTEND;VALUE=DATE:20020719
 RRULE:FREQ=YEARLY
 SUMMARY:💿 《八度空间》发行
-DESCRIPTION:2002 年：第三张专辑，〈半兽人〉为《魔兽争霸I
- II：冰封王座》中文主题曲。\n今日适合重听：〈半岛铁
- 盒〉、〈最后的战役〉、〈暗号〉。\n部分媒体记作 7 月
-  19 日。
+DESCRIPTION:2002 年：第三张专辑，〈半兽人〉为游戏《魔兽
+ 争霸III》在台湾的中文主题曲。\n今日适合重听：〈半岛
+ 铁盒〉、〈最后的战役〉、〈暗号〉。\n部分媒体记作 7 
+ 月 19 日。
 CATEGORIES:周杰伦,Jay Chou
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -433,11 +433,10 @@ DTSTART;VALUE=DATE:20001107
 DTEND;VALUE=DATE:20001108
 RRULE:FREQ=YEARLY
 SUMMARY:💿 《Jay》发行
-DESCRIPTION:2000 年：首张专辑，阿尔发音乐出品，亦作出道
- 纪念日；次年获第12届金曲奖最佳流行音乐演唱专辑。\n
- 今日适合重听：〈可爱女人〉、〈星晴〉、〈龙卷风〉
- 。\n也是周杰伦的出道纪念日。部分大陆媒体记作 11 月 6
-  日。
+DESCRIPTION:2000 年：首张专辑，阿尔发音乐出品；次年获第1
+ 2届金曲奖最佳流行音乐演唱专辑。\n今日适合重听：〈
+ 可爱女人〉、〈星晴〉、〈龙卷风〉。\n也是周杰伦的出
+ 道纪念日。部分大陆媒体记作 11 月 6 日。
 CATEGORIES:周杰伦,Jay Chou
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -496,9 +495,8 @@ DTSTART;VALUE=DATE:20121228
 DTEND;VALUE=DATE:20121229
 RRULE:FREQ=YEARLY
 SUMMARY:💿 《十二新作》发行
-DESCRIPTION:2012 年：第十二张专辑，首张转投环球（Universal
- ）发行。\n今日适合重听：〈红尘客栈〉、〈明明就〉、
- 〈大笨钟〉。
+DESCRIPTION:2012 年：第十二张专辑。\n今日适合重听：〈红
+ 尘客栈〉、〈明明就〉、〈大笨钟〉。
 CATEGORIES:周杰伦,Jay Chou
 CLASS:PUBLIC
 STATUS:CONFIRMED

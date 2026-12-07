@@ -40,8 +40,8 @@ DESCRIPTION:2027 年：为纪念系列 50 周年，星球大战庆典于 4
 CATEGORIES:星球大战
 CLASS:PUBLIC
 STATUS:CONFIRMED
-URL:https://wdwnt.com/2025/04/disney-announces-dates-and-location-for-star-
- wars-celebration-2027
+URL:https://www.starwars.com/news/star-wars-celebration-2027-key-art-ticket
+ s
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -66,9 +66,9 @@ DTSTART;VALUE=DATE:19790504
 DTEND;VALUE=DATE:19790505
 RRULE:FREQ=YEARLY
 SUMMARY:✨ 星战日 May the 4th
-DESCRIPTION:1979 年：“May the Fourth be with you”谐音梗最早见
- 诸英国报端；迪士尼自 2013 年起每年 5 月 4 日官方庆祝
- 星战日。
+DESCRIPTION:1979 年 5 月英国大选期间，“May the Fourth be with yo
+ u”这一谐音梗已见诸伦敦报端；迪士尼自 2013 年起每年 
+ 5 月 4 日官方庆祝星战日。
 CATEGORIES:星球大战
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -246,10 +246,10 @@ UID:star-wars-film-starfighter-2027@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270529
-SUMMARY:🎬 星战新片《Starfighter》上映
+SUMMARY:🎬 星战新片《星球大战：星际战机》上映
 DESCRIPTION:2027 年：肖恩·利维执导、瑞恩·高斯林主演的《
- Star Wars: Starfighter》官宣于 5 月 28 日在美国上映（中文片
- 名以官方为准）。
+ 星球大战：星际战机》（Star Wars: Starfighter，中文片名暂
+ 译）官宣于 5 月 28 日在北美上映。
 CATEGORIES:星球大战
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -398,9 +398,10 @@ DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20241202
 DTEND;VALUE=DATE:20241203
 RRULE:FREQ=YEARLY
-SUMMARY:📺 《骨干兵团》开播纪念
-DESCRIPTION:2024 年：以孩子冒险为主角的真人剧集《骨干兵
- 团》在 Disney+ 首播（美国时间）。
+SUMMARY:📺 《骨干小队》开播纪念
+DESCRIPTION:2024 年：以四个孩子的星际冒险为主线的真人剧
+ 集《星球大战：骨干小队》在 Disney+ 首播（美国时间）
+ 。
 CATEGORIES:星球大战
 CLASS:PUBLIC
 STATUS:CONFIRMED

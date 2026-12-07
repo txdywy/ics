@@ -21,8 +21,9 @@ DTEND;VALUE=DATE:20270124
 SUMMARY:💜 日本出道 4 周年 Celebration Greeting（大阪）
 DESCRIPTION:“LE SSERAFIM 日本デビュー4周年 Celebration Greeting
  ”大阪场（大阪市内，具体场馆仅通知中签者）；面向
- 日本单曲《Made My Night》指定版购买者抽选招待，含小型
- 谈话与合影环节。
+ 第二张单曲专辑《Made My Night》CHEMICAL NIGHT 一般版（LE SSER
+ AFIM Weverse Shop 中标明“Celebration Greeting 应募”的指定商
+ 品）购买者抽选招待，含小型谈话与合影环节。
 CATEGORIES:LE SSERAFIM,K-pop
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -38,7 +39,8 @@ DTEND;VALUE=DATE:20270125
 SUMMARY:💜 日本出道 4 周年 Celebration Greeting（东京）
 DESCRIPTION:“LE SSERAFIM 日本デビュー4周年 Celebration Greeting
  ”东京场（东京都内，具体场馆仅通知中签者）；面向
- 《Made My Night》指定版购买者抽选招待。
+ 《Made My Night》CHEMICAL NIGHT 一般版指定应募商品购买者抽
+ 选招待。
 CATEGORIES:LE SSERAFIM,K-pop
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -357,6 +359,22 @@ CATEGORIES:LE SSERAFIM,K-pop
 CLASS:PUBLIC
 STATUS:CONFIRMED
 URL:https://en.wikipedia.org/wiki/Easy_Crazy_Hot_Tour
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:le-sserafim-mbgf-japan-2026@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:🎫 2026 Music Bank Global Festival（东京）
+DESCRIPTION:LE SSERAFIM 出演《2026 Music Bank Global Festival in Japan
+ 》第二天（12 月 13 日）演出，地点为东京日本国立竞技
+ 场。
+CATEGORIES:LE SSERAFIM,K-pop
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.soompi.com/article/1880199wpp/2026-music-bank-global-festiv
+ al-in-japan-announces-additional-lineup
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

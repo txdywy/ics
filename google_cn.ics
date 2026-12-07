@@ -205,6 +205,23 @@ URL:https://en.wikipedia.org/wiki/HTC_Dream
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:google-gemini-4-20260930@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20260930
+DTEND;VALUE=DATE:20261001
+RRULE:FREQ=YEARLY
+SUMMARY:🌟 Gemini 4 发布
+DESCRIPTION:2026 年：Google 发布新一代模型 Gemini 4 Argon，先向
+ 部分网络安全防御方开放；10 月 13 日起 Google AI Pro 和 Ult
+ ra 订阅用户可在 Gemini App 中使用。
+CATEGORIES:Google
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://blog.google/innovation-and-ai/models-and-research/gemini-models
+ /gemini-4-argon/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:google-pixel-20161004@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20161004
@@ -229,7 +246,7 @@ DESCRIPTION:2006 年：Google 宣布以 16.5 亿美元收购 YouTube。
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
-URL:https://en.wikipedia.org/wiki/Google
+URL:https://en.wikipedia.org/wiki/History_of_YouTube
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

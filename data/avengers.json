@@ -249,6 +249,18 @@
       ]
     },
     {
+      "id": "film-guardians-of-the-galaxy-vol-2",
+      "date": "2017-05-05",
+      "summary": "🎬 《银河护卫队2》上映纪念",
+      "description": "2017 年：《银河护卫队2》在北美上映，星爵见到了生父伊戈。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
       "id": "film-spider-man-homecoming",
       "date": "2017-07-07",
       "summary": "🎬 《蜘蛛侠：英雄归来》上映纪念",
@@ -289,6 +301,18 @@
       "date": "2018-04-27",
       "summary": "🎬 《复仇者联盟3：无限战争》上映纪念",
       "description": "2018 年：《复仇者联盟3：无限战争》在北美上映，灭霸集齐无限宝石。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-ant-man-and-the-wasp",
+      "date": "2018-07-06",
+      "summary": "🎬 《蚁人2：黄蜂女现身》上映纪念",
+      "description": "2018 年：《蚁人2：黄蜂女现身》在北美上映，霍普·范·戴恩正式以黄蜂女身份登场。",
       "categories": [
         "复仇者联盟"
       ],
@@ -358,10 +382,106 @@
       ]
     },
     {
+      "id": "film-eternals",
+      "date": "2021-11-05",
+      "summary": "🎬 《永恒族》上映纪念",
+      "description": "2021 年：《永恒族》在北美上映，赵婷执导。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
       "id": "film-spider-man-no-way-home",
       "date": "2021-12-17",
       "summary": "🎬 《蜘蛛侠：英雄无归》上映纪念",
       "description": "2021 年：《蜘蛛侠：英雄无归》在北美上映，多元宇宙的三代蜘蛛侠同框。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-doctor-strange-multiverse-of-madness",
+      "date": "2022-05-06",
+      "summary": "🎬 《奇异博士2：疯狂多元宇宙》上映纪念",
+      "description": "2022 年：《奇异博士2：疯狂多元宇宙》在北美上映，萨姆·雷米执导。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-thor-love-and-thunder",
+      "date": "2022-07-08",
+      "summary": "🎬 《雷神4：爱与雷霆》上映纪念",
+      "description": "2022 年：《雷神4：爱与雷霆》在北美上映，娜塔莉·波特曼回归饰演简·福斯特。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-black-panther-wakanda-forever",
+      "date": "2022-11-11",
+      "summary": "🎬 《黑豹2》上映纪念",
+      "description": "2022 年：《黑豹2》（Black Panther: Wakanda Forever）在北美上映，为漫威电影宇宙第四阶段收官。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-ant-man-quantumania",
+      "date": "2023-02-17",
+      "summary": "🎬 《蚁人与黄蜂女：量子狂潮》上映纪念",
+      "description": "2023 年：《蚁人与黄蜂女：量子狂潮》在北美上映，开启漫威电影宇宙第五阶段。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-guardians-of-the-galaxy-vol-3",
+      "date": "2023-05-05",
+      "summary": "🎬 《银河护卫队3》上映纪念",
+      "description": "2023 年：《银河护卫队3》在北美上映，詹姆斯·古恩执导的三部曲完结篇。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-the-marvels",
+      "date": "2023-11-10",
+      "summary": "🎬 《惊奇队长2》上映纪念",
+      "description": "2023 年：《惊奇队长2》在北美上映，卡罗尔·丹弗斯、莫妮卡·兰博与卡玛拉·汗并肩作战。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-deadpool-and-wolverine",
+      "date": "2024-07-26",
+      "summary": "🎬 《死侍与金刚狼》上映纪念",
+      "description": "2024 年：《死侍与金刚狼》在北美上映，是死侍首次进入漫威电影宇宙。",
       "categories": [
         "复仇者联盟"
       ],
@@ -409,42 +529,43 @@
       "id": "film-spider-man-brand-new-day",
       "date": "2026-07-31",
       "summary": "🎬 《蜘蛛侠：崭新之日》上映纪念",
-      "description": "2026 年：《蜘蛛侠：崭新之日》在北美上映，首周末票房刷新纪录。",
+      "description": "2026 年：《蜘蛛侠：崭新之日》在北美上映，首映周末北美票房约 3.6 亿美元，刷新北美影史首周末纪录。",
       "categories": [
         "复仇者联盟"
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films",
-        "https://abcnews.com/culture/story/spider-man-brand-new-day-biggest-opening-weekend-135310254"
+        "https://www.sony.com.cn/content/sonyportal/zh-cn/cms/newscenter/corporate/2026/20260805-2.html"
       ]
     },
     {
       "id": "film-avengers-doomsday",
       "date": "2026-12-18",
-      "summary": "🎬 《复仇者联盟：毁灭日》北美上映",
-      "description": "2026 年 12 月 18 日：《复仇者联盟：毁灭日》（中文片名暂译）在北美上映（原定 2026 年 5 月 1 日，后官宣延期）。",
+      "summary": "🎬 《复仇者联盟5：毁灭之日》北美上映",
+      "description": "2026 年 12 月 18 日：《复仇者联盟5：毁灭之日》在北美上映；中国内地定档 12 月 16 日，比北美早两天上映（北美原定 2026 年 5 月 1 日，后官宣延期）。",
       "categories": [
         "复仇者联盟"
       ],
       "sources": [
         "https://www.marvel.com/movies/avengers-doomsday",
-        "https://au.variety.com/2025/film/global/avengers-delayed-doomsday-secret-wars-december-22910/",
-        "https://www.theweek.in/news/entertainment/2026/11/28/avengers-doomsday-opening-box-office-record-prediction.amp.html",
-        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+        "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+        "https://tech.ifeng.com/c/8x9rC0bD2PI",
+        "https://au.variety.com/2025/film/global/avengers-delayed-doomsday-secret-wars-december-22910/"
       ],
       "once": true
     },
     {
       "id": "film-avengers-secret-wars",
       "date": "2027-12-17",
-      "summary": "🎬 《复仇者联盟：秘密战争》北美上映",
-      "description": "2027 年 12 月 17 日：《复仇者联盟：秘密战争》（中文片名暂译）定档北美上映（原定 2027 年 5 月 7 日，后官宣延期）。",
+      "summary": "🎬 《复仇者联盟6：秘密战争》北美上映",
+      "description": "2027 年 12 月 17 日：《复仇者联盟6：秘密战争》（中文片名暂译）定档北美上映（原定 2027 年 5 月 7 日，后官宣延期）。",
       "categories": [
         "复仇者联盟"
       ],
       "sources": [
-        "https://au.variety.com/2025/film/global/avengers-delayed-doomsday-secret-wars-december-22910/",
-        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+        "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+        "https://www.gamesradar.com/entertainment/marvel-movies/after-rumors-of-a-delay-disney-confirms-avengers-secret-wars-release-date/",
+        "https://au.variety.com/2025/film/global/avengers-delayed-doomsday-secret-wars-december-22910/"
       ],
       "once": true
     }

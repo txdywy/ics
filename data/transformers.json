@@ -144,7 +144,7 @@
       "id": "tv-beast-machines",
       "date": "1999-09-18",
       "summary": "📺 《Beast Machines》开播",
-      "description": "1999 年：《超能勇士》续篇《Beast Machines》在美国 Fox Kids 开播。",
+      "description": "1999 年：《超能勇士》续篇《Beast Machines》（暂无大陆通行译名）在美国 Fox Kids 开播。",
       "categories": [
         "变形金刚"
       ],
@@ -194,13 +194,14 @@
       "id": "tv-animated",
       "date": "2007-12-26",
       "summary": "📺 《变形金刚 Animated》开播",
-      "description": "2007 年：卡通风格的《Transformers Animated》在美国卡通频道开播，首日连播三集试播篇。",
+      "description": "2007 年：卡通风格的《Transformers Animated》（内地通称《变形金刚2008》）在美国卡通频道开播，首日连播三集试播篇。",
       "categories": [
         "变形金刚"
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Transformers:_Animated",
-        "https://epguides.com/TransformersAnimated/"
+        "https://epguides.com/TransformersAnimated/",
+        "https://www.thepaper.cn/newsDetail_forward_5735838"
       ]
     },
     {
@@ -258,13 +259,14 @@
     {
       "id": "tv-rid-2015",
       "date": "2015-03-14",
-      "summary": "📺 2015 版《RID》动画开播",
-      "description": "2015 年：动画《Transformers: Robots in Disguise》在美国卡通频道以黄金时段特别首播开播，大黄蜂担任主角。",
+      "summary": "📺 《变形金刚：领袖的挑战》开播",
+      "description": "2015 年：《领袖之证》续作《变形金刚：领袖的挑战》（Robots in Disguise）在美国卡通频道以黄金时段特别首播开播，大黄蜂担任主角。",
       "categories": [
         "变形金刚"
       ],
       "sources": [
-        "https://en.wikipedia.org/wiki/Transformers:_Robots_in_Disguise_(2015_TV_series)"
+        "https://en.wikipedia.org/wiki/Transformers:_Robots_in_Disguise_(2015_TV_series)",
+        "https://www.thepaper.cn/newsDetail_forward_5735838"
       ]
     },
     {
@@ -284,12 +286,12 @@
       "id": "tv-cyberverse",
       "date": "2018-09-01",
       "summary": "📺 《Cyberverse》开播",
-      "description": "2018 年：动画《Transformers: Cyberverse》在美国卡通频道开播。",
+      "description": "2018 年：动画《Transformers: Cyberverse》（暂无大陆通行译名）在美国卡通频道电视首播，此前 8 月 27 日已在卡通频道 App 上线。",
       "categories": [
         "变形金刚"
       ],
       "sources": [
-        "https://en.wikipedia.org/wiki/Transformers"
+        "https://en.wikipedia.org/wiki/Transformers:_Cyberverse"
       ]
     },
     {
@@ -326,14 +328,14 @@
         "变形金刚"
       ],
       "sources": [
-        "https://en.wikipedia.org/wiki/Transformers"
+        "https://en.wikipedia.org/wiki/Transformers:_War_for_Cybertron_Trilogy"
       ]
     },
     {
       "id": "tv-earthspark",
       "date": "2022-11-11",
       "summary": "📺 《EarthSpark》开播",
-      "description": "2022 年：动画《Transformers: EarthSpark》在 Paramount+ 首播，同日登陆尼克国际儿童频道。",
+      "description": "2022 年：动画《Transformers: EarthSpark》（暂无大陆通行译名）在 Paramount+ 首播，同日登陆尼克国际儿童频道。",
       "categories": [
         "变形金刚"
       ],

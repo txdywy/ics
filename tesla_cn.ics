@@ -21,8 +21,9 @@ DTSTART;VALUE=DATE:20200107
 DTEND;VALUE=DATE:20200108
 RRULE:FREQ=YEARLY
 SUMMARY:🏭 上海超级工厂首批交付
-DESCRIPTION:2020 年：上海超级工厂生产的 Model 3 交付首批车
- 主（上海当地日期）。
+DESCRIPTION:2020 年：上海超级工厂生产的 Model 3 首次交付中
+ 国公众车主（上海当地日期）；此前 2019 年 12 月 30 日已
+ 先向特斯拉员工交付 15 辆。
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -122,12 +123,13 @@ DTSTART;VALUE=DATE:20220407
 DTEND;VALUE=DATE:20220408
 RRULE:FREQ=YEARLY
 SUMMARY:🏭 得州超级工厂开业
-DESCRIPTION:2022 年：得州超级工厂举行开业活动（得州当地
- 日期）。
+DESCRIPTION:2022 年：得州超级工厂举行名为「Cyber Rodeo」的
+ 开业活动，并交付首批在这里生产的车（得州当地日期
+ ）。
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
-URL:https://en.wikipedia.org/wiki/Tesla,_Inc.
+URL:https://en.wikipedia.org/wiki/Gigafactory_Texas
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

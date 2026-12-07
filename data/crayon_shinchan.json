@@ -276,6 +276,18 @@
       ]
     },
     {
+      "id": "film-13-3-pokkiri",
+      "date": "2005-04-16",
+      "summary": "🎬 《三分钟大进击》上映",
+      "description": "2005 年：剧场版第 13 作《蜡笔小新：呼唤传说！三分钟大进击》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films"
+      ]
+    },
+    {
       "id": "film-14-amigo",
       "date": "2006-04-15",
       "summary": "🎬 《跳吧！阿米哥！》上映纪念",
@@ -289,6 +301,18 @@
       ]
     },
     {
+      "id": "film-15-ketsudake-bakudan",
+      "date": "2007-04-21",
+      "summary": "🎬 《唱歌的屁股炸弹》上映",
+      "description": "2007 年：剧场版第 15 作《蜡笔小新：呼风唤雨！唱歌的屁股炸弹》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films"
+      ]
+    },
+    {
       "id": "film-16-kinpoko",
       "date": "2008-04-19",
       "summary": "🎬 《金矛勇者》上映纪念",
@@ -299,6 +323,18 @@
       "sources": [
         "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
         "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-17-yasei-oukoku",
+      "date": "2009-04-18",
+      "summary": "🎬 《春日部野生王国》上映",
+      "description": "2009 年：剧场版第 17 作《蜡笔小新：呐喊！春日部野生王国》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films"
       ]
     },
     {
@@ -342,6 +378,18 @@
       ]
     },
     {
+      "id": "film-19-golden-spy",
+      "date": "2011-04-16",
+      "summary": "🎬 《黄金间谍大作战》上映",
+      "description": "2011 年：剧场版第 19 作《蜡笔小新：呼风唤雨！黄金间谍大作战》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films"
+      ]
+    },
+    {
       "id": "film-20-space-princess",
       "date": "2012-04-14",
       "summary": "🎬 《我与宇宙公主》上映纪念",
@@ -352,6 +400,18 @@
       "sources": [
         "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
         "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-21-b-gourmet",
+      "date": "2013-04-20",
+      "summary": "🎬 《B级美食大逃亡》上映",
+      "description": "2013 年：剧场版第 21 作《蜡笔小新：超级美味！B级美食大逃亡！！》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films"
       ]
     },
     {
@@ -547,7 +607,8 @@
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
-        "https://press.moviewalker.jp/news/article/1328017/"
+        "https://press.moviewalker.jp/news/article/1328017/",
+        "https://realsound.jp/movie/2026/02/post-2311927.html"
       ]
     }
   ]

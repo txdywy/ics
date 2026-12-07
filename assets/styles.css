@@ -673,6 +673,26 @@ select {
   gap: 0.35rem;
 }
 
+/* With dozens of calendars the wrapped legend pushed the month grid a whole
+   screen down on phones. There it becomes two rows that scroll sideways. */
+@media (max-width: 700px) {
+  .month-legend {
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-bottom: 0.35rem;
+    scrollbar-width: thin;
+  }
+
+  .month-legend > * {
+    scroll-snap-align: start;
+  }
+}
+
 .legend-chip {
   --event-color: var(--accent);
   display: inline-flex;
@@ -1322,7 +1342,7 @@ input::placeholder {
   border-color: transparent;
   color: #fff;
   background: var(--accent-strong);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-strong) 82%, #fff), var(--accent-strong) 55%, color-mix(in srgb, var(--accent-strong) 85%, #000));
+  background: linear-gradient(135deg, var(--accent-strong) 35%, color-mix(in srgb, var(--accent-strong) 82%, #000));
   box-shadow: 0 8px 18px var(--accent-glow);
 }
 
@@ -1614,7 +1634,7 @@ body.is-compact-view .card__footer {
 :root[data-theme="dango"] {
   --theme-pattern: var(--pat-dango);
   --bg-glow-1: rgba(255, 205, 224, 0.8); --bg-glow-2: rgba(200, 236, 190, 0.5); --bg-glow-3: rgba(255, 236, 160, 0.45);
-  --accent: #cf557f; --accent-strong: #cf557f; --accent-glow: rgba(207, 85, 127, 0.28); --accent-ink: #7a2c4a; --accent-soft: #ffe2ec; --butter: #fff3c2;
+  --accent: #be4e75; --accent-strong: #be4e75; --accent-glow: rgba(207, 85, 127, 0.28); --accent-ink: #7a2c4a; --accent-soft: #ffe2ec; --butter: #fff3c2;
 }
 :root[data-theme="bunny"] {
   --theme-pattern: var(--pat-bunny);
@@ -1630,7 +1650,7 @@ body.is-compact-view .card__footer {
 :root[data-theme="star"] {
   --theme-pattern: var(--pat-star);
   --bg-glow-1: rgba(190, 240, 226, 0.8); --bg-glow-2: rgba(210, 224, 255, 0.6); --bg-glow-3: rgba(255, 230, 150, 0.5);
-  --accent: #128474; --accent-strong: #128474; --accent-glow: rgba(18, 132, 116, 0.28); --accent-ink: #0d4f45; --accent-soft: #d8f5ee; --butter: #fff2c4;
+  --accent: #128373; --accent-strong: #128373; --accent-glow: rgba(18, 132, 116, 0.28); --accent-ink: #0d4f45; --accent-soft: #d8f5ee; --butter: #fff2c4;
   --tea: #1f5b52;
 }
 :root[data-theme="boba"] {
@@ -1671,7 +1691,7 @@ body.is-compact-view .card__footer {
 :root[data-theme="magnet"] {
   --theme-pattern: var(--pat-magnet);
   --bg-glow-1: rgba(255, 206, 230, 0.82); --bg-glow-2: rgba(255, 240, 180, 0.55); --bg-glow-3: rgba(255, 220, 240, 0.5);
-  --accent: #cc3f86; --accent-strong: #cc3f86; --accent-glow: rgba(204, 63, 134, 0.28); --accent-ink: #701d47; --accent-soft: #ffe2f0; --butter: #fff4cc;
+  --accent: #ca3e85; --accent-strong: #ca3e85; --accent-glow: rgba(204, 63, 134, 0.28); --accent-ink: #701d47; --accent-soft: #ffe2f0; --butter: #fff4cc;
 }
 :root[data-theme="perfume"] {
   --theme-pattern: var(--pat-perfume);
@@ -1682,7 +1702,7 @@ body.is-compact-view .card__footer {
 :root[data-theme="capsule"] {
   --theme-pattern: var(--pat-capsule);
   --bg-glow-1: rgba(255, 228, 120, 0.8); --bg-glow-2: rgba(200, 232, 255, 0.6); --bg-glow-3: rgba(255, 244, 200, 0.5);
-  --accent: #a26c00; --accent-strong: #a26c00; --accent-glow: rgba(162, 108, 0, 0.28); --accent-ink: #5a3c00; --accent-soft: #fff1b8; --butter: #e4f4ff;
+  --accent: #9f6a00; --accent-strong: #9f6a00; --accent-glow: rgba(162, 108, 0, 0.28); --accent-ink: #5a3c00; --accent-soft: #fff1b8; --butter: #e4f4ff;
   --tea: #5a3c00;
 }
 :root[data-theme="hero"] {
@@ -1788,7 +1808,7 @@ body.is-compact-view .card__footer {
 :root[data-theme="bubble"] {
   --theme-pattern: var(--pat-bubble);
   --bg-glow-1: rgba(196, 238, 222, 0.82); --bg-glow-2: rgba(226, 240, 234, 0.6); --bg-glow-3: rgba(255, 240, 190, 0.4);
-  --accent: #0d8a6a; --accent-strong: #0d8a6a; --accent-glow: rgba(13, 138, 106, 0.26); --accent-ink: #064a39; --accent-soft: #d9f4ea; --butter: #f1f6f3;
+  --accent: #0c8466; --accent-strong: #0c8466; --accent-glow: rgba(13, 138, 106, 0.26); --accent-ink: #064a39; --accent-soft: #d9f4ea; --butter: #f1f6f3;
   --tea: #1f5a4b;
 }
 :root[data-theme="lantern"] {
@@ -1824,13 +1844,13 @@ body.is-compact-view .card__footer {
 :root[data-theme="boxie"] {
   --theme-pattern: var(--pat-boxie);
   --bg-glow-1: rgba(246, 222, 196, 0.85); --bg-glow-2: rgba(255, 214, 224, 0.62); --bg-glow-3: rgba(255, 236, 200, 0.4);
-  --accent: #a8714a; --accent-strong: #a8714a; --accent-glow: rgba(168, 113, 74, 0.26); --accent-ink: #5c3a22; --accent-soft: #f8ebdc; --butter: #fff0d9;
+  --accent: #9c6945; --accent-strong: #9c6945; --accent-glow: rgba(168, 113, 74, 0.26); --accent-ink: #5c3a22; --accent-soft: #f8ebdc; --butter: #fff0d9;
   --tea: #6b4429;
 }
 :root[data-theme="stitchbear"] {
   --theme-pattern: var(--pat-stitchbear);
   --bg-glow-1: rgba(255, 214, 225, 0.85); --bg-glow-2: rgba(210, 234, 252, 0.7); --bg-glow-3: rgba(246, 226, 200, 0.42);
-  --accent: #c4577a; --accent-strong: #c4577a; --accent-glow: rgba(196, 87, 122, 0.26); --accent-ink: #6e2a43; --accent-soft: #ffe6ee; --butter: #fff3dc;
+  --accent: #b85273; --accent-strong: #b85273; --accent-glow: rgba(196, 87, 122, 0.26); --accent-ink: #6e2a43; --accent-soft: #ffe6ee; --butter: #fff3dc;
   --tea: #7a3550;
 }
 :root[data-theme="popcorn"] {
@@ -1840,43 +1860,47 @@ body.is-compact-view .card__footer {
   --tea: #7a1d2a;
 }
 @media (prefers-color-scheme: dark) {
-  :root[data-theme="dango"] { --bg-glow-1: rgba(255, 143, 181, 0.16); --bg-glow-2: rgba(150, 210, 130, 0.1); --accent: #ff9fbf; --accent-ink: #ffd3e1; --accent-soft: rgba(255, 159, 191, 0.18); --butter: rgba(255, 228, 140, 0.14); }
-  :root[data-theme="bunny"] { --bg-glow-1: rgba(255, 110, 130, 0.17); --bg-glow-2: rgba(255, 170, 200, 0.1); --accent: #ff8a96; --accent-ink: #ffd0d5; --accent-soft: rgba(255, 138, 150, 0.18); --butter: rgba(255, 200, 220, 0.1); }
+  /* Shared dark defaults for every skin; the per-skin lines below override
+     what they set. Without this the light skins' bright corner glow and
+     button halo would leak into dark mode. */
+  :root[data-theme] { --bg-glow-3: rgba(214, 160, 70, 0.1); --accent-glow: color-mix(in srgb, var(--accent-strong) 30%, transparent); }
+  :root[data-theme="dango"] { --bg-glow-1: rgba(255, 143, 181, 0.16); --bg-glow-2: rgba(150, 210, 130, 0.1); --accent: #ff9fbf; --accent-ink: #ffd3e1; --accent-soft: rgba(255, 159, 191, 0.18); --butter: rgba(255, 228, 140, 0.14); --accent-strong: #be4e75; }
+  :root[data-theme="bunny"] { --bg-glow-1: rgba(255, 110, 130, 0.17); --bg-glow-2: rgba(255, 170, 200, 0.1); --accent: #ff8a96; --accent-ink: #ffd0d5; --accent-soft: rgba(255, 138, 150, 0.18); --butter: rgba(255, 200, 220, 0.1); --accent-strong: #d0394b; }
   :root[data-theme="owl"] { --bg-glow-1: rgba(150, 120, 240, 0.2); --bg-glow-2: rgba(90, 150, 230, 0.14); --accent: #b9a3ff; --accent-strong: #7a5cd6; --accent-ink: #e2d9ff; --accent-soft: rgba(185, 163, 255, 0.18); --butter: rgba(140, 190, 255, 0.12); --tea: #d5c7ff; }
-  :root[data-theme="star"] { --bg-glow-1: rgba(80, 210, 185, 0.16); --bg-glow-2: rgba(110, 150, 240, 0.12); --accent: #5fd9c4; --accent-strong: #138c7a; --accent-ink: #c7f5ec; --accent-soft: rgba(95, 217, 196, 0.16); --butter: rgba(255, 220, 120, 0.12); --tea: #a9eadf; }
-  :root[data-theme="boba"] { --bg-glow-1: rgba(240, 170, 80, 0.16); --bg-glow-2: rgba(200, 160, 120, 0.1); --accent: #f0b45a; --accent-strong: #b06d14; --accent-ink: #ffe2b8; --accent-soft: rgba(240, 180, 90, 0.16); --butter: rgba(240, 210, 170, 0.1); }
-  :root[data-theme="guitar"] { --bg-glow-1: rgba(90, 140, 255, 0.2); --bg-glow-2: rgba(255, 150, 70, 0.12); --accent: #8fb0ff; --accent-strong: #3a6ff0; --accent-ink: #d8e3ff; --accent-soft: rgba(143, 176, 255, 0.18); --butter: rgba(255, 230, 120, 0.12); --tea: #c4d4ff; }
-  :root[data-theme="heartpop"] { --bg-glow-1: rgba(255, 79, 139, 0.18); --bg-glow-2: rgba(200, 180, 210, 0.1); --accent: #ff8fb5; --accent-strong: #d63c74; --accent-ink: #ffd0e1; --accent-soft: rgba(255, 143, 181, 0.18); --butter: rgba(255, 200, 225, 0.1); --tea: #ffd0e1; }
+  :root[data-theme="star"] { --bg-glow-1: rgba(80, 210, 185, 0.16); --bg-glow-2: rgba(110, 150, 240, 0.12); --accent: #5fd9c4; --accent-strong: #128271; --accent-ink: #c7f5ec; --accent-soft: rgba(95, 217, 196, 0.16); --butter: rgba(255, 220, 120, 0.12); --tea: #a9eadf; }
+  :root[data-theme="boba"] { --bg-glow-1: rgba(240, 170, 80, 0.16); --bg-glow-2: rgba(200, 160, 120, 0.1); --accent: #f0b45a; --accent-strong: #a56613; --accent-ink: #ffe2b8; --accent-soft: rgba(240, 180, 90, 0.16); --butter: rgba(240, 210, 170, 0.1); }
+  :root[data-theme="guitar"] { --bg-glow-1: rgba(90, 140, 255, 0.2); --bg-glow-2: rgba(255, 150, 70, 0.12); --accent: #8fb0ff; --accent-strong: #396deb; --accent-ink: #d8e3ff; --accent-soft: rgba(143, 176, 255, 0.18); --butter: rgba(255, 230, 120, 0.12); --tea: #c4d4ff; }
+  :root[data-theme="heartpop"] { --bg-glow-1: rgba(255, 79, 139, 0.18); --bg-glow-2: rgba(200, 180, 210, 0.1); --accent: #ff8fb5; --accent-strong: #d03a71; --accent-ink: #ffd0e1; --accent-soft: rgba(255, 143, 181, 0.18); --butter: rgba(255, 200, 225, 0.1); --tea: #ffd0e1; }
   :root[data-theme="swan"] { --bg-glow-1: rgba(255, 140, 180, 0.16); --bg-glow-2: rgba(120, 180, 255, 0.12); --accent: #ff9cc0; --accent-strong: #c4426f; --accent-ink: #ffd6e6; --accent-soft: rgba(255, 156, 192, 0.17); --butter: rgba(170, 210, 255, 0.1); }
   :root[data-theme="chip"] { --bg-glow-1: rgba(140, 110, 255, 0.22); --bg-glow-2: rgba(80, 190, 240, 0.14); --accent: #b4a0ff; --accent-strong: #6a4fd8; --accent-ink: #e0d8ff; --accent-soft: rgba(180, 160, 255, 0.18); --butter: rgba(120, 210, 255, 0.12); --tea: #d3c8ff; }
-  :root[data-theme="flame"] { --bg-glow-1: rgba(255, 120, 60, 0.2); --bg-glow-2: rgba(255, 190, 70, 0.12); --accent: #ff9a63; --accent-strong: #d4561f; --accent-ink: #ffd9c4; --accent-soft: rgba(255, 154, 99, 0.17); --butter: rgba(255, 210, 120, 0.12); --tea: #ffcfb0; }
-  :root[data-theme="magnet"] { --bg-glow-1: rgba(255, 110, 180, 0.18); --bg-glow-2: rgba(255, 220, 120, 0.1); --accent: #ff92c6; --accent-strong: #e0559a; --accent-ink: #ffd3e8; --accent-soft: rgba(255, 146, 198, 0.18); --butter: rgba(255, 228, 140, 0.12); }
-  :root[data-theme="perfume"] { --bg-glow-1: rgba(70, 200, 160, 0.17); --bg-glow-2: rgba(255, 150, 180, 0.1); --accent: #6fd6b6; --accent-strong: #2e957a; --accent-ink: #c8f2e4; --accent-soft: rgba(111, 214, 182, 0.16); --butter: rgba(255, 190, 210, 0.1); --tea: #b6ecd9; }
-  :root[data-theme="capsule"] { --bg-glow-1: rgba(255, 210, 60, 0.17); --bg-glow-2: rgba(110, 180, 255, 0.11); --accent: #ffd45c; --accent-strong: #b88400; --accent-ink: #fff0bf; --accent-soft: rgba(255, 212, 92, 0.16); --butter: rgba(140, 200, 255, 0.1); --tea: #ffe9a8; }
+  :root[data-theme="flame"] { --bg-glow-1: rgba(255, 120, 60, 0.2); --bg-glow-2: rgba(255, 190, 70, 0.12); --accent: #ff9a63; --accent-strong: #c5501d; --accent-ink: #ffd9c4; --accent-soft: rgba(255, 154, 99, 0.17); --butter: rgba(255, 210, 120, 0.12); --tea: #ffcfb0; }
+  :root[data-theme="magnet"] { --bg-glow-1: rgba(255, 110, 180, 0.18); --bg-glow-2: rgba(255, 220, 120, 0.1); --accent: #ff92c6; --accent-strong: #c14984; --accent-ink: #ffd3e8; --accent-soft: rgba(255, 146, 198, 0.18); --butter: rgba(255, 228, 140, 0.12); }
+  :root[data-theme="perfume"] { --bg-glow-1: rgba(70, 200, 160, 0.17); --bg-glow-2: rgba(255, 150, 180, 0.1); --accent: #6fd6b6; --accent-strong: #28836b; --accent-ink: #c8f2e4; --accent-soft: rgba(111, 214, 182, 0.16); --butter: rgba(255, 190, 210, 0.1); --tea: #b6ecd9; }
+  :root[data-theme="capsule"] { --bg-glow-1: rgba(255, 210, 60, 0.17); --bg-glow-2: rgba(110, 180, 255, 0.11); --accent: #ffd45c; --accent-strong: #976c00; --accent-ink: #fff0bf; --accent-soft: rgba(255, 212, 92, 0.16); --butter: rgba(140, 200, 255, 0.1); --tea: #ffe9a8; }
   :root[data-theme="hero"] { --bg-glow-1: rgba(240, 60, 80, 0.18); --bg-glow-2: rgba(90, 190, 255, 0.13); --accent: #ff8a96; --accent-strong: #d7263d; --accent-ink: #ffd4d9; --accent-soft: rgba(255, 138, 150, 0.17); --butter: rgba(110, 200, 255, 0.12); --tea: #d4ddf0; }
   :root[data-theme="hoop"] { --bg-glow-1: rgba(255, 120, 50, 0.2); --bg-glow-2: rgba(255, 200, 90, 0.12); --accent: #ff9b66; --accent-strong: #d0451b; --accent-ink: #ffd8c2; --accent-soft: rgba(255, 155, 102, 0.17); --butter: rgba(255, 215, 120, 0.12); --tea: #ffcfb4; }
-  :root[data-theme="sprout"] { --bg-glow-1: rgba(90, 200, 110, 0.18); --bg-glow-2: rgba(240, 210, 110, 0.1); --accent: #86dc9c; --accent-strong: #2e8b57; --accent-ink: #cff3d8; --accent-soft: rgba(134, 220, 156, 0.16); --butter: rgba(240, 220, 140, 0.1); --tea: #bfead0; }
-  :root[data-theme="bell"] { --bg-glow-1: rgba(60, 150, 255, 0.18); --bg-glow-2: rgba(255, 210, 70, 0.12); --accent: #8cc4ff; --accent-strong: #2f86e0; --accent-ink: #d4e8ff; --accent-soft: rgba(140, 196, 255, 0.17); --butter: rgba(255, 220, 110, 0.12); --tea: #c6defa; }
-  :root[data-theme="cherry"] { --bg-glow-1: rgba(255, 80, 95, 0.19); --bg-glow-2: rgba(255, 210, 110, 0.1); --accent: #ff8f98; --accent-strong: #d9434f; --accent-ink: #ffd3d7; --accent-soft: rgba(255, 143, 152, 0.17); --butter: rgba(255, 220, 130, 0.12); --tea: #ffc9ce; }
-  :root[data-theme="crayon"] { --bg-glow-1: rgba(255, 190, 60, 0.18); --bg-glow-2: rgba(255, 130, 90, 0.12); --accent: #ffc46b; --accent-strong: #c97a00; --accent-ink: #ffe8c2; --accent-soft: rgba(255, 196, 107, 0.16); --butter: rgba(130, 190, 255, 0.1); --tea: #ffdca8; }
+  :root[data-theme="sprout"] { --bg-glow-1: rgba(90, 200, 110, 0.18); --bg-glow-2: rgba(240, 210, 110, 0.1); --accent: #86dc9c; --accent-strong: #2c8453; --accent-ink: #cff3d8; --accent-soft: rgba(134, 220, 156, 0.16); --butter: rgba(240, 220, 140, 0.1); --tea: #bfead0; }
+  :root[data-theme="bell"] { --bg-glow-1: rgba(60, 150, 255, 0.18); --bg-glow-2: rgba(255, 210, 70, 0.12); --accent: #8cc4ff; --accent-strong: #2a77c7; --accent-ink: #d4e8ff; --accent-soft: rgba(140, 196, 255, 0.17); --butter: rgba(255, 220, 110, 0.12); --tea: #c6defa; }
+  :root[data-theme="cherry"] { --bg-glow-1: rgba(255, 80, 95, 0.19); --bg-glow-2: rgba(255, 210, 110, 0.1); --accent: #ff8f98; --accent-strong: #d0404c; --accent-ink: #ffd3d7; --accent-soft: rgba(255, 143, 152, 0.17); --butter: rgba(255, 220, 130, 0.12); --tea: #ffc9ce; }
+  :root[data-theme="crayon"] { --bg-glow-1: rgba(255, 190, 60, 0.18); --bg-glow-2: rgba(255, 130, 90, 0.12); --accent: #ffc46b; --accent-strong: #a76500; --accent-ink: #ffe8c2; --accent-soft: rgba(255, 196, 107, 0.16); --butter: rgba(130, 190, 255, 0.1); --tea: #ffdca8; }
   :root[data-theme="sleuth"] { --bg-glow-1: rgba(80, 120, 230, 0.2); --bg-glow-2: rgba(220, 180, 120, 0.1); --accent: #9ab4ff; --accent-strong: #3a62c4; --accent-ink: #dbe4ff; --accent-soft: rgba(154, 180, 255, 0.17); --butter: rgba(230, 200, 150, 0.1); --tea: #c8d6ff; }
-  :root[data-theme="cosmo"] { --bg-glow-1: rgba(255, 210, 80, 0.17); --bg-glow-2: rgba(130, 130, 255, 0.14); --accent: #ffd86b; --accent-strong: #b8920e; --accent-ink: #fff0c2; --accent-soft: rgba(255, 216, 107, 0.16); --butter: rgba(160, 160, 255, 0.12); --tea: #ffe7a0; }
+  :root[data-theme="cosmo"] { --bg-glow-1: rgba(255, 210, 80, 0.17); --bg-glow-2: rgba(130, 130, 255, 0.14); --accent: #ffd86b; --accent-strong: #8e700b; --accent-ink: #fff0c2; --accent-soft: rgba(255, 216, 107, 0.16); --butter: rgba(160, 160, 255, 0.12); --tea: #ffe7a0; }
   :root[data-theme="gearbot"] { --bg-glow-1: rgba(230, 70, 70, 0.19); --bg-glow-2: rgba(150, 170, 200, 0.12); --accent: #ff8f8f; --accent-strong: #d13a3a; --accent-ink: #ffd4d4; --accent-soft: rgba(255, 143, 143, 0.17); --butter: rgba(170, 190, 220, 0.1); --tea: #ffc8c8; }
   :root[data-theme="cape"] { --bg-glow-1: rgba(200, 50, 60, 0.2); --bg-glow-2: rgba(90, 120, 230, 0.14); --accent: #ff8d8d; --accent-strong: #b52a2a; --accent-ink: #ffd2d2; --accent-soft: rgba(255, 141, 141, 0.17); --butter: rgba(140, 160, 255, 0.12); --tea: #d4dcff; }
   :root[data-theme="planet"] { --bg-glow-1: rgba(110, 125, 255, 0.21); --bg-glow-2: rgba(255, 215, 90, 0.11); --accent: #a6b0ff; --accent-strong: #5160d8; --accent-ink: #dde1ff; --accent-soft: rgba(166, 176, 255, 0.18); --butter: rgba(255, 225, 130, 0.12); --tea: #cdd3ff; }
-  :root[data-theme="candy"] { --bg-glow-1: rgba(255, 140, 190, 0.18); --bg-glow-2: rgba(255, 180, 120, 0.1); --accent: #ff94c2; --accent-strong: #d83f87; --accent-ink: #ffd4e6; --accent-soft: rgba(255, 148, 194, 0.18); --butter: rgba(255, 200, 160, 0.12); }
+  :root[data-theme="candy"] { --bg-glow-1: rgba(255, 140, 190, 0.18); --bg-glow-2: rgba(255, 180, 120, 0.1); --accent: #ff94c2; --accent-strong: #cd3c80; --accent-ink: #ffd4e6; --accent-soft: rgba(255, 148, 194, 0.18); --butter: rgba(255, 200, 160, 0.12); }
   :root[data-theme="monster"] { --bg-glow-1: rgba(255, 90, 95, 0.2); --bg-glow-2: rgba(180, 160, 200, 0.1); --accent: #ff8a8f; --accent-strong: #d7333f; --accent-ink: #ffd0d2; --accent-soft: rgba(255, 138, 143, 0.18); --butter: rgba(220, 200, 230, 0.1); --tea: #ffc9cc; }
   :root[data-theme="bolt"] { --bg-glow-1: rgba(255, 210, 63, 0.16); --bg-glow-2: rgba(76, 141, 255, 0.16); --accent: #8fb6ff; --accent-strong: #2f6fd6; --accent-ink: #d6e4ff; --accent-soft: rgba(143, 182, 255, 0.18); --butter: rgba(255, 220, 110, 0.12); --tea: #c4d8ff; }
   :root[data-theme="card"] { --bg-glow-1: rgba(255, 80, 107, 0.18); --bg-glow-2: rgba(155, 107, 255, 0.14); --accent: #ff8c9e; --accent-strong: #d6334f; --accent-ink: #ffd2da; --accent-soft: rgba(255, 140, 158, 0.18); --butter: rgba(190, 160, 255, 0.1); }
   :root[data-theme="moon"] { --bg-glow-1: rgba(125, 140, 255, 0.2); --bg-glow-2: rgba(255, 220, 120, 0.12); --accent: #a9b4ff; --accent-strong: #4b5bc8; --accent-ink: #dde1ff; --accent-soft: rgba(169, 180, 255, 0.18); --butter: rgba(255, 228, 140, 0.12); --tea: #cdd3ff; }
-  :root[data-theme="gizmo"] { --bg-glow-1: rgba(80, 150, 255, 0.18); --bg-glow-2: rgba(170, 185, 210, 0.1); --accent: #86b6ff; --accent-strong: #2f7ae6; --accent-ink: #d6e6ff; --accent-soft: rgba(134, 182, 255, 0.17); --butter: rgba(190, 205, 230, 0.1); --tea: #c9dcff; }
-  :root[data-theme="boxie"] { --bg-glow-1: rgba(217, 167, 106, 0.18); --bg-glow-2: rgba(242, 132, 158, 0.12); --accent: #e8b98c; --accent-strong: #b8865a; --accent-ink: #f8dcc2; --accent-soft: rgba(232, 185, 140, 0.17); --butter: rgba(255, 215, 170, 0.1); --tea: #f0d2b6; }
-  :root[data-theme="stitchbear"] { --bg-glow-1: rgba(255, 143, 171, 0.17); --bg-glow-2: rgba(155, 211, 240, 0.13); --accent: #ff9fbc; --accent-strong: #d86f8c; --accent-ink: #ffd6e2; --accent-soft: rgba(255, 159, 188, 0.17); --butter: rgba(255, 228, 190, 0.1); --tea: #ffcfdd; }
+  :root[data-theme="gizmo"] { --bg-glow-1: rgba(80, 150, 255, 0.18); --bg-glow-2: rgba(170, 185, 210, 0.1); --accent: #86b6ff; --accent-strong: #2c73d8; --accent-ink: #d6e6ff; --accent-soft: rgba(134, 182, 255, 0.17); --butter: rgba(190, 205, 230, 0.1); --tea: #c9dcff; }
+  :root[data-theme="boxie"] { --bg-glow-1: rgba(217, 167, 106, 0.18); --bg-glow-2: rgba(242, 132, 158, 0.12); --accent: #e8b98c; --accent-strong: #956d49; --accent-ink: #f8dcc2; --accent-soft: rgba(232, 185, 140, 0.17); --butter: rgba(255, 215, 170, 0.1); --tea: #f0d2b6; }
+  :root[data-theme="stitchbear"] { --bg-glow-1: rgba(255, 143, 171, 0.17); --bg-glow-2: rgba(155, 211, 240, 0.13); --accent: #ff9fbc; --accent-strong: #af5a71; --accent-ink: #ffd6e2; --accent-soft: rgba(255, 159, 188, 0.17); --butter: rgba(255, 228, 190, 0.1); --tea: #ffcfdd; }
+  :root[data-theme="bubble"] { --bg-glow-1: rgba(60, 200, 160, 0.17); --bg-glow-2: rgba(140, 200, 180, 0.1); --accent: #6fd6b6; --accent-strong: #128466; --accent-ink: #c8f2e4; --accent-soft: rgba(111, 214, 182, 0.16); --butter: rgba(200, 240, 220, 0.1); --tea: #b6ecd9; }
+  :root[data-theme="lantern"] { --bg-glow-1: rgba(230, 130, 90, 0.18); --bg-glow-2: rgba(220, 180, 130, 0.1); --accent: #f0a07c; --accent-strong: #b65b37; --accent-ink: #ffdccb; --accent-soft: rgba(240, 160, 124, 0.17); --butter: rgba(240, 210, 160, 0.1); --tea: #ffd2bd; }
   :root[data-theme="popcorn"] { --bg-glow-1: rgba(226, 56, 79, 0.17); --bg-glow-2: rgba(255, 211, 107, 0.12); --accent: #ff8a96; --accent-strong: #d7263d; --accent-ink: #ffd0d4; --accent-soft: rgba(255, 138, 150, 0.17); --butter: rgba(255, 220, 150, 0.1); --tea: #ffc9cf; }
-  :root[data-theme="bubble"] { --bg-glow-1: rgba(60, 200, 160, 0.17); --bg-glow-2: rgba(140, 200, 180, 0.1); --accent: #6fd6b6; --accent-strong: #159a77; --accent-ink: #c8f2e4; --accent-soft: rgba(111, 214, 182, 0.16); --butter: rgba(200, 240, 220, 0.1); --tea: #b6ecd9; }
-  :root[data-theme="lantern"] { --bg-glow-1: rgba(230, 130, 90, 0.18); --bg-glow-2: rgba(220, 180, 130, 0.1); --accent: #f0a07c; --accent-strong: #c4623b; --accent-ink: #ffdccb; --accent-soft: rgba(240, 160, 124, 0.17); --butter: rgba(240, 210, 160, 0.1); --tea: #ffd2bd; }
   :root[data-theme="lens"] { --bg-glow-1: rgba(100, 130, 255, 0.2); --bg-glow-2: rgba(255, 200, 80, 0.1); --accent: #9db0ff; --accent-strong: #4b6be6; --accent-ink: #dce3ff; --accent-soft: rgba(157, 176, 255, 0.17); --butter: rgba(255, 220, 120, 0.1); --tea: #cbd6ff; }
-  :root[data-theme="cloud"] { --bg-glow-1: rgba(70, 170, 230, 0.18); --bg-glow-2: rgba(150, 200, 240, 0.1); --accent: #7cc8ef; --accent-strong: #1a8cc2; --accent-ink: #d3efff; --accent-soft: rgba(124, 200, 239, 0.17); --butter: rgba(190, 225, 250, 0.1); --tea: #c0e6fb; }
+  :root[data-theme="cloud"] { --bg-glow-1: rgba(70, 170, 230, 0.18); --bg-glow-2: rgba(150, 200, 240, 0.1); --accent: #7cc8ef; --accent-strong: #177bab; --accent-ink: #d3efff; --accent-soft: rgba(124, 200, 239, 0.17); --butter: rgba(190, 225, 250, 0.1); --tea: #c0e6fb; }
   :root[data-theme="battery"] { --bg-glow-1: rgba(240, 70, 70, 0.17); --bg-glow-2: rgba(180, 190, 200, 0.1); --accent: #ff8a8a; --accent-strong: #d42a30; --accent-ink: #ffd6d6; --accent-soft: rgba(255, 138, 138, 0.16); --butter: rgba(200, 210, 220, 0.1); --tea: #ffcaca; }
   :root[data-theme="rocket"] { --bg-glow-1: rgba(90, 110, 170, 0.22); --bg-glow-2: rgba(255, 170, 80, 0.1); --accent: #a9b8de; --accent-strong: #4a5c88; --accent-ink: #dde5f8; --accent-soft: rgba(169, 184, 222, 0.17); --butter: rgba(255, 200, 130, 0.1); --tea: #ccd6f0; }
 }
@@ -2367,13 +2391,13 @@ body.is-compact-view .card__footer {
 @media (prefers-reduced-motion: no-preference) {
   .hero,
   .month-overview,
-  .calendar-card {
+  .is-entering > .calendar-card {
     animation: rise-in 480ms var(--ease-out) both;
   }
 
-  .calendar-card:nth-child(2) { animation-delay: 40ms; }
-  .calendar-card:nth-child(3) { animation-delay: 80ms; }
-  .calendar-card:nth-child(n+4) { animation-delay: 120ms; }
+  .is-entering > .calendar-card:nth-child(2) { animation-delay: 40ms; }
+  .is-entering > .calendar-card:nth-child(3) { animation-delay: 80ms; }
+  .is-entering > .calendar-card:nth-child(n+4) { animation-delay: 120ms; }
 }
 
 @keyframes rise-in {

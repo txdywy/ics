@@ -172,8 +172,9 @@ DTSTART;VALUE=DATE:20090410
 DTEND;VALUE=DATE:20090411
 RRULE:FREQ=YEARLY
 SUMMARY:📖 「那之后的十天」完全版出版
-DESCRIPTION:2009 年：黑板漫画「那之后的十天」以书籍形式
- 出版。
+DESCRIPTION:2009 年：完整收录黑板漫画「那之后的十天」的
+ 完全版书籍（complete 版）出版；此前 2005 年已出过初版
+ 书籍。
 CATEGORIES:灌篮高手
 CLASS:PUBLIC
 STATUS:CONFIRMED

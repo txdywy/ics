@@ -301,6 +301,19 @@
       ]
     },
     {
+      "id": "tv-ginga-s",
+      "date": "2014-07-15",
+      "summary": "📺 《银河奥特曼S》开播纪念",
+      "description": "2014 年：《银河奥特曼》续篇《银河奥特曼S》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ",
+        "https://en.wikipedia.org/wiki/Ultraman_Ginga_S"
+      ]
+    },
+    {
       "id": "tv-x",
       "date": "2015-07-14",
       "summary": "📺 《艾克斯奥特曼》开播纪念",

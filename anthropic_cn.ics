@@ -108,7 +108,9 @@ DTSTART;VALUE=DATE:20260609
 DTEND;VALUE=DATE:20260610
 RRULE:FREQ=YEARLY
 SUMMARY:📖 Claude Fable 5 发布
-DESCRIPTION:2026 年：Claude Fable 5 向公众发布。
+DESCRIPTION:2026 年：Claude Fable 5 向所有用户开放。同一底座
+ 、放宽部分安全限制的 Claude Mythos 5 同日发布，只提供给
+  Project Glasswing 合作伙伴。
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -155,8 +157,7 @@ DESCRIPTION:2026 年：Claude Opus 5 发布。
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
-URL:https://fortune.com/2026/07/24/anthropic-debuts-claude-opus-5-with-feat
- ure-that-lets-users-toggle-between-cost-and-capability/
+URL:https://www.anthropic.com/news/claude-opus-5
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

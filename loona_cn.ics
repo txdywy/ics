@@ -83,7 +83,7 @@ DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:19970524
 DTEND;VALUE=DATE:19970525
 RRULE:FREQ=YEARLY
-SUMMARY:🎂 Yves（河秀映）生日
+SUMMARY:🎂 Yves 生日
 DESCRIPTION:1997 年：LOONA 成员、小分队 yyxy 队长 Yves（本名
  하수영 Ha Soo-young）出生于釜山。现为 PAIX PER MIL 旗下个
  人歌手，2026 年 4 月发行第四张迷你专辑《Nail》。
@@ -196,8 +196,7 @@ DTEND;VALUE=DATE:19970819
 RRULE:FREQ=YEARLY
 SUMMARY:🎂 HaSeul（夏瑟）生日
 DESCRIPTION:1997 年：LOONA 队长 HaSeul（本名조하슬 Cho Ha-seul）
- 出生。现为 ARTMS 成员，2026 年 8 月起因肩部手术缺席 ARTM
- S《Hyper-Ego》宣传。
+ 出生。现为 Modhaus 旗下组合 ARTMS 成员。
 CATEGORIES:LOONA,K-pop
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -276,8 +275,7 @@ DTEND;VALUE=DATE:20001020
 RRULE:FREQ=YEARLY
 SUMMARY:🎂 HeeJin 生日
 DESCRIPTION:2000 年：LOONA 首位公开成员 HeeJin（本名전희진 Je
- on Hee-jin）出生。截至 2026 年 12 月为 Modhaus 旗下组合 ARTMS
-  成员。
+ on Hee-jin）出生。现为 Modhaus 旗下组合 ARTMS 成员。
 CATEGORIES:LOONA,K-pop
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -357,8 +355,8 @@ DTEND;VALUE=DATE:20011114
 RRULE:FREQ=YEARLY
 SUMMARY:🎂 HyeJu 生日
 DESCRIPTION:2001 年：LOONA 成员 HyeJu（本名손혜주 Son Hye-ju，
- 原艺名 Olivia Hye）出生。原 Loossemble 成员；截至 2026 年未
- 见公开宣布的新经纪公司或团体活动。
+ 原艺名 Olivia Hye）出生。原 Loossemble 成员（该团 2024 年 11
+  月与经纪公司合约结束）。
 CATEGORIES:LOONA,K-pop
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -373,10 +371,9 @@ DTEND;VALUE=DATE:20001116
 RRULE:FREQ=YEARLY
 SUMMARY:🎂 HyunJin 生日
 DESCRIPTION:2000 年：LOONA 成员 HyunJin（本名김현진 Kim Hyun-jin
- ）出生。原 Loossemble 队长；该团 2024 年 11 月与经纪公司
- 合约结束后未再活动，她 2025 年创立个人厂牌 Triangle ENM
- ，2026 年 5 月因健康原因退出乐队 Latency，现以个人身份
- 活动。
+ ）出生。原 Loossemble 队长；2025 年创立个人厂牌 Triangle EN
+ M，2026 年曾任乐队 Latency 鼓手（5 月退出），现以个人身
+ 份活动。
 CATEGORIES:LOONA,K-pop
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -407,8 +404,8 @@ DTEND;VALUE=DATE:19961210
 RRULE:FREQ=YEARLY
 SUMMARY:🎂 ViVi（黄珈熙）生日
 DESCRIPTION:1996 年：LOONA 香港籍成员 ViVi（本名黄珈熙 Wong Ka
- -hei，亦作黄嘉熙）出生。原 Loossemble 成员；截至 2026 年
- 未见公开宣布的新经纪公司或团体活动。
+ -hei，亦作黄嘉熙）出生。原 Loossemble 成员（该团 2024 年 
+ 11 月与经纪公司合约结束）。
 CATEGORIES:LOONA,K-pop
 CLASS:PUBLIC
 STATUS:CONFIRMED
