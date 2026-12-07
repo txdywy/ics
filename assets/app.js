@@ -556,6 +556,8 @@ const state = {
   todayKey: toDateKey(today),
   monthEvents: new Map(),
   hiddenCalendars: new Set(),
+  favorites: new Set(),
+  upcomingScope: 'all',
   theme: 'pagey',
 };
 
@@ -575,6 +577,7 @@ function savePrefs() {
     globalThis.localStorage?.setItem(PREFS_KEY, JSON.stringify({
       sortMode: state.sortMode, viewMode: state.viewMode, showPreview: state.showPreview,
       hiddenCalendars: [...state.hiddenCalendars], theme: state.theme,
+      favorites: [...state.favorites], upcomingScope: state.upcomingScope,
     }));
   } catch {}
 }
@@ -601,12 +604,14 @@ function setStatus(message) {
   }
 }
 
-export function filterCalendars(calendars, { category = 'all', query = '' } = {}) {
+export function filterCalendars(calendars, { category = 'all', query = '', favorites = null } = {}) {
   const normalizedQuery = toSearchText(query).trim();
 
   return calendars.filter((calendar) => {
     const categoryId = calendar.category?.id ?? 'other';
-    if (category && category !== 'all' && categoryId !== category) {
+    if (category === 'favorites') {
+      if (!favorites?.has(calendar.id)) return false;
+    } else if (category && category !== 'all' && categoryId !== category) {
       return false;
     }
 
@@ -626,7 +631,14 @@ export function filterCalendars(calendars, { category = 'all', query = '' } = {}
   });
 }
 
-export function sortCalendars(calendars, sortMode = 'eventCount') {
+// Starred calendars stay at the front of the shelf in every sort order.
+export function sortCalendars(calendars, sortMode = 'eventCount', favorites = null) {
+  const sorted = orderCalendars(calendars, sortMode);
+  if (!favorites?.size) return sorted;
+  return [...sorted.filter(c => favorites.has(c.id)), ...sorted.filter(c => !favorites.has(c.id))];
+}
+
+function orderCalendars(calendars, sortMode) {
   const sorted = [...calendars];
 
   if (sortMode === 'name') {
@@ -751,12 +763,56 @@ export function formatDayLabel(key) {
   return `${date.getMonth() + 1}月${date.getDate()}日 ${WEEKDAYS[date.getDay()]}`;
 }
 
+// "12月10日 周四", with the year in front when it is not the current one.
+export function formatEventDate(key, todayKey = toDateKey(new Date())) {
+  const value = String(key ?? '');
+  if (!isValidDateKey(value)) return value || '日期待整理';
+  const label = formatDayLabel(value);
+  return value.slice(0, 4) === String(todayKey).slice(0, 4) ? label : `${value.slice(0, 4)}年${label}`;
+}
+
+export function daysBetween(fromKey, toKey) {
+  const day = (key) => {
+    const [y, m, d] = String(key).split('-').map(Number);
+    return Date.UTC(y, m - 1, d);
+  };
+  const diff = (day(toKey) - day(fromKey)) / 86400000;
+  return Number.isFinite(diff) ? Math.round(diff) : NaN;
+}
+
+// A short countdown for the next few months; nothing for the past or far away.
+export function relativeDayLabel(key, todayKey = toDateKey(new Date())) {
+  const days = daysBetween(todayKey, key);
+  if (!Number.isFinite(days) || days < 0 || days > 99) return '';
+  return days === 0 ? '今天' : days === 1 ? '明天' : days === 2 ? '后天' : `${days} 天后`;
+}
+
+// Years since an anniversary began, when the calendar says where it began.
+// Round numbers (and the first year) are worth a little celebration.
+export function anniversaryOf(event) {
+  const since = Number(event?.since);
+  const year = Number(String(event?.date ?? '').slice(0, 4));
+  if (!Number.isInteger(since) || !Number.isInteger(year) || since < 1000) return null;
+  const years = year - since;
+  if (years < 1 || years > 500) return null;
+  return {years, milestone: years === 1 || years % 5 === 0, label: `${years} 周年`};
+}
+
+function anniversaryBadge(event, className = 'anniversary') {
+  const info = anniversaryOf(event);
+  if (!info) return null;
+  const badge = document.createElement('span');
+  badge.className = info.milestone ? `${className} is-milestone` : className;
+  badge.textContent = info.milestone ? `🎉 ${info.label}` : info.label;
+  return badge;
+}
+
 // Events of every calendar in the next few days, for the "coming up" list.
 function eventRangeKey(event) {
   return event.rangeStart ? JSON.stringify([event.calendarId,event.summary,event.rangeStart,event.rangeEnd]) : '';
 }
 
-export function upcomingAcrossCalendars(grouped, fromKey, days = 14, limit = 6) {
+export function upcomingAcrossCalendars(grouped, fromKey, days = 14, limit = 6, include = null) {
   const start = new Date(`${fromKey}T12:00:00`);
   const result = [];
   const ranges = new Set();
@@ -766,6 +822,7 @@ export function upcomingAcrossCalendars(grouped, fromKey, days = 14, limit = 6) 
     const key = toDateKey(day);
     for (const event of grouped.get(key) ?? []) {
       if (result.length >= limit) break;
+      if (include && !include(event)) continue;
       const range = eventRangeKey(event);
       if (range && ranges.has(range)) continue;
       if (range) ranges.add(range);
@@ -979,6 +1036,15 @@ function renderCategoryFilters() {
   allButton.setAttribute('aria-pressed', String(state.selectedCategory === 'all'));
   chips.push(allButton);
 
+  if (state.favorites.size || state.selectedCategory === 'favorites') {
+    const count = state.calendars.filter(calendar => state.favorites.has(calendar.id)).length;
+    const button = createButton(`★ 我的收藏 (${count})`);
+    button.dataset.category = 'favorites';
+    button.className = state.selectedCategory === 'favorites' ? 'chip chip--favorites is-active' : 'chip chip--favorites';
+    button.setAttribute('aria-pressed', String(state.selectedCategory === 'favorites'));
+    chips.push(button);
+  }
+
   for (const category of state.categories) {
     const count = state.calendars.filter((calendar) => calendar.category?.id === category.id).length;
     if (!count && state.selectedCategory !== category.id) continue;
@@ -1106,11 +1172,55 @@ function renderThemePicker() {
     appendText(button, 'span', MASCOTS[id].name, 'theme-option__name');
     return button;
   }));
+  const count = document.getElementById('theme-count');
+  if (count) count.textContent = String(container.children.length);
+  revealActiveTheme(false);
+  updateThemeRail();
+}
+
+// The skin strip is one swipeable row; it keeps the chosen mascot in view.
+function revealActiveTheme(smooth = true) {
+  const container = document.getElementById('theme-options');
+  const active = container?.querySelector('[aria-pressed="true"]');
+  if (!container || !active || container.closest('.is-expanded')) return;
+  const left = active.offsetLeft - (container.clientWidth - active.offsetWidth) / 2;
+  container.scrollTo({left: Math.max(0, left), behavior: smooth && motionOK() ? 'smooth' : 'auto'});
+}
+
+function updateThemeRail() {
+  const container = document.getElementById('theme-options');
+  const rail = container?.parentElement;
+  if (!container || !rail) return;
+  const max = container.scrollWidth - container.clientWidth;
+  rail.classList.toggle('can-back', container.scrollLeft > 4);
+  rail.classList.toggle('can-forward', container.scrollLeft < max - 4);
 }
 
 function bindThemePicker() {
   const container = document.getElementById('theme-options');
   const bubble = document.getElementById('mascot-bubble');
+  const picker = container?.closest('.theme-picker');
+  let railFrame = 0;
+  container?.addEventListener('scroll', () => {
+    cancelAnimationFrame(railFrame);
+    railFrame = requestAnimationFrame(updateThemeRail);
+  }, {passive: true});
+  picker?.addEventListener('click', event => {
+    const nudge = event.target.closest('[data-nudge]');
+    if (nudge && container) {
+      container.scrollBy({left: Number(nudge.dataset.nudge) * container.clientWidth * 0.8, behavior: motionOK() ? 'smooth' : 'auto'});
+      return;
+    }
+    const expand = event.target.closest('#theme-expand');
+    if (!expand || !picker) return;
+    const open = !picker.classList.contains('is-expanded');
+    picker.classList.toggle('is-expanded', open);
+    expand.setAttribute('aria-expanded', String(open));
+    expand.firstChild.textContent = open ? '收起 ' : '全部 ';
+    if (!open) revealActiveTheme(false);
+    updateThemeRail();
+  });
+  addEventListener('resize', () => { cancelAnimationFrame(railFrame); railFrame = requestAnimationFrame(updateThemeRail); }, {passive: true});
   container?.addEventListener('click', event => {
     const button = event.target.closest('button[data-theme]');
     if (!button) return;
@@ -1146,7 +1256,49 @@ function createCover(calendar) {
   bubble.hidden = true;
   bubble.setAttribute('aria-live', 'polite');
   cover.append(mascot);
+  if (calendar.id) cover.append(favoriteButton(calendar));
   return cover;
+}
+
+function favoriteButton(calendar) {
+  const button = createButton('');
+  button.className = 'card__fav';
+  button.dataset.favorite = calendar.id;
+  syncFavoriteButton(button, calendar.title ?? '这份日历');
+  return button;
+}
+
+function syncFavoriteButton(button, title = button.dataset.title) {
+  const on = state.favorites.has(button.dataset.favorite);
+  button.dataset.title = title;
+  button.setAttribute('aria-pressed', String(on));
+  button.setAttribute('aria-label', on ? `取消收藏「${title}」` : `收藏「${title}」`);
+  button.textContent = on ? '★' : '☆';
+}
+
+// Stars live in the viewer's own browser only: a personal shelf on top of
+// the shared one, used for ordering, the 我的收藏 filter and quick views.
+function toggleFavorite(id, origin) {
+  if (!id) return;
+  const adding = !state.favorites.has(id);
+  if (adding) state.favorites.add(id);
+  else state.favorites.delete(id);
+  savePrefs();
+  for (const button of document.querySelectorAll('.card__fav')) {
+    if (button.dataset.favorite === id) {
+      syncFavoriteButton(button);
+      if (adding) replayClass(button, 'is-popping', 500);
+    }
+  }
+  if (adding) burstConfetti(origin, 10);
+  const favoritesView = state.selectedCategory === 'favorites';
+  if (!state.favorites.size && favoritesView) state.selectedCategory = 'all';
+  if (!state.favorites.size) state.upcomingScope = 'all';
+  renderCategoryFilters();
+  renderMonthLegend();
+  renderUpcoming();
+  if (favoritesView) renderCalendars();
+  else setStatus(adding ? '已收藏，收藏的日历会排在最前面。' : '已取消收藏。');
 }
 
 // Tap a card's mascot: it hops and says something; five quick taps in a row
@@ -1154,6 +1306,11 @@ function createCover(calendar) {
 function bindCardMascots() {
   // Delegated from the document, so the shared-calendar card above the hero works too.
   document.addEventListener('click', event => {
+    const star = event.target.closest('.card__fav');
+    if (star) {
+      toggleFavorite(star.dataset.favorite, star);
+      return;
+    }
     const mascot = event.target.closest('.card__mascot');
     if (!mascot) return;
     replayClass(mascot, 'is-hopping');
@@ -1281,6 +1438,7 @@ function renderMonthEventPill(event) {
     appendText(pill, 'span', `${event.visual?.emoji ?? event.category?.emoji ?? '•'} `, 'month-event-pill__emoji');
   }
   appendText(pill, 'span', summary, 'month-event-pill__text');
+  if (anniversaryOf(event)?.milestone) pill.classList.add('is-milestone');
   return pill;
 }
 
@@ -1289,24 +1447,82 @@ function visibleEvents(key) {
   return state.hiddenCalendars.size ? events.filter(event => !state.hiddenCalendars.has(event.calendarId)) : events;
 }
 
+function legendChip(calendar) {
+  const shown = !state.hiddenCalendars.has(calendar.id);
+  const button = createButton('');
+  button.className = 'legend-chip';
+  button.dataset.calendar = calendar.id;
+  button.setAttribute('aria-pressed', String(shown));
+  button.style.setProperty('--event-color', calendar.visual?.accent ?? calendar.visual?.colors?.[0] ?? '#c7486c');
+  appendText(button, 'span', calendar.visual?.emoji ?? '•', 'legend-chip__emoji');
+  appendText(button, 'span', calendar.title ?? '未命名日历');
+  if (state.favorites.has(calendar.id)) appendText(button, 'span', '★', 'legend-chip__star');
+  return button;
+}
+
+// Dozens of calendars: the month view keeps a one-line summary with quick
+// choices, and the full list, grouped by category, opens on request.
 function renderMonthLegend() {
   const legend = document.getElementById('month-legend');
+  const summary = document.getElementById('legend-summary');
+  const bar = document.getElementById('legend-bar');
   if (!legend) return;
   if (state.calendars.length < 2) {
     legend.replaceChildren();
+    if (bar) bar.hidden = true;
     return;
   }
-  legend.replaceChildren(...state.calendars.map(calendar => {
-    const shown = !state.hiddenCalendars.has(calendar.id);
-    const button = createButton('');
-    button.className = 'legend-chip';
-    button.dataset.calendar = calendar.id;
-    button.setAttribute('aria-pressed', String(shown));
-    button.style.setProperty('--event-color', calendar.visual?.accent ?? calendar.visual?.colors?.[0] ?? '#c7486c');
-    appendText(button, 'span', calendar.visual?.emoji ?? '•', 'legend-chip__emoji');
-    appendText(button, 'span', calendar.title ?? '未命名日历');
-    return button;
-  }));
+  if (bar) bar.hidden = false;
+  const total = state.calendars.length;
+  const shown = state.calendars.filter(calendar => !state.hiddenCalendars.has(calendar.id)).length;
+  if (summary) {
+    summary.replaceChildren();
+    appendText(summary, 'span', '月历里显示 ');
+    appendText(summary, 'strong', String(shown));
+    appendText(summary, 'span', ` / ${total} 个日历`);
+  }
+  const favoritesOnly = state.favorites.size > 0 && state.calendars.every(calendar =>
+    state.hiddenCalendars.has(calendar.id) !== state.favorites.has(calendar.id));
+  for (const button of document.querySelectorAll('#legend-bar [data-legend]')) {
+    const mode = button.dataset.legend;
+    if (mode === 'favorites') {
+      button.hidden = !state.favorites.size;
+      button.setAttribute('aria-pressed', String(favoritesOnly));
+    } else {
+      button.setAttribute('aria-pressed', String(shown === total));
+    }
+  }
+
+  const groups = [];
+  const order = state.categories.length ? state.categories : [];
+  const byCategory = new Map();
+  for (const calendar of state.calendars) {
+    const id = calendar.category?.id ?? 'other';
+    if (!byCategory.has(id)) byCategory.set(id, []);
+    byCategory.get(id).push(calendar);
+  }
+  const known = new Set(order.map(category => category.id));
+  const categories = [...order, ...[...byCategory.keys()].filter(id => !known.has(id)).map(id => ({id, label: '其他', emoji: '🗓️'}))];
+  for (const category of categories) {
+    const members = byCategory.get(category.id);
+    if (!members?.length) continue;
+    const group = document.createElement('section');
+    group.className = 'legend-group';
+    const head = document.createElement('div');
+    head.className = 'legend-group__head';
+    appendText(head, 'h4', `${category.emoji ?? ''} ${category.label ?? '其他'}`.trim());
+    const allShown = members.every(calendar => !state.hiddenCalendars.has(calendar.id));
+    const toggle = createButton(allShown ? '这组都隐藏' : '这组都显示');
+    toggle.className = 'legend-group__toggle';
+    toggle.dataset.legendGroup = category.id;
+    head.append(toggle);
+    const chips = document.createElement('div');
+    chips.className = 'legend-group__chips';
+    chips.append(...members.map(legendChip));
+    group.append(head, chips);
+    groups.push(group);
+  }
+  legend.replaceChildren(...groups);
 }
 
 function renderMonthDayCell(day) {
@@ -1395,6 +1611,8 @@ function renderDayDetailEvent(event) {
   item.className = 'day-detail__event';
   appendText(item, 'h4', event.summary ?? '未命名事件');
   item.style.setProperty('--event-color', event.visual?.accent ?? event.visual?.colors?.[0] ?? '#c7486c');
+  const badge = anniversaryBadge(event);
+  if (badge) item.querySelector('h4').append(' ', badge);
   const from = appendText(item, 'p', event.calendarTitle ?? '未知日历', 'day-detail__calendar');
   from.prepend(miniMascot(event));
   const timing = eventTiming(event);
@@ -1416,7 +1634,8 @@ function renderSelectedDayDetail() {
 
   const events = visibleEvents(state.selectedDate);
   const heading = appendText(detail, 'h3', formatDayLabel(state.selectedDate));
-  appendText(heading, 'small', events.length ? ` · ${events.length} 个事件` : '');
+  const soon = relativeDayLabel(state.selectedDate, state.todayKey);
+  appendText(heading, 'small', [soon, events.length ? `${events.length} 个事件` : ''].filter(Boolean).map(part => ` · ${part}`).join(''));
 
   if (events.length === 0) {
     detail.append(sleepingMascot('这一天还没有事件，适合发呆和喝奶茶。'));
@@ -1481,6 +1700,20 @@ function initializeMonthControls() {
   const monthSelect = document.getElementById('month-select');
 
   document.getElementById('month-legend')?.addEventListener('click', event => {
+    const groupButton = event.target.closest('button[data-legend-group]');
+    if (groupButton) {
+      const group = groupButton.dataset.legendGroup;
+      const members = state.calendars.filter(calendar => (calendar.category?.id ?? 'other') === group);
+      const hide = members.every(calendar => !state.hiddenCalendars.has(calendar.id));
+      for (const calendar of members) {
+        if (hide) state.hiddenCalendars.add(calendar.id);
+        else state.hiddenCalendars.delete(calendar.id);
+      }
+      savePrefs();
+      renderMonthCalendar();
+      document.querySelector(`#month-legend [data-legend-group="${CSS.escape(group)}"]`)?.focus({preventScroll:true});
+      return;
+    }
     const id = event.target.closest('button[data-calendar]')?.dataset.calendar;
     if (!id) return;
     if (state.hiddenCalendars.has(id)) state.hiddenCalendars.delete(id);
@@ -1488,6 +1721,27 @@ function initializeMonthControls() {
     savePrefs();
     renderMonthCalendar();
     document.querySelector(`#month-legend [data-calendar="${CSS.escape(id)}"]`)?.focus({preventScroll:true});
+  });
+
+  document.getElementById('legend-bar')?.addEventListener('click', event => {
+    const toggle = event.target.closest('#legend-toggle');
+    const legend = document.getElementById('month-legend');
+    if (toggle && legend) {
+      const open = legend.hidden;
+      legend.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.firstChild.textContent = open ? '收起列表 ' : '挑选日历 ';
+      return;
+    }
+    const mode = event.target.closest('button[data-legend]')?.dataset.legend;
+    if (!mode) return;
+    if (mode === 'favorites') {
+      state.hiddenCalendars = new Set(state.calendars.filter(calendar => !state.favorites.has(calendar.id)).map(calendar => calendar.id));
+    } else {
+      state.hiddenCalendars = new Set();
+    }
+    savePrefs();
+    renderMonthCalendar();
   });
 
   const grid = document.getElementById('month-grid');
@@ -1633,8 +1887,16 @@ function createCard(calendar) {
     list.className = 'card__events';
     for (const event of preview.events) {
       const item = document.createElement('li');
-      appendText(item, 'time', event.date ?? '日期待整理');
-      appendText(item, 'span', [event.summary ?? '未命名事件', eventTiming(event)].filter(Boolean).join(' · '));
+      const time = appendText(item, 'time', formatEventDate(event.date, state.todayKey));
+      if (isValidDateKey(String(event.date ?? ''))) time.dateTime = event.date;
+      const text = appendText(item, 'span', '', 'card__event-title');
+      appendText(text, 'span', [event.summary ?? '未命名事件', eventTiming(event)].filter(Boolean).join(' · '), 'card__event-text');
+      const badge = anniversaryBadge(event);
+      if (badge) text.append(badge);
+      const soon = preview.upcoming ? relativeDayLabel(event.date, state.todayKey) : '';
+      if (soon && daysBetween(state.todayKey, event.date) <= 30) {
+        appendText(item, 'span', soon, soon === '今天' ? 'countdown is-today' : 'countdown');
+      }
       list.append(item);
     }
     body.append(list);
@@ -1654,7 +1916,8 @@ function renderCalendars() {
   const calendars = sortCalendars(filterCalendars(state.calendars, {
     category: state.selectedCategory,
     query: state.query,
-  }), state.sortMode);
+    favorites: state.favorites,
+  }), state.sortMode, state.favorites);
 
   document.body?.classList.toggle('is-compact-view', state.viewMode === 'compact');
 
@@ -1707,6 +1970,8 @@ function bindControls() {
   if (['grid','compact'].includes(prefs.viewMode)) state.viewMode = prefs.viewMode;
   if (typeof prefs.showPreview === 'boolean') state.showPreview = prefs.showPreview;
   if (Array.isArray(prefs.hiddenCalendars)) state.hiddenCalendars = new Set(prefs.hiddenCalendars.filter(id => typeof id === 'string'));
+  if (Array.isArray(prefs.favorites)) state.favorites = new Set(prefs.favorites.filter(id => typeof id === 'string'));
+  if (prefs.upcomingScope === 'favorites' && state.favorites.size) state.upcomingScope = 'favorites';
   if (typeof prefs.theme === 'string' && hasMascot(prefs.theme)) applyTheme(prefs.theme);
   if (sortSelect) sortSelect.value = state.sortMode;
   if (viewSelect) viewSelect.value = state.viewMode;
@@ -1724,6 +1989,19 @@ function bindControls() {
   };
   searchInput?.addEventListener('input', (event) => { if (!event.isComposing) runSearch(); });
   searchInput?.addEventListener('compositionend', runSearch);
+  // "/" jumps to the search box, as on many sites; Esc clears it.
+  document.addEventListener('keydown', event => {
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || !searchInput) return;
+    if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+    event.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+  });
+  searchInput?.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !searchInput.value) return;
+    searchInput.value = '';
+    runSearch();
+  });
 
   categoryFilters?.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-category]');
@@ -1758,11 +2036,16 @@ function bindControls() {
 function renderUpcoming() {
   const list = document.getElementById('upcoming-list');
   if (!list) return;
-  const events = upcomingAcrossCalendars(state.monthEvents, state.todayKey);
+  const favoritesOnly = state.upcomingScope === 'favorites' && state.favorites.size > 0;
+  renderUpcomingScope(favoritesOnly);
+  const events = upcomingAcrossCalendars(state.monthEvents, state.todayKey, favoritesOnly ? 60 : 14, 6,
+    favoritesOnly ? event => state.favorites.has(event.calendarId) : null);
+  const heading = document.getElementById('upcoming-title');
+  if (heading) heading.textContent = favoritesOnly ? '收藏的接下来' : '接下来两周';
   if (!events.length) {
     const empty = document.createElement('li');
     empty.className = 'upcoming__empty';
-    empty.append(sleepingMascot('接下来两周没有纪念日，适合发呆和喝奶茶。'));
+    empty.append(sleepingMascot(favoritesOnly ? '收藏的日历两个月内没有纪念日，去收藏更多吧。' : '接下来两周没有纪念日，适合发呆和喝奶茶。'));
     list.replaceChildren(empty);
     return;
   }
@@ -1773,8 +2056,12 @@ function renderUpcoming() {
     button.dataset.date = event.date;
     button.style.setProperty('--event-color', event.visual?.accent ?? event.visual?.colors?.[0] ?? '#c7486c');
     const when = event.daysAway === 0 ? '今天' : event.daysAway === 1 ? '明天' : formatDayLabel(event.date).split(' ')[0];
-    appendText(button, 'span', when, 'upcoming__when');
-    appendText(button, 'span', event.summary ?? '未命名事件', 'upcoming__title');
+    const whenBox = appendText(button, 'span', when, 'upcoming__when');
+    if (event.daysAway > 1) appendText(whenBox, 'small', relativeDayLabel(event.date, state.todayKey));
+    const title = appendText(button, 'span', '', 'upcoming__title');
+    appendText(title, 'span', event.summary ?? '未命名事件', 'upcoming__text');
+    const badge = anniversaryBadge(event);
+    if (badge) title.append(badge);
     appendText(button, 'span', event.calendarTitle ?? '', 'upcoming__calendar').prepend(miniMascot(event));
     if (event.daysAway === 0) button.classList.add('is-today');
     item.append(button);
@@ -1782,7 +2069,23 @@ function renderUpcoming() {
   }));
 }
 
+function renderUpcomingScope(favoritesOnly) {
+  const scope = document.getElementById('upcoming-scope');
+  if (!scope) return;
+  scope.hidden = !state.favorites.size;
+  for (const button of scope.querySelectorAll('button[data-scope]')) {
+    button.setAttribute('aria-pressed', String((button.dataset.scope === 'favorites') === favoritesOnly));
+  }
+}
+
 function bindUpcoming() {
+  document.getElementById('upcoming-scope')?.addEventListener('click', event => {
+    const scope = event.target.closest('button[data-scope]')?.dataset.scope;
+    if (!scope || scope === state.upcomingScope) return;
+    state.upcomingScope = scope === 'favorites' ? 'favorites' : 'all';
+    savePrefs();
+    renderUpcoming();
+  });
   document.getElementById('upcoming-list')?.addEventListener('click', event => {
     const key = event.target.closest('button[data-date]')?.dataset.date;
     if (!key) return;
@@ -1803,7 +2106,11 @@ function renderTodayParty() {
     banner.hidden = true;
     return;
   }
-  const names = events.slice(0, 2).map(event => String(event.summary ?? '').replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, ''));
+  const names = events.slice(0, 2).map(event => {
+    const name = String(event.summary ?? '').replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '');
+    const years = anniversaryOf(event);
+    return years ? `${name}（${years.label}）` : name;
+  });
   const art = document.createElement('span');
   art.className = 'today-party__art';
   art.append(mascotSvg(mascotFor(events[0]), 'mascot'));

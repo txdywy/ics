@@ -107,6 +107,20 @@ function eventInfo(event) {
   };
 }
 
+// A yearly anniversary counts its years only when the event itself says
+// where it began: a DTSTART in the original year and a description that
+// opens with that same year ("2007 年：…"). Birthdays are left out, since a
+// character's "age" is rarely meaningful and a person's is private enough.
+export function anniversarySince(component) {
+  const start = component.getFirstPropertyValue('dtstart');
+  const rule = component.getFirstPropertyValue('rrule');
+  if (!start || rule?.freq !== 'YEARLY' || rule.interval > 1) return null;
+  const summary = String(component.getFirstPropertyValue('summary') ?? '');
+  if (/生日|birthday/i.test(summary)) return null;
+  const opening = /^\s*(\d{4}) ?年/.exec(String(component.getFirstPropertyValue('description') ?? ''));
+  return opening && Number(opening[1]) === start.year ? start.year : null;
+}
+
 export function previewEvents(calendar, fromYear, toYear = fromYear, {includeOneOff = true} = {}) {
   const from = String(fromYear) + '-01-01';
   const until = String(toYear + 1) + '-01-01';
@@ -164,6 +178,7 @@ export function previewEvents(calendar, fromYear, toYear = fromYear, {includeOne
         }
       }
     }
+    const since = anniversarySince(c);
     const recurrence = calendarEvent.iterator();
     const seen = new Set();
     const overridden = exceptions.get(uid) ?? [];
@@ -178,7 +193,7 @@ export function previewEvents(calendar, fromYear, toYear = fromYear, {includeOne
       const date = keyOf(occurrence.startDate);
       const key = next.toString();
       if (date >= from && date < until && !seen.has(key)) {
-        result.push({summary:event.summary?.trim() || summary,date,...eventInfo(c),...eventInfo(event.component)}); seen.add(key);
+        result.push({summary:event.summary?.trim() || summary,date,...eventInfo(c),...eventInfo(event.component),...(since ? {since} : {})}); seen.add(key);
       }
     }
     // A moved exception can start in the window even when its original

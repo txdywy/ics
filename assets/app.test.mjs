@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterCalendars, sortCalendars, formatDateRange, createSubscriptionUrl, sanitizeDownloadUrl, sanitizeSubscriptionUrl, sanitizeCopyUrl, buildMonthGrid, groupEventsByDate, getYearOptions, toDateKey, createGoogleCalendarUrl, formatDayLabel, upcomingAcrossCalendars, upcomingEvents } from './app.js';
+import { filterCalendars, sortCalendars, formatDateRange, createSubscriptionUrl, sanitizeDownloadUrl, sanitizeSubscriptionUrl, sanitizeCopyUrl, buildMonthGrid, groupEventsByDate, getYearOptions, toDateKey, createGoogleCalendarUrl, formatDayLabel, upcomingAcrossCalendars, upcomingEvents, formatEventDate, daysBetween, relativeDayLabel, anniversaryOf } from './app.js';
 
 const calendars = [
   { title: 'Chiikawa 小可爱主题日历', category: { id: 'cute', label: '角色 / 萌系' }, eventCount: 3, keywords: ['Chiikawa', '生日'], previewEvents: [{ summary: 'Chiikawa 生日', date: '2026-05-01' }], dateRange: { start: '2026-05-01', end: '2026-06-01' }, downloadUrl: 'https://example.com/Chiikawa.ics' },
@@ -301,4 +301,44 @@ test('one multi-day event uses one slot in upcoming summaries but stays on each 
   assert.equal(grouped.get('2027-03-20')[0].sourceUrl,'https://example.com/exhibit');
   assert.deepEqual(upcomingAcrossCalendars(grouped,'2027-03-20').map(e=>e.summary),['展览','放映']);
   assert.deepEqual(upcomingEvents(calendar,'2027-03-20').events.map(e=>e.summary),['展览','放映']);
+});
+
+test('favorites filter the shelf and float to the top of any sort', () => {
+  const shelf = [
+    {id: 'a', title: 'A', eventCount: 9, category: {id: 'music'}},
+    {id: 'b', title: 'B', eventCount: 3, category: {id: 'cute'}},
+    {id: 'c', title: 'C', eventCount: 5, category: {id: 'cute'}},
+  ];
+  const favorites = new Set(['b']);
+  assert.deepEqual(filterCalendars(shelf, {category: 'favorites', favorites}).map(c => c.id), ['b']);
+  assert.deepEqual(filterCalendars(shelf, {category: 'favorites', favorites: new Set()}), []);
+  assert.deepEqual(sortCalendars(shelf, 'eventCount', favorites).map(c => c.id), ['b', 'a', 'c']);
+  assert.deepEqual(sortCalendars(shelf, 'eventCount').map(c => c.id), ['a', 'c', 'b']);
+});
+
+test('friendly dates, day counts and countdown labels', () => {
+  assert.equal(formatEventDate('2026-12-10', '2026-12-07'), '12月10日 周四');
+  assert.equal(formatEventDate('2027-01-02', '2026-12-07'), '2027年1月2日 周六');
+  assert.equal(formatEventDate('', '2026-12-07'), '日期待整理');
+  assert.equal(daysBetween('2026-12-29', '2027-01-02'), 4);
+  assert.equal(daysBetween('2026-03-07', '2026-03-09'), 2);
+  assert.equal(relativeDayLabel('2026-12-07', '2026-12-07'), '今天');
+  assert.equal(relativeDayLabel('2026-12-08', '2026-12-07'), '明天');
+  assert.equal(relativeDayLabel('2026-12-09', '2026-12-07'), '后天');
+  assert.equal(relativeDayLabel('2026-12-20', '2026-12-07'), '13 天后');
+  assert.equal(relativeDayLabel('2026-12-06', '2026-12-07'), '');
+  assert.equal(relativeDayLabel('2027-06-01', '2026-12-07'), '');
+});
+
+test('anniversary counts only appear with a known first year', () => {
+  assert.deepEqual(anniversaryOf({date: '2027-03-29', since: 1997}), {years: 30, milestone: true, label: '30 周年'});
+  assert.deepEqual(anniversaryOf({date: '2027-03-29', since: 2026}), {years: 1, milestone: true, label: '1 周年'});
+  assert.equal(anniversaryOf({date: '2027-03-29', since: 2004}).milestone, false);
+  assert.equal(anniversaryOf({date: '2027-03-29'}), null);
+  assert.equal(anniversaryOf({date: '2027-03-29', since: 2027}), null);
+});
+
+test('upcomingAcrossCalendars can keep only chosen calendars', () => {
+  const grouped = new Map([['2026-12-08', [{summary: 'a', calendarId: 'x'}, {summary: 'b', calendarId: 'y'}]]]);
+  assert.deepEqual(upcomingAcrossCalendars(grouped, '2026-12-07', 14, 6, e => e.calendarId === 'y').map(e => e.summary), ['b']);
 });

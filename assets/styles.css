@@ -355,6 +355,11 @@ main,
   font-variant-numeric: tabular-nums;
 }
 
+/* Hidden means hidden, whatever display a component sets. */
+[hidden] {
+  display: none !important;
+}
+
 /* Coming up across every calendar */
 
 .upcoming {
@@ -366,6 +371,25 @@ main,
   border-radius: var(--radius-lg);
   background: var(--surface-3);
   box-shadow: var(--shadow-sm);
+}
+
+.upcoming__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.segmented {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.segmented button {
+  min-height: 2rem;
+  padding: 0 0.7rem;
+  font-size: 0.78rem;
 }
 
 .upcoming h2 {
@@ -406,12 +430,84 @@ main,
   font-variant-numeric: tabular-nums;
 }
 
+.upcoming__when small {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: var(--fw-semibold);
+}
+
 .upcoming__title {
   grid-area: title;
-  overflow: hidden;
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  min-width: 0;
   font-weight: var(--fw-semibold);
+}
+
+.upcoming__text,
+.card__event-text {
+  min-width: 0;
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* "N 周年" on anniversaries; round numbers get a little gold. */
+.anniversary {
+  flex: none;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: var(--surface-2);
+  font-size: 0.72rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.5;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.anniversary.is-milestone {
+  border-color: #e3b04b;
+  color: #7a4d00;
+  background: linear-gradient(135deg, #fff3c4, #ffe08a);
+}
+
+@media (prefers-color-scheme: dark) {
+  .anniversary.is-milestone {
+    border-color: rgba(255, 210, 120, 0.55);
+    color: #ffe2a3;
+    background: rgba(255, 200, 90, 0.16);
+  }
+
+  .legend-chip__star {
+    color: #ffd27a;
+  }
+}
+
+.countdown {
+  flex: none;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  font-size: 0.72rem;
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown.is-today {
+  color: #fff;
+  background: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  .countdown.is-today {
+    color: #2a1018;
+  }
 }
 
 .upcoming__calendar {
@@ -667,30 +763,126 @@ select {
   font-variant-numeric: tabular-nums;
 }
 
-.month-legend {
+/* The legend: a one-line summary with quick picks; the full list opens as
+   a panel grouped by category, so dozens of calendars never push the month
+   grid a screen down. */
+.legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.legend-bar__summary {
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-bar__summary strong {
+  color: var(--accent-ink);
+  font-weight: var(--fw-bold);
+}
+
+.legend-bar__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
 }
 
-/* With dozens of calendars the wrapped legend pushed the month grid a whole
-   screen down on phones. There it becomes two rows that scroll sideways. */
-@media (max-width: 700px) {
-  .month-legend {
-    display: grid;
-    grid-template-rows: repeat(2, auto);
-    grid-auto-flow: column;
-    grid-auto-columns: max-content;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    padding-bottom: 0.35rem;
-    scrollbar-width: thin;
-  }
+.legend-bar__quick,
+.legend-bar__toggle,
+.legend-group__toggle,
+.segmented button {
+  min-height: 2.25rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--tea);
+  background: var(--field);
+  font-size: 0.82rem;
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
 
-  .month-legend > * {
-    scroll-snap-align: start;
+.legend-bar__quick[aria-pressed="true"],
+.segmented button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.legend-bar__toggle {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.legend-bar__toggle span {
+  display: inline-block;
+  transition: transform 200ms var(--ease-out);
+}
+
+.legend-bar__toggle[aria-expanded="true"] span {
+  transform: rotate(180deg);
+}
+
+.month-legend {
+  display: grid;
+  gap: 0.7rem;
+  max-height: min(26rem, 60vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-3);
+}
+
+@media (min-width: 900px) {
+  .month-legend {
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    align-items: start;
   }
+}
+
+.legend-group {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.legend-group__head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.legend-group__head h4 {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.04em;
+}
+
+.legend-group__toggle {
+  min-height: 2rem;
+  padding: 0 0.65rem;
+  font-size: 0.76rem;
+}
+
+.legend-group__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.legend-chip__star {
+  color: #c9921a;
+  font-size: 0.8em;
 }
 
 .legend-chip {
@@ -1258,7 +1450,7 @@ input::placeholder {
 
 .card__events li {
   display: grid;
-  grid-template-columns: 5.6rem minmax(0, 1fr);
+  grid-template-columns: 6.4rem minmax(0, 1fr) auto;
   gap: 0.5rem;
   align-items: baseline;
   padding: 0.35rem 0;
@@ -1277,10 +1469,11 @@ input::placeholder {
   font-variant-numeric: tabular-nums;
 }
 
-.card__events span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.card__event-title {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  min-width: 0;
 }
 
 .card__footer {
@@ -2342,23 +2535,9 @@ body.is-compact-view .card__footer {
   50% { transform: translate(3px, -4px); opacity: 0.55; }
 }
 
-/* Wider screens: wrap the skin picker so every mascot shows without a
-   hidden sideways scroll. Phones keep the swipeable strip. */
-@media (min-width: 641px) {
-  .theme-picker__options {
-    flex-wrap: wrap;
-    overflow-x: visible;
-  }
-}
-
 /* ---------- Phones ---------- */
 
 @media (max-width: 640px) {
-  .theme-picker__options {
-    -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent);
-    mask-image: linear-gradient(90deg, #000 82%, transparent);
-  }
-
   .hero__stats dd {
     font-size: 1.1rem;
   }
@@ -2649,5 +2828,184 @@ body.is-compact-view .card__footer {
   .share-site,
   .share-overlay {
     display: none;
+  }
+}
+
+/* ---------- Favorites, theme strip, filter row ---------- */
+
+.card__fav {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.card__fav::before {
+  position: absolute;
+  inset: 6px;
+  z-index: -1;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface-solid);
+  box-shadow: var(--shadow-sm);
+  opacity: 0.92;
+  content: "";
+}
+
+.card__fav[aria-pressed="true"] {
+  color: #d39a12;
+}
+
+.card__fav[aria-pressed="true"]::before {
+  border-color: #e3b04b;
+  background: #fff6d6;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card__fav[aria-pressed="true"] {
+    color: #ffd27a;
+  }
+
+  .card__fav[aria-pressed="true"]::before {
+    border-color: rgba(255, 210, 120, 0.55);
+    background: #3a2c1c;
+  }
+}
+
+body.is-compact-view .card__fav {
+  top: 0.2rem;
+  left: 0.2rem;
+}
+
+.chip--favorites {
+  border-color: #e3b04b;
+}
+
+/* The skin strip stays one row; soft edges show there is more, arrows on
+   desktop page through it, and "全部" opens every mascot at once. */
+.theme-picker__head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.theme-picker__expand {
+  min-height: 2rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--tea);
+  background: var(--field);
+  font-size: 0.76rem;
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.theme-picker__expand[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.theme-picker__rail {
+  position: relative;
+  min-width: 0;
+}
+
+.theme-picker__rail.can-forward .theme-picker__options {
+  -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, #000 86%, transparent);
+}
+
+.theme-picker__rail.can-back .theme-picker__options {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%);
+  mask-image: linear-gradient(90deg, transparent, #000 14%);
+}
+
+.theme-picker__rail.can-back.can-forward .theme-picker__options {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.theme-picker__nudge {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-picker__nudge {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--tea);
+    background: var(--surface-solid);
+    box-shadow: var(--shadow-sm);
+    font-size: 1.2rem;
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: opacity 160ms ease;
+  }
+
+  .theme-picker__nudge--back {
+    left: -0.4rem;
+  }
+
+  .theme-picker__nudge--forward {
+    right: -0.4rem;
+  }
+
+  .theme-picker__rail.can-back .theme-picker__nudge--back,
+  .theme-picker__rail.can-forward .theme-picker__nudge--forward {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.theme-picker.is-expanded .theme-picker__options {
+  flex-wrap: wrap;
+  max-height: 19rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.theme-picker.is-expanded .theme-picker__nudge {
+  display: none;
+}
+
+/* Wide screens have room: the category chips wrap instead of hiding
+   half of them off to the side. */
+@media (min-width: 900px) {
+  .chip-row {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legend-bar__toggle span {
+    transition: none;
   }
 }
