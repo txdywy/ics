@@ -1,0 +1,286 @@
+{
+  "slug": "duffy",
+  "file": "duffy_friends_cn.ics",
+  "calendar": {
+    "name": "迪士尼七宝 · 达菲和朋友们",
+    "description": "粉丝口中的迪士尼“七宝”：达菲、雪莉玫、杰拉多尼、星黛露、可琦安、奥乐米拉和玲娜贝儿的登场纪念日，相关乐园开园日，以及已官宣的 2027 年活动。",
+    "prodid": "-//ics.hackx64.eu.org//Duffy and Friends CN//ZH",
+    "color": "#E9A3B5"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Duffy the Disney Bear (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear"
+    },
+    {
+      "title": "21世纪经济报道：达菲“七宝”盲盒",
+      "url": "https://www.21jingji.com/article/20250919/herald/93ea12bb2233b43407411462a8d8e52a.html"
+    }
+  ],
+  "notes": "“七宝”是中文粉丝对达菲家族七位成员的叫法，见 21 世纪经济报道。达菲和朋友们没有官方生日，日历记的是各自首次登场的日子（标明乐园）。达菲 2002 年在奥兰多以 Disney Bear 的身份面世，具体日期不详，未单列。海外日期按当地日期。",
+  "events": [
+    {
+      "id": "mickey-minnie-19281118",
+      "date": "1928-11-18",
+      "summary": "🐭 米奇和米妮诞生",
+      "description": "1928 年 11 月 18 日，《汽船威利号》在纽约首映，被视为米奇和米妮的正式登场。达菲的故事里，他是米妮亲手缝给米奇、陪他出海的小熊。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们",
+        "米奇"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Steamboat_Willie",
+        "https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear"
+      ]
+    },
+    {
+      "id": "tokyo-disneysea-20010904",
+      "date": "2001-09-04",
+      "summary": "⚓ 东京迪士尼海洋开园",
+      "description": "2001 年 9 月 4 日开园。达菲 2005 年在这里以“Duffy”的名字重新登场，此后雪莉玫、杰拉多尼、星黛露都从这里出发。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tokyo_DisneySea"
+      ]
+    },
+    {
+      "id": "hong-kong-disneyland-20050912",
+      "date": "2005-09-12",
+      "summary": "🏰 香港迪士尼乐园开园",
+      "description": "2005 年 9 月 12 日开园，后来成为达菲、可琦安和玲娜贝儿在香港的家。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hong_Kong_Disneyland"
+      ]
+    },
+    {
+      "id": "duffy-tds-20051225",
+      "date": "2005-12-25",
+      "summary": "🧸 达菲在东京迪士尼海洋登场",
+      "description": "2005 年 12 月 25 日，东京迪士尼海洋推出以“达菲”为名的小熊商品，同年晚些时候达菲也开始在园区和游客见面。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们",
+        "达菲"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear",
+        "https://web.archive.org/web/20180201171641/http://www.orlandosentinel.com/travel/attractions/the-daily-disney/os-disney-duffy-the-bear-friend-stella-lou-20170329-story.html"
+      ]
+    },
+    {
+      "id": "shelliemay-20100122",
+      "date": "2010-01-22",
+      "summary": "🎀 雪莉玫登场",
+      "description": "2010 年 1 月 22 日，米妮为达菲缝的伙伴小熊雪莉玫在东京迪士尼海洋登场。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们",
+        "雪莉玫"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear",
+        "https://web.archive.org/web/20100923154316/http://disneyparks.disney.go.com/blog/2010/09/duffy-the-disney-bear-debuts-at-disney-parks-in-october/"
+      ]
+    },
+    {
+      "id": "duffy-us-20101014",
+      "date": "2010-10-14",
+      "summary": "🇺🇸 达菲登陆美国迪士尼乐园",
+      "description": "2010 年 10 月 14 日，达菲在加州迪士尼和奥兰多华特迪士尼世界重新亮相。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们",
+        "达菲"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear",
+        "https://web.archive.org/web/20231201222536/https://www.latimes.com/archives/la-xpm-2010-nov-23-la-fi-disney-bear-20101123-story.html"
+      ]
+    },
+    {
+      "id": "duffy-hk-20101119",
+      "date": "2010-11-19",
+      "summary": "🧸 达菲来到香港迪士尼",
+      "description": "2010 年 11 月 19 日，达菲在香港迪士尼乐园登场。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们",
+        "达菲"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear",
+        "https://web.archive.org/web/20231201222536/https://www.latimes.com/archives/la-xpm-2010-nov-23-la-fi-disney-bear-20101123-story.html"
+      ]
+    },
+    {
+      "id": "gelatoni-20140704",
+      "date": "2014-07-04",
+      "summary": "🎨 杰拉多尼登场",
+      "description": "爱画画的小猫杰拉多尼 2014 年 7 月 4 日在东京迪士尼海洋正式登场，6 月 30 日已在粉丝活动上先亮相。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们",
+        "杰拉多尼"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear",
+        "https://blogs.wsj.com/japanrealtime/2014/07/03/duffy-the-disney-bear-gets-a-new-sidekick-in-japan/"
+      ]
+    },
+    {
+      "id": "shanghai-disneyland-20160616",
+      "date": "2016-06-16",
+      "summary": "🏯 上海迪士尼乐园开园",
+      "description": "2016 年 6 月 16 日开园。粉丝把达菲家族叫作“川沙七宝”，玲娜贝儿就在这里全球首发。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Shanghai_Disneyland"
+      ]
+    },
+    {
+      "id": "stellalou-20170330",
+      "date": "2017-03-30",
+      "summary": "🩰 星黛露登场",
+      "description": "梦想站上百老汇舞台的小兔星黛露 2017 年 3 月 30 日在东京迪士尼海洋登场，3 月 23 日已在粉丝活动上先亮相。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们",
+        "星黛露"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear",
+        "https://web.archive.org/web/20180201171641/http://www.orlandosentinel.com/travel/attractions/the-daily-disney/os-disney-duffy-the-bear-friend-stella-lou-20170329-story.html"
+      ]
+    },
+    {
+      "id": "cookieann-20180703",
+      "date": "2018-07-03",
+      "summary": "🍪 可琦安登场",
+      "description": "爱做甜点的小狗可琦安 2018 年 7 月 3 日在香港迪士尼乐园登场，当时叫 Cookie，2019 年 10 月 29 日改名 CookieAnn。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们",
+        "可琦安"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear",
+        "https://news.hongkongdisneyland.com/en/press/2019-10-09/"
+      ]
+    },
+    {
+      "id": "olumel-20180727",
+      "date": "2018-07-27",
+      "summary": "🐢 奥乐米拉登场",
+      "description": "爱唱歌弹尤克里里的小海龟奥乐米拉 2018 年 7 月 27 日在夏威夷 Aulani 迪士尼度假区登场。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们",
+        "奥乐米拉"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear",
+        "https://attractionsmagazine.com/duffy-new-friend-olu-aulani/"
+      ]
+    },
+    {
+      "id": "linabell-20210929",
+      "date": "2021-09-29",
+      "summary": "🦊 玲娜贝儿全球首发",
+      "description": "爱破解谜题的小狐狸玲娜贝儿 2021 年 9 月 29 日在上海迪士尼度假区全球首发，正赶上上海迪士尼五周年。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们",
+        "玲娜贝儿"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear",
+        "https://www.laughingplace.com/w/news/2021/09/29/linabell-debut-shanghai-disney-resort/"
+      ]
+    },
+    {
+      "id": "linabell-hk-20220909",
+      "date": "2022-09-09",
+      "summary": "🦊 玲娜贝儿来到香港迪士尼",
+      "description": "2022 年 9 月 9 日，玲娜贝儿在香港迪士尼乐园登场。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们",
+        "玲娜贝儿"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear",
+        "https://news.hongkongdisneyland.com/en/press/2022-07-06/"
+      ]
+    },
+    {
+      "id": "popmart-blind-box-20250916",
+      "date": "2025-09-16",
+      "summary": "🎁 泡泡玛特 × 达菲和朋友们盲盒开售",
+      "description": "2025 年 9 月 16 日晚，迪士尼和泡泡玛特联名的“达菲和朋友们故事书系列”盲盒在泡泡玛特小程序开售即售罄，七宝全员到齐。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们",
+        "泡泡玛特"
+      ],
+      "sources": [
+        "https://www.21jingji.com/article/20250919/herald/93ea12bb2233b43407411462a8d8e52a.html"
+      ]
+    },
+    {
+      "id": "tds-heartbound-ribbons-20270114",
+      "date": "2027-01-14",
+      "endDate": "2027-03-31",
+      "summary": "💞 东京迪士尼海洋七宝季节活动「Heartbound Ribbons」",
+      "description": "东京迪士尼海洋 2027 年 1 月 14 日至 3 月 31 日举办达菲和朋友们的季节活动「Heartbound Ribbons」，七宝全员参加。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们"
+      ],
+      "sources": [
+        "https://tdrexplorer.com/duffy-friends-heartbound-ribbons-event-coming-to-tokyo-disneysea-in-2027/"
+      ],
+      "once": true
+    },
+    {
+      "id": "dca-lunar-new-year-20270122",
+      "date": "2027-01-22",
+      "endDate": "2027-02-21",
+      "summary": "🧧 加州迪士尼春节活动 · 达菲和雪莉玫首次参加巡游",
+      "description": "加州迪士尼冒险乐园 2027 年 1 月 22 日至 2 月 21 日举办农历新年活动，达菲和雪莉玫第一次穿中式新衣加入花木兰新春巡游。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们"
+      ],
+      "sources": [
+        "https://parade.com/news/disneyland-2027-lunar-new-year-duffy-and-shelliemay"
+      ],
+      "once": true
+    },
+    {
+      "id": "miracosta-rooms-20270512",
+      "date": "2027-05-12",
+      "summary": "🛏️ 东京迪士尼海洋观海景酒店达菲主题客房开放",
+      "description": "2027 年 5 月 12 日起，东京迪士尼海洋观海景酒店（MiraCosta）推出达菲和朋友们主题客房。",
+      "categories": [
+        "迪士尼",
+        "达菲和朋友们"
+      ],
+      "sources": [
+        "https://wdwnt.com/2026/11/duffy-friends-themed-rooms-coming-to-tokyo-disneysea-hotel/"
+      ],
+      "once": true
+    }
+  ]
+}

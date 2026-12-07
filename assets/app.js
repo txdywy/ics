@@ -341,6 +341,38 @@ export const MASCOTS = {
       ${face(60, 9)}
       ${sparkle(102, 22, 7, '#ffd75e')}${sparkle(16, 30, 5, '#9fd0ff')}${sparkle(104, 104, 4, '#ffd75e')}`,
   },
+  boxie: {
+    name: '拆拆', theme: '精灵盲盒',
+    lines: ['拆开看看，是纪念日哦', '隐藏款就是今天！', '摇一摇，猜猜里面是谁', '今天也想被你抽中～'],
+    art: `<path d="M34 58 C26 52 26 40 32 36 C36 42 38 50 40 56Z" fill="#e3c8ac"/>
+      <path d="M86 58 C94 52 94 40 88 36 C84 42 82 50 80 56Z" fill="#e3c8ac"/>
+      <path d="M33 70 C28 64 30 56 36 54 C38 46 46 42 52 45 C56 40 64 40 68 45 C74 42 82 46 84 54 C90 56 92 64 87 70Z" fill="#efdcc6"/>
+      <ellipse cx="60" cy="66" rx="22" ry="14" fill="#fbf1e4" stroke="none"/>
+      ${face(62, 11, '#ffb0a0')}
+      <path d="M58.4 70.6 l1.6 3 l1.6 -3" fill="#fff" stroke-width="1.6"/>
+      <rect x="24" y="74" width="72" height="40" rx="6" fill="#ffd9e2"/>
+      <rect x="54" y="74" width="12" height="40" fill="#f2849e" stroke="none"/>
+      <path d="M20 76 L100 70 L101 79 L21 85Z" fill="#ffc3d1"/>
+      <path d="M55 73.5 L66 72.7 L66.6 81.6 L55.7 82.4Z" fill="#e8657f" stroke="none"/>
+      <path d="M52 98 q0 -6 8 -6 q8 0 8 5 q0 4 -6 6 v3" fill="none" stroke="#fff" stroke-width="3"/>
+      <circle cx="62" cy="111" r="1.8" fill="#fff" stroke="none"/>
+      ${sparkle(104, 34, 8, '#ffd75e')}${sparkle(14, 96, 6, '#ff9ab8')}`,
+  },
+  stitchbear: {
+    name: '缝缝', theme: '手作小熊屋',
+    lines: ['一针一线，记住你的好日子', '七个好朋友今天也在等你', '抱抱我吧，软乎乎的', '纪念日缝进日历里啦'],
+    art: `<circle cx="30" cy="40" r="15" fill="#d9a76a"/><circle cx="90" cy="40" r="15" fill="#d9a76a"/>
+      <circle cx="30" cy="40" r="7.5" fill="#f6d3c4" stroke="none"/><circle cx="90" cy="40" r="7.5" fill="#f6d3c4" stroke="none"/>
+      <ellipse cx="60" cy="70" rx="40" ry="36" fill="#e2b47c"/>
+      <path d="M60 35 V50" fill="none" stroke-width="2" stroke-dasharray="3 3"/>
+      ${face(64, 15)}
+      <ellipse cx="60" cy="80" rx="14" ry="10" fill="#f7e6cc"/>
+      <ellipse cx="60" cy="76" rx="4.6" ry="3.4" fill="${INK}" stroke="none"/>
+      <path d="M84 84 c-3 -4 -9 -1 -5 4 l5 5 l5 -5 c4 -5 -2 -8 -5 -4z" fill="#ff8fab" stroke-width="1.8"/>
+      <path d="M44 106 C38 96 48 92 60 102 C72 92 82 96 76 106 C70 114 62 106 60 104 C58 106 50 114 44 106Z" fill="#9bd3f0"/>
+      <circle cx="60" cy="103" r="4.5" fill="#6fb9e3"/>
+      ${sparkle(106, 30, 7, '#ffd75e')}${sparkle(14, 92, 6, '#9bd3f0')}`,
+  },
   pagey: {
     name: '日历本', theme: '暖心书架',
     lines: ['点我换个主题吧', '每一天都值得纪念', '翻开新的一页吧', '我会把好日子都记下来'],
