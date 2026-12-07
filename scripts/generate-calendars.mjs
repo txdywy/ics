@@ -46,6 +46,8 @@ export const CALENDAR_VISUALS = {
   'i_dle_cn.ics': { emoji: '🃏', colors: ['#ffd9e1', '#e7ddff'], accent: '#d6334f', mascot: 'card' },
   'loona_cn.ics': { emoji: '🌙', colors: ['#fff0c4', '#dfe3ff'], accent: '#4b5bc8', mascot: 'moon' },
   'apple_cn.ics': { emoji: '📱', colors: ['#d8e7fb', '#eef1f6'], accent: '#0a62cf', mascot: 'gizmo' },
+  'labubu_cn.ics': { emoji: '🎁', colors: ['#f6e2cc', '#ffd9e2'], accent: '#b8865a', mascot: 'boxie' },
+  'duffy_friends_cn.ics': { emoji: '🧸', colors: ['#fbe0e7', '#dcefff'], accent: '#d86f8c', mascot: 'stitchbear' },
   'openai_cn.ics': { emoji: '💬', colors: ['#cdf0e2', '#eef4f1'], accent: '#0d8a6a', mascot: 'bubble' },
   'anthropic_cn.ics': { emoji: '📚', colors: ['#fbdcca', '#fbf1e4'], accent: '#b5532f', mascot: 'lantern' },
   'google_cn.ics': { emoji: '🔍', colors: ['#dde6ff', '#fff3cf'], accent: '#3b5bdb', mascot: 'lens' },
@@ -150,7 +152,8 @@ export function inferCategory(fileName, icsContent) {
     return CATEGORIES.kpop;
   }
 
-  if (haystack.includes('chiikawa') || haystack.includes('小可爱') || haystack.includes('sanrio') || haystack.includes('三丽鸥')) {
+  if (haystack.includes('chiikawa') || haystack.includes('小可爱') || haystack.includes('sanrio') || haystack.includes('三丽鸥')
+    || haystack.includes('labubu') || haystack.includes('the monsters') || haystack.includes('达菲') || haystack.includes('duffy')) {
     return CATEGORIES.cute;
   }
 
