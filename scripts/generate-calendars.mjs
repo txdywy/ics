@@ -326,6 +326,16 @@ export function serializeIndex(index) {
 }
 
 const HASHED_ASSETS = ['assets/app.js','assets/styles.css'];
+// Modules that app.js loads on demand. The build stamps each with its own
+// content hash inside app.js, so app.js's hash changes with them too.
+const LAZY_MODULES = [{file:'assets/day-poster.js', importer:'assets/app.js', specifier:'./day-poster.js'}];
+
+export function stampLazyModule(importerSource, specifier, content) {
+  const pattern = new RegExp(`(["'])${specifier.replace(/[.]/g, '\\.')}\\1`, 'g');
+  const matches = importerSource.match(pattern) ?? [];
+  if (matches.length !== 1) throw new Error(`应该正好引用一次 ${specifier}，实际 ${matches.length} 次`);
+  return importerSource.replace(pattern, (_, quote) => `${quote}${specifier}?v=${contentVersion(content)}${quote}`);
+}
 
 function contentVersion(content) {
   return createHash('sha256').update(content).digest('hex').slice(0, 10);
@@ -371,9 +381,13 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
     await mkdir(path.join(stage, SHARE_DIR));
     // mkdtemp creates a private 0700 directory; the published site must be world-readable.
     await chmod(stage, 0o755);
-    const siteFiles = ['favicon.svg','CNAME','manifest.webmanifest',...HASHED_ASSETS];
+    const siteFiles = ['favicon.svg','CNAME','manifest.webmanifest',...LAZY_MODULES.map(m=>m.file)];
     for (const file of siteFiles) await copyFile(path.join(root,file),path.join(stage,file));
-    const assets = Object.fromEntries(await Promise.all(HASHED_ASSETS.map(async (file) => [file, await readFile(path.join(root,file))])));
+    const assets = Object.fromEntries(await Promise.all(HASHED_ASSETS.map(async (file) => [file, await readFile(path.join(root,file),'utf8')])));
+    for (const {file, importer, specifier} of LAZY_MODULES) {
+      assets[importer] = stampLazyModule(assets[importer], specifier, await readFile(path.join(root,file)));
+    }
+    for (const file of HASHED_ASSETS) await writeFile(path.join(stage,file),assets[file],'utf8');
     for (const {fileName, quietUrl} of index.calendars) {
       const source = await readFile(path.join(root,fileName),'utf8');
       validatePublishedCalendar(source);
