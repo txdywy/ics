@@ -1,0 +1,301 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ics.hackx64.eu.org//Duffy and Friends CN//ZH
+CALSCALE:GREGORIAN
+X-WR-CALNAME:迪士尼七宝 · 达菲和朋友们
+NAME:迪士尼七宝 · 达菲和朋友们
+X-WR-CALDESC:粉丝口中的迪士尼“七宝”：达菲、雪莉玫、
+ 杰拉多尼、星黛露、可琦安、奥乐米拉和玲娜贝儿的登
+ 场纪念日，相关乐园开园日，以及已官宣的 2027 年活动
+ 。
+DESCRIPTION:粉丝口中的迪士尼“七宝”：达菲、雪莉玫、杰
+ 拉多尼、星黛露、可琦安、奥乐米拉和玲娜贝儿的登场
+ 纪念日，相关乐园开园日，以及已官宣的 2027 年活动。
+X-WR-TIMEZONE:Asia/Shanghai
+X-APPLE-CALENDAR-COLOR:#E9A3B5
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:duffy-tds-heartbound-ribbons-20270114@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270401
+SUMMARY:💞 东京迪士尼海洋七宝季节活动「Heartbound Ribbons
+ 」
+DESCRIPTION:东京迪士尼海洋 2027 年 1 月 14 日至 3 月 31 日举
+ 办达菲和朋友们的季节活动「Heartbound Ribbons」，七宝全
+ 员参加。
+CATEGORIES:迪士尼,达菲和朋友们
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://tdrexplorer.com/duffy-friends-heartbound-ribbons-event-coming-t
+ o-tokyo-disneysea-in-2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-dca-lunar-new-year-20270122@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270222
+SUMMARY:🧧 加州迪士尼春节活动 · 达菲和雪莉玫首次参加
+ 巡游
+DESCRIPTION:加州迪士尼冒险乐园 2027 年 1 月 22 日至 2 月 21 
+ 日举办农历新年活动，达菲和雪莉玫第一次穿中式新衣
+ 加入花木兰新春巡游。
+CATEGORIES:迪士尼,达菲和朋友们
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://parade.com/news/disneyland-2027-lunar-new-year-duffy-and-shelli
+ emay
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-shelliemay-20100122@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20100122
+DTEND;VALUE=DATE:20100123
+RRULE:FREQ=YEARLY
+SUMMARY:🎀 雪莉玫登场
+DESCRIPTION:2010 年 1 月 22 日，米妮为达菲缝的伙伴小熊雪莉
+ 玫在东京迪士尼海洋登场。
+CATEGORIES:迪士尼,达菲和朋友们,雪莉玫
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-stellalou-20170330@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20170330
+DTEND;VALUE=DATE:20170331
+RRULE:FREQ=YEARLY
+SUMMARY:🩰 星黛露登场
+DESCRIPTION:梦想站上百老汇舞台的小兔星黛露 2017 年 3 月 30
+  日在东京迪士尼海洋登场，3 月 23 日已在粉丝活动上先
+ 亮相。
+CATEGORIES:迪士尼,达菲和朋友们,星黛露
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-miracosta-rooms-20270512@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+SUMMARY:🛏️ 东京迪士尼海洋观海景酒店达菲主题客房开
+ 放
+DESCRIPTION:2027 年 5 月 12 日起，东京迪士尼海洋观海景酒店
+ （MiraCosta）推出达菲和朋友们主题客房。
+CATEGORIES:迪士尼,达菲和朋友们
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://wdwnt.com/2026/11/duffy-friends-themed-rooms-coming-to-tokyo-di
+ sneysea-hotel/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-shanghai-disneyland-20160616@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20160616
+DTEND;VALUE=DATE:20160617
+RRULE:FREQ=YEARLY
+SUMMARY:🏯 上海迪士尼乐园开园
+DESCRIPTION:2016 年 6 月 16 日开园。粉丝把达菲家族叫作“川
+ 沙七宝”，玲娜贝儿就在这里全球首发。
+CATEGORIES:迪士尼,达菲和朋友们
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Shanghai_Disneyland
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-cookieann-20180703@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20180703
+DTEND;VALUE=DATE:20180704
+RRULE:FREQ=YEARLY
+SUMMARY:🍪 可琦安登场
+DESCRIPTION:爱做甜点的小狗可琦安 2018 年 7 月 3 日在香港迪
+ 士尼乐园登场，当时叫 Cookie，2019 年 10 月 29 日改名 Cooki
+ eAnn。
+CATEGORIES:迪士尼,达菲和朋友们,可琦安
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-gelatoni-20140704@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20140704
+DTEND;VALUE=DATE:20140705
+RRULE:FREQ=YEARLY
+SUMMARY:🎨 杰拉多尼登场
+DESCRIPTION:爱画画的小猫杰拉多尼 2014 年 7 月 4 日在东京迪
+ 士尼海洋正式登场，6 月 30 日已在粉丝活动上先亮相。
+CATEGORIES:迪士尼,达菲和朋友们,杰拉多尼
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-olumel-20180727@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20180727
+DTEND;VALUE=DATE:20180728
+RRULE:FREQ=YEARLY
+SUMMARY:🐢 奥乐米拉登场
+DESCRIPTION:爱唱歌弹尤克里里的小海龟奥乐米拉 2018 年 7 月
+  27 日在夏威夷 Aulani 迪士尼度假区登场。
+CATEGORIES:迪士尼,达菲和朋友们,奥乐米拉
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-tokyo-disneysea-20010904@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20010904
+DTEND;VALUE=DATE:20010905
+RRULE:FREQ=YEARLY
+SUMMARY:⚓ 东京迪士尼海洋开园
+DESCRIPTION:2001 年 9 月 4 日开园。达菲 2005 年在这里以“Duff
+ y”的名字重新登场，此后雪莉玫、杰拉多尼、星黛露都
+ 从这里出发。
+CATEGORIES:迪士尼,达菲和朋友们
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Tokyo_DisneySea
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-linabell-hk-20220909@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20220909
+DTEND;VALUE=DATE:20220910
+RRULE:FREQ=YEARLY
+SUMMARY:🦊 玲娜贝儿来到香港迪士尼
+DESCRIPTION:2022 年 9 月 9 日，玲娜贝儿在香港迪士尼乐园登
+ 场。
+CATEGORIES:迪士尼,达菲和朋友们,玲娜贝儿
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-hong-kong-disneyland-20050912@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20050912
+DTEND;VALUE=DATE:20050913
+RRULE:FREQ=YEARLY
+SUMMARY:🏰 香港迪士尼乐园开园
+DESCRIPTION:2005 年 9 月 12 日开园，后来成为达菲、可琦安和
+ 玲娜贝儿在香港的家。
+CATEGORIES:迪士尼,达菲和朋友们
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Hong_Kong_Disneyland
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-popmart-blind-box-20250916@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20250916
+DTEND;VALUE=DATE:20250917
+RRULE:FREQ=YEARLY
+SUMMARY:🎁 泡泡玛特 × 达菲和朋友们盲盒开售
+DESCRIPTION:2025 年 9 月 16 日晚，迪士尼和泡泡玛特联名的“
+ 达菲和朋友们故事书系列”盲盒在泡泡玛特小程序开售
+ 即售罄，七宝全员到齐。
+CATEGORIES:迪士尼,达菲和朋友们,泡泡玛特
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.21jingji.com/article/20250919/herald/93ea12bb2233b434074114
+ 62a8d8e52a.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-linabell-20210929@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20210929
+DTEND;VALUE=DATE:20210930
+RRULE:FREQ=YEARLY
+SUMMARY:🦊 玲娜贝儿全球首发
+DESCRIPTION:爱破解谜题的小狐狸玲娜贝儿 2021 年 9 月 29 日
+ 在上海迪士尼度假区全球首发，正赶上上海迪士尼五周
+ 年。
+CATEGORIES:迪士尼,达菲和朋友们,玲娜贝儿
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-duffy-us-20101014@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20101014
+DTEND;VALUE=DATE:20101015
+RRULE:FREQ=YEARLY
+SUMMARY:🇺🇸 达菲登陆美国迪士尼乐园
+DESCRIPTION:2010 年 10 月 14 日，达菲在加州迪士尼和奥兰多
+ 华特迪士尼世界重新亮相。
+CATEGORIES:迪士尼,达菲和朋友们,达菲
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-mickey-minnie-19281118@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19281118
+DTEND;VALUE=DATE:19281119
+RRULE:FREQ=YEARLY
+SUMMARY:🐭 米奇和米妮诞生
+DESCRIPTION:1928 年 11 月 18 日，《汽船威利号》在纽约首映
+ ，被视为米奇和米妮的正式登场。达菲的故事里，他是
+ 米妮亲手缝给米奇、陪他出海的小熊。
+CATEGORIES:迪士尼,达菲和朋友们,米奇
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Steamboat_Willie
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-duffy-hk-20101119@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20101119
+DTEND;VALUE=DATE:20101120
+RRULE:FREQ=YEARLY
+SUMMARY:🧸 达菲来到香港迪士尼
+DESCRIPTION:2010 年 11 月 19 日，达菲在香港迪士尼乐园登场
+ 。
+CATEGORIES:迪士尼,达菲和朋友们,达菲
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:duffy-duffy-tds-20051225@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20051225
+DTEND;VALUE=DATE:20051226
+RRULE:FREQ=YEARLY
+SUMMARY:🧸 达菲在东京迪士尼海洋登场
+DESCRIPTION:2005 年 12 月 25 日，东京迪士尼海洋推出以“达
+ 菲”为名的小熊商品，同年晚些时候达菲也开始在园区
+ 和游客见面。
+CATEGORIES:迪士尼,达菲和朋友们,达菲
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Duffy_the_Disney_Bear
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

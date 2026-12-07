@@ -1,0 +1,163 @@
+{
+  "slug": "labubu",
+  "file": "labubu_cn.ics",
+  "calendar": {
+    "name": "LABUBU 与 THE MONSTERS",
+    "description": "LABUBU 和 THE MONSTERS 精灵家族（作者龙家升）的纪念日：泡泡玛特首个盲盒、几代搪胶毛绒、乐园、拍卖、巡展和电影等里程碑。LABUBU 没有官方生日，只收有出处的日子。",
+    "prodid": "-//ics.hackx64.eu.org//LABUBU The Monsters CN//ZH",
+    "color": "#C9A27A"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Labubu (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Labubu"
+    },
+    {
+      "title": "China Daily：LABUBU 的走红",
+      "url": "https://www.chinadaily.com.cn/a/202507/15/WS68758a0da31000e9a573bf56.html"
+    },
+    {
+      "title": "POP MART：THE MONSTERS 十周年纽约展新闻稿（Business Wire）",
+      "url": "https://www.businesswire.com/news/home/20260701421928/en/LABUBU-Takes-Over-NYC-POP-MART-Celebrates-THE-MONSTERS-With-10th-Anniversary-Exhibition"
+    }
+  ],
+  "notes": "LABUBU 2015 年随龙家升的绘本和 How2Work 的 THE MONSTERS 公仔面世，但没有查到具体哪一天，所以不单列。LABUBU 和精灵们没有官方生日。各系列按中国内地首发日记；海外活动按当地日期。2027 年暂未查到已官宣日期的 LABUBU 活动，官宣后再以 once 加入。",
+  "events": [
+    {
+      "id": "first-blind-box-20181121",
+      "date": "2018-11-21",
+      "summary": "🎁 泡泡玛特首个 LABUBU 迷你盲盒发售",
+      "description": "2018 年泡泡玛特签下 THE MONSTERS 并推出第一代迷你盲盒。发售日 2018 年 11 月 21 日取自购物指南整理的历代发售表，泡泡玛特官方没有单独公布。\n从这一天起，LABUBU 从独立设计师玩具变成泡泡玛特的盲盒角色。",
+      "categories": [
+        "LABUBU",
+        "THE MONSTERS",
+        "泡泡玛特"
+      ],
+      "sources": [
+        "https://www.chinadaily.com.cn/a/202507/15/WS68758a0da31000e9a573bf56.html",
+        "https://www.extrabux.com/chs/guide/8774450"
+      ]
+    },
+    {
+      "id": "popmart-ipo-20201211",
+      "date": "2020-12-11",
+      "summary": "📈 泡泡玛特在港交所上市",
+      "description": "2020 年 12 月 11 日，LABUBU 的东家泡泡玛特在香港联交所挂牌，被称作“盲盒第一股”。",
+      "categories": [
+        "泡泡玛特"
+      ],
+      "sources": [
+        "https://wallstreetcn.com/articles/3613172"
+      ]
+    },
+    {
+      "id": "pop-land-20230926",
+      "date": "2023-09-26",
+      "summary": "🌳 泡泡玛特城市乐园开园 · LABUBU 奇遇森林",
+      "description": "2023 年 9 月 26 日，泡泡玛特城市乐园在北京朝阳公园开园。入口主区域是以 THE MONSTERS 家族为主题的“LABUBU 奇遇森林”，有森林音乐会、风铃滑索和旋转擂台。",
+      "categories": [
+        "LABUBU",
+        "THE MONSTERS",
+        "泡泡玛特"
+      ],
+      "sources": [
+        "https://www.36kr.com/p/2449615014074240"
+      ]
+    },
+    {
+      "id": "big-into-energy-20250424",
+      "date": "2025-04-24",
+      "summary": "⚡ LABUBU 3.0「前方高能」全球发售",
+      "description": "2025 年 4 月 24 日，第三代搪胶毛绒「前方高能」系列全球发售，内地线上当晚秒空，25 日线下取货。",
+      "categories": [
+        "LABUBU",
+        "THE MONSTERS"
+      ],
+      "sources": [
+        "https://www.nbd.com.cn/articles/2025-04-27/3853614.html"
+      ]
+    },
+    {
+      "id": "auction-20250610",
+      "date": "2025-06-10",
+      "summary": "🔨 薄荷色 LABUBU 拍出 108 万元",
+      "description": "2025 年 6 月 10 日，永乐春拍在北京举办首场 LABUBU 专场，全球唯一的 131 厘米薄荷色 LABUBU 以 108 万元落槌，含佣金 124.2 万元。",
+      "categories": [
+        "LABUBU",
+        "THE MONSTERS"
+      ],
+      "sources": [
+        "https://www.bjnews.com.cn/detail/1749562204129398.html",
+        "https://en.wikipedia.org/wiki/Labubu"
+      ]
+    },
+    {
+      "id": "mini-labubu-20250828",
+      "date": "2025-08-28",
+      "summary": "🔑 迷你 LABUBU「心底密码」开售",
+      "description": "2025 年 8 月 28 日晚 10 点，迷你 LABUBU（THE MONSTERS 心底密码系列）线上开售，次日线下开售。",
+      "categories": [
+        "LABUBU",
+        "THE MONSTERS"
+      ],
+      "sources": [
+        "https://m.gmw.cn/2025-08/28/content_1304127652.htm"
+      ]
+    },
+    {
+      "id": "macys-parade-20251127",
+      "date": "2025-11-27",
+      "summary": "🎈 LABUBU 走进纽约梅西感恩节大游行",
+      "description": "2025 年 11 月 27 日（美国感恩节），泡泡玛特的“POP CITY 感恩聚会”花车首次参加梅西感恩节大游行，车上有 16 英尺高的 LABUBU 和 Mokoko。",
+      "categories": [
+        "LABUBU",
+        "THE MONSTERS"
+      ],
+      "sources": [
+        "https://www.cbsnews.com/newyork/news/labubu-macys-thanksgiving-parade-float"
+      ]
+    },
+    {
+      "id": "tour-hong-kong-20251215",
+      "date": "2025-12-15",
+      "summary": "🎨 THE MONSTERS 十周年巡展香港站开幕",
+      "description": "十周年全球巡展「Monsters By Monsters: Now and Then」香港站在亚洲协会香港中心开幕，展至 2026 年 1 月 4 日。此前在上海、台北展出，之后去了巴黎、东京和纽约。",
+      "categories": [
+        "LABUBU",
+        "THE MONSTERS"
+      ],
+      "sources": [
+        "https://hypebae.com/sc/2025/12/monsters-by-monsters-kasing-lung-labubu-exhibition-hong-kong-opening-dates",
+        "https://www.timeout.com/hong-kong/news/this-new-exhibition-in-hong-kong-celebrates-10-years-of-labubu-and-the-monsters-121925"
+      ]
+    },
+    {
+      "id": "movie-20260318",
+      "date": "2026-03-18",
+      "summary": "🎬 LABUBU 电影官宣",
+      "description": "泡泡玛特和索尼影业在 THE MONSTERS 十周年巡展巴黎站宣布联合开发 LABUBU 电影，由《帕丁顿熊》导演保罗·金执导，媒体在 2026 年 3 月 18 日报道。上映日期尚未公布。",
+      "categories": [
+        "LABUBU",
+        "THE MONSTERS"
+      ],
+      "sources": [
+        "https://hypebeast.com/2026/3/pop-mart-sony-pictures-developing-labubu-feature-film-announcement-kasing-lung-paul-king",
+        "https://en.wikipedia.org/wiki/Labubu"
+      ]
+    },
+    {
+      "id": "tour-new-york-20260717",
+      "date": "2026-07-17",
+      "summary": "🗽 THE MONSTERS 十周年巡展登陆纽约",
+      "description": "2026 年 7 月 17 日至 8 月 31 日，十周年巡展在纽约西 14 街举办，是巡展在美国的第一站。",
+      "categories": [
+        "LABUBU",
+        "THE MONSTERS"
+      ],
+      "sources": [
+        "https://www.businesswire.com/news/home/20260701421928/en/LABUBU-Takes-Over-NYC-POP-MART-Celebrates-THE-MONSTERS-With-10th-Anniversary-Exhibition"
+      ]
+    }
+  ]
+}

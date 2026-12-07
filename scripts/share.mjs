@@ -135,6 +135,14 @@ export const SHARE_CONFIG = {
     slug: 'loona',
     highlights: ['LOONA 出道纪念日', '企划开启', 'HeeJin', 'Chuu', '首次进入 Billboard 200'],
   },
+  'labubu_cn.ics': {
+    slug: 'labubu',
+    highlights: ['首个 LABUBU 迷你盲盒', '前方高能', '108 万元', '迷你 LABUBU', '梅西感恩节'],
+  },
+  'duffy_friends_cn.ics': {
+    slug: 'duffy',
+    highlights: ['玲娜贝儿全球首发', '星黛露登场', '达菲在东京', '雪莉玫登场', '可琦安登场'],
+  },
   'apple_cn.ics': {
     slug: 'apple',
     highlights: ['苹果公司创立', 'Macintosh 发布', 'iPod 发布', '📱 iPhone 发布', 'iPad 发布'],
@@ -201,6 +209,8 @@ const POSTER_LINES = {
   card: '翻开看看，是纪念日哦',
   moon: '月亮替你记住纪念日',
   gizmo: 'One more thing',
+  boxie: '拆开看看，是纪念日哦',
+  stitchbear: '一针一线记好日子',
   bubble: '你好呀，今天聊点啥？',
   lantern: '今天也替你点亮一盏灯',
   lens: '搜到啦，就是今天',
