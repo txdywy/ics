@@ -139,6 +139,10 @@ export const SHARE_CONFIG = {
     slug: 'labubu',
     highlights: ['首个 LABUBU 迷你盲盒', '前方高能', '108 万元', '迷你 LABUBU', '梅西感恩节'],
   },
+  'mickey_friends_cn.ics': {
+    slug: 'mickey',
+    highlights: ['米奇和米妮生日', '唐老鸭生日', '高飞生日', '布鲁托生日', '迪士尼乐园开园'],
+  },
   'duffy_friends_cn.ics': {
     slug: 'duffy',
     highlights: ['玲娜贝儿全球首发', '星黛露登场', '达菲在东京', '雪莉玫登场', '可琦安登场'],
@@ -211,6 +215,7 @@ const POSTER_LINES = {
   gizmo: 'One more thing',
   boxie: '拆开看看，是纪念日哦',
   stitchbear: '一针一线记好日子',
+  popcorn: '掌声响起，经典登场',
   bubble: '你好呀，今天聊点啥？',
   lantern: '今天也替你点亮一盏灯',
   lens: '搜到啦，就是今天',
