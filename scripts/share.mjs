@@ -67,6 +67,42 @@ export const SHARE_CONFIG = {
     slug: 'rescene',
     highlights: ['RESCENE 出道纪念日', 'LOVE ATTACK', 'Woni', 'Minami', 'Zena'],
   },
+  'pokemon_cn.ics': {
+    slug: 'pokemon',
+    highlights: ['宝可梦日', '金／银', 'Pokémon GO', '朱／紫', 'TV 动画'],
+  },
+  'ultraman_cn.ics': {
+    slug: 'ultraman',
+    highlights: ['奥特曼之日', '《奥特曼》开播', '迪迦', '赛文', '圆谷英二诞辰'],
+  },
+  'slam_dunk_cn.ics': {
+    slug: 'slam-dunk',
+    highlights: ['连载开始', 'TV 动画开播', '井上雄彦生日', '新剧场版日本上映', '内地上映'],
+  },
+  'zelda_cn.ics': {
+    slug: 'zelda',
+    highlights: ['初代发售', '时之笛》发售', '旷野之息', '王国之泪', '宫本茂生日'],
+  },
+  'twice_cn.ics': {
+    slug: 'twice',
+    highlights: ['TWICE 出道纪念日', '粉丝名 ONCE', '首个大赏', '首次登顶 Billboard 200', 'NAYEON'],
+  },
+  'babymonster_cn.ics': {
+    slug: 'babymonster',
+    highlights: ['BABYMONSTER 正式出道纪念日', '〈BATTER UP〉出道纪念日', 'MONSTIEZ', 'RUKA', 'AHYEON'],
+  },
+  'itzy_cn.ics': {
+    slug: 'itzy',
+    highlights: ['ITZY 出道纪念日', 'MIDZY', 'YEJI（', 'RYUJIN', 'YUNA（'],
+  },
+  'i_dle_cn.ics': {
+    slug: 'i-dle',
+    highlights: ['i-dle 出道纪念日', '正式改名 i-dle', 'Neverland', 'MIYEON', 'YUQI'],
+  },
+  'loona_cn.ics': {
+    slug: 'loona',
+    highlights: ['LOONA 出道纪念日', '企划开启', 'HeeJin', 'Chuu', '首次进入 Billboard 200'],
+  },
   'apple_cn.ics': {
     slug: 'apple',
     highlights: ['苹果公司创立', 'Macintosh 发布', 'iPod 发布', '📱 iPhone 发布', 'iPad 发布'],
@@ -91,7 +127,15 @@ const POSTER_LINES = {
   flame: 'FEARNOT，无所畏惧！',
   magnet: '好日子都被我吸过来啦',
   perfume: '每张专辑都有自己的香气',
-  gizmo: 'One more thing',
+  capsule: '训练家，今天也去冒险吧',
+  hero: '光之能量充满！',
+  hoop: '热血不止，篮下见',
+  sprout: '新的冒险就在前方',
+  candy: '甜甜地数着每个纪念日',
+  monster: '嗷呜～纪念日到啦',
+  bolt: '闪电出发，与众不同',
+  card: '翻开看看，是纪念日哦',
+  moon: '月亮替你记住纪念日',  gizmo: 'One more thing',
 };
 
 // A mascot as a standalone SVG document, for the image renderer.

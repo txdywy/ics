@@ -1,0 +1,469 @@
+{
+  "slug": "pokemon",
+  "file": "pokemon_cn.ics",
+  "calendar": {
+    "name": "宝可梦纪念日",
+    "description": "收录宝可梦系列主要游戏发售、动画开播、电影上映、卡牌游戏诞生及已官宣赛事等纪念日。",
+    "prodid": "-//ics.hackx64.eu.org//Pokemon Milestones CN//ZH",
+    "color": "#E3A800",
+    "timezone": "Asia/Tokyo"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "List of Pokémon video games – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games"
+    },
+    {
+      "title": "ポケットモンスター (ゲーム) – Wikipedia",
+      "url": "https://ja.wikipedia.org/wiki/ポケットモンスター_(ゲーム)"
+    },
+    {
+      "title": "The Pokémon Company – History",
+      "url": "https://corporate.pokemon.co.jp/en/aboutus/history/"
+    },
+    {
+      "title": "Pokémon (TV series) – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(TV_series)"
+    },
+    {
+      "title": "Pokémon Trading Card Game – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Trading_Card_Game"
+    },
+    {
+      "title": "Celebrate Pokémon Day on February 27 – Pokémon Press Site",
+      "url": "https://press.pokemon.com/en/Celebrate-Pokemon-Day-on-February-27"
+    },
+    {
+      "title": "Pokémon World Championships coming to Singapore – Bandwagon",
+      "url": "https://www.bandwagon.asia/articles/pok-mon-world-championships-coming-to-singapore-for-the-first-time-in-august-2027"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程只在当年出现。日期一律采用日本发售／首播日；全球同步发售的作品用全球发售日，《Pokémon GO》因率先在澳大利亚、新西兰和美国上线而采用 2016 年 7 月 6 日（日本为 7 月 22 日）。",
+  "events": [
+    {
+      "id": "pokemon-day-red-green",
+      "date": "1996-02-27",
+      "summary": "🎉 宝可梦日·《红／绿》发售",
+      "description": "1996 年：初代《宝可梦 红／绿》在日本发售，宝可梦系列由此诞生，这一天后来被定为“宝可梦日”。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ポケットモンスター_(ゲーム)",
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games",
+        "https://press.pokemon.com/en/Celebrate-Pokemon-Day-on-February-27"
+      ]
+    },
+    {
+      "id": "game-blue",
+      "date": "1996-10-15",
+      "summary": "🎮 《宝可梦 蓝》发售纪念",
+      "description": "1996 年：《宝可梦 蓝》在日本发售，修正了《红／绿》的部分内容。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ポケットモンスター_(ゲーム)"
+      ]
+    },
+    {
+      "id": "tcg-launch",
+      "date": "1996-10-20",
+      "summary": "🃏 宝可梦卡牌游戏诞生",
+      "description": "1996 年：宝可梦集换式卡牌游戏（PTCG）首套卡牌在日本发售。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Trading_Card_Game",
+        "https://corporate.pokemon.co.jp/en/aboutus/history/"
+      ]
+    },
+    {
+      "id": "anime-first-broadcast",
+      "date": "1997-04-01",
+      "summary": "📺 TV 动画《宝可梦》开播",
+      "description": "1997 年：TV 动画《宝可梦》在东京电视台首播，小智与皮卡丘的旅程开始。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(TV_series)",
+        "https://corporate.pokemon.co.jp/en/aboutus/history/"
+      ]
+    },
+    {
+      "id": "movie-first",
+      "date": "1998-07-18",
+      "summary": "🎬 剧场版《超梦的逆袭》上映",
+      "description": "1998 年：首部宝可梦剧场版《超梦的逆袭》在日本上映。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pok%C3%A9mon:_The_First_Movie",
+        "https://corporate.pokemon.co.jp/en/aboutus/history/"
+      ]
+    },
+    {
+      "id": "game-yellow",
+      "date": "1998-09-12",
+      "summary": "🎮 《宝可梦 皮卡丘》发售纪念",
+      "description": "1998 年：《宝可梦 皮卡丘》（海外称“黄”版）在日本发售，皮卡丘会跟在主角身后。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games",
+        "https://ja.wikipedia.org/wiki/ポケットモンスター_(ゲーム)"
+      ]
+    },
+    {
+      "id": "game-snap",
+      "date": "1999-03-21",
+      "summary": "📷 《宝可梦随乐拍》发售纪念",
+      "description": "1999 年：N64 拍照游戏《宝可梦随乐拍》在日本发售。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games"
+      ]
+    },
+    {
+      "id": "game-gold-silver",
+      "date": "1999-11-21",
+      "summary": "🎮 《宝可梦 金／银》发售纪念",
+      "description": "1999 年：第二世代《宝可梦 金／银》在日本发售，城都地区登场。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games",
+        "https://ja.wikipedia.org/wiki/ポケットモンスター_(ゲーム)"
+      ]
+    },
+    {
+      "id": "game-ruby-sapphire",
+      "date": "2002-11-21",
+      "summary": "🎮 《宝可梦 红宝石／蓝宝石》发售",
+      "description": "2002 年：第三世代《宝可梦 红宝石／蓝宝石》在日本发售，舞台为丰缘地区。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games",
+        "https://ja.wikipedia.org/wiki/ポケットモンスター_(ゲーム)"
+      ]
+    },
+    {
+      "id": "game-firered-leafgreen",
+      "date": "2004-01-29",
+      "summary": "🎮 《宝可梦 火红／叶绿》发售纪念",
+      "description": "2004 年：初代重制作《宝可梦 火红／叶绿》在日本发售。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games"
+      ]
+    },
+    {
+      "id": "game-mystery-dungeon",
+      "date": "2005-11-17",
+      "summary": "🎮 《不可思议的迷宫》首作发售",
+      "description": "2005 年：《宝可梦不可思议的迷宫 青之救助队／赤之救助队》在日本发售，衍生系列由此开始。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games"
+      ]
+    },
+    {
+      "id": "game-diamond-pearl",
+      "date": "2006-09-28",
+      "summary": "🎮 《宝可梦 钻石／珍珠》发售纪念",
+      "description": "2006 年：第四世代《宝可梦 钻石／珍珠》在日本发售，神奥地区登场。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games",
+        "https://ja.wikipedia.org/wiki/ポケットモンスター_(ゲーム)"
+      ]
+    },
+    {
+      "id": "game-heartgold-soulsilver",
+      "date": "2009-09-12",
+      "summary": "🎮 《宝可梦 心金／魂银》发售纪念",
+      "description": "2009 年：《金／银》重制作《宝可梦 心金／魂银》在日本发售。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games"
+      ]
+    },
+    {
+      "id": "game-black-white",
+      "date": "2010-09-18",
+      "summary": "🎮 《宝可梦 黑／白》发售纪念",
+      "description": "2010 年：第五世代《宝可梦 黑／白》在日本发售，合众地区登场。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games",
+        "https://ja.wikipedia.org/wiki/ポケットモンスター_(ゲーム)"
+      ]
+    },
+    {
+      "id": "game-x-y",
+      "date": "2013-10-12",
+      "summary": "🎮 《宝可梦 X／Y》发售纪念",
+      "description": "2013 年：第六世代《宝可梦 X／Y》全球同步发售，系列首次全球同日发售。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games",
+        "https://ja.wikipedia.org/wiki/ポケットモンスター_(ゲーム)",
+        "https://corporate.pokemon.co.jp/en/aboutus/history/"
+      ]
+    },
+    {
+      "id": "game-omega-ruby-alpha-sapphire",
+      "date": "2014-11-21",
+      "summary": "🎮 《终极红宝石／始源蓝宝石》发售",
+      "description": "2014 年：第三世代重制作《宝可梦 终极红宝石／始源蓝宝石》在日本发售。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games"
+      ]
+    },
+    {
+      "id": "app-pokemon-go",
+      "date": "2016-07-06",
+      "summary": "📱 《Pokémon GO》上线纪念",
+      "description": "2016 年：《Pokémon GO》在澳大利亚、新西兰和美国率先上线；日本于 7 月 22 日上线。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go"
+      ]
+    },
+    {
+      "id": "game-sun-moon",
+      "date": "2016-11-18",
+      "summary": "🎮 《宝可梦 太阳／月亮》发售纪念",
+      "description": "2016 年：第七世代《宝可梦 太阳／月亮》发售，阿罗拉地区登场。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games",
+        "https://ja.wikipedia.org/wiki/ポケットモンスター_(ゲーム)"
+      ]
+    },
+    {
+      "id": "game-lets-go",
+      "date": "2018-11-16",
+      "summary": "🎮 《Let's Go! 皮卡丘／伊布》发售",
+      "description": "2018 年：《宝可梦 Let's Go! 皮卡丘／Let's Go! 伊布》在 Switch 全球发售。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games",
+        "https://corporate.pokemon.co.jp/en/aboutus/history/"
+      ]
+    },
+    {
+      "id": "movie-detective-pikachu",
+      "date": "2019-05-03",
+      "summary": "🎬 电影《大侦探皮卡丘》上映纪念",
+      "description": "2019 年：首部好莱坞真人宝可梦电影《大侦探皮卡丘》在日本上映，比美国早一周。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Detective_Pikachu_(film)",
+        "https://corporate.pokemon.co.jp/en/aboutus/history/"
+      ]
+    },
+    {
+      "id": "game-sword-shield",
+      "date": "2019-11-15",
+      "summary": "🎮 《宝可梦 剑／盾》发售纪念",
+      "description": "2019 年：第八世代《宝可梦 剑／盾》全球发售，伽勒尔地区登场。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games",
+        "https://corporate.pokemon.co.jp/en/aboutus/history/"
+      ]
+    },
+    {
+      "id": "game-unite",
+      "date": "2021-07-21",
+      "summary": "🎮 《宝可梦大集结》上线纪念",
+      "description": "2021 年：宝可梦团队对战游戏《宝可梦大集结》在 Switch 上线。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games",
+        "https://corporate.pokemon.co.jp/en/aboutus/history/"
+      ]
+    },
+    {
+      "id": "game-brilliant-diamond-shining-pearl",
+      "date": "2021-11-19",
+      "summary": "🎮 《晶灿钻石／明亮珍珠》发售",
+      "description": "2021 年：第四世代重制作《宝可梦 晶灿钻石／明亮珍珠》全球发售。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games"
+      ]
+    },
+    {
+      "id": "game-legends-arceus",
+      "date": "2022-01-28",
+      "summary": "🎮 《宝可梦传说 阿尔宙斯》发售",
+      "description": "2022 年：《宝可梦传说 阿尔宙斯》全球发售，故事回到古代的洗翠地区。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games",
+        "https://corporate.pokemon.co.jp/en/aboutus/history/"
+      ]
+    },
+    {
+      "id": "game-scarlet-violet",
+      "date": "2022-11-18",
+      "summary": "🎮 《宝可梦 朱／紫》发售纪念",
+      "description": "2022 年：第九世代《宝可梦 朱／紫》全球发售，系列首部开放世界作品，舞台为帕底亚地区。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Scarlet_and_Violet",
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games"
+      ]
+    },
+    {
+      "id": "anime-ash-journey-finale",
+      "date": "2023-03-24",
+      "summary": "📺 小智与皮卡丘篇完结",
+      "description": "2023 年：以小智为主角的 TV 动画系列播出最后一集，历时约 26 年的旅程告一段落。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(TV_series)"
+      ]
+    },
+    {
+      "id": "anime-horizons",
+      "date": "2023-04-14",
+      "summary": "📺 《宝可梦 地平线》开播纪念",
+      "description": "2023 年：新 TV 动画系列《宝可梦 地平线》开播，莉可和罗伊成为新主角。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(TV_series)"
+      ]
+    },
+    {
+      "id": "app-tcg-pocket",
+      "date": "2024-10-30",
+      "summary": "📱 《Pokémon TCG Pocket》上线",
+      "description": "2024 年：手机卡牌游戏《Pokémon TCG Pocket》全球上线。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Trading_Card_Game",
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games",
+        "https://corporate.pokemon.co.jp/en/aboutus/history/"
+      ]
+    },
+    {
+      "id": "game-legends-z-a",
+      "date": "2025-10-16",
+      "summary": "🎮 《宝可梦传说 Z-A》发售纪念",
+      "description": "2025 年：《宝可梦传说 Z-A》在 Switch 与 Switch 2 全球发售，舞台为密阿雷市。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Z-A",
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games",
+        "https://corporate.pokemon.co.jp/en/aboutus/history/"
+      ]
+    },
+    {
+      "id": "pokepark-kanto-open",
+      "date": "2026-02-05",
+      "summary": "🎡 PokéPark KANTO 开园纪念",
+      "description": "2026 年：首个常设宝可梦户外主题园区 PokéPark KANTO 在川崎市读卖乐园内开园。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pok%C3%A9Park_Kanto",
+        "https://corporate.pokemon.co.jp/en/aboutus/history/"
+      ]
+    },
+    {
+      "id": "game-pokopia",
+      "date": "2026-03-05",
+      "summary": "🎮 《宝可梦 Pokopia》发售纪念",
+      "description": "2026 年：生活模拟游戏《宝可梦 Pokopia》在 Switch 2 独占发售。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://press.pokemon.com/en/releases/Create-Your-Own-Pokemon-Paradise-with-Pokemon-Pokopia-Available-Now",
+        "https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games"
+      ]
+    },
+    {
+      "id": "game-champions",
+      "date": "2026-04-08",
+      "summary": "🎮 《Pokémon Champions》发售",
+      "description": "2026 年：对战游戏《Pokémon Champions》在 Switch 发售，手机版随后推出。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://www.rpgsite.net/news/19954-pokemon-champions-releases-on-april-8-for-nintendo-switch-and-switch-2",
+        "https://corporate.pokemon.co.jp/en/aboutus/history/"
+      ]
+    },
+    {
+      "id": "worlds-2027-singapore",
+      "date": "2027-08-13",
+      "summary": "🏆 2027 宝可梦世界锦标赛开幕",
+      "description": "2027 年：宝可梦世界锦标赛 8 月 13–15 日首次在新加坡举行，主赛场为新加坡博览中心，决赛日移师新加坡室内体育馆。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://www.bandwagon.asia/articles/pok-mon-world-championships-coming-to-singapore-for-the-first-time-in-august-2027",
+        "https://www.malaymail.com/news/life/2026/08/31/latest-in-pokemon-news-trainers-pokemon-world-championships-coming-to-singapore-in-2027-new-animated-movie-and-z-mega-evolutions-come-to-pokemon-champions/233368"
+      ],
+      "once": true
+    }
+  ]
+}

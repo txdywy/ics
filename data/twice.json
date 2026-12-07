@@ -1,0 +1,486 @@
+{
+  "slug": "twice",
+  "file": "twice_cn.ics",
+  "calendar": {
+    "name": "TWICE 纪念日",
+    "description": "TWICE 九位成员的生日、出道与 ONCE 纪念日、代表作发行日、大赏和体育场巡演里程碑，以及已官宣的演唱会电影。",
+    "prodid": "-//ics.hackx64.eu.org//TWICE Milestones CN//ZH",
+    "color": "#E8578F",
+    "timezone": "Asia/Seoul"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Twice - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Twice"
+    },
+    {
+      "title": "TWICE Members Profile - Kprofiles",
+      "url": "https://kprofiles.com/twice-members-profile/"
+    },
+    {
+      "title": "Twice albums discography - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Twice_albums_discography"
+    },
+    {
+      "title": "This Is For World Tour - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/This_Is_For_World_Tour"
+    },
+    {
+      "title": "Twice's Jihyo parts ways with JYP Entertainment after 21 years - Korea JoongAng Daily",
+      "url": "https://www.koreajoongangdaily.com/entertainment/twices-jihyo-parts-ways-with-jyp-entertainment-after-21-years-launches-own-agency/12931855"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程（演唱会、颁奖礼等）只在当年出现。",
+  "events": [
+    {
+      "id": "birthday-nayeon",
+      "date": "1995-09-22",
+      "summary": "🎂 NAYEON（林娜琏）生日",
+      "description": "1995 年：TWICE 成员 NAYEON（本名임나연 林娜琏）出生。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/twice-members-profile/",
+        "https://kpopofficial.com/twice-members-age-and-birthday-calendar/"
+      ]
+    },
+    {
+      "id": "birthday-jeongyeon",
+      "date": "1996-11-01",
+      "summary": "🎂 JEONGYEON（俞定延）生日",
+      "description": "1996 年：TWICE 成员 JEONGYEON（本名유정연 俞定延，出生名유경완）出生。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/twice-members-profile/",
+        "https://kpopofficial.com/twice-members-age-and-birthday-calendar/"
+      ]
+    },
+    {
+      "id": "birthday-momo",
+      "date": "1996-11-09",
+      "summary": "🎂 MOMO（平井桃）生日",
+      "description": "1996 年：TWICE 日本籍成员 MOMO（本名平井もも 平井桃）出生。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/twice-members-profile/",
+        "https://kpopofficial.com/twice-members-age-and-birthday-calendar/"
+      ]
+    },
+    {
+      "id": "birthday-sana",
+      "date": "1996-12-29",
+      "summary": "🎂 SANA（凑崎纱夏）生日",
+      "description": "1996 年：TWICE 日本籍成员 SANA（本名湊崎紗夏 凑崎纱夏）出生。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/twice-members-profile/",
+        "https://kpopofficial.com/twice-members-age-and-birthday-calendar/"
+      ]
+    },
+    {
+      "id": "birthday-jihyo",
+      "date": "1997-02-01",
+      "summary": "🎂 JIHYO（朴志效）生日",
+      "description": "1997 年：TWICE 队长 JIHYO（本名박지효 朴志效，出生名박지수）出生。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/twice-members-profile/",
+        "https://kpopofficial.com/twice-members-age-and-birthday-calendar/"
+      ]
+    },
+    {
+      "id": "birthday-mina",
+      "date": "1997-03-24",
+      "summary": "🎂 MINA（名井南）生日",
+      "description": "1997 年：TWICE 日本籍成员 MINA（本名名井南）出生。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/twice-members-profile/",
+        "https://kpopofficial.com/twice-members-age-and-birthday-calendar/"
+      ]
+    },
+    {
+      "id": "birthday-dahyun",
+      "date": "1998-05-28",
+      "summary": "🎂 DAHYUN（金多贤）生日",
+      "description": "1998 年：TWICE 成员 DAHYUN（本名김다현 金多贤）出生。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/twice-members-profile/",
+        "https://kpopofficial.com/twice-members-age-and-birthday-calendar/"
+      ]
+    },
+    {
+      "id": "birthday-chaeyoung",
+      "date": "1999-04-23",
+      "summary": "🎂 CHAEYOUNG（孙彩瑛）生日",
+      "description": "1999 年：TWICE 成员 CHAEYOUNG（本名손채영 孙彩瑛）出生。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/twice-members-profile/",
+        "https://kpopofficial.com/twice-members-age-and-birthday-calendar/"
+      ]
+    },
+    {
+      "id": "birthday-tzuyu",
+      "date": "1999-06-14",
+      "summary": "🎂 TZUYU（周子瑜）生日",
+      "description": "1999 年：TWICE 忙内、台湾籍成员 TZUYU（本名周子瑜）出生。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/twice-members-profile/",
+        "https://kpopofficial.com/twice-members-age-and-birthday-calendar/"
+      ]
+    },
+    {
+      "id": "debut-anniversary",
+      "date": "2015-10-20",
+      "summary": "🎤 TWICE 出道纪念日",
+      "description": "2015 年：经 JYP 选秀节目《SIXTEEN》组成的九人女团 TWICE 以首张迷你专辑《The Story Begins》出道，主打曲〈Like OOH-AHH〉。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Like_Ooh-Ahh",
+        "https://www.koreatimes.co.kr/amp/entertainment/shows-dramas/20151021/twice-hopes-to-become-koreas-top-girl-band"
+      ]
+    },
+    {
+      "id": "fandom-once",
+      "date": "2015-11-04",
+      "summary": "💜 粉丝名 ONCE 公布纪念日",
+      "description": "2015 年：TWICE 通过 Instagram 公布官方粉丝名 ONCE，取「Once & Twice」之意：粉丝爱一次，TWICE 回报两倍。日期以 Soompi 报道日为准，官方贴文可能更早一两天。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://soompi.com/article/785047wpp/the-name-of-the-fan-club-of-twice-unveiled"
+      ]
+    },
+    {
+      "id": "release-cheer-up",
+      "date": "2016-04-25",
+      "summary": "💿 《PAGE TWO》〈CHEER UP〉发行纪念",
+      "description": "2016 年：发行第二张迷你专辑《PAGE TWO》，主打曲〈CHEER UP〉为 TWICE 赢得首个音乐节目一位和首个大赏。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Twice",
+        "https://www.soompi.com/article/851663wpp/watch-twice-sheds-tears-at-first-ever-win-with-cheer-up-on-mcountdown"
+      ]
+    },
+    {
+      "id": "first-music-show-win",
+      "date": "2016-05-05",
+      "summary": "🏆 首个音乐节目一位",
+      "description": "2016 年：TWICE 凭〈CHEER UP〉在 Mnet《M COUNTDOWN》拿下出道后首个音乐节目一位，成员当场落泪。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/851663wpp/watch-twice-sheds-tears-at-first-ever-win-with-cheer-up-on-mcountdown",
+        "https://en.wikipedia.org/wiki/Twice"
+      ]
+    },
+    {
+      "id": "release-tt",
+      "date": "2016-10-24",
+      "summary": "💿 《TWICEcoaster : LANE 1》〈TT〉发行纪念",
+      "description": "2016 年：发行第三张迷你专辑《TWICEcoaster : LANE 1》，主打曲〈TT〉连续四周登顶 Gaon 数字榜，共获 13 个音乐节目一位，「TT 手势」风靡一时。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/TT_(Twice_song)",
+        "https://en.wikipedia.org/wiki/Twice_albums_discography"
+      ]
+    },
+    {
+      "id": "first-daesang-mma-2016",
+      "date": "2016-11-19",
+      "summary": "🏆 首个大赏：MMA 年度歌曲",
+      "description": "2016 年：TWICE 凭〈CHEER UP〉在 Melon Music Awards 获年度歌曲大赏，出道仅一年即拿下首个大赏；同年 12 月 2 日又获 MAMA 年度歌曲。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/916997wpp/twice-2016-melon-music-awards",
+        "https://www.koreatimes.co.kr/amp/entertainment/shows-dramas/20161120/three-bands-take-honors-at-k-pop-awards"
+      ]
+    },
+    {
+      "id": "japan-debut",
+      "date": "2017-06-28",
+      "summary": "🎤 日本出道纪念日",
+      "description": "2017 年：TWICE 以精选专辑《#TWICE》（主打〈TT (Japanese ver.)〉）正式在日本出道，首周 Oricon 专辑周榜第 2 名。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Twice_(Twice_album)",
+        "https://en.wikipedia.org/wiki/Twice"
+      ]
+    },
+    {
+      "id": "release-twicetagram",
+      "date": "2017-10-30",
+      "summary": "💿 首张正规专辑《twicetagram》发行纪念",
+      "description": "2017 年：发行首张正规专辑《twicetagram》，主打曲〈Likey〉；专辑登顶 Gaon 专辑榜，并成为当年销量最高的 K-pop 女团专辑。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Twicetagram",
+        "https://en.wikipedia.org/wiki/Twice_albums_discography"
+      ]
+    },
+    {
+      "id": "kohaku-first-appearance",
+      "date": "2017-12-31",
+      "summary": "✨ 首次登上 NHK 红白歌会",
+      "description": "2017 年：TWICE 首次出演第 68 届 NHK 红白歌合战，演唱〈TT (Japanese ver.)〉。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/68th_NHK_K%C5%8Dhaku_Uta_Gassen",
+        "https://en.wikipedia.org/wiki/Twice"
+      ]
+    },
+    {
+      "id": "release-what-is-love",
+      "date": "2018-04-09",
+      "summary": "💿 《What is Love?》发行纪念",
+      "description": "2018 年：发行第五张迷你专辑《What is Love?》，同名主打曲〈What is Love?〉。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.grammy.com/news/k-pop-group-twice-release-what-love-ep-music-video",
+        "https://en.wikipedia.org/wiki/Twice_albums_discography"
+      ]
+    },
+    {
+      "id": "release-fancy",
+      "date": "2019-04-22",
+      "summary": "💿 《FANCY YOU》〈FANCY〉发行纪念",
+      "description": "2019 年：发行第七张迷你专辑《FANCY YOU》，主打曲〈FANCY〉。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.upi.com/Entertainment_News/Music/2019/04/22/Twice-releases-new-EP-Fancy-music-video/9661555950761/?mpst=3",
+        "https://en.wikipedia.org/wiki/Twice_albums_discography"
+      ]
+    },
+    {
+      "id": "first-world-tour-twicelights",
+      "date": "2019-05-25",
+      "summary": "🎫 首次世界巡演 TWICELIGHTS 首尔开幕",
+      "description": "2019 年：TWICE 首次世界巡演《TWICELIGHTS》在首尔 KSPO DOME 开幕（5 月 25–26 日），之后巡回亚洲与北美共 25 场。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Twicelights",
+        "https://m.etnews.com/20190526000101"
+      ]
+    },
+    {
+      "id": "billboard-hot100-the-feels",
+      "date": "2021-10-11",
+      "summary": "✨ 〈The Feels〉首次打入 Billboard Hot 100",
+      "description": "2021 年：首支英文单曲〈The Feels〉（10 月 1 日发行）以第 83 名进入美国 Billboard Hot 100，为 TWICE 首次登上该榜（Billboard 于 10 月 11 日公布）。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1493043wpp/twice-enters-billboard-hot-100-for-1st-time-with-the-feels",
+        "https://en.wikipedia.org/wiki/Twice"
+      ]
+    },
+    {
+      "id": "first-us-stadium",
+      "date": "2022-05-14",
+      "summary": "🎫 首次美国体育场演唱会",
+      "description": "2022 年：TWICE 在洛杉矶 Banc of California Stadium 举行两场演唱会（5 月 14–15 日），成为首个在美国体育场开唱的 K-pop 女团。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.rollingstone.com/music/music-live-reviews/twice-first-us-stadium-show-los-angeles-review-1353660",
+        "https://www.allkpop.com/article/2022/05/twice-made-history-this-weekend-with-their-first-ever-stadium-shows-in-the-united-states"
+      ]
+    },
+    {
+      "id": "release-ready-to-be",
+      "date": "2023-03-10",
+      "summary": "💿 《READY TO BE》〈SET ME FREE〉发行纪念",
+      "description": "2023 年：发行第十二张迷你专辑《READY TO BE》，主打曲〈SET ME FREE〉；专辑首周在韩销量破百万，Billboard 200 最高第 2 名。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ready_to_Be",
+        "https://en.wikipedia.org/wiki/Twice_albums_discography"
+      ]
+    },
+    {
+      "id": "misamo-debut",
+      "date": "2023-07-26",
+      "summary": "🎤 小分队 MISAMO 出道纪念日",
+      "description": "2023 年：由 MINA、SANA、MOMO 组成的日本小分队 MISAMO 以迷你专辑《Masterpiece》出道，先行曲〈Do Not Touch〉，专辑登顶 Oricon 周榜。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Masterpiece_(EP)",
+        "https://en.wikipedia.org/wiki/Twice"
+      ]
+    },
+    {
+      "id": "billboard-200-no1",
+      "date": "2024-03-03",
+      "summary": "✨ 首次登顶 Billboard 200",
+      "description": "2024 年：第十三张迷你专辑《With YOU-th》（2 月 23 日发行，主打曲〈ONE SPARK〉）登上美国 Billboard 200 榜首，为 TWICE 首张冠军专辑（Billboard 于 3 月 3 日公布）。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://soompi.com/article/1646042wpp/twice-scores-first-no-1-on-billboard-200-as-with-you-th-achieves-biggest-u-s-sales-week-of-any-album-in-2024",
+        "https://en.wikipedia.org/wiki/With_You-th"
+      ]
+    },
+    {
+      "id": "release-this-is-for",
+      "date": "2025-07-11",
+      "summary": "💿 正规四辑《THIS IS FOR》发行纪念",
+      "description": "2025 年：发行第四张正规专辑《THIS IS FOR》，同名主打曲〈THIS IS FOR〉；专辑登顶 Circle 专辑周榜，Billboard 200 第 6 名。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.koreatimes.co.kr/entertainment/k-pop/20250711/k-pop-girl-group-twice-releases-4th-lp-to-celebrate-10th-anniversary",
+        "https://en.wikipedia.org/wiki/This_Is_For"
+      ]
+    },
+    {
+      "id": "tour-this-is-for-opening",
+      "date": "2025-07-19",
+      "summary": "🎫 第六次世界巡演 THIS IS FOR 开幕",
+      "description": "2025 年：第六次世界巡演《THIS IS FOR》在仁川 Inspire Arena 开幕（7 月 19–20 日），巡演历时一年共 81 场，2026 年 7 月 10–12 日在首尔 KSPO DOME 收官。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/This_Is_For_World_Tour",
+        "https://coverstory.ph/this-is-for-their-once-twice-kick-off-their-6th-world-tour/",
+        "https://mobile.newsis.com/view/NISX20260710_0003703744"
+      ]
+    },
+    {
+      "id": "release-ten",
+      "date": "2025-10-10",
+      "summary": "💿 十周年特别专辑《TEN: The Story Goes On》发行纪念",
+      "description": "2025 年：为纪念出道十周年发行特别专辑《TEN: The Story Goes On》，主打曲〈ME+YOU〉，收录九位成员各自的个人曲；Billboard 200 第 11 名。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.koreaherald.com/article/10590940",
+        "https://en.wikipedia.org/wiki/Ten:_The_Story_Goes_On"
+      ]
+    },
+    {
+      "id": "japan-national-stadium",
+      "date": "2026-04-25",
+      "summary": "✨ 首个登上东京国立竞技场的海外歌手",
+      "description": "2026 年：TWICE 在东京国立竞技场举行三场演唱会（4 月 25、26、28 日），共约 24 万人次，成为首个在此举行个人演唱会的海外歌手。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.starnewskorea.com/en/music/2026/05/01/2026050108211910915",
+        "https://en.wikipedia.org/wiki/This_Is_For_World_Tour"
+      ]
+    },
+    {
+      "id": "ama-2026",
+      "date": "2026-05-25",
+      "summary": "🏆 首次获得全美音乐奖（AMAs）",
+      "description": "2026 年：TWICE 在拉斯维加斯举行的全美音乐奖获「最佳 K-pop 女艺人」，成为首个在 AMAs 获奖的 K-pop 女团（美国当地时间 5 月 25 日）。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sbsstar.net/article/N1008581073/twice-becomes-the-first-kpop-girl-group-to-win-at-the-american-music-awards",
+        "https://www.soompi.com/article/1843681wpp/twice-wins-best-female-k-pop-group-at-2026-american-music-awards"
+      ]
+    },
+    {
+      "id": "concert-film-2027-02-05",
+      "date": "2027-02-05",
+      "summary": "🎫 演唱会电影《TWICE: THIS IS FOR… YOU》全球上映",
+      "description": "以伦敦 O2 Arena 巡演场次拍摄的演唱会电影《TWICE: THIS IS FOR… YOU》计划于 2027 年 2 月 5 日全球院线上映（含 IMAX），北美由 Crosswalk 发行、海外由 Universal 发行；韩国上映日程未定。",
+      "categories": [
+        "TWICE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/en/article/202611120833007",
+        "https://www.screendaily.com/news/universal-pictures-content-group-crosswalk-acquire-k-pop-doc-twice-this-is-for-you/5222155.article"
+      ],
+      "once": true
+    }
+  ]
+}
