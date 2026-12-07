@@ -46,6 +46,12 @@ export const CALENDAR_VISUALS = {
   'i_dle_cn.ics': { emoji: '🃏', colors: ['#ffd9e1', '#e7ddff'], accent: '#d6334f', mascot: 'card' },
   'loona_cn.ics': { emoji: '🌙', colors: ['#fff0c4', '#dfe3ff'], accent: '#4b5bc8', mascot: 'moon' },
   'apple_cn.ics': { emoji: '📱', colors: ['#d8e7fb', '#eef1f6'], accent: '#0a62cf', mascot: 'gizmo' },
+  'openai_cn.ics': { emoji: '💬', colors: ['#cdf0e2', '#eef4f1'], accent: '#0d8a6a', mascot: 'bubble' },
+  'anthropic_cn.ics': { emoji: '📚', colors: ['#fbdcca', '#fbf1e4'], accent: '#b5532f', mascot: 'lantern' },
+  'google_cn.ics': { emoji: '🔍', colors: ['#dde6ff', '#fff3cf'], accent: '#3b5bdb', mascot: 'lens' },
+  'microsoft_cn.ics': { emoji: '☁️', colors: ['#d6ecfa', '#eef7ff'], accent: '#0b74a3', mascot: 'cloud' },
+  'tesla_cn.ics': { emoji: '⚡', colors: ['#fbd6d6', '#eef0f3'], accent: '#c4161c', mascot: 'battery' },
+  'spacex_cn.ics': { emoji: '🚀', colors: ['#dbe1ee', '#fff0dc'], accent: '#33415c', mascot: 'rocket' },
 };
 
 function getGeneratedYear(generatedAt) {
@@ -116,7 +122,7 @@ export function extractCalendarDescription(icsContent) {
 
 // Company calendars mention products like Apple Music or Google Play, so
 // they are matched by file name before any keyword.
-const TECH_FILES = new Set(['apple_cn.ics']);
+const TECH_FILES = new Set(['apple_cn.ics', 'openai_cn.ics', 'anthropic_cn.ics', 'google_cn.ics', 'microsoft_cn.ics', 'tesla_cn.ics', 'spacex_cn.ics']);
 
 export function inferCategory(fileName, icsContent) {
   const title = extractCalendarTitle(fileName, icsContent);

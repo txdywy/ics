@@ -1,0 +1,305 @@
+{
+  "slug": "microsoft",
+  "file": "microsoft_cn.ics",
+  "calendar": {
+    "name": "微软纪念日",
+    "description": "微软创立和上市，历代 Windows、Xbox、Azure、Teams、GitHub Copilot 等产品的发布纪念日，以及收购 GitHub、动视暴雪等里程碑。",
+    "prodid": "-//ics.hackx64.eu.org//Microsoft Milestones CN//ZH",
+    "color": "#0067B8",
+    "timezone": "America/Los_Angeles"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Timeline of Microsoft (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_Microsoft"
+    },
+    {
+      "title": "Microsoft (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Microsoft"
+    },
+    {
+      "title": "Microsoft Source",
+      "url": "https://news.microsoft.com/source/"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处，日期按事件发生地的当地日期。发布会、开发者大会等日期以公司正式公布为准，公布后再以 once 事件加入；传闻不收。",
+  "events": [
+    {
+      "id": "founded-19750404",
+      "date": "1975-04-04",
+      "summary": "🏢 微软创立",
+      "description": "1975 年：比尔·盖茨和保罗·艾伦在新墨西哥州阿尔伯克基创立微软。2025 年微软迎来 50 周年。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Timeline_of_Microsoft",
+        "https://blogs.microsoft.com/blog/2025/04/04/celebrating-microsofts-50-years/"
+      ]
+    },
+    {
+      "id": "ibm-pc-19810812",
+      "date": "1981-08-12",
+      "summary": "💾 IBM PC 发布，搭载微软 DOS",
+      "description": "1981 年：IBM 个人电脑发布，操作系统是微软提供的 PC DOS（MS-DOS）。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Timeline_of_Microsoft"
+      ]
+    },
+    {
+      "id": "windows-1-19851120",
+      "date": "1985-11-20",
+      "summary": "🪟 Windows 1.0 上市",
+      "description": "1985 年：Windows 1.0 上市。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Timeline_of_Microsoft"
+      ]
+    },
+    {
+      "id": "ipo-19860313",
+      "date": "1986-03-13",
+      "summary": "📈 微软上市",
+      "description": "1986 年：微软在纳斯达克上市。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Timeline_of_Microsoft"
+      ]
+    },
+    {
+      "id": "windows-3-19900522",
+      "date": "1990-05-22",
+      "summary": "🪟 Windows 3.0 上市",
+      "description": "1990 年：Windows 3.0 上市。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Timeline_of_Microsoft"
+      ]
+    },
+    {
+      "id": "windows-95-19950824",
+      "date": "1995-08-24",
+      "summary": "🪟 Windows 95 上市",
+      "description": "1995 年：Windows 95 上市，开始菜单首次登场；Internet Explorer 1 随 Plus! 包一同推出。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Timeline_of_Microsoft",
+        "https://en.wikipedia.org/wiki/Internet_Explorer_1"
+      ]
+    },
+    {
+      "id": "windows-xp-20011025",
+      "date": "2001-10-25",
+      "summary": "🪟 Windows XP 上市",
+      "description": "2001 年：Windows XP 上市。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Timeline_of_Microsoft"
+      ]
+    },
+    {
+      "id": "xbox-20011115",
+      "date": "2001-11-15",
+      "summary": "🎮 初代 Xbox 上市",
+      "description": "2001 年：微软第一台游戏主机 Xbox 在北美上市。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Timeline_of_Microsoft"
+      ]
+    },
+    {
+      "id": "bing-20090603",
+      "date": "2009-06-03",
+      "summary": "🔍 必应上线",
+      "description": "2009 年：搜索引擎必应（Bing）上线，取代 Live Search。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Microsoft_Bing"
+      ]
+    },
+    {
+      "id": "windows-7-20091022",
+      "date": "2009-10-22",
+      "summary": "🪟 Windows 7 上市",
+      "description": "2009 年：Windows 7 上市。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Timeline_of_Microsoft"
+      ]
+    },
+    {
+      "id": "azure-20100201",
+      "date": "2010-02-01",
+      "summary": "☁️ Azure 正式商用",
+      "description": "2010 年：云平台 Windows Azure 正式商用。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Microsoft_Azure"
+      ]
+    },
+    {
+      "id": "nadella-20140204",
+      "date": "2014-02-04",
+      "summary": "👔 纳德拉出任 CEO",
+      "description": "2014 年：萨提亚·纳德拉接替史蒂夫·鲍尔默出任微软 CEO。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Timeline_of_Microsoft"
+      ]
+    },
+    {
+      "id": "windows-10-20150729",
+      "date": "2015-07-29",
+      "summary": "🪟 Windows 10 上市",
+      "description": "2015 年：Windows 10 上市。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Timeline_of_Microsoft"
+      ]
+    },
+    {
+      "id": "teams-20170314",
+      "date": "2017-03-14",
+      "summary": "👥 Teams 全球上线",
+      "description": "2017 年：协作软件 Microsoft Teams 面向全球上线。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Microsoft_Teams"
+      ]
+    },
+    {
+      "id": "github-20180604",
+      "date": "2018-06-04",
+      "summary": "🐙 宣布收购 GitHub",
+      "description": "2018 年：微软宣布以 75 亿美元收购 GitHub。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://news.microsoft.com/source/2018/06/04/microsoft-to-acquire-github-for-7-5-billion/"
+      ]
+    },
+    {
+      "id": "openai-20190722",
+      "date": "2019-07-22",
+      "summary": "🤝 与 OpenAI 结成合作",
+      "description": "2019 年：微软与 OpenAI 结成合作，投资 10 亿美元。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://news.microsoft.com/source/2019/07/22/openai-forms-exclusive-computing-partnership-with-microsoft-to-build-new-azure-ai-supercomputing-technologies/"
+      ]
+    },
+    {
+      "id": "copilot-20210629",
+      "date": "2021-06-29",
+      "summary": "🧑‍✈️ GitHub Copilot 预览",
+      "description": "2021 年：AI 编程助手 GitHub Copilot 开放技术预览。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/GitHub_Copilot"
+      ]
+    },
+    {
+      "id": "windows-11-20211005",
+      "date": "2021-10-05",
+      "summary": "🪟 Windows 11 上市",
+      "description": "2021 年：Windows 11 上市。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Timeline_of_Microsoft"
+      ]
+    },
+    {
+      "id": "bing-chat-20230207",
+      "date": "2023-02-07",
+      "summary": "💬 新必应 AI 聊天上线",
+      "description": "2023 年：带 AI 聊天的新必应开始推出。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Microsoft_Bing"
+      ]
+    },
+    {
+      "id": "activision-20231013",
+      "date": "2023-10-13",
+      "summary": "🎮 完成收购动视暴雪",
+      "description": "2023 年：微软完成对动视暴雪的收购，交易额约 690 亿美元。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Timeline_of_Microsoft",
+        "https://www.gameinformer.com/news/2023/10/13/breaking-microsoft-has-officially-acquired-activision-blizzard"
+      ]
+    },
+    {
+      "id": "m365-copilot-20231101",
+      "date": "2023-11-01",
+      "summary": "✈️ Microsoft 365 Copilot 上市",
+      "description": "2023 年：Microsoft 365 Copilot 面向企业客户正式上市。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://www.microsoft.com/en-us/microsoft-365/blog/2023/09/21/announcing-microsoft-365-copilot-general-availability/"
+      ]
+    }
+  ]
+}

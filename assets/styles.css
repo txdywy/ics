@@ -1548,6 +1548,12 @@ body.is-compact-view .card__footer {
   --pat-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Crect x='5' y='5' width='12' height='16' rx='2.5' fill='%23ff4f6b' opacity='.26'/%3E%3Cpath d='M34 30c-2-2.5-5.5 0-3 3l3 3 3-3c2.5-3-1-5.5-3-3z' fill='%239b6bff' opacity='.42'/%3E%3C/svg%3E");
   --pat-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M16 5a9 9 0 1 0 6 15a7 7 0 1 1 -6 -15z' fill='%23f2c440' opacity='.42'/%3E%3Cpath d='M34 26l1.4 4 4 1.4-4 1.4L34 37l-1.4-4.2-4-1.4 4-1.4z' fill='%237d8cff' opacity='.42'/%3E%3C/svg%3E");
   --pat-gizmo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Crect x='6' y='5' width='11' height='18' rx='3' fill='none' stroke='%230a66d8' stroke-width='2' opacity='.36'/%3E%3Cpath d='M11.5 5V2m0 1c-2-2-4-2-4-1m4 1c2-2 4-2 4-1' stroke='%235cbf5a' stroke-width='1.6' fill='none' opacity='.5'/%3E%3Cpath d='M34 26l1.4 4 4 1.4-4 1.4L34 37l-1.4-4.2-4-1.4 4-1.4z' fill='%23e8b400' opacity='.5'/%3E%3C/svg%3E");
+  --pat-bubble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M5 6h14a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-8l-4 4v-4H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z' fill='none' stroke='%230d8a6a' stroke-width='2' opacity='.36'/%3E%3Ccircle cx='30' cy='34' r='2' fill='%230d8a6a' opacity='.4'/%3E%3Ccircle cx='36' cy='34' r='2' fill='%230d8a6a' opacity='.4'/%3E%3Ccircle cx='42' cy='34' r='2' fill='%230d8a6a' opacity='.4'/%3E%3C/svg%3E");
+  --pat-lantern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Crect x='6' y='6' width='12' height='16' rx='4' fill='%23d97757' opacity='.32'/%3E%3Cpath d='M9 6c0-4 6-4 6 0' stroke='%23b5532f' stroke-width='1.6' fill='none' opacity='.4'/%3E%3Cpath d='M34 26l1.4 4 4 1.4-4 1.4L34 37l-1.4-4.2-4-1.4 4-1.4z' fill='%23e8b400' opacity='.5'/%3E%3C/svg%3E");
+  --pat-lens: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Ccircle cx='11' cy='11' r='6' fill='none' stroke='%233b5bdb' stroke-width='2.2' opacity='.38'/%3E%3Cpath d='M15.5 15.5l5 5' stroke='%23e8b400' stroke-width='2.6' stroke-linecap='round' opacity='.5'/%3E%3Ccircle cx='32' cy='32' r='2.4' fill='%23ea4335' opacity='.4'/%3E%3Ccircle cx='39' cy='36' r='2.4' fill='%2334a853' opacity='.4'/%3E%3C/svg%3E");
+  --pat-cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M7 20a5 5 0 0 1 1-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8z' fill='%230b7fab' opacity='.3'/%3E%3Cpath d='M34 26l1.4 4 4 1.4-4 1.4L34 37l-1.4-4.2-4-1.4 4-1.4z' fill='%23e8b400' opacity='.5'/%3E%3C/svg%3E");
+  --pat-battery: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Crect x='6' y='7' width='11' height='16' rx='3' fill='none' stroke='%23c4161c' stroke-width='2' opacity='.36'/%3E%3Crect x='9' y='4' width='5' height='3' rx='1' fill='%23c4161c' opacity='.36'/%3E%3Cpath d='M35 24l-6 9h5l-2 7 7-10h-5z' fill='%23e8b400' opacity='.55'/%3E%3C/svg%3E");
+  --pat-rocket: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Cpath d='M12 3c5 4 6 10 5 16H7C6 13 7 7 12 3z' fill='%2333415c' opacity='.32'/%3E%3Cpath d='M9 20c0 4 2 6 3 8 1-2 3-4 3-8z' fill='%23ff9a3c' opacity='.45'/%3E%3Ccircle cx='34' cy='32' r='1.8' fill='%23e8b400' opacity='.6'/%3E%3Ccircle cx='40' cy='26' r='1.2' fill='%2333415c' opacity='.4'/%3E%3C/svg%3E");
   --theme-pattern: var(--pat-pagey);
 }
 
@@ -1574,6 +1580,12 @@ body.is-compact-view .card__footer {
 .calendar-card[data-mascot="card"] { --pattern: var(--pat-card); }
 .calendar-card[data-mascot="moon"] { --pattern: var(--pat-moon); }
 .calendar-card[data-mascot="gizmo"] { --pattern: var(--pat-gizmo); }
+.calendar-card[data-mascot="bubble"] { --pattern: var(--pat-bubble); }
+.calendar-card[data-mascot="lantern"] { --pattern: var(--pat-lantern); }
+.calendar-card[data-mascot="lens"] { --pattern: var(--pat-lens); }
+.calendar-card[data-mascot="cloud"] { --pattern: var(--pat-cloud); }
+.calendar-card[data-mascot="battery"] { --pattern: var(--pat-battery); }
+.calendar-card[data-mascot="rocket"] { --pattern: var(--pat-rocket); }
 
 /* Site skins: the picker in the hero swaps accent colours, glows and the
    hero's motif. Each has a light and a dark set. */
@@ -1703,6 +1715,42 @@ body.is-compact-view .card__footer {
   --accent: #0a62cf; --accent-strong: #0a62cf; --accent-glow: rgba(10, 98, 207, 0.26); --accent-ink: #073a78; --accent-soft: #e2eeff; --butter: #eef1f6;
   --tea: #1d3a66;
 }
+:root[data-theme="bubble"] {
+  --theme-pattern: var(--pat-bubble);
+  --bg-glow-1: rgba(196, 238, 222, 0.82); --bg-glow-2: rgba(226, 240, 234, 0.6); --bg-glow-3: rgba(255, 240, 190, 0.4);
+  --accent: #0d8a6a; --accent-strong: #0d8a6a; --accent-glow: rgba(13, 138, 106, 0.26); --accent-ink: #064a39; --accent-soft: #d9f4ea; --butter: #f1f6f3;
+  --tea: #1f5a4b;
+}
+:root[data-theme="lantern"] {
+  --theme-pattern: var(--pat-lantern);
+  --bg-glow-1: rgba(255, 214, 190, 0.82); --bg-glow-2: rgba(250, 236, 214, 0.65); --bg-glow-3: rgba(255, 228, 170, 0.45);
+  --accent: #b5532f; --accent-strong: #b5532f; --accent-glow: rgba(181, 83, 47, 0.26); --accent-ink: #5e2a16; --accent-soft: #fbe3d6; --butter: #fff4e2;
+  --tea: #6b3a26;
+}
+:root[data-theme="lens"] {
+  --theme-pattern: var(--pat-lens);
+  --bg-glow-1: rgba(214, 226, 255, 0.82); --bg-glow-2: rgba(255, 236, 180, 0.5); --bg-glow-3: rgba(210, 240, 215, 0.45);
+  --accent: #3b5bdb; --accent-strong: #3b5bdb; --accent-glow: rgba(59, 91, 219, 0.26); --accent-ink: #1c2f7a; --accent-soft: #e4eaff; --butter: #fff6d8;
+  --tea: #24357a;
+}
+:root[data-theme="cloud"] {
+  --theme-pattern: var(--pat-cloud);
+  --bg-glow-1: rgba(200, 232, 252, 0.85); --bg-glow-2: rgba(230, 244, 255, 0.65); --bg-glow-3: rgba(255, 240, 190, 0.4);
+  --accent: #0b74a3; --accent-strong: #0b74a3; --accent-glow: rgba(11, 116, 163, 0.26); --accent-ink: #053e59; --accent-soft: #dcf1fb; --butter: #eef8ff;
+  --tea: #174a66;
+}
+:root[data-theme="battery"] {
+  --theme-pattern: var(--pat-battery);
+  --bg-glow-1: rgba(255, 206, 206, 0.8); --bg-glow-2: rgba(236, 238, 242, 0.7); --bg-glow-3: rgba(210, 240, 210, 0.4);
+  --accent: #c4161c; --accent-strong: #c4161c; --accent-glow: rgba(196, 22, 28, 0.26); --accent-ink: #650a0d; --accent-soft: #fde0e0; --butter: #f1f3f5;
+  --tea: #5a1d1f;
+}
+:root[data-theme="rocket"] {
+  --theme-pattern: var(--pat-rocket);
+  --bg-glow-1: rgba(214, 222, 240, 0.85); --bg-glow-2: rgba(236, 238, 248, 0.65); --bg-glow-3: rgba(255, 222, 180, 0.4);
+  --accent: #33415c; --accent-strong: #33415c; --accent-glow: rgba(51, 65, 92, 0.26); --accent-ink: #151d2e; --accent-soft: #e3e8f2; --butter: #fff1dc;
+  --tea: #26314a;
+}
 @media (prefers-color-scheme: dark) {
   :root[data-theme="dango"] { --bg-glow-1: rgba(255, 143, 181, 0.16); --bg-glow-2: rgba(150, 210, 130, 0.1); --accent: #ff9fbf; --accent-ink: #ffd3e1; --accent-soft: rgba(255, 159, 191, 0.18); --butter: rgba(255, 228, 140, 0.14); }
   :root[data-theme="bunny"] { --bg-glow-1: rgba(255, 110, 130, 0.17); --bg-glow-2: rgba(255, 170, 200, 0.1); --accent: #ff8a96; --accent-ink: #ffd0d5; --accent-soft: rgba(255, 138, 150, 0.18); --butter: rgba(255, 200, 220, 0.1); }
@@ -1726,6 +1774,12 @@ body.is-compact-view .card__footer {
   :root[data-theme="card"] { --bg-glow-1: rgba(255, 80, 107, 0.18); --bg-glow-2: rgba(155, 107, 255, 0.14); --accent: #ff8c9e; --accent-strong: #d6334f; --accent-ink: #ffd2da; --accent-soft: rgba(255, 140, 158, 0.18); --butter: rgba(190, 160, 255, 0.1); }
   :root[data-theme="moon"] { --bg-glow-1: rgba(125, 140, 255, 0.2); --bg-glow-2: rgba(255, 220, 120, 0.12); --accent: #a9b4ff; --accent-strong: #4b5bc8; --accent-ink: #dde1ff; --accent-soft: rgba(169, 180, 255, 0.18); --butter: rgba(255, 228, 140, 0.12); --tea: #cdd3ff; }
   :root[data-theme="gizmo"] { --bg-glow-1: rgba(80, 150, 255, 0.18); --bg-glow-2: rgba(170, 185, 210, 0.1); --accent: #86b6ff; --accent-strong: #2f7ae6; --accent-ink: #d6e6ff; --accent-soft: rgba(134, 182, 255, 0.17); --butter: rgba(190, 205, 230, 0.1); --tea: #c9dcff; }
+  :root[data-theme="bubble"] { --bg-glow-1: rgba(60, 200, 160, 0.17); --bg-glow-2: rgba(140, 200, 180, 0.1); --accent: #6fd6b6; --accent-strong: #159a77; --accent-ink: #c8f2e4; --accent-soft: rgba(111, 214, 182, 0.16); --butter: rgba(200, 240, 220, 0.1); --tea: #b6ecd9; }
+  :root[data-theme="lantern"] { --bg-glow-1: rgba(230, 130, 90, 0.18); --bg-glow-2: rgba(220, 180, 130, 0.1); --accent: #f0a07c; --accent-strong: #c4623b; --accent-ink: #ffdccb; --accent-soft: rgba(240, 160, 124, 0.17); --butter: rgba(240, 210, 160, 0.1); --tea: #ffd2bd; }
+  :root[data-theme="lens"] { --bg-glow-1: rgba(100, 130, 255, 0.2); --bg-glow-2: rgba(255, 200, 80, 0.1); --accent: #9db0ff; --accent-strong: #4b6be6; --accent-ink: #dce3ff; --accent-soft: rgba(157, 176, 255, 0.17); --butter: rgba(255, 220, 120, 0.1); --tea: #cbd6ff; }
+  :root[data-theme="cloud"] { --bg-glow-1: rgba(70, 170, 230, 0.18); --bg-glow-2: rgba(150, 200, 240, 0.1); --accent: #7cc8ef; --accent-strong: #1a8cc2; --accent-ink: #d3efff; --accent-soft: rgba(124, 200, 239, 0.17); --butter: rgba(190, 225, 250, 0.1); --tea: #c0e6fb; }
+  :root[data-theme="battery"] { --bg-glow-1: rgba(240, 70, 70, 0.17); --bg-glow-2: rgba(180, 190, 200, 0.1); --accent: #ff8a8a; --accent-strong: #d42a30; --accent-ink: #ffd6d6; --accent-soft: rgba(255, 138, 138, 0.16); --butter: rgba(200, 210, 220, 0.1); --tea: #ffcaca; }
+  :root[data-theme="rocket"] { --bg-glow-1: rgba(90, 110, 170, 0.22); --bg-glow-2: rgba(255, 170, 80, 0.1); --accent: #a9b8de; --accent-strong: #4a5c88; --accent-ink: #dde5f8; --accent-soft: rgba(169, 184, 222, 0.17); --butter: rgba(255, 200, 130, 0.1); --tea: #ccd6f0; }
 }
 
 .hero::before {
