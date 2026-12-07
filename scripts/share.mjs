@@ -67,6 +67,22 @@ export const SHARE_CONFIG = {
     slug: 'rescene',
     highlights: ['RESCENE 出道纪念日', 'LOVE ATTACK', 'Woni', 'Minami', 'Zena'],
   },
+  'pokemon_cn.ics': {
+    slug: 'pokemon',
+    highlights: ['宝可梦日', '金／银', 'Pokémon GO', '朱／紫', 'TV 动画'],
+  },
+  'ultraman_cn.ics': {
+    slug: 'ultraman',
+    highlights: ['奥特曼之日', '《奥特曼》开播', '迪迦', '赛文', '圆谷英二诞辰'],
+  },
+  'slam_dunk_cn.ics': {
+    slug: 'slam-dunk',
+    highlights: ['连载开始', 'TV 动画开播', '井上雄彦生日', '新剧场版日本上映', '内地上映'],
+  },
+  'zelda_cn.ics': {
+    slug: 'zelda',
+    highlights: ['初代发售', '时之笛》发售', '旷野之息', '王国之泪', '宫本茂生日'],
+  },
 };
 
 // Bump when the poster layout changes, so committed images count as stale.
@@ -87,6 +103,10 @@ const POSTER_LINES = {
   flame: 'FEARNOT，无所畏惧！',
   magnet: '好日子都被我吸过来啦',
   perfume: '每张专辑都有自己的香气',
+  capsule: '训练家，今天也去冒险吧',
+  hero: '光之能量充满！',
+  hoop: '热血不止，篮下见',
+  sprout: '新的冒险就在前方',
 };
 
 // A mascot as a standalone SVG document, for the image renderer.

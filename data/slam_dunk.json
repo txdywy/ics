@@ -1,0 +1,376 @@
+{
+  "slug": "slam-dunk",
+  "file": "slam_dunk_cn.ics",
+  "calendar": {
+    "name": "灌篮高手纪念日",
+    "description": "收录《灌篮高手》漫画连载、单行本、TV 动画、历届剧场版与新剧场版电影的纪念日，以及作者井上雄彦的生日。",
+    "prodid": "-//ics.hackx64.eu.org//Slam Dunk Milestones CN//ZH",
+    "color": "#D0451B",
+    "timezone": "Asia/Tokyo"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Slam Dunk (manga) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)"
+    },
+    {
+      "title": "SLAM DUNK - Wikipedia（日文）",
+      "url": "https://ja.wikipedia.org/wiki/SLAM_DUNK"
+    },
+    {
+      "title": "List of Slam Dunk chapters - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Slam_Dunk_chapters"
+    },
+    {
+      "title": "The First Slam Dunk - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_First_Slam_Dunk"
+    },
+    {
+      "title": "映画『THE FIRST SLAM DUNK』公式サイト",
+      "url": "https://slamdunk-movie.jp/"
+    },
+    {
+      "title": "中新网：《灌篮高手》内地上映",
+      "url": "https://www.chinanews.com.cn/cul/2023/04-25/9996376.shtml"
+    },
+    {
+      "title": "Takehiko Inoue - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Takehiko_Inoue"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程只在当年出现。发售、上映日期一律采用日本日期，另单列《THE FIRST SLAM DUNK》中国内地上映日。",
+  "events": [
+    {
+      "id": "inoue-birthday",
+      "date": "1967-01-12",
+      "summary": "🎂 井上雄彦生日",
+      "description": "1967 年：《灌篮高手》作者井上雄彦出生于日本鹿儿岛县大口市（今伊佐市）。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Takehiko_Inoue",
+        "https://ja.wikipedia.org/wiki/井上雄彦"
+      ]
+    },
+    {
+      "id": "manga-serialization-start",
+      "date": "1990-10-01",
+      "summary": "🏀 《周刊少年Jump》连载开始",
+      "description": "1990 年：《灌篮高手》在《周刊少年Jump》1990 年第 42 期开始连载，该期当天发售。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)",
+        "https://www.oricon.co.jp/news/2253902/full/"
+      ]
+    },
+    {
+      "id": "manga-volume-1",
+      "date": "1991-02-08",
+      "summary": "📚 单行本第 1 卷发售纪念",
+      "description": "1991 年：集英社 Jump Comics 版单行本第 1 卷《樱木君》发售。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)",
+        "https://ja.wikipedia.org/wiki/SLAM_DUNK",
+        "https://en.wikipedia.org/wiki/List_of_Slam_Dunk_chapters"
+      ]
+    },
+    {
+      "id": "tv-anime-start",
+      "date": "1993-10-16",
+      "summary": "📺 TV 动画开播纪念",
+      "description": "1993 年：东映动画制作的 TV 动画《灌篮高手》在朝日电视台开播。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)",
+        "https://ja.wikipedia.org/wiki/SLAM_DUNK"
+      ]
+    },
+    {
+      "id": "movie-1",
+      "date": "1994-03-12",
+      "summary": "🎬 首部剧场版上映纪念",
+      "description": "1994 年：首部动画电影《灌篮高手》剧场版在日本上映。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://eiga.com/movie/74178/",
+        "https://anime.eiga.com/program/103226/",
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)"
+      ]
+    },
+    {
+      "id": "movie-2",
+      "date": "1994-07-09",
+      "summary": "🎬 剧场版《全国制霸吧！樱木花道》",
+      "description": "1994 年：第二部动画电影《灌篮高手 全国制霸吧！樱木花道》在日本上映。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=1142",
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)"
+      ]
+    },
+    {
+      "id": "movie-3",
+      "date": "1995-03-04",
+      "summary": "🎬 剧场版《湘北最大的危机》",
+      "description": "1995 年：第三部动画电影《灌篮高手 湘北最大的危机！燃烧吧樱木花道》在日本上映。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://eiga.com/movie/74104",
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)"
+      ]
+    },
+    {
+      "id": "movie-4",
+      "date": "1995-07-15",
+      "summary": "🎬 剧场版《花道与流川的炽热之夏》",
+      "description": "1995 年：第四部动画电影《灌篮高手 咆哮吧篮球魂！！花道与流川的炽热之夏》在日本上映。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://anime.eiga.com/program/103285/",
+        "https://ja.wikipedia.org/wiki/SLAM_DUNK"
+      ]
+    },
+    {
+      "id": "tv-anime-end",
+      "date": "1996-03-23",
+      "summary": "📺 TV 动画完结纪念",
+      "description": "1996 年：TV 动画《灌篮高手》在朝日电视台播出最终话，全 101 集。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)",
+        "https://ja.wikipedia.org/wiki/SLAM_DUNK"
+      ]
+    },
+    {
+      "id": "manga-final-chapter",
+      "date": "1996-06-17",
+      "summary": "🏁 漫画连载完结纪念",
+      "description": "1996 年：《灌篮高手》在《周刊少年Jump》1996 年第 27 期刊出最终话，全 276 话完结。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)",
+        "https://www.oricon.co.jp/news/2253902/full/"
+      ]
+    },
+    {
+      "id": "manga-volume-31",
+      "date": "1996-10-03",
+      "summary": "📚 单行本最终第 31 卷发售",
+      "description": "1996 年：单行本第 31 卷《湘北高校篮球部》发售，Jump Comics 版全 31 卷出齐。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)",
+        "https://ja.wikipedia.org/wiki/SLAM_DUNK",
+        "https://en.wikipedia.org/wiki/List_of_Slam_Dunk_chapters"
+      ]
+    },
+    {
+      "id": "kanzenban-volume-1",
+      "date": "2001-03-19",
+      "summary": "📚 完全版第 1 卷发售纪念",
+      "description": "2001 年：全 24 卷的《灌篮高手》完全版第 1 卷发售。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)",
+        "https://ja.wikipedia.org/wiki/SLAM_DUNK"
+      ]
+    },
+    {
+      "id": "ten-days-after",
+      "date": "2004-12-03",
+      "summary": "🖍️ 黑板漫画「那之后的十天」",
+      "description": "2004 年：为纪念单行本销量突破 1 亿册，井上雄彦在废校的神奈川县立三崎高中用粉笔在 23 块黑板上画下最终话十天后的故事，展出三天后擦去。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)",
+        "https://imidas.jp/hotkeyword/detail/L-00-207-09-05-H009.html"
+      ]
+    },
+    {
+      "id": "ten-days-after-book",
+      "date": "2009-04-10",
+      "summary": "📖 「那之后的十天」完全版出版",
+      "description": "2009 年：黑板漫画「那之后的十天」以书籍形式出版。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)",
+        "https://ja.wikipedia.org/wiki/SLAM_DUNK"
+      ]
+    },
+    {
+      "id": "shinsoban-volume-1",
+      "date": "2018-06-01",
+      "summary": "📚 新装再编版第 1 卷发售",
+      "description": "2018 年：全 20 卷的《灌篮高手》新装再编版第 1 卷发售，此后四个月连续刊行。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)",
+        "https://ja.wikipedia.org/wiki/SLAM_DUNK",
+        "https://en.wikipedia.org/wiki/List_of_Slam_Dunk_chapters"
+      ]
+    },
+    {
+      "id": "shinsoban-complete",
+      "date": "2018-09-01",
+      "summary": "📚 新装再编版全 20 卷出齐",
+      "description": "2018 年：新装再编版第 15–20 卷同日发售，全套出齐。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)",
+        "https://ja.wikipedia.org/wiki/SLAM_DUNK",
+        "https://en.wikipedia.org/wiki/List_of_Slam_Dunk_chapters"
+      ]
+    },
+    {
+      "id": "movie-announced",
+      "date": "2021-01-07",
+      "summary": "📣 新剧场版制作决定",
+      "description": "2021 年：井上雄彦在官方推特宣布《灌篮高手》将推出全新动画电影。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://www.famitsu.com/news/202101/07212530.html",
+        "https://press.moviewalker.jp/news/article/1091652/"
+      ]
+    },
+    {
+      "id": "movie-teaser-visual",
+      "date": "2021-08-13",
+      "summary": "🖼️ 新剧场版首张视觉图公开",
+      "description": "2021 年：新剧场版公开预告视觉图与预告影像，并公布由井上雄彦亲自担任导演和编剧。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://press.moviewalker.jp/news/article/1091652/",
+        "https://en.wikipedia.org/wiki/The_First_Slam_Dunk"
+      ]
+    },
+    {
+      "id": "movie-title-announced",
+      "date": "2022-07-02",
+      "summary": "📣 新剧场版片名公布",
+      "description": "2022 年：官方推特公布新剧场版正式片名《THE FIRST SLAM DUNK》及 12 月 3 日的日本上映日。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://www.famitsu.com/news/202207/02267235.html",
+        "https://press.moviewalker.jp/news/article/1091652/"
+      ]
+    },
+    {
+      "id": "slam-dunk-jump",
+      "date": "2022-11-08",
+      "summary": "📕 《SLAM DUNK JUMP》发售",
+      "description": "2022 年：集英社推出整本都是《灌篮高手》的特别版 Jump，精选原作 24 话。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://www.famitsu.com/news/202210/15279429.html",
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)"
+      ]
+    },
+    {
+      "id": "the-first-slam-dunk-japan",
+      "date": "2022-12-03",
+      "summary": "🎬 新剧场版日本上映纪念",
+      "description": "2022 年：井上雄彦亲自执导的动画电影《THE FIRST SLAM DUNK》在日本上映。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_First_Slam_Dunk",
+        "https://en.wikipedia.org/wiki/Slam_Dunk_(manga)",
+        "https://ja.wikipedia.org/wiki/SLAM_DUNK"
+      ]
+    },
+    {
+      "id": "japan-academy-award",
+      "date": "2023-03-10",
+      "summary": "🏆 获日本电影学院奖最佳动画",
+      "description": "2023 年：《THE FIRST SLAM DUNK》在第 46 届日本电影学院奖颁奖礼上获最优秀动画作品奖。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://www.oricon.co.jp/news/2270985/full/",
+        "https://ja.wikipedia.org/wiki/井上雄彦"
+      ]
+    },
+    {
+      "id": "the-first-slam-dunk-china",
+      "date": "2023-04-20",
+      "summary": "🎬 电影《灌篮高手》内地上映",
+      "description": "2023 年：《THE FIRST SLAM DUNK》以《灌篮高手》之名在中国内地零点上映。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://www.chinanews.com.cn/cul/2023/04-25/9996376.shtml"
+      ]
+    },
+    {
+      "id": "the-first-slam-dunk-bluray",
+      "date": "2024-02-28",
+      "summary": "💿 新剧场版蓝光发售",
+      "description": "2024 年：《THE FIRST SLAM DUNK》在日本推出蓝光及 DVD。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://slamdunk-movie.jp/",
+        "https://en.wikipedia.org/wiki/The_First_Slam_Dunk"
+      ]
+    },
+    {
+      "id": "the-first-slam-dunk-2027-in-cinema",
+      "date": "2027-03-20",
+      "summary": "🎬 新剧场版 2027 日本重映",
+      "description": "2027 年：《THE FIRST SLAM DUNK 2027 in cinema》在日本全国限期上映，至 4 月 1 日止。",
+      "categories": [
+        "灌篮高手"
+      ],
+      "sources": [
+        "https://slamdunk-movie.jp/",
+        "https://www.cinematoday.jp/news/N0156936"
+      ],
+      "once": true
+    }
+  ]
+}
