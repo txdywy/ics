@@ -38,6 +38,7 @@ test('the K-pop girl group calendars share their own category; the other feeds k
   const root = new URL('../', import.meta.url);
   const expected = {
     'blackpink_cn.ics': 'kpop', 'ive_cn.ics': 'kpop', 'aespa_cn.ics': 'kpop', 'le_sserafim_cn.ics': 'kpop', 'illit_cn.ics': 'kpop', 'rescene_cn.ics': 'kpop',
+    'twice_cn.ics': 'kpop', 'babymonster_cn.ics': 'kpop', 'itzy_cn.ics': 'kpop', 'i_dle_cn.ics': 'kpop', 'loona_cn.ics': 'kpop',
     'mayday_ios_icloud_named_calendar.ics': 'music', 'jay_chou_cn.ics': 'music', 'genshin_birthdays_cn.ics': 'game',
     'sanrio_birthdays_cn.ics': 'cute', 'hp_birthdays_cn_ios_strict.ics': 'fantasy', 'Chiikawa小可爱主题日历_中文版_Apple兼容.ics': 'cute',
   };

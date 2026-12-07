@@ -1,0 +1,417 @@
+{
+  "slug": "itzy",
+  "file": "itzy_cn.ics",
+  "calendar": {
+    "name": "ITZY 纪念日",
+    "description": "ITZY 五位成员的生日、出道与 MIDZY 纪念日、代表作和成员个人出道日，以及已官宣的年末舞台。",
+    "prodid": "-//ics.hackx64.eu.org//ITZY Milestones CN//ZH",
+    "color": "#2F6FD6",
+    "timezone": "Asia/Seoul"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Itzy - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Itzy"
+    },
+    {
+      "title": "ITZY Members Profile - Kprofiles",
+      "url": "https://kprofiles.com/itzy-members-profile/"
+    },
+    {
+      "title": "All 5 ITZY Members Renew Contracts With JYP Entertainment - Soompi",
+      "url": "https://www.soompi.com/article/1785809wpp/all-5-itzy-members-renew-contracts-with-jyp-entertainment"
+    },
+    {
+      "title": "List of Itzy concert tours - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Itzy_concert_tours"
+    },
+    {
+      "title": "2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN - ぴあ",
+      "url": "https://lp.p.pia.jp/event/music/507665/index.html"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程（演唱会、颁奖礼等）只在当年出现。",
+  "events": [
+    {
+      "id": "birthday-yeji",
+      "date": "2000-05-26",
+      "summary": "🎂 YEJI（黄礼志）生日",
+      "description": "2000 年：ITZY 队长 YEJI（本名황예지 黄礼志）出生于韩国。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Yeji_(singer)",
+        "https://kprofiles.com/itzy-members-profile/"
+      ]
+    },
+    {
+      "id": "birthday-lia",
+      "date": "2000-07-21",
+      "summary": "🎂 LIA（崔智秀）生日",
+      "description": "2000 年：ITZY 主唱 LIA（本名최지수 崔智秀）出生于仁川。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lia_(South_Korean_singer)",
+        "https://kprofiles.com/itzy-members-profile/"
+      ]
+    },
+    {
+      "id": "birthday-ryujin",
+      "date": "2001-04-17",
+      "summary": "🎂 RYUJIN（申留真）生日",
+      "description": "2001 年：ITZY 主 Rapper RYUJIN（本名신류진 申留真）出生于韩国。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/itzy-members-profile/",
+        "https://wegotthiscovered.com/?p=1280597"
+      ]
+    },
+    {
+      "id": "birthday-chaeryeong",
+      "date": "2001-06-05",
+      "summary": "🎂 CHAERYEONG（李彩领）生日",
+      "description": "2001 年：ITZY 主舞 CHAERYEONG（本名이채령 李彩领）出生于京畿道龙仁。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chaeryeong",
+        "https://kprofiles.com/itzy-members-profile/"
+      ]
+    },
+    {
+      "id": "birthday-yuna",
+      "date": "2003-12-09",
+      "summary": "🎂 YUNA（申有娜）生日",
+      "description": "2003 年：ITZY 忙内 YUNA（本名신유나 申有娜）出生于韩国。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Yuna_(singer,_born_2003)",
+        "https://kprofiles.com/itzy-members-profile/"
+      ]
+    },
+    {
+      "id": "debut-anniversary",
+      "date": "2019-02-12",
+      "summary": "🎤 ITZY 出道纪念日",
+      "description": "2019 年：JYP 第四个女团 ITZY 以单曲专辑《IT'z Different》出道，主打曲〈Dalla Dalla〉（达拉达拉）MV 创下当时 K-pop 组合出道 MV 24 小时最高播放纪录。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Itzy",
+        "https://en.wikipedia.org/wiki/Dalla_Dalla"
+      ]
+    },
+    {
+      "id": "first-music-show-win",
+      "date": "2019-02-21",
+      "summary": "🏆 首个音乐节目一位",
+      "description": "2019 年：ITZY 凭〈Dalla Dalla〉在 Mnet《M Countdown》拿下首个音乐节目一位，距出道仅约 9 天。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Dalla_Dalla",
+        "https://en.wikipedia.org/wiki/Itzy"
+      ]
+    },
+    {
+      "id": "fandom-midzy",
+      "date": "2019-07-08",
+      "summary": "💜 粉丝名 MIDZY 公布纪念日",
+      "description": "2019 年：ITZY 于 7 月 8 日零时（KST）公布官方粉丝名 MIDZY（믿지），取韩语“相信”之意，寓意“ITZY 只相信 MIDZY”。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1337100wpp/itzy",
+        "https://kprofiles.com/itzy-members-profile/"
+      ]
+    },
+    {
+      "id": "release-icy",
+      "date": "2019-07-29",
+      "summary": "💿 《IT'z ICY》发行纪念",
+      "description": "2019 年：发行首张迷你专辑《IT'z ICY》，主打曲〈ICY〉首登 Billboard K-pop Hot 100 冠军，共获 12 个音乐节目一位。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Icy_(Itzy_song)",
+        "https://en.wikipedia.org/wiki/Itzy"
+      ]
+    },
+    {
+      "id": "release-wannabe",
+      "date": "2020-03-09",
+      "summary": "💿 《IT'z ME》发行纪念",
+      "description": "2020 年：发行第二张迷你专辑《IT'z ME》，主打曲〈WANNABE〉获 8 个音乐节目一位及金唱片奖数字音源本赏，MV 为 ITZY 频道播放量最高的作品。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Wannabe_(Itzy_song)",
+        "https://en.wikipedia.org/wiki/Itzy"
+      ]
+    },
+    {
+      "id": "release-crazy-in-love",
+      "date": "2021-09-24",
+      "summary": "💿 首张正规专辑《CRAZY IN LOVE》发行纪念",
+      "description": "2021 年：发行首张正规专辑《CRAZY IN LOVE》，主打曲〈LOCO〉；专辑以第 11 名进入美国 Billboard 200，为当时团体最高纪录。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Crazy_in_Love_(Itzy_album)",
+        "https://en.wikipedia.org/wiki/Itzy"
+      ]
+    },
+    {
+      "id": "japan-debut",
+      "date": "2021-12-22",
+      "summary": "🎤 日本出道纪念日",
+      "description": "2021 年：发行日本出道专辑《IT'z ITZY》，收录历代主打曲日语版。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.allkpop.com/article/2021/12/itzys-japanese-debut-album-itz-itzy-debut-at-16-on-the-worldwide-itunes-album-chart",
+        "https://sports.khan.co.kr/en/article/202612021738007"
+      ]
+    },
+    {
+      "id": "tour-checkmate-opening",
+      "date": "2022-08-06",
+      "summary": "🎫 首次世界巡演 CHECKMATE 首尔开幕",
+      "description": "2022 年：ITZY 首次世界巡演《CHECKMATE》在首尔 SK 奥林匹克手球竞技场开幕（8 月 6–7 日）。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Itzy_concert_tours",
+        "https://en.wikipedia.org/wiki/Itzy"
+      ]
+    },
+    {
+      "id": "release-born-to-be",
+      "date": "2024-01-08",
+      "summary": "💿 《BORN TO BE》发行纪念",
+      "description": "2024 年：发行第八张迷你专辑《BORN TO BE》，主打曲〈UNTOUCHABLE〉，登顶 Circle 专辑周榜；LIA 休养期间以四人活动，专辑收录其 solo 曲〈Blossom〉。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Born_to_Be_(EP)",
+        "https://en.wikipedia.org/wiki/Itzy"
+      ]
+    },
+    {
+      "id": "release-gold",
+      "date": "2024-10-15",
+      "summary": "💿 《GOLD》发行纪念",
+      "description": "2024 年：发行第九张迷你专辑《GOLD》，主打曲〈GOLD〉，为 LIA 回归后的首张五人完整体专辑，获 KMCA 双白金认证。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gold_(Itzy_EP)",
+        "https://en.wikipedia.org/wiki/Itzy"
+      ]
+    },
+    {
+      "id": "solo-yeji-air",
+      "date": "2025-03-10",
+      "summary": "💿 YEJI solo 出道纪念",
+      "description": "2025 年：YEJI 作为 ITZY 首位 solo 成员发行首张迷你专辑《AIR》，同名主打曲〈AIR〉。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Air_(EP)"
+      ]
+    },
+    {
+      "id": "release-girls-will-be-girls",
+      "date": "2025-06-09",
+      "summary": "💿 《Girls Will Be Girls》发行纪念",
+      "description": "2025 年：发行第十张迷你专辑《Girls Will Be Girls》，同名主打曲，专辑在 Circle 专辑榜最高第 2 名。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Girls_Will_Be_Girls_(EP)",
+        "https://en.wikipedia.org/wiki/Itzy"
+      ]
+    },
+    {
+      "id": "contract-renewal",
+      "date": "2025-09-20",
+      "summary": "✨ 五人全员与 JYP 续约",
+      "description": "2025 年：ITZY 在粉丝见面会《ON AIR》上宣布五名成员全员提前与 JYP 续约，JYP 随后发表官方声明。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1785809wpp/all-5-itzy-members-renew-contracts-with-jyp-entertainment",
+        "https://en.wikipedia.org/wiki/Itzy"
+      ]
+    },
+    {
+      "id": "release-tunnel-vision",
+      "date": "2025-11-10",
+      "summary": "💿 《TUNNEL VISION》发行纪念",
+      "description": "2025 年：发行迷你专辑《TUNNEL VISION》，同名主打曲〈TUNNEL VISION〉，专辑在 Circle 专辑周榜最高第 3 名并获白金认证。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tunnel_Vision_(EP)",
+        "https://en.wikipedia.org/wiki/Itzy"
+      ]
+    },
+    {
+      "id": "tour-tunnel-vision-opening",
+      "date": "2026-02-13",
+      "summary": "🎫 第三次世界巡演 TUNNEL VISION 首尔开幕",
+      "description": "2026 年：ITZY 第三次世界巡演《TUNNEL VISION》在首尔蚕室室内体育馆开幕，途经亚洲、大洋洲、欧洲等地，10 月 3 日于新加坡室内体育馆收官。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Itzy_concert_tours",
+        "https://sports.khan.co.kr/en/article/202610071938007"
+      ]
+    },
+    {
+      "id": "solo-yuna-ice-cream",
+      "date": "2026-03-23",
+      "summary": "💿 YUNA solo 出道纪念",
+      "description": "2026 年：YUNA 发行首张 solo 迷你专辑《Ice Cream》，同名主打曲〈Ice Cream〉。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://itzy.jype.com/discography/g6o15aea",
+        "https://en.wikipedia.org/wiki/Yuna_(singer,_born_2003)"
+      ]
+    },
+    {
+      "id": "release-motto",
+      "date": "2026-05-18",
+      "summary": "💿 《Motto》发行纪念",
+      "description": "2026 年：发行第十二张迷你专辑《Motto》，同名主打曲〈Motto〉，收录五名成员各自的 solo 曲，在 Circle 专辑周榜最高第 4 名并获白金认证。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Motto_(EP)",
+        "https://en.wikipedia.org/wiki/Itzy"
+      ]
+    },
+    {
+      "id": "solo-chaeryeong-lovesick",
+      "date": "2026-11-09",
+      "summary": "💿 CHAERYEONG solo 出道纪念",
+      "description": "2026 年：CHAERYEONG 发行首张 solo 迷你专辑《Lovesick》，同名主打曲〈Lovesick〉，成为继 YEJI、YUNA 之后第三位 solo 出道的成员。（Wikipedia 与韩媒均为 11 月 9 日发行，Kprofiles 写作 11 月 10 日。）",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/en/article/202610190804007",
+        "https://en.wikipedia.org/wiki/Chaeryeong"
+      ]
+    },
+    {
+      "id": "aaa-2026-music-icon",
+      "date": "2026-12-05",
+      "summary": "🏆 AAA 2026「Music Icon of the Year」",
+      "description": "2026 年：ITZY 在高雄国家体育场举行的 Asia Artist Awards 2026 获得「Music Icon of the Year」，Star News 将其报道为大奖（Grand Prize）。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.starnewskorea.com/en/music/2026/12/05/2026120522533090778",
+        "https://www.starnewskorea.com/en/music/2026/12/06/2026120604423741100"
+      ]
+    },
+    {
+      "id": "music-bank-global-festival-2026",
+      "date": "2026-12-13",
+      "summary": "✨ 2026 Music Bank Global Festival in Japan",
+      "description": "ITZY 出演 KBS《2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN》第二天（12 月 13 日），地点东京国立竞技场（MUFG Stadium）。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://lp.p.pia.jp/event/music/507665/index.html",
+        "https://www.soompi.com/article/1880199wpp/2026-music-bank-global-festival-in-japan-announces-additional-lineup"
+      ],
+      "once": true
+    },
+    {
+      "id": "release-all-in-japan",
+      "date": "2026-12-22",
+      "summary": "💿 日本数字精选辑《ALL IN》发行",
+      "description": "为纪念日本出道 5 周年，ITZY 将发行日本数字精选辑《ALL IN》，收录 5 首韩国主打曲日语版及〈THAT'S A NO NO〉日语版。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/en/article/202612021544007",
+        "https://sports.khan.co.kr/en/article/202612021738007"
+      ],
+      "once": true
+    },
+    {
+      "id": "sbs-gayo-daejeon-2026",
+      "date": "2026-12-25",
+      "summary": "✨ 2026 SBS 歌谣大战",
+      "description": "ITZY 出演《2026 SBS 歌谣大战》（30 周年）第二天（12 月 25 日），地点京畿道高阳 KINTEX。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://global.topstarnews.net/en/articleView.html?idxno=16272135",
+        "https://inmusicblog.com/k-pop/2026-sbs-gayo-daejeon-lineup/"
+      ],
+      "once": true
+    }
+  ]
+}
