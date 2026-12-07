@@ -144,13 +144,13 @@ DTSTART;VALUE=DATE:20260408
 DTEND;VALUE=DATE:20260409
 RRULE:FREQ=YEARLY
 SUMMARY:🎮 《Pokémon Champions》发售
-DESCRIPTION:2026 年：对战游戏《Pokémon Champions》在 Switch 发
- 售，手机版随后推出。
+DESCRIPTION:2026 年：免费对战游戏《Pokémon Champions》在 Switch
+ ／Switch 2 上线，手机版于同年 6 月推出。
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
-URL:https://www.rpgsite.net/news/19954-pokemon-champions-releases-on-april-
- 8-for-nintendo-switch-and-switch-2
+URL:https://press.pokemon.com/en/Pokemon-Champions-Launches-April-8-on-Nint
+ endo-Switch
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -231,7 +231,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pokemon-worlds-2027-singapore@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
-SEQUENCE:1
+SEQUENCE:2
 LAST-MODIFIED:20261207T000000Z
 DTSTART;VALUE=DATE:20270813
 DTEND;VALUE=DATE:20270816
@@ -242,7 +242,8 @@ DESCRIPTION:2027 年：宝可梦世界锦标赛 8 月 13–15 日首次在
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
-URL:https://worlds.pokemon.com/zh-hans
+URL:https://www.bandwagon.asia/articles/pok-mon-world-championships-coming-
+ to-singapore-for-the-first-time-in-august-2027
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

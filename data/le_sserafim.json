@@ -305,7 +305,8 @@
       ],
       "sources": [
         "https://en.wikipedia.org/wiki/Pureflow_Pt._1",
-        "https://en.wikipedia.org/wiki/Le_Sserafim"
+        "https://en.wikipedia.org/wiki/Le_Sserafim",
+        "https://www.koreatimes.co.kr/entertainment/k-pop/20260506/le-sserafim-unveils-title-track-boompala-ahead-of-2nd-studio-album"
       ]
     },
     {
@@ -366,7 +367,7 @@
       "id": "japan-4th-anniversary-greeting-osaka-2027",
       "date": "2027-01-23",
       "summary": "💜 日本出道 4 周年 Celebration Greeting（大阪）",
-      "description": "“LE SSERAFIM 日本デビュー4周年 Celebration Greeting”大阪场（大阪市内，具体场馆仅通知中签者）；面向日本单曲《Made My Night》指定版购买者抽选招待，含小型谈话与合影环节。",
+      "description": "“LE SSERAFIM 日本デビュー4周年 Celebration Greeting”大阪场（大阪市内，具体场馆仅通知中签者）；面向第二张单曲专辑《Made My Night》CHEMICAL NIGHT 一般版（LE SSERAFIM Weverse Shop 中标明“Celebration Greeting 应募”的指定商品）购买者抽选招待，含小型谈话与合影环节。",
       "categories": [
         "LE SSERAFIM",
         "K-pop"
@@ -381,7 +382,7 @@
       "id": "japan-4th-anniversary-greeting-tokyo-2027",
       "date": "2027-01-24",
       "summary": "💜 日本出道 4 周年 Celebration Greeting（东京）",
-      "description": "“LE SSERAFIM 日本デビュー4周年 Celebration Greeting”东京场（东京都内，具体场馆仅通知中签者）；面向《Made My Night》指定版购买者抽选招待。",
+      "description": "“LE SSERAFIM 日本デビュー4周年 Celebration Greeting”东京场（东京都内，具体场馆仅通知中签者）；面向《Made My Night》CHEMICAL NIGHT 一般版指定应募商品购买者抽选招待。",
       "categories": [
         "LE SSERAFIM",
         "K-pop"
@@ -389,6 +390,21 @@
       "sources": [
         "https://le-sserafim.jp/news/555c78286abe",
         "https://global.topstarnews.net/en/articleView.html?idxno=16276594"
+      ],
+      "once": true
+    },
+    {
+      "id": "mbgf-japan-2026",
+      "date": "2026-12-13",
+      "summary": "🎫 2026 Music Bank Global Festival（东京）",
+      "description": "LE SSERAFIM 出演《2026 Music Bank Global Festival in Japan》第二天（12 月 13 日）演出，地点为东京日本国立竞技场。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1880199wpp/2026-music-bank-global-festival-in-japan-announces-additional-lineup",
+        "https://lp.p.pia.jp/event/music/507665/index.html"
       ],
       "once": true
     }

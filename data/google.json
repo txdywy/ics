@@ -95,6 +95,7 @@
         "Google"
       ],
       "sources": [
+        "https://en.wikipedia.org/wiki/History_of_YouTube",
         "https://en.wikipedia.org/wiki/Google"
       ]
     },
@@ -253,6 +254,19 @@
       ],
       "sources": [
         "https://blog.google/products/gemini/gemini-3-collection/"
+      ]
+    },
+    {
+      "id": "gemini-4-20260930",
+      "date": "2026-09-30",
+      "summary": "🌟 Gemini 4 发布",
+      "description": "2026 年：Google 发布新一代模型 Gemini 4 Argon，先向部分网络安全防御方开放；10 月 13 日起 Google AI Pro 和 Ultra 订阅用户可在 Gemini App 中使用。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
+        "https://blog.google/innovation-and-ai/products/gemini-app/gemini-4-argon-availability/"
       ]
     }
   ]

@@ -181,7 +181,7 @@
       "id": "shanghai-20200107",
       "date": "2020-01-07",
       "summary": "🏭 上海超级工厂首批交付",
-      "description": "2020 年：上海超级工厂生产的 Model 3 交付首批车主（上海当地日期）。",
+      "description": "2020 年：上海超级工厂生产的 Model 3 首次交付中国公众车主（上海当地日期）；此前 2019 年 12 月 30 日已先向特斯拉员工交付 15 辆。",
       "categories": [
         "特斯拉",
         "Tesla"
@@ -247,12 +247,13 @@
       "id": "texas-20220407",
       "date": "2022-04-07",
       "summary": "🏭 得州超级工厂开业",
-      "description": "2022 年：得州超级工厂举行开业活动（得州当地日期）。",
+      "description": "2022 年：得州超级工厂举行名为「Cyber Rodeo」的开业活动，并交付首批在这里生产的车（得州当地日期）。",
       "categories": [
         "特斯拉",
         "Tesla"
       ],
       "sources": [
+        "https://en.wikipedia.org/wiki/Gigafactory_Texas",
         "https://en.wikipedia.org/wiki/Tesla,_Inc."
       ]
     },

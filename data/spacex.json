@@ -25,7 +25,7 @@
       "id": "founded-20020314",
       "date": "2002-03-14",
       "summary": "🚀 SpaceX 成立",
-      "description": "2002 年：埃隆·马斯克在加州注册成立 SpaceX。",
+      "description": "2002 年：埃隆·马斯克在加州埃尔塞贡多创立 SpaceX。",
       "categories": [
         "SpaceX"
       ],
@@ -38,7 +38,7 @@
       "id": "falcon-1-20080928",
       "date": "2008-09-28",
       "summary": "🛰️ Falcon 1 首次入轨",
-      "description": "2008 年：Falcon 1 第四次发射成功入轨，成为第一枚入轨的私人研制液体燃料火箭（美国日期）。",
+      "description": "2008 年：Falcon 1 第四次发射成功入轨，成为第一枚入轨的私人研制液体燃料火箭（美国日期；发射场夸贾林环礁当地已是 9 月 29 日）。",
       "categories": [
         "SpaceX"
       ],
@@ -180,6 +180,19 @@
       ],
       "sources": [
         "https://www.space.com/spacex-starship-flight-5-launch-super-heavy-booster-catch-success-video"
+      ]
+    },
+    {
+      "id": "xai-20260202",
+      "date": "2026-02-02",
+      "summary": "🤝 SpaceX 收购 xAI",
+      "description": "2026 年：SpaceX 宣布以全股票方式收购马斯克的人工智能公司 xAI，合并后估值约 1.25 万亿美元。",
+      "categories": [
+        "SpaceX"
+      ],
+      "sources": [
+        "https://fortune.com/2026/02/02/elon-musk-spacex-xai-ipo-trillion",
+        "https://en.wikipedia.org/wiki/SpaceX"
       ]
     },
     {

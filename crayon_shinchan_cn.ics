@@ -166,6 +166,36 @@ URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:crayon-shinchan-film-13-3-pokkiri@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20050416
+DTEND;VALUE=DATE:20050417
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《三分钟大进击》上映
+DESCRIPTION:2005 年：剧场版第 13 作《蜡笔小新：呼唤传说！
+ 三分钟大进击》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-19-golden-spy@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20110416
+DTEND;VALUE=DATE:20110417
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《黄金间谍大作战》上映
+DESCRIPTION:2011 年：剧场版第 19 作《蜡笔小新：呼风唤雨！
+ 黄金间谍大作战》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:crayon-shinchan-film-24-yumemy-world@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20160416
@@ -234,6 +264,21 @@ RRULE:FREQ=YEARLY
 SUMMARY:🎬 《电击！猪蹄大作战》上映
 DESCRIPTION:1998 年：剧场版第 6 作《蜡笔小新：电击！猪蹄
  大作战》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-17-yasei-oukoku@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20090418
+DTEND;VALUE=DATE:20090419
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《春日部野生王国》上映
+DESCRIPTION:2009 年：剧场版第 17 作《蜡笔小新：呐喊！春日
+ 部野生王国》在日本上映。
 CATEGORIES:蜡笔小新
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -346,6 +391,21 @@ URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:crayon-shinchan-film-21-b-gourmet@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20130420
+DTEND;VALUE=DATE:20130421
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《B级美食大逃亡》上映
+DESCRIPTION:2013 年：剧场版第 21 作《蜡笔小新：超级美味！
+ B级美食大逃亡！！》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:crayon-shinchan-birthday-usui-yoshito@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:19580421
@@ -369,6 +429,21 @@ RRULE:FREQ=YEARLY
 SUMMARY:🎬 《大人帝国的反击》上映纪念
 DESCRIPTION:2001 年：剧场版第 9 作《蜡笔小新：呼风唤雨！
  猛烈！大人帝国的反击》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-15-ketsudake-bakudan@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20070421
+DTEND;VALUE=DATE:20070422
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《唱歌的屁股炸弹》上映
+DESCRIPTION:2007 年：剧场版第 15 作《蜡笔小新：呼风唤雨！
+ 唱歌的屁股炸弹》在日本上映。
 CATEGORIES:蜡笔小新
 CLASS:PUBLIC
 STATUS:CONFIRMED

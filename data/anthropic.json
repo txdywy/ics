@@ -200,13 +200,14 @@
       "id": "fable-5-20260609",
       "date": "2026-06-09",
       "summary": "📖 Claude Fable 5 发布",
-      "description": "2026 年：Claude Fable 5 向公众发布。",
+      "description": "2026 年：Claude Fable 5 向所有用户开放。同一底座、放宽部分安全限制的 Claude Mythos 5 同日发布，只提供给 Project Glasswing 合作伙伴。",
       "categories": [
         "Anthropic",
         "Claude"
       ],
       "sources": [
-        "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+        "https://www.anthropic.com/news/claude-fable-5-mythos-5",
+        "https://www.macrumors.com/2026/06/09/anthropic-fable-5/"
       ]
     },
     {
@@ -219,8 +220,8 @@
         "Claude"
       ],
       "sources": [
-        "https://fortune.com/2026/07/24/anthropic-debuts-claude-opus-5-with-feature-that-lets-users-toggle-between-cost-and-capability/",
-        "https://en.wikipedia.org/wiki/Claude_(language_model)"
+        "https://www.anthropic.com/news/claude-opus-5",
+        "https://fortune.com/2026/07/24/anthropic-debuts-claude-opus-5-with-feature-that-lets-users-toggle-between-cost-and-capability/"
       ]
     }
   ]

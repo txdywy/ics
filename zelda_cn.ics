@@ -63,13 +63,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:zelda-concert-40th-chicago@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
-SEQUENCE:1
+SEQUENCE:2
 LAST-MODIFIED:20261207T000000Z
 DTSTART;VALUE=DATE:20270222
-DTEND;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270223
 SUMMARY:🎻 40 周年音乐会北美首站
 DESCRIPTION:2027 年：40 周年纪念音乐会北美巡演在芝加哥交
- 响乐中心开演（2 月 22–23 日）。
+ 响乐中心开演，2 月 22、23、26 日共三场。
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -140,13 +140,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:zelda-concert-40th-london@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
-SEQUENCE:1
+SEQUENCE:2
 LAST-MODIFIED:20261207T000000Z
 DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270404
 SUMMARY:🎻 40 周年音乐会伦敦站
 DESCRIPTION:2027 年：40 周年纪念音乐会欧洲巡演在伦敦皇家
- 阿尔伯特音乐厅开演。
+ 阿尔伯特音乐厅开演，4 月 3、4、6 日共五场。
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -172,19 +172,19 @@ END:VEVENT
 BEGIN:VEVENT
 UID:zelda-film-release-2027@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
-SEQUENCE:1
+SEQUENCE:2
 LAST-MODIFIED:20261207T000000Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:🎬 真人电影《塞尔达传说》上映
 DESCRIPTION:2027 年：《塞尔达传说》真人电影全球上映。原
- 定 2027 年 3 月，后改为 5 月 7 日，2026 年 5 月宫本茂宣布
- 提前至 4 月 30 日。
+ 定 2027 年 3 月 26 日，后改为 5 月 7 日，2026 年 5 月宫本
+ 茂宣布提前至 4 月 30 日。
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
-URL:https://www.nintendo.com/us/whatsnew/the-legend-of-zelda-40th-anniversa
- ry-celebration-revealed-in-new-nintendo-direct-presentation/
+URL:https://www.animenewsnetwork.com/daily-briefs/2026-05-13/live-action-ze
+ lda-film-to-open-1-week-sooner-on-april-30-2027/.237337
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -289,7 +289,7 @@ DTEND;VALUE=DATE:20210717
 RRULE:FREQ=YEARLY
 SUMMARY:🎮 《天空之剑 HD》发售纪念
 DESCRIPTION:2021 年：高清版《塞尔达传说 天空之剑 HD》在全
- 球同步登陆 Nintendo Switch，迎合系列 35 周年。
+ 球同步登陆 Nintendo Switch，适逢系列 35 周年。
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED

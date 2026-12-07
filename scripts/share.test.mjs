@@ -91,3 +91,10 @@ test('share description distinguishes one-off dates from repeating anniversaries
   assert.match(shareDescription({title:'示例',eventCount:38,oneOffCount:21}), /含 21 个一次性日程/);
   assert.doesNotMatch(shareDescription({title:'示例',eventCount:38,oneOffCount:21}), /每年自动循环/);
 });
+
+test('every configured poster highlight still names an event in its calendar', async () => {
+  const index = await generateCalendarIndex(rootPath);
+  const missing = index.calendars.flatMap(c => (SHARE_CONFIG[c.fileName]?.highlights ?? [])
+    .filter(name => !c.events.some(e => e.summary.includes(name))).map(name => `${c.fileName}: ${name}`));
+  assert.deepEqual(missing, []);
+});

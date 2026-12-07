@@ -90,7 +90,8 @@
       "sources": [
         "https://www.bjnews.com.cn/detail/1749562204129398.html",
         "https://en.wikipedia.org/wiki/Labubu"
-      ]
+      ],
+      "once": true
     },
     {
       "id": "mini-labubu-20250828",
@@ -116,7 +117,8 @@
       ],
       "sources": [
         "https://www.cbsnews.com/newyork/news/labubu-macys-thanksgiving-parade-float"
-      ]
+      ],
+      "once": true
     },
     {
       "id": "tour-hong-kong-20251215",
@@ -130,7 +132,9 @@
       "sources": [
         "https://hypebae.com/sc/2025/12/monsters-by-monsters-kasing-lung-labubu-exhibition-hong-kong-opening-dates",
         "https://www.timeout.com/hong-kong/news/this-new-exhibition-in-hong-kong-celebrates-10-years-of-labubu-and-the-monsters-121925"
-      ]
+      ],
+      "once": true,
+      "endDate": "2026-01-04"
     },
     {
       "id": "movie-20260318",
@@ -157,7 +161,9 @@
       ],
       "sources": [
         "https://www.businesswire.com/news/home/20260701421928/en/LABUBU-Takes-Over-NYC-POP-MART-Celebrates-THE-MONSTERS-With-10th-Anniversary-Exhibition"
-      ]
+      ],
+      "once": true,
+      "endDate": "2026-08-31"
     }
   ]
 }

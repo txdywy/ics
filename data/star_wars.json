@@ -336,13 +336,14 @@
     {
       "id": "tv-skeleton-crew",
       "date": "2024-12-02",
-      "summary": "📺 《骨干兵团》开播纪念",
-      "description": "2024 年：以孩子冒险为主角的真人剧集《骨干兵团》在 Disney+ 首播（美国时间）。",
+      "summary": "📺 《骨干小队》开播纪念",
+      "description": "2024 年：以四个孩子的星际冒险为主线的真人剧集《星球大战：骨干小队》在 Disney+ 首播（美国时间）。",
       "categories": [
         "星球大战"
       ],
       "sources": [
-        "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series"
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series",
+        "https://quality.huanqiu.com/article/4KWjndCgrYf"
       ]
     },
     {
@@ -361,7 +362,7 @@
       "id": "star-wars-day",
       "date": "1979-05-04",
       "summary": "✨ 星战日 May the 4th",
-      "description": "1979 年：“May the Fourth be with you”谐音梗最早见诸英国报端；迪士尼自 2013 年起每年 5 月 4 日官方庆祝星战日。",
+      "description": "1979 年 5 月英国大选期间，“May the Fourth be with you”这一谐音梗已见诸伦敦报端；迪士尼自 2013 年起每年 5 月 4 日官方庆祝星战日。",
       "categories": [
         "星球大战"
       ],
@@ -428,7 +429,7 @@
       ],
       "sources": [
         "https://www.starwars.com/news/d23-ahsoka-season-2-teaser-trailer-release-date",
-        "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series"
+        "https://en.wikipedia.org/wiki/Star_Wars:_Ahsoka_season_2"
       ],
       "once": true
     },
@@ -441,7 +442,7 @@
         "星球大战"
       ],
       "sources": [
-        "https://wdwnt.com/2025/04/disney-announces-dates-and-location-for-star-wars-celebration-2027",
+        "https://www.starwars.com/news/star-wars-celebration-2027-key-art-tickets",
         "https://www.engadget.com/entertainment/the-next-star-wars-celebration-will-be-held-in-la-in-2027-for-the-50th-anniversary-of-the-first-film-194628408.html"
       ],
       "once": true,
@@ -450,15 +451,15 @@
     {
       "id": "film-starfighter-2027",
       "date": "2027-05-28",
-      "summary": "🎬 星战新片《Starfighter》上映",
-      "description": "2027 年：肖恩·利维执导、瑞恩·高斯林主演的《Star Wars: Starfighter》官宣于 5 月 28 日在美国上映（中文片名以官方为准）。",
+      "summary": "🎬 星战新片《星球大战：星际战机》上映",
+      "description": "2027 年：肖恩·利维执导、瑞恩·高斯林主演的《星球大战：星际战机》（Star Wars: Starfighter，中文片名暂译）官宣于 5 月 28 日在北美上映。",
       "categories": [
         "星球大战"
       ],
       "sources": [
         "https://www.starwars.com/films/star-wars-starfighter",
-        "https://thewaltdisneycompany.com/?p=31136",
-        "https://www.thewrap.com/shawn-levy-and-ryan-goslings-star-wars-film-gets-title-and-memorial-day-weekend-2027-release"
+        "https://collider.com/star-wars-starfighter-release-date-may-2027-details/",
+        "https://tech.ifeng.com/c/8yVDWxdgpzh"
       ],
       "once": true
     }

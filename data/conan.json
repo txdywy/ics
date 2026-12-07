@@ -97,7 +97,7 @@
       "id": "birthday-kaito-kid",
       "date": "1994-06-21",
       "summary": "🎂 怪盗基德（黑羽快斗）生日",
-      "description": "怪盗基德（黑羽快斗）的生日为 6 月 21 日，与作者青山刚昌同一天，官方剧场版账号与官方 App 均以此日为其庆生。",
+      "description": "怪盗基德（黑羽快斗）的生日为 6 月 21 日，与作者青山刚昌同一天，剧场版官方账号与青山刚昌故乡馆均以此日为其庆生。",
       "categories": [
         "名侦探柯南"
       ],
@@ -156,6 +156,30 @@
       ]
     },
     {
+      "id": "film-04-captured-in-her-eyes",
+      "date": "2000-04-22",
+      "summary": "🎬 《瞳孔中的暗杀者》上映纪念",
+      "description": "2000 年：剧场版第 4 部《名侦探柯南：瞳孔中的暗杀者》在日本上映。",
+      "categories": [
+        "名侦探柯南"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Case_Closed_films"
+      ]
+    },
+    {
+      "id": "film-05-countdown-to-heaven",
+      "date": "2001-04-21",
+      "summary": "🎬 《通往天国的倒计时》上映纪念",
+      "description": "2001 年：剧场版第 5 部《名侦探柯南：通往天国的倒计时》在日本上映。",
+      "categories": [
+        "名侦探柯南"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Case_Closed_films"
+      ]
+    },
+    {
       "id": "film-06-baker-street",
       "date": "2002-04-20",
       "summary": "🎬 《贝克街的亡灵》上映纪念",
@@ -168,10 +192,46 @@
       ]
     },
     {
+      "id": "film-07-crossroad",
+      "date": "2003-04-19",
+      "summary": "🎬 《迷宫的十字路口》上映纪念",
+      "description": "2003 年：剧场版第 7 部《名侦探柯南：迷宫的十字路口》在日本上映。",
+      "categories": [
+        "名侦探柯南"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Case_Closed_films"
+      ]
+    },
+    {
       "id": "film-08-silver-sky",
       "date": "2004-04-17",
       "summary": "🎬 《银翼的魔术师》上映纪念",
       "description": "2004 年：剧场版第 8 部《名侦探柯南：银翼的魔术师》在日本上映。",
+      "categories": [
+        "名侦探柯南"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Case_Closed_films"
+      ]
+    },
+    {
+      "id": "film-09-strategy-above-depths",
+      "date": "2005-04-09",
+      "summary": "🎬 《水平线上的阴谋》上映纪念",
+      "description": "2005 年：剧场版第 9 部《名侦探柯南：水平线上的阴谋》在日本上映。",
+      "categories": [
+        "名侦探柯南"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Case_Closed_films"
+      ]
+    },
+    {
+      "id": "film-10-requiem",
+      "date": "2006-04-15",
+      "summary": "🎬 《侦探们的镇魂歌》上映纪念",
+      "description": "2006 年：剧场版第 10 部《名侦探柯南：侦探们的镇魂歌》在日本上映。",
       "categories": [
         "名侦探柯南"
       ],
@@ -204,6 +264,30 @@
       ]
     },
     {
+      "id": "film-11-jolly-roger",
+      "date": "2007-04-21",
+      "summary": "🎬 《绀碧之棺》上映纪念",
+      "description": "2007 年：剧场版第 11 部《名侦探柯南：绀碧之棺》在日本上映。",
+      "categories": [
+        "名侦探柯南"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Case_Closed_films"
+      ]
+    },
+    {
+      "id": "film-12-full-score-of-fear",
+      "date": "2008-04-19",
+      "summary": "🎬 《战栗的乐谱》上映纪念",
+      "description": "2008 年：剧场版第 12 部《名侦探柯南：战栗的乐谱》在日本上映。",
+      "categories": [
+        "名侦探柯南"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Case_Closed_films"
+      ]
+    },
+    {
       "id": "film-13-raven-chaser",
       "date": "2009-04-18",
       "summary": "🎬 《漆黑的追踪者》上映纪念",
@@ -228,6 +312,30 @@
       ]
     },
     {
+      "id": "film-14-lost-ship",
+      "date": "2010-04-17",
+      "summary": "🎬 《天空的劫难船》上映纪念",
+      "description": "2010 年：剧场版第 14 部《名侦探柯南：天空的劫难船》在日本上映。",
+      "categories": [
+        "名侦探柯南"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Case_Closed_films"
+      ]
+    },
+    {
+      "id": "film-15-quarter-of-silence",
+      "date": "2011-04-16",
+      "summary": "🎬 《沉默的十五分钟》上映纪念",
+      "description": "2011 年：剧场版第 15 部《名侦探柯南：沉默的十五分钟》在日本上映。",
+      "categories": [
+        "名侦探柯南"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Case_Closed_films"
+      ]
+    },
+    {
       "id": "drama-series-start",
       "date": "2011-07-07",
       "summary": "📺 真人电视剧开播",
@@ -240,10 +348,46 @@
       ]
     },
     {
+      "id": "film-16-eleventh-striker",
+      "date": "2012-04-14",
+      "summary": "🎬 《第十一名前锋》上映纪念",
+      "description": "2012 年：剧场版第 16 部《名侦探柯南：第十一名前锋》在日本上映。",
+      "categories": [
+        "名侦探柯南"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Case_Closed_films"
+      ]
+    },
+    {
+      "id": "film-17-distant-sea",
+      "date": "2013-04-20",
+      "summary": "🎬 《绝海的侦探》上映纪念",
+      "description": "2013 年：剧场版第 17 部《名侦探柯南：绝海的侦探》在日本上映。",
+      "categories": [
+        "名侦探柯南"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Case_Closed_films"
+      ]
+    },
+    {
       "id": "lupin-vs-conan-movie",
       "date": "2013-12-07",
       "summary": "🎬 《鲁邦三世VS名侦探柯南》上映",
       "description": "2013 年：联动电影《鲁邦三世VS名侦探柯南 THE MOVIE》在日本上映。",
+      "categories": [
+        "名侦探柯南"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Case_Closed_films"
+      ]
+    },
+    {
+      "id": "film-18-dimensional-sniper",
+      "date": "2014-04-19",
+      "summary": "🎬 《异次元的狙击手》上映纪念",
+      "description": "2014 年：剧场版第 18 部《名侦探柯南：异次元的狙击手》在日本上映。",
       "categories": [
         "名侦探柯南"
       ],
@@ -262,6 +406,18 @@
       "sources": [
         "https://trafficnews.jp/post/40685",
         "https://tabi-mag.jp/character-themedairport/"
+      ]
+    },
+    {
+      "id": "film-19-sunflowers",
+      "date": "2015-04-18",
+      "summary": "🎬 《业火的向日葵》上映纪念",
+      "description": "2015 年：剧场版第 19 部《名侦探柯南：业火的向日葵》在日本上映。",
+      "categories": [
+        "名侦探柯南"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Case_Closed_films"
       ]
     },
     {
@@ -427,7 +583,7 @@
       "id": "film-30-2027",
       "date": "2027-04-16",
       "summary": "🎬 剧场版第 30 部日本上映",
-      "description": "2027 年：剧场版第 30 部《名侦探柯南 两位名侦探》（日文《名探偵コナン ふたりの名探偵》，暂无内地官方译名）在日本上映。",
+      "description": "2027 年：剧场版第 30 部《名侦探柯南：两位名侦探》（暂译，日文《名探偵コナン ふたりの名探偵（シャーロック）》）在日本上映。",
       "categories": [
         "名侦探柯南"
       ],

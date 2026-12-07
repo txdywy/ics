@@ -503,8 +503,8 @@ DTEND;VALUE=DATE:20071018
 RRULE:FREQ=YEARLY
 SUMMARY:🎂 RAMI（申厦蓝）生日
 DESCRIPTION:2007 年：BABYMONSTER 成员 RAMI（本名신하람，出道
- 前艺名 HARAM）出生于韩国。她自 2025 年 5 月起因健康原
- 因休养，至今仍为成员。
+ 前艺名 HARAM）出生于韩国。她自 2025 年 5 月起暂停活动
+ 休养，YG 尚未公布回归时间。
 CATEGORIES:BABYMONSTER,K-pop
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -519,12 +519,13 @@ DTEND;VALUE=DATE:20261024
 RRULE:FREQ=YEARLY
 SUMMARY:💿 〈DESERVE〉发行纪念
 DESCRIPTION:2026 年：六人发行抒情数字单曲〈DESERVE〉，MV 上
- 线约 11 天半破 1 亿播放，是团体今年最快破亿的 MV。
+ 线约 11 天半破 1 亿播放，是团体 2026 年发行作品中最快
+ 破亿的 MV。
 CATEGORIES:BABYMONSTER,K-pop
 CLASS:PUBLIC
 STATUS:CONFIRMED
-URL:https://www.soompi.com/article/1875548wpp/babymonster-hints-at-new-rele
- ase-with-mysterious-teaser
+URL:https://www.koreatimes.co.kr/entertainment/k-pop/20261014/babymonster-t
+ o-return-with-slow-tempo-single-deserve
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

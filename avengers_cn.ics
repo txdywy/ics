@@ -45,6 +45,21 @@ URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:avengers-film-ant-man-quantumania@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20230217
+DTEND;VALUE=DATE:20230218
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《蚁人与黄蜂女：量子狂潮》上映纪念
+DESCRIPTION:2023 年：《蚁人与黄蜂女：量子狂潮》在北美上
+ 映，开启漫威电影宇宙第五阶段。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:avengers-film-captain-marvel@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20190308
@@ -179,6 +194,36 @@ URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:avengers-film-guardians-of-the-galaxy-vol-2@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20170505
+DTEND;VALUE=DATE:20170506
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《银河护卫队2》上映纪念
+DESCRIPTION:2017 年：《银河护卫队2》在北美上映，星爵见到
+ 了生父伊戈。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-guardians-of-the-galaxy-vol-3@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20230505
+DTEND;VALUE=DATE:20230506
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《银河护卫队3》上映纪念
+DESCRIPTION:2023 年：《银河护卫队3》在北美上映，詹姆斯·
+ 古恩执导的三部曲完结篇。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:avengers-film-captain-america-civil-war@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20160506
@@ -187,6 +232,21 @@ RRULE:FREQ=YEARLY
 SUMMARY:🎬 《美国队长3》上映纪念
 DESCRIPTION:2016 年：《美国队长3：英雄内战》在北美上映，
  复仇者内部分裂，黑豹与蜘蛛侠加入漫威电影宇宙。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-doctor-strange-multiverse-of-madness@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20220506
+DTEND;VALUE=DATE:20220507
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《奇异博士2：疯狂多元宇宙》上映纪念
+DESCRIPTION:2022 年：《奇异博士2：疯狂多元宇宙》在北美上
+ 映，萨姆·雷米执导。
 CATEGORIES:复仇者联盟
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -271,6 +331,21 @@ URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:avengers-film-ant-man-and-the-wasp@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20180706
+DTEND;VALUE=DATE:20180707
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《蚁人2：黄蜂女现身》上映纪念
+DESCRIPTION:2018 年：《蚁人2：黄蜂女现身》在北美上映，霍
+ 普·范·戴恩正式以黄蜂女身份登场。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:avengers-film-spider-man-homecoming@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20170707
@@ -279,6 +354,21 @@ RRULE:FREQ=YEARLY
 SUMMARY:🎬 《蜘蛛侠：英雄归来》上映纪念
 DESCRIPTION:2017 年：《蜘蛛侠：英雄归来》在北美上映，汤
  姆·赫兰德主演的首部蜘蛛侠独立电影。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-thor-love-and-thunder@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20220708
+DTEND;VALUE=DATE:20220709
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《雷神4：爱与雷霆》上映纪念
+DESCRIPTION:2022 年：《雷神4：爱与雷霆》在北美上映，娜塔
+ 莉·波特曼回归饰演简·福斯特。
 CATEGORIES:复仇者联盟
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -346,6 +436,21 @@ URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:avengers-film-deadpool-and-wolverine@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20240726
+DTEND;VALUE=DATE:20240727
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《死侍与金刚狼》上映纪念
+DESCRIPTION:2024 年：《死侍与金刚狼》在北美上映，是死侍
+ 首次进入漫威电影宇宙。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:avengers-film-spider-man-brand-new-day@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20260731
@@ -353,7 +458,8 @@ DTEND;VALUE=DATE:20260801
 RRULE:FREQ=YEARLY
 SUMMARY:🎬 《蜘蛛侠：崭新之日》上映纪念
 DESCRIPTION:2026 年：《蜘蛛侠：崭新之日》在北美上映，首
- 周末票房刷新纪录。
+ 映周末北美票房约 3.6 亿美元，刷新北美影史首周末纪录
+ 。
 CATEGORIES:复仇者联盟
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -436,6 +542,20 @@ URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:avengers-film-eternals@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20211105
+DTEND;VALUE=DATE:20211106
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《永恒族》上映纪念
+DESCRIPTION:2021 年：《永恒族》在北美上映，赵婷执导。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:avengers-film-thor-dark-world@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20131108
@@ -450,19 +570,48 @@ URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:avengers-film-the-marvels@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20231110
+DTEND;VALUE=DATE:20231111
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《惊奇队长2》上映纪念
+DESCRIPTION:2023 年：《惊奇队长2》在北美上映，卡罗尔·丹
+ 弗斯、莫妮卡·兰博与卡玛拉·汗并肩作战。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:avengers-film-black-panther-wakanda-forever@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20221111
+DTEND;VALUE=DATE:20221112
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《黑豹2》上映纪念
+DESCRIPTION:2022 年：《黑豹2》（Black Panther: Wakanda Forever）在
+ 北美上映，为漫威电影宇宙第四阶段收官。
+CATEGORIES:复仇者联盟
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:avengers-film-avengers-secret-wars@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20271217
 DTEND;VALUE=DATE:20271218
-SUMMARY:🎬 《复仇者联盟：秘密战争》北美上映
-DESCRIPTION:2027 年 12 月 17 日：《复仇者联盟：秘密战争》
+SUMMARY:🎬 《复仇者联盟6：秘密战争》北美上映
+DESCRIPTION:2027 年 12 月 17 日：《复仇者联盟6：秘密战争》
  （中文片名暂译）定档北美上映（原定 2027 年 5 月 7 日
  ，后官宣延期）。
 CATEGORIES:复仇者联盟
 CLASS:PUBLIC
 STATUS:CONFIRMED
-URL:https://au.variety.com/2025/film/global/avengers-delayed-doomsday-secre
- t-wars-december-22910/
+URL:https://en.wikipedia.org/wiki/Avengers:_Doomsday
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -485,10 +634,10 @@ UID:avengers-film-avengers-doomsday@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
-SUMMARY:🎬 《复仇者联盟：毁灭日》北美上映
-DESCRIPTION:2026 年 12 月 18 日：《复仇者联盟：毁灭日》（
- 中文片名暂译）在北美上映（原定 2026 年 5 月 1 日，后
- 官宣延期）。
+SUMMARY:🎬 《复仇者联盟5：毁灭之日》北美上映
+DESCRIPTION:2026 年 12 月 18 日：《复仇者联盟5：毁灭之日》
+ 在北美上映；中国内地定档 12 月 16 日，比北美早两天上
+ 映（北美原定 2026 年 5 月 1 日，后官宣延期）。
 CATEGORIES:复仇者联盟
 CLASS:PUBLIC
 STATUS:CONFIRMED

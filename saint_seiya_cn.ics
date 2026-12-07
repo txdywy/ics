@@ -159,9 +159,10 @@ DTSTART;VALUE=DATE:20230428
 DTEND;VALUE=DATE:20230429
 RRULE:FREQ=YEARLY
 SUMMARY:🎬 真人电影《圣斗士星矢》上映
-DESCRIPTION:2023 年：新田真剑佑主演的好莱坞真人电影《圣
- 斗士星矢》（Knights of the Zodiac）在日本率先上映，美国
- 于 5 月 12 日上映。
+DESCRIPTION:2023 年：新田真剑佑主演的英语真人电影《圣斗
+ 士星矢》（日本片名《圣斗士星矢 The Beginning》，英文片
+ 名 Knights of the Zodiac）在日本率先上映，美国于 5 月 12 日
+ 上映。
 CATEGORIES:圣斗士星矢
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -268,7 +269,7 @@ DTEND;VALUE=DATE:20220801
 RRULE:FREQ=YEARLY
 SUMMARY:📺 《圣域之战》开播
 DESCRIPTION:2022 年：3DCG 动画第二季《Knights of the Zodiac：Battl
- e for Sanctuary》首播。
+ e for Sanctuary》在 Crunchyroll 首播。
 CATEGORIES:圣斗士星矢
 CLASS:PUBLIC
 STATUS:CONFIRMED

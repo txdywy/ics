@@ -493,11 +493,16 @@ export const MASCOTS = {
   },
 };
 
+// Object.hasOwn needs iOS 15.4+; older WeChat/Safari would stop at startup.
+function hasMascot(id) {
+  return Object.prototype.hasOwnProperty.call(MASCOTS, id);
+}
+
 const CATEGORY_MASCOTS = {cute: 'dango', fantasy: 'owl', music: 'guitar', game: 'star', kpop: 'heartpop', anime: 'hero', tech: 'gizmo'};
 
 export function mascotFor(calendar) {
   const named = calendar?.visual?.mascot;
-  if (named && Object.hasOwn(MASCOTS, named)) return named;
+  if (named && hasMascot(named)) return named;
   return CATEGORY_MASCOTS[calendar?.category?.id] ?? 'pagey';
 }
 
@@ -531,7 +536,7 @@ function mascotSvg(id, className = 'mascot') {
   svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('focusable', 'false');
   const use = document.createElementNS(SVG_NS, 'use');
-  use.setAttribute('href', `#mascot-${Object.hasOwn(MASCOTS, id) ? id : 'pagey'}`);
+  use.setAttribute('href', `#mascot-${hasMascot(id) ? id : 'pagey'}`);
   svg.append(use);
   return svg;
 }
@@ -786,7 +791,6 @@ export function groupEventsByDate(calendars) {
         calendarTitle: event.calendarTitle ?? calendar.title,
         category: event.category ?? calendar.category,
         visual: event.visual ?? calendar.visual,
-        googleUrl: createGoogleCalendarUrl(calendar.webcalUrl),
         downloadUrl: calendar.downloadUrl,
         importUrl: calendar.importUrl,
         quietUrl: calendar.quietUrl,
@@ -1053,7 +1057,9 @@ function burstConfetti(origin, count = 26, events = []) {
 
 function sayLine(bubble, id) {
   if (!bubble) return;
-  bubble.textContent = pickLine(id, bubble.textContent);
+  const line = pickLine(id, bubble.dataset.line);
+  bubble.dataset.line = line;
+  bubble.textContent = line;
   bubble.hidden = false;
   replayClass(bubble, 'is-popping', 400);
   clearTimeout(bubble.hideTimer);
@@ -1061,7 +1067,7 @@ function sayLine(bubble, id) {
 }
 
 function applyTheme(id, origin) {
-  const theme = Object.hasOwn(MASCOTS, id) ? id : 'pagey';
+  const theme = hasMascot(id) ? id : 'pagey';
   const previous = state.theme;
   state.theme = theme;
   const change = () => {
@@ -1146,7 +1152,8 @@ function createCover(calendar) {
 // Tap a card's mascot: it hops and says something; five quick taps in a row
 // set off a little confetti easter egg.
 function bindCardMascots() {
-  document.getElementById('calendar-grid')?.addEventListener('click', event => {
+  // Delegated from the document, so the shared-calendar card above the hero works too.
+  document.addEventListener('click', event => {
     const mascot = event.target.closest('.card__mascot');
     if (!mascot) return;
     replayClass(mascot, 'is-hopping');
@@ -1192,7 +1199,6 @@ function makeCalendarLink(url, label, description, download = false, className =
   link.href = url;
   link.className = className;
   link.textContent = label;
-  link.setAttribute('aria-describedby', 'calendar-mode-help');
   link.title = description;
   if (download) link.download = '';
   return link;
@@ -1216,7 +1222,7 @@ function appendCalendarLinks(actions, calendar, more = actions) {
   const quiet = makeCalendarLink(
     sanitizeImportUrl(calendar.quietUrl,true), '无提醒版 .ics', '同一份可编辑日历，只移除文件自带提醒', true, 'link-button');
   if (quiet) {
-    quiet.download = decodeURIComponent(quiet.getAttribute('href').split('/').at(-1)).replace(/\.ics$/i,'-无提醒.ics');
+    quiet.download = decodeURIComponent(quiet.getAttribute('href').split('/').pop()).replace(/\.ics$/i,'-无提醒.ics');
     more.append(quiet);
   }
   return {subscriptionSource};
@@ -1680,6 +1686,12 @@ function renderCalendars() {
   }
 
   grid.replaceChildren(...calendars.map(createCard));
+  // Cards rise in once when the page opens, not on every search keystroke.
+  if (!grid.dataset.rendered) {
+    grid.dataset.rendered = '1';
+    grid.classList.add('is-entering');
+    setTimeout(() => grid.classList.remove('is-entering'), 900);
+  }
   setStatus(`已显示 ${calendars.length} 个日历。`);
 }
 
@@ -1695,15 +1707,23 @@ function bindControls() {
   if (['grid','compact'].includes(prefs.viewMode)) state.viewMode = prefs.viewMode;
   if (typeof prefs.showPreview === 'boolean') state.showPreview = prefs.showPreview;
   if (Array.isArray(prefs.hiddenCalendars)) state.hiddenCalendars = new Set(prefs.hiddenCalendars.filter(id => typeof id === 'string'));
-  if (typeof prefs.theme === 'string' && Object.hasOwn(MASCOTS, prefs.theme)) applyTheme(prefs.theme);
+  if (typeof prefs.theme === 'string' && hasMascot(prefs.theme)) applyTheme(prefs.theme);
   if (sortSelect) sortSelect.value = state.sortMode;
   if (viewSelect) viewSelect.value = state.viewMode;
   if (previewToggle) previewToggle.checked = state.showPreview;
 
-  searchInput?.addEventListener('input', (event) => {
-    state.query = event.currentTarget.value;
-    renderCalendars();
-  });
+  // Wait for pinyin composition to finish, and let fast typing settle.
+  let searchTimer;
+  const runSearch = () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      if (state.query === searchInput.value) return;
+      state.query = searchInput.value;
+      renderCalendars();
+    }, 120);
+  };
+  searchInput?.addEventListener('input', (event) => { if (!event.isComposing) runSearch(); });
+  searchInput?.addEventListener('compositionend', runSearch);
 
   categoryFilters?.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-category]');
@@ -1896,12 +1916,21 @@ async function copyText(text, fallbackParent) {
 
 let activeShare = null;
 
+// While the share sheet is open, screen readers must not wander behind it.
+function setPageInert(on) {
+  for (const el of document.querySelectorAll('body > header, body > main, body > footer, body > .skip-link, body > .shared-calendar')) {
+    if (on) el.setAttribute('inert', '');
+    else el.removeAttribute('inert');
+  }
+}
+
 function closeShareSheet() {
   if (!activeShare) return;
   const {overlay, opener, onKey} = activeShare;
   activeShare = null;
   document.removeEventListener('keydown', onKey, true);
   document.documentElement.classList.remove('has-share-sheet');
+  setPageInert(false);
   overlay.remove();
   opener?.focus?.({preventScroll: true});
 }
@@ -2031,7 +2060,7 @@ export function openShareSheet(calendar, opener, siteUrl = '') {
     const focusable = [...sheet.querySelectorAll('button:not([hidden]), a[href], textarea')].filter(el => !el.hidden);
     if (!focusable.length) return;
     const first = focusable[0];
-    const last = focusable.at(-1);
+    const last = focusable[focusable.length - 1];
     if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
       last.focus();
@@ -2045,6 +2074,7 @@ export function openShareSheet(calendar, opener, siteUrl = '') {
   });
   document.addEventListener('keydown', onKey, true);
   document.documentElement.classList.add('has-share-sheet');
+  setPageInert(true);
   document.body.append(overlay);
   activeShare = {overlay, opener, onKey};
   close.focus({preventScroll: true});

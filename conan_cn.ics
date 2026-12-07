@@ -122,6 +122,21 @@ URL:https://ja.wikipedia.org/wiki/%E9%9D%92%E5%B1%B1%E5%89%9B%E6%98%8C
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:conan-film-09-strategy-above-depths@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20050409
+DTEND;VALUE=DATE:20050410
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《水平线上的阴谋》上映纪念
+DESCRIPTION:2005 年：剧场版第 9 部《名侦探柯南：水平线上
+ 的阴谋》在日本上映。
+CATEGORIES:名侦探柯南
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:conan-film-29-highway@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20260410
@@ -182,6 +197,21 @@ URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:conan-film-16-eleventh-striker@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20120414
+DTEND;VALUE=DATE:20120415
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《第十一名前锋》上映纪念
+DESCRIPTION:2012 年：剧场版第 16 部《名侦探柯南：第十一名
+ 前锋》在日本上映。
+CATEGORIES:名侦探柯南
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:conan-film-26-black-iron-submarine@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20230414
@@ -190,6 +220,21 @@ RRULE:FREQ=YEARLY
 SUMMARY:🎬 《黑铁的鱼影》上映纪念
 DESCRIPTION:2023 年：剧场版第 26 部《名侦探柯南：黑铁的鱼
  影》在日本上映。
+CATEGORIES:名侦探柯南
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:conan-film-10-requiem@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20060415
+DTEND;VALUE=DATE:20060416
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《侦探们的镇魂歌》上映纪念
+DESCRIPTION:2006 年：剧场版第 10 部《名侦探柯南：侦探们的
+ 镇魂歌》在日本上映。
 CATEGORIES:名侦探柯南
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -220,6 +265,21 @@ RRULE:FREQ=YEARLY
 SUMMARY:🎬 《万圣节的新娘》上映纪念
 DESCRIPTION:2022 年：剧场版第 25 部《名侦探柯南：万圣节的
  新娘》在日本上映。
+CATEGORIES:名侦探柯南
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:conan-film-15-quarter-of-silence@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20110416
+DTEND;VALUE=DATE:20110417
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《沉默的十五分钟》上映纪念
+DESCRIPTION:2011 年：剧场版第 15 部《名侦探柯南：沉默的十
+ 五分钟》在日本上映。
 CATEGORIES:名侦探柯南
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -262,9 +322,9 @@ DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270416
 DTEND;VALUE=DATE:20270417
 SUMMARY:🎬 剧场版第 30 部日本上映
-DESCRIPTION:2027 年：剧场版第 30 部《名侦探柯南 两位名侦
- 探》（日文《名探偵コナン ふたりの名探偵》，暂无内
- 地官方译名）在日本上映。
+DESCRIPTION:2027 年：剧场版第 30 部《名侦探柯南：两位名侦
+ 探》（暂译，日文《名探偵コナン ふたりの名探偵（シ
+ ャーロック）》）在日本上映。
 CATEGORIES:名侦探柯南
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -302,6 +362,21 @@ URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:conan-film-14-lost-ship@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20100417
+DTEND;VALUE=DATE:20100418
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《天空的劫难船》上映纪念
+DESCRIPTION:2010 年：剧场版第 14 部《名侦探柯南：天空的劫
+ 难船》在日本上映。
+CATEGORIES:名侦探柯南
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:conan-film-02-fourteenth-target@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:19980418
@@ -325,6 +400,21 @@ RRULE:FREQ=YEARLY
 SUMMARY:🎬 《漆黑的追踪者》上映纪念
 DESCRIPTION:2009 年：剧场版第 13 部《名侦探柯南：漆黑的追
  踪者》在日本上映。
+CATEGORIES:名侦探柯南
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:conan-film-19-sunflowers@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20150418
+DTEND;VALUE=DATE:20150419
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《业火的向日葵》上映纪念
+DESCRIPTION:2015 年：剧场版第 19 部《名侦探柯南：业火的向
+ 日葵》在日本上映。
 CATEGORIES:名侦探柯南
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -362,6 +452,51 @@ URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:conan-film-07-crossroad@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20030419
+DTEND;VALUE=DATE:20030420
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《迷宫的十字路口》上映纪念
+DESCRIPTION:2003 年：剧场版第 7 部《名侦探柯南：迷宫的十
+ 字路口》在日本上映。
+CATEGORIES:名侦探柯南
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:conan-film-12-full-score-of-fear@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20080419
+DTEND;VALUE=DATE:20080420
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《战栗的乐谱》上映纪念
+DESCRIPTION:2008 年：剧场版第 12 部《名侦探柯南：战栗的乐
+ 谱》在日本上映。
+CATEGORIES:名侦探柯南
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:conan-film-18-dimensional-sniper@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20140419
+DTEND;VALUE=DATE:20140420
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《异次元的狙击手》上映纪念
+DESCRIPTION:2014 年：剧场版第 18 部《名侦探柯南：异次元的
+ 狙击手》在日本上映。
+CATEGORIES:名侦探柯南
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:conan-film-06-baker-street@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20020420
@@ -370,6 +505,66 @@ RRULE:FREQ=YEARLY
 SUMMARY:🎬 《贝克街的亡灵》上映纪念
 DESCRIPTION:2002 年：剧场版第 6 部《名侦探柯南：贝克街的
  亡灵》在日本上映。
+CATEGORIES:名侦探柯南
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:conan-film-17-distant-sea@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20130420
+DTEND;VALUE=DATE:20130421
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《绝海的侦探》上映纪念
+DESCRIPTION:2013 年：剧场版第 17 部《名侦探柯南：绝海的侦
+ 探》在日本上映。
+CATEGORIES:名侦探柯南
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:conan-film-05-countdown-to-heaven@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20010421
+DTEND;VALUE=DATE:20010422
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《通往天国的倒计时》上映纪念
+DESCRIPTION:2001 年：剧场版第 5 部《名侦探柯南：通往天国
+ 的倒计时》在日本上映。
+CATEGORIES:名侦探柯南
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:conan-film-11-jolly-roger@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20070421
+DTEND;VALUE=DATE:20070422
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《绀碧之棺》上映纪念
+DESCRIPTION:2007 年：剧场版第 11 部《名侦探柯南：绀碧之棺
+ 》在日本上映。
+CATEGORIES:名侦探柯南
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Case_Closed_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:conan-film-04-captured-in-her-eyes@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20000422
+DTEND;VALUE=DATE:20000423
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《瞳孔中的暗杀者》上映纪念
+DESCRIPTION:2000 年：剧场版第 4 部《名侦探柯南：瞳孔中的
+ 暗杀者》在日本上映。
 CATEGORIES:名侦探柯南
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -430,8 +625,8 @@ DTEND;VALUE=DATE:19940622
 RRULE:FREQ=YEARLY
 SUMMARY:🎂 怪盗基德（黑羽快斗）生日
 DESCRIPTION:怪盗基德（黑羽快斗）的生日为 6 月 21 日，与
- 作者青山刚昌同一天，官方剧场版账号与官方 App 均以此
- 日为其庆生。
+ 作者青山刚昌同一天，剧场版官方账号与青山刚昌故乡
+ 馆均以此日为其庆生。
 CATEGORIES:名侦探柯南
 CLASS:PUBLIC
 STATUS:CONFIRMED

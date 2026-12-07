@@ -3,7 +3,7 @@
   "file": "rescene_cn.ics",
   "calendar": {
     "name": "RESCENE 纪念日",
-    "description": "RESCENE 五位成员的生日、出道纪念日、每张专辑的发行日和香氛，以及已官宣的首场单独演唱会。",
+    "description": "RESCENE 五位成员的生日、出道纪念日、每张专辑的发行日和香氛，以及已官宣的年末舞台和首场单独演唱会。",
     "prodid": "-//ics.hackx64.eu.org//RESCENE Milestones CN//ZH",
     "color": "#3FA88A",
     "timezone": "Asia/Seoul"
@@ -65,7 +65,7 @@
       "id": "birthday-minami",
       "date": "2006-11-29",
       "summary": "🎂 RESCENE Minami（伊藤南美）生日",
-      "description": "2006 年：RESCENE 日本籍成员 Minami（本名伊藤南美）出生于日本千叶县。",
+      "description": "2006 年：RESCENE 日本籍成员 Minami（本名伊藤南（Ito Minami））出生于日本千叶县。",
       "categories": [
         "RESCENE",
         "K-pop"
@@ -262,20 +262,21 @@
       "id": "mma-2026",
       "date": "2026-11-14",
       "summary": "🏆 MMA 2026 三冠",
-      "description": "2026 年：在首尔高尺巨蛋举行的 Melon Music Awards 2026 上获得 Global Top 10、Hot Trend 等三个奖项（非大赏）。",
+      "description": "2026 年：在首尔高尺天空巨蛋举行的 Melon Music Awards 2026 首日获得 Global TOP10、Hot Trend 与 KakaoBank Everyone's Star 三个奖项（非大赏）。",
       "categories": [
         "RESCENE",
         "K-pop"
       ],
       "sources": [
-        "https://isplus.com/article/view/isp202611150010"
+        "https://isplus.com/article/view/isp202611150010",
+        "https://www.soompi.com/article/1886965wpp/winners-of-melon-music-awards-2026-day-1"
       ]
     },
     {
       "id": "concert-presale-2026-12-10",
       "date": "2026-12-10",
       "summary": "🎫 RESCENE 首场单独演唱会粉丝预售",
-      "description": "《2027 RESCENE CONCERT 〈NOTES : BLOOMING〉 IN SEOUL》粉丝俱乐部 REMINE 预售，韩国时间 20:00 于 Coupang Play App 开启（需 Coupang WOW 会员并完成粉丝验证）。",
+      "description": "《2027 RESCENE CONCERT IN SEOUL 〈NOTES : BLOOMING〉》粉丝俱乐部 REMINE 预售，韩国时间 20:00 于 Coupang Play App 开启（需 Coupang WOW 会员并完成粉丝验证）。",
       "categories": [
         "RESCENE",
         "K-pop"
@@ -283,18 +284,19 @@
       "sources": [
         "https://news.coupang.com/archives/68924/",
         "https://zdnet.co.kr/view/?no=20261123153152",
-        "https://www.dailian.co.kr/news/view/1718401/%EB%A6%AC%EC%84%BC%EB%8A%90-%EB%8D%B0%EB%B7%94-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8%EC%BF%A0%ED%8C%A1%ED%94%8C%EB%A0%88%EC%9D%B4-2026"
+        "https://www.dailian.co.kr/news/view/1718401/%EB%A6%AC%EC%84%BC%EB%8A%90-%EB%8D%B0%EB%B7%94-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8%EC%BF%A0%ED%8C%A1%ED%94%8C%EB%A0%88%EC%9D%B4-2026",
+        "https://sports.khan.co.kr/en/article/202611232249007"
       ],
       "once": true,
       "start": "20:00+09:00",
-      "sequence": 1,
+      "sequence": 2,
       "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "concert-general-sale-2026-12-11",
       "date": "2026-12-11",
-      "summary": "🎫 RESCENE 首场单独演唱会一般预售",
-      "description": "首尔演唱会一般预售，韩国时间 20:00 于 Coupang Play App 开启，面向全体 Coupang WOW 会员，每场每人限购 2 张。",
+      "summary": "🎫 RESCENE 首场单独演唱会一般售票",
+      "description": "首尔演唱会一般售票，韩国时间 20:00 于 Coupang Play App 开启，面向全体 Coupang WOW 会员，每场每人限购 2 张。",
       "categories": [
         "RESCENE",
         "K-pop"
@@ -331,7 +333,7 @@
       "id": "concert-seoul-2027-02-19",
       "date": "2027-02-19",
       "summary": "🎫 RESCENE 首尔演唱会 NOTES : BLOOMING（第 1 场）",
-      "description": "出道后首场单独演唱会《2027 RESCENE CONCERT 〈NOTES : BLOOMING〉 IN SEOUL》第 1 天，地点首尔松坡区奥林匹克公园奥林匹克大厅（Olympic Hall）。开演时间以官方公告为准。",
+      "description": "出道后首场单独演唱会《2027 RESCENE CONCERT IN SEOUL 〈NOTES : BLOOMING〉》第 1 天，地点首尔松坡区奥林匹克公园奥林匹克大厅（Olympic Hall）。开演时间以官方公告为准。",
       "categories": [
         "RESCENE",
         "K-pop"
@@ -339,17 +341,18 @@
       "sources": [
         "https://news.coupang.com/archives/68452/",
         "https://www.hankookilbo.com/news/article/A2026111110380003755",
-        "https://zdnet.co.kr/view/?no=20261123153152"
+        "https://zdnet.co.kr/view/?no=20261123153152",
+        "https://sports.khan.co.kr/en/article/202611232249007"
       ],
       "once": true,
-      "sequence": 1,
+      "sequence": 2,
       "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "concert-seoul-2027-02-20",
       "date": "2027-02-20",
       "summary": "🎫 RESCENE 首尔演唱会 NOTES : BLOOMING（第 2 场）",
-      "description": "《2027 RESCENE CONCERT 〈NOTES : BLOOMING〉 IN SEOUL》第 2 天，首尔奥林匹克大厅。",
+      "description": "《2027 RESCENE CONCERT IN SEOUL 〈NOTES : BLOOMING〉》第 2 天，首尔奥林匹克大厅。",
       "categories": [
         "RESCENE",
         "K-pop"
@@ -357,17 +360,18 @@
       "sources": [
         "https://news.coupang.com/archives/68452/",
         "https://www.hankookilbo.com/news/article/A2026111110380003755",
-        "https://www.dailian.co.kr/news/view/1718401/%EB%A6%AC%EC%84%BC%EB%8A%90-%EB%8D%B0%EB%B7%94-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8%EC%BF%A0%ED%8C%A1%ED%94%8C%EB%A0%88%EC%9D%B4-2026"
+        "https://www.dailian.co.kr/news/view/1718401/%EB%A6%AC%EC%84%BC%EB%8A%90-%EB%8D%B0%EB%B7%94-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8%EC%BF%A0%ED%8C%A1%ED%94%8C%EB%A0%88%EC%9D%B4-2026",
+        "https://sports.khan.co.kr/en/article/202611232249007"
       ],
       "once": true,
-      "sequence": 1,
+      "sequence": 2,
       "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "concert-seoul-2027-02-21",
       "date": "2027-02-21",
       "summary": "🎫 RESCENE 首尔演唱会 NOTES : BLOOMING（第 3 场）",
-      "description": "《2027 RESCENE CONCERT 〈NOTES : BLOOMING〉 IN SEOUL》第 3 天（终场），首尔奥林匹克大厅。",
+      "description": "《2027 RESCENE CONCERT IN SEOUL 〈NOTES : BLOOMING〉》第 3 天（终场），首尔奥林匹克大厅。",
       "categories": [
         "RESCENE",
         "K-pop"
@@ -375,11 +379,27 @@
       "sources": [
         "https://news.coupang.com/archives/68452/",
         "https://www.hankookilbo.com/news/article/A2026111110380003755",
-        "https://www.dailian.co.kr/news/view/1718401/%EB%A6%AC%EC%84%BC%EB%8A%90-%EB%8D%B0%EB%B7%94-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8%EC%BF%A0%ED%8C%A1%ED%94%8C%EB%A0%88%EC%9D%B4-2026"
+        "https://www.dailian.co.kr/news/view/1718401/%EB%A6%AC%EC%84%BC%EB%8A%90-%EB%8D%B0%EB%B7%94-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8%EC%BF%A0%ED%8C%A1%ED%94%8C%EB%A0%88%EC%9D%B4-2026",
+        "https://sports.khan.co.kr/en/article/202611232249007"
       ],
       "once": true,
-      "sequence": 1,
+      "sequence": 2,
       "modifiedAt": "20261207T000000Z"
+    },
+    {
+      "id": "mbgf-japan-2026",
+      "date": "2026-12-13",
+      "summary": "🎫 2026 Music Bank Global Festival（东京）",
+      "description": "RESCENE 出演《2026 Music Bank Global Festival in Japan》第二天（12 月 13 日）演出，地点为东京日本国立竞技场。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1880199wpp/2026-music-bank-global-festival-in-japan-announces-additional-lineup",
+        "https://lp.p.pia.jp/event/music/507665/index.html"
+      ],
+      "once": true
     }
   ]
 }

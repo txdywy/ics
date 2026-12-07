@@ -21,7 +21,7 @@ export const SITE_SLUG = 'site';
 export const SHARE_CONFIG = {
   'Chiikawa小可爱主题日历_中文版_Apple兼容.ics': {
     slug: 'chiikawa',
-    highlights: ['吉伊卡哇 & 小八双生日', '兔兔生日', '飞鼠登场纪念', '动画开播纪念日', '人鱼岛电影上映纪念'],
+    highlights: ['吉伊卡哇 & 小八双生日', '乌萨奇生日', '飞鼠登场纪念', '动画开播纪念日', '人鱼岛电影上映纪念'],
   },
   'hp_birthdays_cn_ios_strict.ics': {
     slug: 'harry-potter',
@@ -29,7 +29,7 @@ export const SHARE_CONFIG = {
   },
   'mayday_ios_icloud_named_calendar.ics': {
     slug: 'mayday',
-    highlights: ['五月天成军纪念日', '首登北京鸟巢纪念', '五月天本命日', '《人生海海》发行纪念', '阿信生日'],
+    highlights: ['五月天成军纪念日', '首登北京鸟巢纪念', '《自传》发行纪念', '《人生海海》发行纪念', '阿信生日'],
   },
   'sanrio_birthdays_cn.ics': {
     slug: 'sanrio',

@@ -70,7 +70,7 @@ DTEND;VALUE=DATE:20080116
 RRULE:FREQ=YEARLY
 SUMMARY:✉️ MacBook Air 发布
 DESCRIPTION:2008 年：乔布斯在 Macworld 上从牛皮纸信封里取出
-  MacBook Air，1 月 29 日开卖。
+  MacBook Air，同月月底开始发货。
 CATEGORIES:苹果,Apple
 CLASS:PUBLIC
 STATUS:CONFIRMED
@@ -160,8 +160,8 @@ DTEND;VALUE=DATE:19760402
 RRULE:FREQ=YEARLY
 SUMMARY:🍎 苹果公司创立
 DESCRIPTION:1976 年 4 月 1 日，史蒂夫·乔布斯、史蒂夫·沃兹
- 尼亚克和罗纳德·韦恩合伙创办苹果。2026 年是苹果 50 周
- 年，苹果官网当天发布了纪念页面。
+ 尼亚克和罗纳德·韦恩合伙创办苹果。2026 年的这一天是
+ 苹果创立 50 周年，apple.com 首页换上了纪念动画。
 CATEGORIES:苹果,Apple
 CLASS:PUBLIC
 STATUS:CONFIRMED
