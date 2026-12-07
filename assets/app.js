@@ -1284,21 +1284,25 @@ function toggleFavorite(id, origin) {
   if (adding) state.favorites.add(id);
   else state.favorites.delete(id);
   savePrefs();
-  for (const button of document.querySelectorAll('.card__fav')) {
-    if (button.dataset.favorite === id) {
-      syncFavoriteButton(button);
-      if (adding) replayClass(button, 'is-popping', 500);
-    }
-  }
   if (adding) burstConfetti(origin, 10);
+  // Only a star inside the shelf is rebuilt; the shared-calendar card's star survives.
+  const refocus = document.activeElement === origin && Boolean(origin?.closest('#calendar-grid'));
   const favoritesView = state.selectedCategory === 'favorites';
   if (!state.favorites.size && favoritesView) state.selectedCategory = 'all';
   if (!state.favorites.size) state.upcomingScope = 'all';
   renderCategoryFilters();
   renderMonthLegend();
   renderUpcoming();
-  if (favoritesView) renderCalendars();
-  else setStatus(adding ? '已收藏，收藏的日历会排在最前面。' : '已取消收藏。');
+  // Re-sort the shelf so favourites really sit first, then hand focus back
+  // to the same star without scrolling the page out from under the viewer.
+  renderCalendars();
+  for (const button of document.querySelectorAll('.card__fav')) {
+    if (button.dataset.favorite !== id) continue;
+    syncFavoriteButton(button);
+    if (adding) replayClass(button, 'is-popping', 500);
+    if (refocus && button.closest('#calendar-grid')) button.focus({preventScroll: true});
+  }
+  if (!favoritesView) setStatus(adding ? '已收藏，已排到最前面。' : '已取消收藏，恢复原来的顺序。');
 }
 
 // Tap a card's mascot: it hops and says something; five quick taps in a row
