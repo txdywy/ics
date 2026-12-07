@@ -1472,7 +1472,7 @@ input::placeholder {
 .card__event-title {
   display: flex;
   gap: 0.35rem;
-  align-items: center;
+  align-items: baseline;
   min-width: 0;
 }
 
@@ -2995,13 +2995,14 @@ body.is-compact-view .card__fav {
   display: none;
 }
 
-/* Wide screens have room: the category chips wrap instead of hiding
-   half of them off to the side. */
-@media (min-width: 900px) {
-  .chip-row {
-    flex-wrap: wrap;
-    overflow-x: visible;
-  }
+/* Card previews: a long title keeps two lines instead of vanishing behind
+   its badge and countdown. */
+.card__event-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
