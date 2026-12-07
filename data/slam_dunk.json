@@ -367,10 +367,14 @@
         "灌篮高手"
       ],
       "sources": [
+        "https://slamdunk-movie.jp/news/2026082901.html",
         "https://slamdunk-movie.jp/",
         "https://www.cinematoday.jp/news/N0156936"
       ],
-      "once": true
+      "once": true,
+      "endDate": "2027-04-01",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     }
   ]
 }

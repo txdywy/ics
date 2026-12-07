@@ -190,8 +190,10 @@ export function buildCalendarRecord(fileName, icsContent, baseUrl = DEFAULT_BASE
   };
   const description = extractCalendarDescription(icsContent);
   const monthEvents = range ? previewEvents(calendar, range.start, range.end) : events;
-  const eventCount = calendar.getAllSubcomponents('vevent').filter(c =>
-    !c.hasProperty('recurrence-id') && c.getFirstPropertyValue('status') !== 'CANCELLED').length;
+  const active = calendar.getAllSubcomponents('vevent').filter(c =>
+    !c.hasProperty('recurrence-id') && String(c.getFirstPropertyValue('status')).toUpperCase() !== 'CANCELLED');
+  const eventCount = active.length;
+  const oneOffCount = active.filter(c => !c.hasProperty('rrule') && !c.hasProperty('rdate')).length;
   const share = shareInfo(fileName, normalizedBaseUrl);
 
   return {
@@ -206,6 +208,7 @@ export function buildCalendarRecord(fileName, icsContent, baseUrl = DEFAULT_BASE
     importUrl: `./import/${url}`,
     ...(countCalendarAlarms(calendar) ? {quietUrl:`./import-quiet/${url}`} : {}),
     eventCount,
+    oneOffCount,
     dateRange: {
       start: dates[0] ?? null,
       end: dates.at(-1) ?? null,
@@ -288,11 +291,13 @@ export async function generateCalendarIndex(rootDir = process.cwd(), baseUrl = D
 export function serializeIndex(index) {
   return JSON.stringify({...index, calendars:index.calendars.map(({events, ...calendar}) => {
     const dates = new Map();
-    for (const {summary, date} of events) {
-      if (!dates.has(summary)) dates.set(summary, []);
-      dates.get(summary).push(date.replaceAll('-', ''));
+    for (const {summary, date, ...details} of events) {
+      const key = JSON.stringify([summary,details]);
+      if (!dates.has(key)) dates.set(key, {summary,details,keys:[]});
+      dates.get(key).keys.push(date.replaceAll('-', ''));
     }
-    return {...calendar, eventSeries:[...dates].map(([summary, keys])=>[summary,keys.join('')])};
+    return {...calendar, eventSeries:[...dates.values()].map(({summary,keys,details})=>
+      [summary,keys.join(''),...(Object.keys(details).length ? [details] : [])])};
   })})+'\n';
 }
 

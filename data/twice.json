@@ -477,10 +477,13 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.imax.com/movie/twice-this-is-for-you",
         "https://sports.khan.co.kr/en/article/202611120833007",
         "https://www.screendaily.com/news/universal-pictures-content-group-crosswalk-acquire-k-pop-doc-twice-this-is-for-you/5222155.article"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     }
   ]
 }

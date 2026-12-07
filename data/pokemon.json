@@ -416,14 +416,16 @@
       "id": "pokepark-kanto-open",
       "date": "2026-02-05",
       "summary": "🎡 PokéPark KANTO 开园纪念",
-      "description": "2026 年：首个常设宝可梦户外主题园区 PokéPark KANTO 在川崎市读卖乐园内开园。",
+      "description": "2026 年：首个常设宝可梦户外主题园区 PokéPark KANTO 在东京稻城市与神奈川县川崎市多摩区交界的读卖乐园内开园。",
       "categories": [
         "宝可梦"
       ],
       "sources": [
-        "https://en.wikipedia.org/wiki/Pok%C3%A9Park_Kanto",
+        "https://www.pokepark-kanto.co.jp/ppark/faq/index?languageKind=en_US",
         "https://corporate.pokemon.co.jp/en/aboutus/history/"
-      ]
+      ],
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "game-pokopia",
@@ -454,16 +456,20 @@
     {
       "id": "worlds-2027-singapore",
       "date": "2027-08-13",
-      "summary": "🏆 2027 宝可梦世界锦标赛开幕",
+      "summary": "🏆 2027 宝可梦世界锦标赛",
       "description": "2027 年：宝可梦世界锦标赛 8 月 13–15 日首次在新加坡举行，主赛场为新加坡博览中心，决赛日移师新加坡室内体育馆。",
       "categories": [
         "宝可梦"
       ],
       "sources": [
+        "https://worlds.pokemon.com/zh-hans",
         "https://www.bandwagon.asia/articles/pok-mon-world-championships-coming-to-singapore-for-the-first-time-in-august-2027",
         "https://www.malaymail.com/news/life/2026/08/31/latest-in-pokemon-news-trainers-pokemon-world-championships-coming-to-singapore-in-2027-new-animated-movie-and-z-mega-evolutions-come-to-pokemon-champions/233368"
       ],
-      "once": true
+      "once": true,
+      "endDate": "2027-08-15",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     }
   ]
 }

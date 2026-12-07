@@ -94,6 +94,19 @@ export function editableCopy(source, {quiet = false} = {}) {
   }).join('\r\n') + '\r\n';
 }
 
+function eventInfo(event) {
+  const sourceUrl = event.getFirstPropertyValue('url');
+  const localStart = event.getFirstPropertyValue('x-ics-local-start');
+  const localEnd = event.getFirstPropertyValue('x-ics-local-end');
+  const tentative = String(event.getFirstPropertyValue('status')).toUpperCase() === 'TENTATIVE';
+  return {
+    ...(typeof sourceUrl === 'string' ? {sourceUrl} : {}),
+    ...(typeof localStart === 'string' ? {localStart} : {}),
+    ...(typeof localEnd === 'string' ? {localEnd} : {}),
+    ...(tentative ? {tentative} : {}),
+  };
+}
+
 export function previewEvents(calendar, fromYear, toYear = fromYear, {includeOneOff = true} = {}) {
   const from = String(fromYear) + '-01-01';
   const until = String(toYear + 1) + '-01-01';
@@ -121,8 +134,22 @@ export function previewEvents(calendar, fromYear, toYear = fromYear, {includeOne
     const calendarEvent = new ICAL.Event(c, { exceptions: exceptions.get(uid) ?? [] });
     const summary = calendarEvent.summary?.trim() || '未命名事件';
     if (!calendarEvent.isRecurring()) {
-      const date = keyOf(start);
-      if (includeOneOff || (date >= from && date < until)) result.push({summary,date});
+      const info = eventInfo(c);
+      const date = info.localStart?.slice(0,10) ?? keyOf(start);
+      const end = c.getFirstPropertyValue('dtend');
+      const last = new Date(`${info.localEnd?.slice(0,10) ?? (start.isDate && end?.isDate ? keyOf(end) : date)}T00:00:00Z`);
+      if (start.isDate && end?.isDate || (info.localEnd?.slice(11,16) === '00:00' && date !== info.localEnd.slice(0,10)))
+        last.setUTCDate(last.getUTCDate() - 1);
+      const finalDate = Number.isNaN(last.getTime()) ? date : last.toISOString().slice(0,10);
+      const range = finalDate > date ? {rangeStart:date,rangeEnd:finalDate} : {};
+      const first = new Date(`${date}T00:00:00Z`);
+      // One schedule appears on each local calendar day that it spans.
+      for (let current = date; current <= finalDate;) {
+        if (++steps > EVENT_LIMIT) throw new Error('日程展开超出预览上限');
+        if (includeOneOff || (current >= from && current < until)) result.push({summary,date:current,...info,...range});
+        first.setUTCDate(first.getUTCDate() + 1);
+        current = first.toISOString().slice(0,10);
+      }
       continue;
     }
     // ICAL.js can roll a bare Feb 29 yearly recurrence into March on
@@ -151,7 +178,7 @@ export function previewEvents(calendar, fromYear, toYear = fromYear, {includeOne
       const date = keyOf(occurrence.startDate);
       const key = next.toString();
       if (date >= from && date < until && !seen.has(key)) {
-        result.push({summary:event.summary?.trim() || summary,date}); seen.add(key);
+        result.push({summary:event.summary?.trim() || summary,date,...eventInfo(c),...eventInfo(event.component)}); seen.add(key);
       }
     }
     // A moved exception can start in the window even when its original
@@ -161,7 +188,7 @@ export function previewEvents(calendar, fromYear, toYear = fromYear, {includeOne
       const start = c.getFirstPropertyValue('dtstart');
       if (!start) continue;
       const date = keyOf(start);
-      if (date >= from && date < until) result.push({summary:c.getFirstPropertyValue('summary') || summary,date});
+      if (date >= from && date < until) result.push({summary:c.getFirstPropertyValue('summary') || summary,date,...eventInfo(c)});
     }
   }
   return result.sort(sortEvents);

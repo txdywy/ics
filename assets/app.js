@@ -554,9 +554,9 @@ export function buildMonthGrid(year, month) {
 
 function* calendarEvents(calendar) {
   if (Array.isArray(calendar.eventSeries)) {
-    for (const [summary, dates] of calendar.eventSeries) {
+    for (const [summary, dates, details] of calendar.eventSeries) {
       for (let i = 0; i + 8 <= dates.length; i += 8) {
-        yield {summary, date:`${dates.slice(i,i+4)}-${dates.slice(i+4,i+6)}-${dates.slice(i+6,i+8)}`};
+        yield {...details, summary, date:`${dates.slice(i,i+4)}-${dates.slice(i+4,i+6)}-${dates.slice(i+6,i+8)}`};
       }
     }
     return;
@@ -571,11 +571,16 @@ const compareEvents = (a, b) => String(a.date ?? '').localeCompare(String(b.date
 // the year the index happened to be built in.
 export function upcomingEvents(calendar, fromKey = toDateKey(new Date()), limit = 5) {
   const upcoming = [];
-  for (const event of calendarEvents(calendar)) {
-    if (String(event.date ?? '') >= fromKey) upcoming.push(event);
+  const ranges = new Set();
+  for (const event of [...calendarEvents(calendar)].filter(event => String(event.date ?? '') >= fromKey).sort(compareEvents)) {
+    const range = eventRangeKey(event);
+    if (range && ranges.has(range)) continue;
+    if (range) ranges.add(range);
+    upcoming.push(event);
+    if (upcoming.length >= limit) break;
   }
   if (!upcoming.length) return {events: (calendar.previewEvents ?? []).slice(0, limit), upcoming: false};
-  return {events: upcoming.sort(compareEvents).slice(0, limit), upcoming: true};
+  return {events: upcoming, upcoming: true};
 }
 
 // WeChat, QQ and similar in-app browsers block webcal: links and file
@@ -600,15 +605,23 @@ export function formatDayLabel(key) {
 }
 
 // Events of every calendar in the next few days, for the "coming up" list.
+function eventRangeKey(event) {
+  return event.rangeStart ? JSON.stringify([event.calendarId,event.summary,event.rangeStart,event.rangeEnd]) : '';
+}
+
 export function upcomingAcrossCalendars(grouped, fromKey, days = 14, limit = 6) {
   const start = new Date(`${fromKey}T12:00:00`);
   const result = [];
+  const ranges = new Set();
   for (let offset = 0; offset < days && result.length < limit; offset += 1) {
     const day = new Date(start);
     day.setDate(start.getDate() + offset);
     const key = toDateKey(day);
     for (const event of grouped.get(key) ?? []) {
       if (result.length >= limit) break;
+      const range = eventRangeKey(event);
+      if (range && ranges.has(range)) continue;
+      if (range) ranges.add(range);
       result.push({...event, date: key, daysAway: offset});
     }
   }
@@ -1208,6 +1221,27 @@ function selectDate(key, keyboard = false) {
   }
 }
 
+export function eventTiming(event) {
+  const parse = (s) => /^([0-9]{4}-[0-9]{2}-[0-9]{2})T([0-9]{2}:[0-9]{2})([+-][0-9]{2}:[0-9]{2})$/.exec(s ?? '');
+  const start = parse(event.localStart);
+  const end = parse(event.localEnd);
+  if (start) {
+    const sameDay = end?.[1] === start[1];
+    const ending = end ? `–${sameDay ? '' : `${end[1]} `}${end[2]}${start[3] !== end[3] ? ` UTC${end[3]}` : ''}` : '';
+    return `${event.rangeStart ? `${start[1]} ` : ''}${start[2]} UTC${start[3]}${ending}`;
+  }
+  if (event.rangeStart && event.rangeEnd) return `${event.rangeStart} 至 ${event.rangeEnd}`;
+  return '';
+}
+
+function sourceLink(value) {
+  if (typeof value !== 'string' || !/^https:\/\//i.test(value)) return '';
+  try {
+    const url = new URL(value);
+    return url.hostname && !url.username && !url.password ? url.href : '';
+  } catch { return ''; }
+}
+
 function renderDayDetailEvent(event) {
   const item = document.createElement('article');
   item.className = 'day-detail__event';
@@ -1215,6 +1249,13 @@ function renderDayDetailEvent(event) {
   item.style.setProperty('--event-color', event.visual?.accent ?? event.visual?.colors?.[0] ?? '#c7486c');
   const from = appendText(item, 'p', event.calendarTitle ?? '未知日历', 'day-detail__calendar');
   from.prepend(miniMascot(event));
+  const timing = eventTiming(event);
+  if (timing || event.tentative) appendText(item,'p',[timing,event.tentative ? '时间待定' : ''].filter(Boolean).join(' · '),'day-detail__calendar');
+  const source = sourceLink(event.sourceUrl);
+  if (source) {
+    const link = appendText(item,'a','查阅资料来源','link-button');
+    link.href = source; link.target = '_blank'; link.rel = 'noopener noreferrer';
+  }
   item.append(createMonthEventActions(event));
   return item;
 }
@@ -1427,7 +1468,10 @@ function createCard(calendar) {
   appendText(header, 'p', calendar.category?.label ?? '其他', 'card__tag');
   body.append(header);
 
-  appendText(body, 'p', `${calendar.eventCount ?? 0} 个事件 · 每年循环`, 'card__meta');
+  const count = calendar.eventCount ?? 0;
+  const once = calendar.oneOffCount ?? 0;
+  const cadence = once === count && count ? '均为一次性' : once ? `含 ${once} 个一次性日程` : '周期事件';
+  appendText(body, 'p', `${count} 个事件 · ${cadence}`, 'card__meta');
   if (calendar.description) appendText(body, 'p', calendar.description, 'card__description');
 
   if (calendar.parseWarning) {
@@ -1442,7 +1486,7 @@ function createCard(calendar) {
     for (const event of preview.events) {
       const item = document.createElement('li');
       appendText(item, 'time', event.date ?? '日期待整理');
-      appendText(item, 'span', event.summary ?? '未命名事件');
+      appendText(item, 'span', [event.summary ?? '未命名事件', eventTiming(event)].filter(Boolean).join(' · '));
       list.append(item);
     }
     body.append(list);

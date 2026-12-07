@@ -334,10 +334,13 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.music-bank.jp/",
         "https://www.soompi.com/article/1880199wpp/2026-music-bank-global-festival-in-japan-announces-additional-lineup",
         "https://lp.p.pia.jp/event/music/507665/index.html"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "tour-complaexity-manchester",
@@ -349,10 +352,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/aespa/notice/35317",
         "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
         "https://en.wikipedia.org/wiki/Synk:_Complaexity"
       ],
-      "once": true
+      "once": true,
+      "start": "20:00+00:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "tour-complaexity-london",
@@ -364,11 +371,15 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/aespa/notice/35317",
         "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
         "https://en.wikipedia.org/wiki/Synk:_Complaexity",
         "https://www.theo2.co.uk/events/detail/aespa-2027"
       ],
-      "once": true
+      "once": true,
+      "start": "20:00+00:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "tour-complaexity-amsterdam",
@@ -380,10 +391,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/aespa/notice/35317",
         "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
         "https://en.wikipedia.org/wiki/Synk:_Complaexity"
       ],
-      "once": true
+      "once": true,
+      "start": "20:00+01:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "tour-complaexity-stockholm",
@@ -395,10 +410,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/aespa/notice/35317",
         "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
         "https://en.wikipedia.org/wiki/Synk:_Complaexity"
       ],
-      "once": true
+      "once": true,
+      "start": "20:00+01:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "tour-complaexity-copenhagen",
@@ -410,10 +429,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/aespa/notice/35317",
         "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
         "https://en.wikipedia.org/wiki/Synk:_Complaexity"
       ],
-      "once": true
+      "once": true,
+      "start": "20:00+01:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "tour-complaexity-berlin",
@@ -425,25 +448,33 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/aespa/notice/35317",
         "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
         "https://en.wikipedia.org/wiki/Synk:_Complaexity"
       ],
-      "once": true
+      "once": true,
+      "start": "20:00+01:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "tour-complaexity-milan",
       "date": "2027-01-29",
       "summary": "🎫 SYNK : COMPLæXITY 米兰站",
-      "description": "2027 年 1 月 29 日：巡演《SYNK : COMPLæXITY》欧洲站，米兰 Unipol Dome。",
+      "description": "2027 年 1 月 29 日：巡演《SYNK : COMPLæXITY》欧洲站，米兰 Santa Giulia Arena。",
       "categories": [
         "aespa",
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/aespa/notice/35317",
         "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
         "https://en.wikipedia.org/wiki/Synk:_Complaexity"
       ],
-      "once": true
+      "once": true,
+      "start": "20:00+01:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "tour-complaexity-barcelona",
@@ -455,10 +486,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/aespa/notice/35317",
         "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
         "https://en.wikipedia.org/wiki/Synk:_Complaexity"
       ],
-      "once": true
+      "once": true,
+      "start": "20:00+01:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "tour-complaexity-paris",
@@ -470,10 +505,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/aespa/notice/35317",
         "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
         "https://en.wikipedia.org/wiki/Synk:_Complaexity"
       ],
-      "once": true
+      "once": true,
+      "start": "20:00+01:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     }
   ]
 }

@@ -381,24 +381,61 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.music-bank.jp/",
         "https://www.soompi.com/article/1880199wpp/?p=1880199"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "encore-presale-2026",
       "date": "2026-12-16",
-      "summary": "🎫 安可演唱会粉丝会预售",
-      "description": "《SHOW WHAT I AM》安可演唱会门票在 Melon Ticket 开售：粉丝会预售 12 月 16–17 日，一般售票 12 月 18 日。",
+      "summary": "🎟️ IVE 首尔安可场韩国粉丝预售开启",
+      "description": "Melon Ticket 韩国站 DIVE 会员预售开启，韩国时间 12 月 16 日 20:00。",
       "categories": [
         "IVE",
         "K-pop"
       ],
       "sources": [
+        "https://ticket.melon.com/csoon/detail.htm?csoonId=13340",
         "https://sports.khan.co.kr/en/article/202611202333007/",
         "https://www.topstarnews.net/news/articleView.html?idxno=16281497"
       ],
-      "once": true
+      "once": true,
+      "start": "20:00+09:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
+    },
+    {
+      "id": "encore-global-presale-2026",
+      "date": "2026-12-17",
+      "summary": "🎟️ IVE 首尔安可场全球粉丝预售开启",
+      "description": "Melon Ticket Global 的 DIVE 会员预售开启。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://ticket.melon.com/csoon/detail.htm?csoonId=13340"
+      ],
+      "once": true,
+      "start": "20:00+09:00"
+    },
+    {
+      "id": "encore-general-sale-2026",
+      "date": "2026-12-18",
+      "summary": "🎟️ IVE 首尔安可场公开售票开启",
+      "description": "Melon Ticket 公开售票开启，实际余票以售票方为准。",
+      "categories": [
+        "IVE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://ticket.melon.com/csoon/detail.htm?csoonId=13340"
+      ],
+      "once": true,
+      "start": "20:00+09:00"
     },
     {
       "id": "sbs-gayo-2026",
@@ -410,55 +447,73 @@
         "K-pop"
       ],
       "sources": [
+        "https://news.sbs.co.kr/news/endPage.do?news_id=N1008837439",
         "https://www.stardailynews.co.kr/news/articleView.html?idxno=601702",
         "https://www.topstarnews.net/news/articleView.html?idxno=16256213"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "encore-swia-2027-01-29",
       "date": "2027-01-29",
       "summary": "🎫 IVE《SHOW WHAT I AM》安可演唱会第一场",
-      "description": "IVE WORLD TOUR〈SHOW WHAT I AM〉ENCORE 于 2027 年 1 月 29–31 日在首尔奥林匹克公园 KSPO DOME 连开三场，本日为第一场。",
+      "description": "IVE WORLD TOUR〈SHOW WHAT I AM〉ENCORE 于 2027 年 1 月 29–31 日在首尔奥林匹克公园 KSPO DOME 连开三场，本日为第一场。 票务公告预计演出约 120 分钟。",
       "categories": [
         "IVE",
         "K-pop"
       ],
       "sources": [
+        "https://ticket.melon.com/csoon/detail.htm?csoonId=13340",
         "https://sports.khan.co.kr/en/article/202611202333007/",
         "https://www.newsen.com/news_view.php?uid=202611201642510410"
       ],
-      "once": true
+      "once": true,
+      "start": "19:30+09:00",
+      "end": "21:30+09:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "encore-swia-2027-01-30",
       "date": "2027-01-30",
       "summary": "🎫 IVE《SHOW WHAT I AM》安可演唱会第二场",
-      "description": "IVE WORLD TOUR〈SHOW WHAT I AM〉ENCORE 于 2027 年 1 月 29–31 日在首尔奥林匹克公园 KSPO DOME 连开三场，本日为第二场。",
+      "description": "IVE WORLD TOUR〈SHOW WHAT I AM〉ENCORE 于 2027 年 1 月 29–31 日在首尔奥林匹克公园 KSPO DOME 连开三场，本日为第二场。 票务公告预计演出约 120 分钟。",
       "categories": [
         "IVE",
         "K-pop"
       ],
       "sources": [
+        "https://ticket.melon.com/csoon/detail.htm?csoonId=13340",
         "https://sports.khan.co.kr/en/article/202611202333007/",
         "https://www.newsen.com/news_view.php?uid=202611201642510410"
       ],
-      "once": true
+      "once": true,
+      "start": "18:00+09:00",
+      "end": "20:00+09:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "encore-swia-2027-01-31",
       "date": "2027-01-31",
       "summary": "🎫 IVE《SHOW WHAT I AM》安可演唱会第三场",
-      "description": "IVE WORLD TOUR〈SHOW WHAT I AM〉ENCORE 于 2027 年 1 月 29–31 日在首尔奥林匹克公园 KSPO DOME 连开三场，本日为第三场。",
+      "description": "IVE WORLD TOUR〈SHOW WHAT I AM〉ENCORE 于 2027 年 1 月 29–31 日在首尔奥林匹克公园 KSPO DOME 连开三场，本日为第三场。 票务公告预计演出约 120 分钟。",
       "categories": [
         "IVE",
         "K-pop"
       ],
       "sources": [
+        "https://ticket.melon.com/csoon/detail.htm?csoonId=13340",
         "https://sports.khan.co.kr/en/article/202611202333007/",
         "https://www.newsen.com/news_view.php?uid=202611201642510410"
       ],
-      "once": true
+      "once": true,
+      "start": "16:00+09:00",
+      "end": "18:00+09:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "grammy-2027",
@@ -470,9 +525,12 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.grammy.com/news/2027-grammys-nominations-best-asian-pop-music-performance-nominees/",
         "https://koreajoongangdaily.com/entertainment/jennie-ive-and-kiiikiii-earn-grammy-nominations/12973440"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     }
   ]
 }

@@ -281,10 +281,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://news.coupang.com/archives/68924/",
         "https://zdnet.co.kr/view/?no=20261123153152",
         "https://www.dailian.co.kr/news/view/1718401/%EB%A6%AC%EC%84%BC%EB%8A%90-%EB%8D%B0%EB%B7%94-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8%EC%BF%A0%ED%8C%A1%ED%94%8C%EB%A0%88%EC%9D%B4-2026"
       ],
-      "once": true
+      "once": true,
+      "start": "20:00+09:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "concert-general-sale-2026-12-11",
@@ -296,10 +300,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://news.coupang.com/archives/68924/",
         "https://zdnet.co.kr/view/?no=20261123153152",
         "https://www.dailian.co.kr/news/view/1718401/%EB%A6%AC%EC%84%BC%EB%8A%90-%EB%8D%B0%EB%B7%94-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8%EC%BF%A0%ED%8C%A1%ED%94%8C%EB%A0%88%EC%9D%B4-2026"
       ],
-      "once": true
+      "once": true,
+      "start": "20:00+09:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "sbs-gayo-2026",
@@ -311,10 +319,13 @@
         "K-pop"
       ],
       "sources": [
+        "https://news.sbs.co.kr/news/endPage.do?news_id=N1008837439",
         "https://www.kbcs.kr/news/article.html?no=464559",
         "https://www.slist.kr/news/articleView.html?idxno=775875"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "concert-seoul-2027-02-19",
@@ -326,10 +337,13 @@
         "K-pop"
       ],
       "sources": [
+        "https://news.coupang.com/archives/68452/",
         "https://www.hankookilbo.com/news/article/A2026111110380003755",
         "https://zdnet.co.kr/view/?no=20261123153152"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "concert-seoul-2027-02-20",
@@ -341,10 +355,13 @@
         "K-pop"
       ],
       "sources": [
+        "https://news.coupang.com/archives/68452/",
         "https://www.hankookilbo.com/news/article/A2026111110380003755",
         "https://www.dailian.co.kr/news/view/1718401/%EB%A6%AC%EC%84%BC%EB%8A%90-%EB%8D%B0%EB%B7%94-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8%EC%BF%A0%ED%8C%A1%ED%94%8C%EB%A0%88%EC%9D%B4-2026"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "concert-seoul-2027-02-21",
@@ -356,10 +373,13 @@
         "K-pop"
       ],
       "sources": [
+        "https://news.coupang.com/archives/68452/",
         "https://www.hankookilbo.com/news/article/A2026111110380003755",
         "https://www.dailian.co.kr/news/view/1718401/%EB%A6%AC%EC%84%BC%EB%8A%90-%EB%8D%B0%EB%B7%94-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8%EC%BF%A0%ED%8C%A1%ED%94%8C%EB%A0%88%EC%9D%B4-2026"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     }
   ]
 }

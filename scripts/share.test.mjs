@@ -85,3 +85,9 @@ test('the site poster counts every calendar and folds the rest into one row', ()
   const few = siteShareSpec({calendars: calendars.slice(0, 3), totalEvents: 6}, 'https://example.com/');
   assert.equal(few.highlights.length, 3);
 });
+
+test('share description distinguishes one-off dates from repeating anniversaries', async () => {
+  const {shareDescription} = await import('./share.mjs');
+  assert.match(shareDescription({title:'示例',eventCount:38,oneOffCount:21}), /含 21 个一次性日程/);
+  assert.doesNotMatch(shareDescription({title:'示例',eventCount:38,oneOffCount:21}), /每年自动循环/);
+});

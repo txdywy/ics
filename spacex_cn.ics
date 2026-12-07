@@ -25,6 +25,7 @@ DESCRIPTION:2018 年：Falcon Heavy 首飞，两枚助推器同步降落。
 CATEGORIES:SpaceX
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Falcon_Heavy_test_flight
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -38,6 +39,7 @@ DESCRIPTION:2002 年：埃隆·马斯克在加州注册成立 SpaceX。
 CATEGORIES:SpaceX
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/SpaceX
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -52,6 +54,7 @@ DESCRIPTION:2017 年：SES-10 任务首次让回收过的轨道级一级火
 CATEGORIES:SpaceX
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/SES-10
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -66,6 +69,7 @@ DESCRIPTION:2023 年：星舰与超重型助推器首次整体试飞（得
 CATEGORIES:SpaceX
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Starship_flight_test_1
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -80,6 +84,8 @@ DESCRIPTION:2019 年：首批 60 颗星链卫星发射（卡纳维拉尔角
 CATEGORIES:SpaceX
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://spaceflightnow.com/2019/05/24/spacexs-first-60-starlink-broadba
+ nd-satellites-deployed/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -94,6 +100,7 @@ DESCRIPTION:2012 年：龙飞船停靠国际空间站，成为第一艘做
 CATEGORIES:SpaceX
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.planetary.org/articles/dragon-makes-history-berths
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -108,6 +115,8 @@ DESCRIPTION:2020 年：Demo-2 任务把两名 NASA 航天员送往国际空
 CATEGORIES:SpaceX
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.nasa.gov/news-release/nasa-astronauts-launch-from-america-i
+ n-historic-test-flight-of-spacex-crew-dragon
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -121,6 +130,7 @@ DESCRIPTION:2010 年：Falcon 9 在卡纳维拉尔角首飞并入轨。
 CATEGORIES:SpaceX
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/SpaceX
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -135,6 +145,8 @@ DESCRIPTION:2026 年：SpaceX 股票在纳斯达克开始交易，代码 SP
 CATEGORIES:SpaceX
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.nasdaq.com/articles/spacex-commences-trading-nasdaq-after-r
+ ecord-75-billion-ipo
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -149,6 +161,8 @@ DESCRIPTION:2024 年：北极星黎明（Polaris Dawn）任务完成首次
 CATEGORIES:SpaceX
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://abcnews.com/US/polaris-dawn-astronauts-begin-1st-commercial-spa
+ cewalk/story?id=113613115
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -163,6 +177,7 @@ DESCRIPTION:2021 年：Inspiration4 成为第一个全部由平民组成的
 CATEGORIES:SpaceX
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Inspiration4
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -177,6 +192,8 @@ DESCRIPTION:2008 年：Falcon 1 第四次发射成功入轨，成为第一
 CATEGORIES:SpaceX
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.space.com/5905-spacex-successfully-launches-falcon-1-rocket
+ -orbit.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -191,6 +208,8 @@ DESCRIPTION:2026 年：星舰第 14 次试飞首次进入轨道（得州当
 CATEGORIES:SpaceX
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.opb.org/article/2026/09/28/spacexs-starship-launches-on-fir
+ st-orbital-mission-from-texas/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -205,6 +224,8 @@ DESCRIPTION:2024 年：星舰第五次试飞，发射塔机械臂首次接
 CATEGORIES:SpaceX
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.space.com/spacex-starship-flight-5-launch-super-heavy-boost
+ er-catch-success-video
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -219,6 +240,7 @@ DESCRIPTION:2015 年：Falcon 9 一级火箭首次在陆地着陆场成功
 CATEGORIES:SpaceX
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Falcon_9_flight_20
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

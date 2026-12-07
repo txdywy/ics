@@ -304,16 +304,19 @@
       "id": "encore-japan-2026-12-23",
       "date": "2026-12-23",
       "summary": "🎫 PRESS START♥ 日本安可场 第1场",
-      "description": "ILLIT《PRESS START♥ ENCORE in JAPAN》在千叶 LaLa arena TOKYO-BAY 举行（12 月 23、24、26、27 日共 4 场，门票已售罄）。",
+      "description": "ILLIT《PRESS START♥ ENCORE in JAPAN》在千叶 LaLa arena TOKYO-BAY 举行（12 月 23、24、26、27 日共 4 场）。",
       "categories": [
         "ILLIT",
         "K-pop"
       ],
       "sources": [
-        "https://sports.khan.co.kr/en/article/202612031423007",
-        "https://otakukart.com/illit-extends-inaugural-concert-tour-press-start%e2%99%a5-with-encore-shows-in-south-korea-and-japan/"
+        "https://weverse.io/illit/notice/37977",
+        "https://illit-official.jp/news/a24e27a92dda"
       ],
-      "once": true
+      "once": true,
+      "start": "18:30+09:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "encore-japan-2026-12-24",
@@ -325,10 +328,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/illit/notice/37977",
         "https://sports.khan.co.kr/en/article/202612031423007",
         "https://otakukart.com/illit-extends-inaugural-concert-tour-press-start%e2%99%a5-with-encore-shows-in-south-korea-and-japan/"
       ],
-      "once": true
+      "once": true,
+      "start": "18:30+09:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "encore-japan-2026-12-26",
@@ -340,10 +347,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/illit/notice/37977",
         "https://sports.khan.co.kr/en/article/202612031423007",
         "https://otakukart.com/illit-extends-inaugural-concert-tour-press-start%e2%99%a5-with-encore-shows-in-south-korea-and-japan/"
       ],
-      "once": true
+      "once": true,
+      "start": "17:00+09:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "encore-japan-2026-12-27",
@@ -355,10 +366,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/illit/notice/37977",
         "https://sports.khan.co.kr/en/article/202612031423007",
         "https://otakukart.com/illit-extends-inaugural-concert-tour-press-start%e2%99%a5-with-encore-shows-in-south-korea-and-japan/"
       ],
-      "once": true
+      "once": true,
+      "start": "17:00+09:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "kohaku-2026",

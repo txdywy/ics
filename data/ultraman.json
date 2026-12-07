@@ -468,10 +468,13 @@
         "奥特曼"
       ],
       "sources": [
+        "https://tsuburaya-prod.com/news/12195",
         "https://eiga.com/movie/107450/",
         "https://animeanime.jp/article/2026/11/26/105106.html"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     }
   ]
 }

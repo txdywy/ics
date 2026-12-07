@@ -378,25 +378,30 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.music-bank.jp/",
         "https://lp.p.pia.jp/event/music/507665/index.html",
         "https://www.soompi.com/article/1880199wpp/2026-music-bank-global-festival-in-japan-announces-additional-lineup"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "release-all-in-japan",
       "date": "2026-12-22",
       "summary": "💿 日本数字精选辑《ALL IN》发行",
-      "description": "为纪念日本出道 5 周年，ITZY 将发行日本数字精选辑《ALL IN》，收录 5 首韩国主打曲日语版及〈THAT'S A NO NO〉日语版。",
+      "description": "为纪念日本出道 5 周年，ITZY 将发行数字精选辑《ALL IN》，收录从〈Voltage〉到〈ROCK & ROLL〉的 5 首日本主打曲，以及〈THAT’S A NO NO〉日语版。",
       "categories": [
         "ITZY",
         "K-pop"
       ],
       "sources": [
-        "https://sports.khan.co.kr/en/article/202612021544007",
-        "https://sports.khan.co.kr/en/article/202612021738007"
+        "https://www.itzyjapan.com/news/detail/676",
+        "https://www.itzyjapan.com/feature/japanpremiumbest_allin"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "sbs-gayo-daejeon-2026",
@@ -408,10 +413,13 @@
         "K-pop"
       ],
       "sources": [
+        "https://news.sbs.co.kr/news/endPage.do?news_id=N1008837439",
         "https://global.topstarnews.net/en/articleView.html?idxno=16272135",
         "https://inmusicblog.com/k-pop/2026-sbs-gayo-daejeon-lineup/"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     }
   ]
 }
