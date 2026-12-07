@@ -337,8 +337,38 @@
     {
       "id": "choom-hongkong-2027-01-08",
       "date": "2027-01-08",
-      "summary": "🎫 CHOOM 世巡 香港站",
-      "description": "BABYMONSTER《CHOOM》世界巡演香港亚洲国际博览馆 AsiaWorld-Arena 站，共 3 场：1 月 8 日（晚 8 点）、9 日、10 日（加场，均晚 6 点）。",
+      "summary": "🎫 CHOOM 世巡 香港站（第 1 场）",
+      "description": "BABYMONSTER《CHOOM》世界巡演香港亚洲国际博览馆 AsiaWorld-Arena 站，共 3 场（1 月 8、9、10 日，10 日为加场）。",
+      "categories": [
+        "BABYMONSTER",
+        "K-pop"
+      ],
+      "sources": [
+        "https://global.hk01.com/众乐迷/60348695/babymonster演唱会2027香港-门票优先公售攻略-购票连结-座位表",
+        "https://themusicuniverse.com/babymonster-announces-new-2027-tour-dates/"
+      ],
+      "once": true
+    },
+    {
+      "id": "choom-hongkong-2027-01-09",
+      "date": "2027-01-09",
+      "summary": "🎫 CHOOM 世巡 香港站（第 2 场）",
+      "description": "BABYMONSTER《CHOOM》世界巡演香港亚洲国际博览馆 AsiaWorld-Arena 站，共 3 场（1 月 8、9、10 日，10 日为加场）。",
+      "categories": [
+        "BABYMONSTER",
+        "K-pop"
+      ],
+      "sources": [
+        "https://global.hk01.com/众乐迷/60348695/babymonster演唱会2027香港-门票优先公售攻略-购票连结-座位表",
+        "https://themusicuniverse.com/babymonster-announces-new-2027-tour-dates/"
+      ],
+      "once": true
+    },
+    {
+      "id": "choom-hongkong-2027-01-10",
+      "date": "2027-01-10",
+      "summary": "🎫 CHOOM 世巡 香港站（第 3 场）",
+      "description": "BABYMONSTER《CHOOM》世界巡演香港亚洲国际博览馆 AsiaWorld-Arena 站，共 3 场（1 月 8、9、10 日，10 日为加场）。",
       "categories": [
         "BABYMONSTER",
         "K-pop"
@@ -487,8 +517,23 @@
     {
       "id": "choom-encore-saitama-2027-04-24",
       "date": "2027-04-24",
-      "summary": "🎫 CHOOM 安可场 埼玉站",
-      "description": "BABYMONSTER《CHOOM》安可演唱会日本埼玉 GMO Arena Saitama 站（4 月 24–25 日共 2 场）。",
+      "summary": "🎫 CHOOM 安可场 埼玉站（第 1 场）",
+      "description": "BABYMONSTER《CHOOM》安可演唱会日本埼玉 GMO Arena Saitama 站，共 2 场（4 月 24、25 日）。",
+      "categories": [
+        "BABYMONSTER",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/",
+        "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
+      ],
+      "once": true
+    },
+    {
+      "id": "choom-encore-saitama-2027-04-25",
+      "date": "2027-04-25",
+      "summary": "🎫 CHOOM 安可场 埼玉站（第 2 场）",
+      "description": "BABYMONSTER《CHOOM》安可演唱会日本埼玉 GMO Arena Saitama 站，共 2 场（4 月 24、25 日）。",
       "categories": [
         "BABYMONSTER",
         "K-pop"
@@ -502,8 +547,38 @@
     {
       "id": "choom-encore-seoul-2027-05-07",
       "date": "2027-05-07",
-      "summary": "🎫 CHOOM 安可场 首尔站",
-      "description": "BABYMONSTER《CHOOM》安可演唱会首尔 KSPO DOME 站（5 月 7–9 日共 3 场），为巡演收官。",
+      "summary": "🎫 CHOOM 安可场 首尔站（第 1 场）",
+      "description": "BABYMONSTER《CHOOM》安可演唱会首尔 KSPO DOME 站，共 3 场（5 月 7、8、9 日），为巡演收官。",
+      "categories": [
+        "BABYMONSTER",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/",
+        "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
+      ],
+      "once": true
+    },
+    {
+      "id": "choom-encore-seoul-2027-05-08",
+      "date": "2027-05-08",
+      "summary": "🎫 CHOOM 安可场 首尔站（第 2 场）",
+      "description": "BABYMONSTER《CHOOM》安可演唱会首尔 KSPO DOME 站，共 3 场（5 月 7、8、9 日），为巡演收官。",
+      "categories": [
+        "BABYMONSTER",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/",
+        "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
+      ],
+      "once": true
+    },
+    {
+      "id": "choom-encore-seoul-2027-05-09",
+      "date": "2027-05-09",
+      "summary": "🎫 CHOOM 安可场 首尔站（第 3 场）",
+      "description": "BABYMONSTER《CHOOM》安可演唱会首尔 KSPO DOME 站，共 3 场（5 月 7、8、9 日），为巡演收官。",
       "categories": [
         "BABYMONSTER",
         "K-pop"
