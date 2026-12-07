@@ -1,0 +1,372 @@
+{
+  "slug": "i-dle",
+  "file": "i_dle_cn.ics",
+  "calendar": {
+    "name": "i-dle 纪念日",
+    "description": "i-dle 五位成员的生日、出道与 Neverland 纪念日、代表作发行日，以及改名和大赏等里程碑。",
+    "prodid": "-//ics.hackx64.eu.org//i-dle Milestones CN//ZH",
+    "color": "#D6334F",
+    "timezone": "Asia/Seoul"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "I-dle - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/I-dle"
+    },
+    {
+      "title": "i-dle Profile & Facts - Kprofiles",
+      "url": "https://kprofiles.com/idle-profile-facts/"
+    },
+    {
+      "title": "(여자)아이들, '7주년' 맞아 그룹명 바꾼다 - 이투데이",
+      "url": "https://www.etoday.co.kr/news/view/2467466"
+    },
+    {
+      "title": "I-dle discography - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/I-dle_discography"
+    },
+    {
+      "title": "'2026 SBS 가요대전', 30주년 최종 라인업 완성 - 스페셜타임스",
+      "url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=483550"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程（演唱会、颁奖礼等）只在当年出现。",
+  "events": [
+    {
+      "id": "birthday-miyeon",
+      "date": "1997-01-31",
+      "summary": "🎂 MIYEON（曹薇娟）生日",
+      "description": "1997 年：i-dle 主唱 MIYEON（本名조미연 曹薇娟）出生于韩国。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/idle-profile-facts/",
+        "https://blog.delivered.co.kr/k-pop/gi-dle-members-profile-age-height-weight-mbti-etc-updated-2026/"
+      ]
+    },
+    {
+      "id": "birthday-minnie",
+      "date": "1997-10-23",
+      "summary": "🎂 MINNIE 生日",
+      "description": "1997 年：i-dle 主唱、泰国籍成员 MINNIE（本名 Nicha Yontararak）出生于泰国。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/idle-profile-facts/",
+        "https://blog.delivered.co.kr/k-pop/gi-dle-members-profile-age-height-weight-mbti-etc-updated-2026/"
+      ]
+    },
+    {
+      "id": "birthday-soyeon",
+      "date": "1998-08-26",
+      "summary": "🎂 SOYEON（田小娟）生日",
+      "description": "1998 年：i-dle 队长兼主要制作人 SOYEON（本名전소연 田小娟）出生于韩国。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/idle-profile-facts/",
+        "https://blog.delivered.co.kr/k-pop/gi-dle-members-profile-age-height-weight-mbti-etc-updated-2026/"
+      ]
+    },
+    {
+      "id": "birthday-yuqi",
+      "date": "1999-09-23",
+      "summary": "🎂 YUQI（宋雨琦）生日",
+      "description": "1999 年：i-dle 中国籍成员 YUQI（宋雨琦）出生。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/idle-profile-facts/",
+        "https://blog.delivered.co.kr/k-pop/gi-dle-members-profile-age-height-weight-mbti-etc-updated-2026/"
+      ]
+    },
+    {
+      "id": "birthday-shuhua",
+      "date": "2000-01-06",
+      "summary": "🎂 SHUHUA（叶舒华）生日",
+      "description": "2000 年：i-dle 忙内 SHUHUA（叶舒华）出生于中国台湾。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/idle-profile-facts/",
+        "https://blog.delivered.co.kr/k-pop/gi-dle-members-profile-age-height-weight-mbti-etc-updated-2026/"
+      ]
+    },
+    {
+      "id": "debut-anniversary",
+      "date": "2018-05-02",
+      "summary": "🎤 i-dle 出道纪念日",
+      "description": "2018 年：Cube Entertainment 女团 (G)I-DLE（现名 i-dle）以首张迷你专辑《I Am》出道，主打曲〈LATATA〉。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/I-dle",
+        "https://www.etoday.co.kr/news/view/2467466"
+      ]
+    },
+    {
+      "id": "first-music-show-win",
+      "date": "2018-05-22",
+      "summary": "🏆 首个音乐节目一位",
+      "description": "2018 年：凭出道曲〈LATATA〉在 SBS MTV《THE SHOW》拿下首个音乐节目一位，距出道仅 20 天。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1174135wpp/watch-gi-dle-takes-1st-ever-win-latata-show",
+        "https://en.wikipedia.org/wiki/I-dle"
+      ]
+    },
+    {
+      "id": "fandom-neverland",
+      "date": "2018-10-29",
+      "summary": "💜 粉丝名 Neverland 公布纪念日",
+      "description": "2018 年：官方推特公布粉丝名 Neverland（取自《彼得·潘》的梦幻岛），寓意与粉丝一起永远不变、长久相伴。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1253943wpp/gi-dle-announces-official-fan-club-name"
+      ]
+    },
+    {
+      "id": "release-oh-my-god",
+      "date": "2020-04-06",
+      "summary": "💿 《I trust》发行纪念",
+      "description": "2020 年：发行第三张迷你专辑《I trust》，主打曲〈Oh my god〉在四档音乐节目夺冠，达成大满贯。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Oh_My_God_((G)I-dle_song)",
+        "https://en.wikipedia.org/wiki/I-dle"
+      ]
+    },
+    {
+      "id": "release-hwaa",
+      "date": "2021-01-11",
+      "summary": "💿 《I burn》发行纪念",
+      "description": "2021 年：发行第四张迷你专辑《I burn》，主打曲〈HWAA（火花）〉成为团体首支打进 Gaon 数字榜前五的歌曲，共获 10 个音乐节目一位。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hwaa",
+        "https://en.wikipedia.org/wiki/I-dle"
+      ]
+    },
+    {
+      "id": "release-i-never-die",
+      "date": "2022-03-14",
+      "summary": "💿 首张正规专辑《I NEVER DIE》发行纪念",
+      "description": "2022 年：发行首张正规专辑《I NEVER DIE》，主打曲〈TOMBOY〉位列 Circle 2022 年度数字榜第 2 名，并获 Melon 年度 MV 奖。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tomboy_((G)I-dle_song)",
+        "https://en.wikipedia.org/wiki/I-dle"
+      ]
+    },
+    {
+      "id": "first-world-tour",
+      "date": "2022-06-17",
+      "summary": "🎫 首次世界巡演首尔开幕",
+      "description": "2022 年：首次世界巡演《JUST ME ( )I-DLE》在首尔奥林匹克大厅开幕（6 月 17–19 日），随后巡演亚洲与美洲。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.allkpop.com/article/2022/06/concert-review-gi-dle-kicks-off-2022-just-me-i-dle-world-tour-with-powerful-performance-at-seouls-olympic-hall",
+        "https://en.wikipedia.org/wiki/List_of_I-dle_live_performances"
+      ]
+    },
+    {
+      "id": "release-nxde",
+      "date": "2022-10-17",
+      "summary": "💿 《I love》发行纪念",
+      "description": "2022 年：发行第五张迷你专辑《I love》，主打曲〈Nxde〉登顶 Circle 数字榜，并达成当年第二次 Perfect All-Kill。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Nxde",
+        "https://en.wikipedia.org/wiki/I-dle"
+      ]
+    },
+    {
+      "id": "release-queencard",
+      "date": "2023-05-15",
+      "summary": "💿 《I feel》发行纪念",
+      "description": "2023 年：发行第六张迷你专辑《I feel》，主打曲〈Queencard〉连续 4 周登顶 Circle 数字榜，共获 13 个音乐节目一位。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Queencard",
+        "https://en.wikipedia.org/wiki/I-dle"
+      ]
+    },
+    {
+      "id": "release-2-super-lady",
+      "date": "2024-01-29",
+      "summary": "💿 第二张正规专辑《2》发行纪念",
+      "description": "2024 年：发行第二张正规专辑《2》，主打曲〈Super Lady〉（先行曲〈Wife〉1 月 22 日公开）；专辑两天内突破百万销量。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/2_((G)I-dle_album)",
+        "https://www.soompi.com/article/1641635wpp/watch-gi-dle-takes-1st-win-for-super-lady-on-show-champion-performances-by-nmixx-tws-and-more"
+      ]
+    },
+    {
+      "id": "release-klaxon",
+      "date": "2024-07-08",
+      "summary": "💿 《I SWAY》发行纪念",
+      "description": "2024 年：发行第七张迷你专辑《I SWAY》，夏日主打曲〈Klaxon〉在 Circle 榜最高第 3 名。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Klaxon_(song)",
+        "https://en.wikipedia.org/wiki/I-dle_discography"
+      ]
+    },
+    {
+      "id": "first-daesang-mma-2024",
+      "date": "2024-11-30",
+      "summary": "🏆 首个大赏 · 宣布全员续约",
+      "description": "2024 年：在 2024 Melon Music Awards 获得“年度唱片”（Record of the Year）大赏，为团体首个大赏；田小娟在获奖感言中宣布五人全员续约，Cube 于 12 月 2 日正式确认。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.mt.co.kr/entertainment/2024/12/04/2024120409537266537",
+        "https://www.allkpop.com/article/2024/11/for-the-first-time-in-melon-music-awards-history-all-daesangs-were-awarded-to-girl-groups"
+      ]
+    },
+    {
+      "id": "rebrand-i-dle",
+      "date": "2025-05-01",
+      "summary": "✨ 正式改名 i-dle",
+      "description": "2025 年：出道 7 周年前夕，团体通过官方 SNS 宣布由 (G)I-DLE（(여자)아이들）改名为 i-dle（아이들），去掉代表“女”的 (G)。韩媒称公布于 5 月 1 日，部分外媒按 5 月 2 日（韩国时间零点后）记录。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.etoday.co.kr/news/view/2467466",
+        "https://www.wikitree.co.kr/articles/1048703",
+        "https://www.koreatimes.co.kr/entertainment/k-pop/20250502/gi-dle-rebrands-as-i-dle-for-fresh-start-on-7th-anniversary"
+      ]
+    },
+    {
+      "id": "release-we-are",
+      "date": "2025-05-19",
+      "summary": "💿 《We are》发行纪念",
+      "description": "2025 年：以 i-dle 之名发行第八张迷你专辑《We are》，主打曲〈Good Thing〉，全员参与词曲制作。此前 5 月 2 日已推出五人重录特别专辑《We are i-dle》。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.allkpop.com/article/2025/05/from-gi-dle-to-i-dle-group-redefines-identity-with-we-are-and-full-member-participation",
+        "https://en.wikipedia.org/wiki/I-dle_discography"
+      ]
+    },
+    {
+      "id": "sma-daesang-2025",
+      "date": "2025-06-21",
+      "summary": "🏆 首尔歌谣大赏大赏",
+      "description": "2025 年：在仁川举行的第 34 届首尔歌谣大赏获得大赏，成为时隔 15 年再获该奖的女团。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.allkpop.com/article/2025/06/i-dle-makes-history-with-daesang-win-at-the-34th-seoul-music-awards"
+      ]
+    },
+    {
+      "id": "release-mono",
+      "date": "2026-01-27",
+      "summary": "💿 〈Mono〉发行纪念",
+      "description": "2026 年：发行数字单曲〈Mono (feat. skaiwater)〉，先后拿下 M Countdown、Music Bank、人气歌谣一位，后收录于《We made》。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mono_(I-dle_song)",
+        "https://en.wikipedia.org/wiki/I-dle_discography"
+      ]
+    },
+    {
+      "id": "tour-syncopation-opening",
+      "date": "2026-02-21",
+      "summary": "🎫 Syncopation 世界巡演首尔开幕",
+      "description": "2026 年：世界巡演《Syncopation》在首尔 KSPO DOME 开幕（2 月 21–22 日），之后巡演台北大巨蛋、曼谷、澳洲、新加坡、横滨、香港启德主场馆与澳门；北美场次于 4 月取消。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1802559wpp/i-dle-announces-stops-for-2026-world-tour-syncopation",
+        "https://en.wikipedia.org/wiki/Syncopation_World_Tour"
+      ]
+    },
+    {
+      "id": "release-we-made",
+      "date": "2026-07-06",
+      "summary": "💿 《We made》发行纪念",
+      "description": "2026 年：发行第九张迷你专辑《We made》，主打曲〈Gimme Dat Love〉为拉丁风夏日情歌，先行曲〈Crow〉于 6 月公开。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.koreatimes.co.kr/entertainment/k-pop/20260706/k-pop-group-i-dle-turns-up-summer-heat-with-9th-ep-we-made",
+        "https://en.wikipedia.org/wiki/I-dle_discography"
+      ]
+    },
+    {
+      "id": "lollapalooza-2026",
+      "date": "2026-07-31",
+      "summary": "✨ 登上芝加哥 Lollapalooza",
+      "description": "2026 年：i-dle 登上美国芝加哥格兰特公园 Lollapalooza 音乐节舞台（T-Mobile Stage）。",
+      "categories": [
+        "i-dle",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.koreatimes.co.kr/entertainment/k-pop/20260706/k-pop-group-i-dle-turns-up-summer-heat-with-9th-ep-we-made",
+        "https://en.wikipedia.org/wiki/List_of_I-dle_live_performances"
+      ]
+    }
+  ]
+}

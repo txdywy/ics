@@ -39,6 +39,11 @@ export const CALENDAR_VISUALS = {
   'zelda_cn.ics': { emoji: '🗡️', colors: ['#d6f0d6', '#f5ecc4'], accent: '#2e8b57', mascot: 'sprout' },
   'ultraman_cn.ics': { emoji: '🌟', colors: ['#ffd9dc', '#e4e9f2'], accent: '#d7263d', mascot: 'hero' },
   'slam_dunk_cn.ics': { emoji: '🏀', colors: ['#ffdcc4', '#ffe9a8'], accent: '#d0451b', mascot: 'hoop' },
+  'twice_cn.ics': { emoji: '🍭', colors: ['#ffe2cc', '#ffd8ec'], accent: '#d83f87', mascot: 'candy' },
+  'babymonster_cn.ics': { emoji: '👾', colors: ['#ffd9d9', '#ebe5f0'], accent: '#d7333f', mascot: 'monster' },
+  'itzy_cn.ics': { emoji: '⚡', colors: ['#fff1b8', '#dbe8ff'], accent: '#2f6fd6', mascot: 'bolt' },
+  'i_dle_cn.ics': { emoji: '🃏', colors: ['#ffd9e1', '#e7ddff'], accent: '#d6334f', mascot: 'card' },
+  'loona_cn.ics': { emoji: '🌙', colors: ['#fff0c4', '#dfe3ff'], accent: '#4b5bc8', mascot: 'moon' },
 };
 
 function getGeneratedYear(generatedAt) {

@@ -83,6 +83,26 @@ export const SHARE_CONFIG = {
     slug: 'zelda',
     highlights: ['初代发售', '时之笛》发售', '旷野之息', '王国之泪', '宫本茂生日'],
   },
+  'twice_cn.ics': {
+    slug: 'twice',
+    highlights: ['TWICE 出道纪念日', '粉丝名 ONCE', '首个大赏', '首次登顶 Billboard 200', 'NAYEON'],
+  },
+  'babymonster_cn.ics': {
+    slug: 'babymonster',
+    highlights: ['BABYMONSTER 正式出道纪念日', '〈BATTER UP〉出道纪念日', 'MONSTIEZ', 'RUKA', 'AHYEON'],
+  },
+  'itzy_cn.ics': {
+    slug: 'itzy',
+    highlights: ['ITZY 出道纪念日', 'MIDZY', 'YEJI（', 'RYUJIN', 'YUNA（'],
+  },
+  'i_dle_cn.ics': {
+    slug: 'i-dle',
+    highlights: ['i-dle 出道纪念日', '正式改名 i-dle', 'Neverland', 'MIYEON', 'YUQI'],
+  },
+  'loona_cn.ics': {
+    slug: 'loona',
+    highlights: ['LOONA 出道纪念日', '企划开启', 'HeeJin', 'Chuu', '首次进入 Billboard 200'],
+  },
 };
 
 // Bump when the poster layout changes, so committed images count as stale.
@@ -107,6 +127,11 @@ const POSTER_LINES = {
   hero: '光之能量充满！',
   hoop: '热血不止，篮下见',
   sprout: '新的冒险就在前方',
+  candy: '甜甜地数着每个纪念日',
+  monster: '嗷呜～纪念日到啦',
+  bolt: '闪电出发，与众不同',
+  card: '翻开看看，是纪念日哦',
+  moon: '月亮替你记住纪念日',
 };
 
 // A mascot as a standalone SVG document, for the image renderer.

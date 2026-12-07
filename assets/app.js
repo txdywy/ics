@@ -220,6 +220,55 @@ export const MASCOTS = {
       <path d="M14 24 C8 17 5 26 12 28 M26 24 C32 17 35 26 28 28" fill="none" stroke="#7fc4ff" stroke-width="2.2"/>
       ${sparkle(106, 26, 7, '#ffd75e')}`,
   },
+  candy: {
+    name: '糖糖', theme: '糖果派对',
+    lines: ['ONCE，糖分补给到！', '甜甜地数着每个纪念日', '九种口味，一颗都不能少', '心动得像 TT 一样'],
+    art: `<rect x="56" y="84" width="8" height="30" rx="4" fill="#fff"/>
+      <path d="M60 96 C52 90 44 92 46 98 C48 104 56 100 60 96 C64 100 72 104 74 98 C76 92 68 90 60 96Z" fill="#ff5fa2"/>
+      <circle cx="60" cy="50" r="40" fill="#ffc89b"/>
+      <path d="M60 44 a6 6 0 1 1 -6 6 a12 12 0 0 1 12 -12 a18 18 0 0 1 18 18 a24 24 0 0 1 -24 24 a30 30 0 0 1 -30 -30" fill="none" stroke="#ff5fa2" stroke-width="5" opacity=".5"/>
+      <path d="M34 34 C38 26 46 21 54 20" fill="none" stroke="#fff" stroke-width="3.4" opacity=".9"/>
+      ${face(54, 13, '#ff5fa2')}
+      ${sparkle(104, 18, 7, '#ff5fa2')}${sparkle(14, 84, 5, '#ffc89b')}`,
+  },
+  monster: {
+    name: '怪怪', theme: '小怪兽乐园',
+    lines: ['MONSTIEZ，小怪兽出动！', '嗷呜～纪念日到啦', '我只负责吓跑坏日子', '跳起来，CHOOM 一下'],
+    art: `<path d="M34 40 L28 14 L48 32Z" fill="#2e2630"/><path d="M86 40 L92 14 L72 32Z" fill="#2e2630"/>
+      <path d="M22 76 C22 50 38 32 60 32 C82 32 98 50 98 76 L98 104 C98 110 92 112 88 106 C84 112 78 112 74 106 C70 112 64 112 60 106 C56 112 50 112 46 106 C42 112 36 112 32 106 C28 112 22 110 22 104Z" fill="#ff5a5f"/>
+      <path d="M32 58 C32 50 38 44 46 42" fill="none" stroke="#ffc2c4" stroke-width="3.4" opacity=".9"/>
+      ${face(68, 13, '#ffb3b5')}
+      <path d="M50 79 L54 86 L58 80Z M62 80 L66 86 L70 79Z" fill="#fff" stroke-width="1.6"/>
+      ${sparkle(106, 46, 7, '#2e2630')}${sparkle(12, 30, 5, '#ff5a5f')}`,
+  },
+  bolt: {
+    name: '闪闪', theme: '闪电跑道',
+    lines: ['MIDZY，闪电出发！', 'Dalla Dalla，今天也与众不同', '跑得够快才赶得上纪念日', '电量满格，准备好了吗'],
+    art: `<path d="M70 6 L18 68 L50 68 L40 114 L102 48 L70 48 L84 6Z" fill="#ffd23f"/>
+      <path d="M66 16 L42 44" fill="none" stroke="#fff3b8" stroke-width="3.4" opacity=".9"/>
+      ${face(56, 9, '#ff9fb6')}
+      ${sparkle(104, 18, 8, '#4c8dff')}${sparkle(16, 96, 6, '#4c8dff')}`,
+  },
+  card: {
+    name: '卡卡', theme: '王牌卡牌',
+    lines: ['Neverland，王牌登场', '这张卡叫「今天很特别」', '女王卡已经发出', '翻开看看，是纪念日哦'],
+    art: `<path d="M40 30 L44 14 L52 24 L60 10 L68 24 L76 14 L80 30Z" fill="#ffd75e"/>
+      <rect x="24" y="28" width="72" height="84" rx="13" fill="#fff"/>
+      <path d="M36 44 c-4 -5 -11 0 -6 6 l6 6 l6 -6 c5 -6 -2 -11 -6 -6Z" fill="#ff4f6b"/>
+      <path d="M84 100 c-4 -5 -11 0 -6 6 l6 6 l6 -6 c5 -6 -2 -11 -6 -6Z" fill="#9b6bff" transform="rotate(180 84 104)"/>
+      ${face(72, 13)}
+      ${sparkle(106, 30, 7, '#9b6bff')}${sparkle(12, 100, 5, '#ff4f6b')}`,
+  },
+  moon: {
+    name: '月月', theme: '月光少女',
+    lines: ['Orbit，今晚月色真美', '每个月都有一位少女', '月亮替你记住纪念日', '抬头看看，我一直都在'],
+    art: `<circle cx="60" cy="62" r="44" fill="#ffe89a"/>
+      <circle cx="38" cy="44" r="6" fill="#ffd66b" stroke="none"/><circle cx="84" cy="88" r="5" fill="#ffd66b" stroke="none"/><circle cx="88" cy="46" r="3.5" fill="#ffd66b" stroke="none"/>
+      <path d="M60 22 C50 12 38 14 40 22 C42 28 52 26 60 22 C68 26 78 28 80 22 C82 14 70 12 60 22Z" fill="#7d8cff"/>
+      <circle cx="60" cy="22" r="4.5" fill="#5866e0"/>
+      ${face(68, 13)}
+      ${sparkle(108, 22, 7, '#7d8cff')}${sparkle(14, 100, 6, '#ffe89a')}`,
+  },
   pagey: {
     name: '日历本', theme: '暖心书架',
     lines: ['点我换个主题吧', '每一天都值得纪念', '翻开新的一页吧', '我会把好日子都记下来'],
