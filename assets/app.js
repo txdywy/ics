@@ -517,6 +517,12 @@ export function pickLine(id, previous = '', random = Math.random) {
   return choices[Math.floor(random() * choices.length)] ?? lines[0];
 }
 
+// A mascot as a standalone SVG document, for drawing on a canvas (posters).
+export function mascotMarkup(id, size = 240) {
+  const {art} = MASCOTS[hasMascot(id) ? id : 'pagey'];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="${size}" height="${size}"><g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${art}</g></svg>`;
+}
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 function installMascotSprite() {
   if (document.getElementById('mascot-sprite')) return;
@@ -1637,9 +1643,20 @@ function renderSelectedDayDetail() {
   }
 
   const events = visibleEvents(state.selectedDate);
-  const heading = appendText(detail, 'h3', formatDayLabel(state.selectedDate));
+  const head = document.createElement('div');
+  head.className = 'day-detail__head';
+  detail.append(head);
+  if (state.sharedDay === state.selectedDate) appendText(head, 'p', '📮 朋友分享给你的这一天', 'day-detail__shared');
+  const heading = appendText(head, 'h3', formatDayLabel(state.selectedDate));
   const soon = relativeDayLabel(state.selectedDate, state.todayKey);
   appendText(heading, 'small', [soon, events.length ? `${events.length} 个事件` : ''].filter(Boolean).map(part => ` · ${part}`).join(''));
+  const key = state.selectedDate;
+  const isToday = key === state.todayKey;
+  const share = createButton(isToday ? '📮 分享今天' : '📮 分享这天');
+  share.className = 'day-detail__share';
+  share.setAttribute('aria-label', `${isToday ? '把今天' : `把 ${formatDayLabel(key)}`}的纪念日做成分享海报`);
+  share.addEventListener('click', () => openDayShareSheet(key, share));
+  head.append(share);
 
   if (events.length === 0) {
     detail.append(sleepingMascot('这一天还没有事件，适合发呆和喝奶茶。'));
@@ -2128,7 +2145,14 @@ function renderTodayParty() {
     burstConfetti(button, 32, events);
     replayClass(art, 'is-hopping');
   });
-  banner.replaceChildren(art, text, button);
+  const share = createButton('分享今天');
+  share.className = 'today-party__button today-party__button--share';
+  share.setAttribute('aria-label', '分享今天的纪念日海报');
+  share.addEventListener('click', () => openDayShareSheet(state.todayKey, share));
+  const buttons = document.createElement('span');
+  buttons.className = 'today-party__buttons';
+  buttons.append(button, share);
+  banner.replaceChildren(art, text, buttons);
   banner.hidden = false;
   let seen = '';
   try { seen = globalThis.localStorage?.getItem('ics-shelf:party') ?? ''; } catch {}
@@ -2252,13 +2276,10 @@ function setTemporaryLabel(button, label, reset) {
   button.resetTimer = setTimeout(() => { button.textContent = reset; }, 2200);
 }
 
-export function openShareSheet(calendar, opener, siteUrl = '') {
+// The sheet's frame: header, close button, focus trap and Esc. Callers fill
+// the body and get back where to put the poster, the buttons and notes.
+function mountShareSheet(heading, opener) {
   closeShareSheet();
-  const details = shareDetails(calendar, siteUrl);
-  if (!details.url) return;
-  const caps = shareCapabilities(navigator.userAgent, navigator);
-  const target = calendar.share?.slug ? '这个日历' : '这个网站';
-
   const overlay = document.createElement('div');
   overlay.className = 'share-overlay';
   const sheet = document.createElement('div');
@@ -2270,96 +2291,13 @@ export function openShareSheet(calendar, opener, siteUrl = '') {
 
   const header = document.createElement('div');
   header.className = 'share-sheet__header';
-  appendText(header, 'h2', `分享「${calendar?.title ?? 'ICS Calendar Shelf'}」`).id = 'share-sheet-title';
+  appendText(header, 'h2', heading).id = 'share-sheet-title';
   const close = createButton('关闭');
   close.className = 'share-sheet__close';
   close.setAttribute('aria-label', '关闭分享');
   close.addEventListener('click', closeShareSheet);
   header.append(close);
   sheet.append(header);
-
-  let file = null;
-  if (details.poster) {
-    const figure = document.createElement('figure');
-    figure.className = 'share-sheet__poster';
-    const image = document.createElement('img');
-    image.src = details.poster;
-    image.alt = `${calendar?.title ?? '日历'}分享图，带二维码`;
-    image.decoding = 'async';
-    image.width = 1080;
-    image.height = 1440;
-    figure.append(image);
-    const tip = caps.inApp
-      ? (caps.wechat ? `长按上面的图片，选「发送给朋友」或「保存图片」。朋友长按图里的二维码就能打开${target}。` : `长按上面的图片可以发送给朋友或保存，图里的二维码能直接打开${target}。`)
-      : caps.mobile ? `长按图片也能保存或转发，图里的二维码能直接打开${target}。`
-        : `用手机扫图里的二维码就能打开${target}；也可以保存图片发到微信。`;
-    appendText(figure, 'figcaption', tip, caps.inApp ? 'share-sheet__tip share-sheet__tip--strong' : 'share-sheet__tip');
-    sheet.append(figure);
-    // Fetch the poster now so the share button can pass it straight to the
-    // system sheet while the tap still counts as a user gesture (Safari).
-    if (caps.nativeShare && typeof File === 'function') {
-      fetch(details.poster).then(response => response.ok ? response.blob() : null).then(blob => {
-        if (!blob) return;
-        const candidate = new File([blob], details.fileName, {type: 'image/jpeg'});
-        if (navigator.canShare?.({files: [candidate]})) {
-          file = candidate;
-          imageShare.hidden = false;
-        }
-      }).catch(() => {});
-    }
-  }
-
-  const actions = document.createElement('div');
-  actions.className = 'share-sheet__actions';
-  sheet.append(actions);
-
-  const imageShare = createButton('分享图片');
-  imageShare.className = 'button button--primary';
-  imageShare.hidden = true;
-  imageShare.addEventListener('click', async () => {
-    if (!file) return;
-    try {
-      await navigator.share({files: [file], title: details.title, text: `${details.text}\n${details.url}`});
-    } catch (error) {
-      if (error?.name !== 'AbortError') setTemporaryLabel(imageShare, '这里不支持分享图片', '分享图片');
-    }
-  });
-  actions.append(imageShare);
-
-  if (caps.nativeShare) {
-    const linkShare = createButton('分享链接');
-    linkShare.className = details.poster ? 'button' : 'button button--primary';
-    linkShare.addEventListener('click', async () => {
-      try {
-        await navigator.share({title: details.title, text: details.text, url: details.url});
-      } catch (error) {
-        if (error?.name !== 'AbortError') setTemporaryLabel(linkShare, '分享没成功，试试复制链接', '分享链接');
-      }
-    });
-    actions.append(linkShare);
-  }
-
-  const copy = createButton('复制链接');
-  copy.className = 'button';
-  copy.addEventListener('click', async () => {
-    const copied = await copyText(`${details.text}\n${details.url}`, sheet);
-    setTemporaryLabel(copy, copied ? '已复制，去粘贴给朋友吧' : '请手动复制下面的文字', '复制链接');
-  });
-  actions.append(copy);
-
-  if (details.poster && caps.download) {
-    const save = document.createElement('a');
-    save.className = 'button';
-    save.href = details.poster;
-    save.download = details.fileName;
-    save.textContent = '保存图片';
-    actions.append(save);
-  }
-
-  if (caps.wechat) {
-    appendText(sheet, 'p', '也可以点右上角「···」→「发送给朋友」，但微信只显示标题和链接，不带图片。', 'share-sheet__note');
-  }
-  appendText(sheet, 'p', details.url.replace(/^https?:\/\//, ''), 'share-sheet__url');
 
   const onKey = (event) => {
     if (event.key === 'Escape') {
@@ -2383,12 +2321,296 @@ export function openShareSheet(calendar, opener, siteUrl = '') {
   overlay.addEventListener('click', event => {
     if (event.target === overlay) closeShareSheet();
   });
-  document.addEventListener('keydown', onKey, true);
-  document.documentElement.classList.add('has-share-sheet');
-  setPageInert(true);
-  document.body.append(overlay);
-  activeShare = {overlay, opener, onKey};
-  close.focus({preventScroll: true});
+  const show = () => {
+    document.addEventListener('keydown', onKey, true);
+    document.documentElement.classList.add('has-share-sheet');
+    setPageInert(true);
+    document.body.append(overlay);
+    activeShare = {overlay, opener, onKey};
+    close.focus({preventScroll: true});
+  };
+  return {overlay, sheet, show};
+}
+
+function posterTip(caps, target, ready = true) {
+  if (!ready) return '海报马上就好……';
+  return caps.inApp
+    ? (caps.wechat ? `长按上面的图片，选「发送给朋友」或「保存图片」。朋友长按图里的二维码就能打开${target}。` : `长按上面的图片可以发送给朋友或保存，图里的二维码能直接打开${target}。`)
+    : caps.mobile ? `长按图片也能保存或转发，图里的二维码能直接打开${target}。`
+      : `用手机扫图里的二维码就能打开${target}；也可以保存图片发到微信。`;
+}
+
+// Share buttons under a poster: image (when the system sheet takes files),
+// link, copy and save. setPoster(src, file) fills them in once it is drawn.
+function appendShareActions(sheet, details, caps) {
+  const actions = document.createElement('div');
+  actions.className = 'share-sheet__actions';
+  sheet.append(actions);
+  let file = null;
+
+  const imageShare = createButton('分享图片');
+  imageShare.className = 'button button--primary';
+  imageShare.hidden = true;
+  imageShare.addEventListener('click', async () => {
+    if (!file) return;
+    try {
+      await navigator.share({files: [file], title: details.title, text: `${details.text}\n${details.url}`});
+    } catch (error) {
+      if (error?.name !== 'AbortError') setTemporaryLabel(imageShare, '这里不支持分享图片', '分享图片');
+    }
+  });
+  actions.append(imageShare);
+
+  let linkShare = null;
+  if (caps.nativeShare) {
+    linkShare = createButton('分享链接');
+    linkShare.className = 'button button--primary';
+    linkShare.addEventListener('click', async () => {
+      try {
+        await navigator.share({title: details.title, text: details.text, url: details.url});
+      } catch (error) {
+        if (error?.name !== 'AbortError') setTemporaryLabel(linkShare, '分享没成功，试试复制链接', '分享链接');
+      }
+    });
+    actions.append(linkShare);
+  }
+
+  const copy = createButton('复制链接');
+  copy.className = 'button';
+  copy.addEventListener('click', async () => {
+    const copied = await copyText(`${details.text}\n${details.url}`, sheet);
+    setTemporaryLabel(copy, copied ? '已复制，去粘贴给朋友吧' : '请手动复制下面的文字', '复制链接');
+  });
+  actions.append(copy);
+
+  const save = document.createElement('a');
+  save.className = 'button';
+  save.textContent = '保存图片';
+  save.download = details.fileName;
+  save.hidden = true;
+  actions.append(save);
+
+  if (caps.wechat) {
+    appendText(sheet, 'p', '也可以点右上角「···」→「发送给朋友」，但微信只显示标题和链接，不带图片。', 'share-sheet__note');
+  }
+  appendText(sheet, 'p', details.url.replace(/^https?:\/\//, ''), 'share-sheet__url');
+
+  return {
+    setPoster(src, posterFile = null) {
+      if (src && caps.download) {
+        save.href = src;
+        save.hidden = false;
+      }
+      if (posterFile && caps.nativeShare && navigator.canShare?.({files: [posterFile]})) {
+        file = posterFile;
+        imageShare.hidden = false;
+        if (linkShare) linkShare.className = 'button';
+      }
+    },
+  };
+}
+
+export function openShareSheet(calendar, opener, siteUrl = '') {
+  const details = shareDetails(calendar, siteUrl);
+  if (!details.url) return;
+  const caps = shareCapabilities(navigator.userAgent, navigator);
+  const target = calendar.share?.slug ? '这个日历' : '这个网站';
+  const {sheet, show} = mountShareSheet(`分享「${calendar?.title ?? 'ICS Calendar Shelf'}」`, opener);
+
+  if (details.poster) {
+    const figure = document.createElement('figure');
+    figure.className = 'share-sheet__poster';
+    const image = document.createElement('img');
+    image.src = details.poster;
+    image.alt = `${calendar?.title ?? '日历'}分享图，带二维码`;
+    image.decoding = 'async';
+    image.width = 1080;
+    image.height = 1440;
+    figure.append(image);
+    appendText(figure, 'figcaption', posterTip(caps, target), caps.inApp ? 'share-sheet__tip share-sheet__tip--strong' : 'share-sheet__tip');
+    sheet.append(figure);
+  }
+  const actions = appendShareActions(sheet, details, caps);
+  if (details.poster) {
+    actions.setPoster(details.poster);
+    // Fetch the poster now so the share button can pass it straight to the
+    // system sheet while the tap still counts as a user gesture (Safari).
+    if (caps.nativeShare && typeof File === 'function') {
+      fetch(details.poster).then(response => response.ok ? response.blob() : null).then(blob => {
+        if (blob) actions.setPoster(details.poster, new File([blob], details.fileName, {type: 'image/jpeg'}));
+      }).catch(() => {});
+    }
+  }
+  show();
+}
+
+// ---------- Day poster ----------
+// "Today" (or any day) across every calendar, painted in the browser by
+// assets/day-poster.js, which loads only when the sheet opens. The build
+// adds a content hash to this path so a deploy never meets a stale copy.
+const DAY_POSTER_MODULE = './day-poster.js';
+let dayPosterModule = null;
+function loadDayPoster() {
+  dayPosterModule ??= import(DAY_POSTER_MODULE).catch(error => {
+    dayPosterModule = null;
+    throw error;
+  });
+  return dayPosterModule;
+}
+
+// The events a day poster shows: the day's visible events, one per range.
+export function dayPosterEvents(events = []) {
+  const seen = new Set();
+  return events.filter(event => {
+    const key = event.rangeStart ? JSON.stringify([event.calendarId, event.summary, event.rangeStart]) : '';
+    if (!key) return true;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+export function dayShareDetails(key, events, siteUrl = '', todayKey = key) {
+  const base = sanitizeAbsoluteUrl(normalizeCalendarUrl(siteUrl), SAFE_DOWNLOAD_PROTOCOLS).replace(/[#?].*$/, '');
+  const [, m, d] = key.split('-').map(Number);
+  const label = key === todayKey ? '今天' : `${m}月${d}日`;
+  const names = events.slice(0, 3).map(event => String(event.summary ?? '').replace(/^\p{Extended_Pictographic}️?\s*/u, ''));
+  const text = events.length
+    ? `${label}有 ${events.length} 个纪念日：${names.join('、')}${events.length > 3 ? ' 等' : ''}。来 ICS Calendar Shelf 一键订阅吧。`
+    : `${label}没有纪念日，来 ICS Calendar Shelf 看看接下来有什么吧。`;
+  return {
+    url: base ? `${base}#d=${key}` : '',
+    title: `🗓️ ${label}的纪念日 · ICS Calendar Shelf`,
+    text,
+    fileName: `${m}月${d}日纪念日海报.jpg`,
+    label,
+  };
+}
+
+function svgImage(markup) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = reject;
+    image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
+  });
+}
+
+async function paintDayPoster(module, key, events, onlyFavorites) {
+  const shown = onlyFavorites ? events.filter(event => state.favorites.has(event.calendarId)) : events;
+  const next = new Date(`${key}T12:00:00`);
+  next.setDate(next.getDate() + 1);
+  const upcoming = shown.length ? [] : upcomingAcrossCalendars(state.monthEvents, toDateKey(next), 60, 3,
+    event => !state.hiddenCalendars.has(event.calendarId)).map(event => ({...event, daysAway: event.daysAway + 1}));
+  const lead = shown.find(event => state.favorites.has(event.calendarId)) ?? shown[0];
+  const leadLines = lead ? MASCOTS[mascotFor(lead)]?.lines : null;
+  const plan = module.planDayPoster({
+    dateKey: key, todayKey: state.todayKey, upcoming, favorites: state.favorites,
+    events: shown.map(event => ({...event, mascot: mascotFor(event)})),
+    siteUrl: state.siteShare?.url ?? location.origin + location.pathname.replace(/[^/]*$/, ''),
+    anniversary: event => anniversaryOf({...event, date: key}),
+    bubble: leadLines?.length ? leadLines[Number(key.slice(-2)) % leadLines.length] : '',
+  });
+  const env = {
+    createCanvas: (width, height) => Object.assign(document.createElement('canvas'), {width, height}),
+    loadSvg: svgImage,
+    mascotSvg: id => mascotMarkup(id),
+  };
+  let canvas = await module.drawDayPoster(plan, env);
+  let src;
+  try {
+    src = canvas.toDataURL('image/jpeg', 0.92);
+  } catch {
+    // An engine that taints canvases with SVG images: draw with emoji instead.
+    canvas = await module.drawDayPoster(plan, {...env, loadSvg: null});
+    src = canvas.toDataURL('image/jpeg', 0.92);
+  }
+  const blob = await new Promise(resolve => {
+    try { canvas.toBlob(resolve, 'image/jpeg', 0.92); } catch { resolve(null); }
+  });
+  return {src, blob, width: canvas.width, height: canvas.height};
+}
+
+export function openDayShareSheet(key, opener) {
+  const events = dayPosterEvents(visibleEvents(key));
+  const siteUrl = state.siteShare?.url ?? location.origin + location.pathname.replace(/[^/]*$/, '');
+  const details = dayShareDetails(key, events, siteUrl, state.todayKey);
+  if (!details.url) return;
+  const caps = shareCapabilities(navigator.userAgent, navigator);
+  const {sheet, show} = mountShareSheet(`分享${details.label}的纪念日`, opener);
+  const favoriteCount = events.filter(event => state.favorites.has(event.calendarId)).length;
+  let onlyFavorites = false;
+  let paintId = 0;
+
+  if (favoriteCount && favoriteCount < events.length) {
+    const scope = document.createElement('div');
+    scope.className = 'segmented share-sheet__scope';
+    scope.setAttribute('role', 'group');
+    scope.setAttribute('aria-label', '海报里放哪些纪念日');
+    for (const [value, label] of [['all', `全部 ${events.length} 件`], ['favorites', `★ 只放收藏 ${favoriteCount} 件`]]) {
+      const button = createButton(label);
+      button.dataset.scope = value;
+      button.setAttribute('aria-pressed', String(value === 'all'));
+      scope.append(button);
+    }
+    scope.addEventListener('click', event => {
+      const button = event.target.closest('button[data-scope]');
+      if (!button) return;
+      const next = button.dataset.scope === 'favorites';
+      if (next === onlyFavorites) return;
+      onlyFavorites = next;
+      for (const item of scope.querySelectorAll('button')) item.setAttribute('aria-pressed', String(item === button));
+      paint();
+    });
+    sheet.append(scope);
+  }
+
+  const figure = document.createElement('figure');
+  figure.className = 'share-sheet__poster is-loading';
+  figure.setAttribute('aria-busy', 'true');
+  const image = document.createElement('img');
+  image.alt = `${details.label}的纪念日海报，带二维码`;
+  image.width = 1080;
+  image.height = 1440;
+  image.hidden = true;
+  const placeholder = document.createElement('div');
+  placeholder.className = 'share-sheet__placeholder';
+  placeholder.append(mascotSvg(events[0] ? mascotFor(events[0]) : 'pagey', 'mascot'));
+  appendText(placeholder, 'span', '正在画海报……');
+  const tip = appendText(figure, 'figcaption', '', caps.inApp ? 'share-sheet__tip share-sheet__tip--strong' : 'share-sheet__tip');
+  figure.prepend(image, placeholder);
+  sheet.append(figure);
+  const actions = appendShareActions(sheet, details, caps);
+
+  async function paint() {
+    const id = ++paintId;
+    figure.classList.add('is-loading');
+    figure.setAttribute('aria-busy', 'true');
+    tip.textContent = posterTip(caps, '', false);
+    try {
+      const module = await loadDayPoster();
+      const poster = await paintDayPoster(module, key, events, onlyFavorites);
+      if (id !== paintId || !figure.isConnected) return;
+      image.src = poster.src;
+      image.width = poster.width;
+      image.height = poster.height;
+      image.hidden = false;
+      placeholder.hidden = true;
+      figure.classList.remove('is-loading');
+      figure.removeAttribute('aria-busy');
+      tip.textContent = posterTip(caps, '这一天的纪念日');
+      const file = poster.blob && typeof File === 'function' ? new File([poster.blob], details.fileName, {type: 'image/jpeg'}) : null;
+      actions.setPoster(poster.src, file);
+    } catch {
+      if (id !== paintId) return;
+      placeholder.lastElementChild.textContent = '海报没画出来，可以先复制链接分享。';
+      figure.classList.remove('is-loading');
+      figure.removeAttribute('aria-busy');
+      tip.textContent = '';
+    }
+  }
+  show();
+  paint();
 }
 
 // Share pages (genshin.html …) and #c=<slug> links open on that calendar.
@@ -2416,6 +2638,22 @@ function renderSharedCalendar() {
   const hero = document.querySelector('.hero');
   if (hero) hero.before(section);
   else document.querySelector('main')?.prepend(section);
+}
+
+// Day posters link to #d=YYYY-MM-DD: open the month view on that day.
+export function sharedDayKey(hash = '') {
+  const key = /^#d=([0-9]{4}-[0-9]{2}-[0-9]{2})$/.exec(hash)?.[1] ?? '';
+  return key && isValidDateKey(key) ? key : '';
+}
+
+function renderSharedDay() {
+  const key = sharedDayKey(location.hash);
+  if (!key) return;
+  state.sharedDay = key;
+  selectDate(key);
+  updateDayDetail();
+  const section = document.querySelector('.month-overview');
+  requestAnimationFrame(() => section?.scrollIntoView({block: 'start'}));
 }
 
 function bindSiteShare() {
@@ -2496,6 +2734,8 @@ async function init() {
   renderThemePicker();
   renderTodayParty();
   renderSharedCalendar();
+  renderSharedDay();
+  addEventListener('hashchange', renderSharedDay);
 }
 
 if (hasDocument) {

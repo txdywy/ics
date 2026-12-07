@@ -9,6 +9,7 @@ import {
   parseIcsEvents,
   buildCalendarRecord,
   generateCalendarIndex,
+  stampLazyModule,
 } from './generate-calendars.mjs';
 
 const chiikawaIcs = `BEGIN:VCALENDAR\nX-WR-CALNAME:Chiikawa 小可爱主题日历\nBEGIN:VEVENT\nSUMMARY:Chiikawa 生日\nDTSTART;VALUE=DATE:20260501\nEND:VEVENT\nEND:VCALENDAR\n`;
@@ -147,4 +148,12 @@ test('generateCalendarIndex keeps failed calendar records with parse warnings', 
   } finally {
     await rm(tempDir, { recursive: true, force: true });
   }
+});
+
+test('lazy modules get a content hash where app.js imports them', () => {
+  const source = "// loads ./day-poster.js on demand\nconst DAY_POSTER_MODULE = './day-poster.js';";
+  const stamped = stampLazyModule(source, './day-poster.js', 'export const a = 1;');
+  assert.match(stamped, /'\.\/day-poster\.js\?v=[0-9a-f]{10}'/);
+  assert.notEqual(stamped, stampLazyModule(source, './day-poster.js', 'export const a = 2;'));
+  assert.throws(() => stampLazyModule('import x from "./other.js"', './day-poster.js', ''));
 });

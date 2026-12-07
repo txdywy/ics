@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterCalendars, sortCalendars, formatDateRange, createSubscriptionUrl, sanitizeDownloadUrl, sanitizeSubscriptionUrl, sanitizeCopyUrl, buildMonthGrid, groupEventsByDate, getYearOptions, toDateKey, createGoogleCalendarUrl, formatDayLabel, upcomingAcrossCalendars, upcomingEvents, formatEventDate, daysBetween, relativeDayLabel, anniversaryOf } from './app.js';
+import { filterCalendars, sortCalendars, formatDateRange, createSubscriptionUrl, sanitizeDownloadUrl, sanitizeSubscriptionUrl, sanitizeCopyUrl, buildMonthGrid, groupEventsByDate, getYearOptions, toDateKey, createGoogleCalendarUrl, formatDayLabel, upcomingAcrossCalendars, upcomingEvents, formatEventDate, daysBetween, relativeDayLabel, anniversaryOf, dayShareDetails, sharedDayKey, dayPosterEvents, mascotMarkup } from './app.js';
 
 const calendars = [
   { title: 'Chiikawa 小可爱主题日历', category: { id: 'cute', label: '角色 / 萌系' }, eventCount: 3, keywords: ['Chiikawa', '生日'], previewEvents: [{ summary: 'Chiikawa 生日', date: '2026-05-01' }], dateRange: { start: '2026-05-01', end: '2026-06-01' }, downloadUrl: 'https://example.com/Chiikawa.ics' },
@@ -341,4 +341,35 @@ test('anniversary counts only appear with a known first year', () => {
 test('upcomingAcrossCalendars can keep only chosen calendars', () => {
   const grouped = new Map([['2026-12-08', [{summary: 'a', calendarId: 'x'}, {summary: 'b', calendarId: 'y'}]]]);
   assert.deepEqual(upcomingAcrossCalendars(grouped, '2026-12-07', 14, 6, e => e.calendarId === 'y').map(e => e.summary), ['b']);
+});
+
+test('day share details link to the day and name its anniversaries', () => {
+  const events = [{summary: '🎬 《鲁邦三世VS名侦探柯南》上映'}, {summary: '🎮 《塞尔达传说 大地之汽笛》发售'}];
+  const today = dayShareDetails('2026-12-07', events, 'https://ics.hackx64.eu.org/#c=conan', '2026-12-07');
+  assert.equal(today.url, 'https://ics.hackx64.eu.org/#d=2026-12-07');
+  assert.equal(today.label, '今天');
+  assert.match(today.text, /^今天有 2 个纪念日：《鲁邦三世VS名侦探柯南》上映、《塞尔达传说 大地之汽笛》发售。/);
+  assert.equal(today.fileName, '12月7日纪念日海报.jpg');
+  const other = dayShareDetails('2026-12-14', [], 'https://ics.hackx64.eu.org/', '2026-12-07');
+  assert.equal(other.label, '12月14日');
+  assert.match(other.text, /没有纪念日/);
+  assert.equal(dayShareDetails('2026-12-14', [], 'javascript:alert(1)').url, '');
+});
+
+test('shared day links open only real dates', () => {
+  assert.equal(sharedDayKey('#d=2026-12-07'), '2026-12-07');
+  assert.equal(sharedDayKey('#d=2026-02-30'), '');
+  assert.equal(sharedDayKey('#d=2026-12-07x'), '');
+  assert.equal(sharedDayKey('#c=conan'), '');
+});
+
+test('a multi-day event appears once on a day poster', () => {
+  const tour = {calendarId: 'a', summary: '巡演', rangeStart: '2026-12-06', rangeEnd: '2026-12-08'};
+  assert.equal(dayPosterEvents([tour, {...tour}, {calendarId: 'b', summary: '生日'}]).length, 2);
+});
+
+test('mascot markup is a standalone SVG document', () => {
+  const svg = mascotMarkup('boba');
+  assert.match(svg, /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 120 120"/);
+  assert.equal(mascotMarkup('nope'), mascotMarkup('pagey'));
 });
