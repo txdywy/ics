@@ -1732,6 +1732,7 @@ function initializeMonthControls() {
       }
       savePrefs();
       renderMonthCalendar();
+      renderTodayParty();
       document.querySelector(`#month-legend [data-legend-group="${CSS.escape(group)}"]`)?.focus({preventScroll:true});
       return;
     }
@@ -1741,6 +1742,7 @@ function initializeMonthControls() {
     else state.hiddenCalendars.add(id);
     savePrefs();
     renderMonthCalendar();
+    renderTodayParty();
     document.querySelector(`#month-legend [data-calendar="${CSS.escape(id)}"]`)?.focus({preventScroll:true});
   });
 
@@ -1763,6 +1765,7 @@ function initializeMonthControls() {
     }
     savePrefs();
     renderMonthCalendar();
+    renderTodayParty();
   });
 
   const grid = document.getElementById('month-grid');
@@ -2117,48 +2120,102 @@ function bindUpcoming() {
   });
 }
 
-// On a day with anniversaries the hero shows a small party banner and throws
-// confetti once per day; the banner's button throws more on request.
+// The hero's "today" card: a tear-off date tile, what today holds and one
+// big button that paints today's poster. It shows every day, so the poster is
+// always one tap away; on a day with anniversaries it also throws confetti
+// once per day and offers more on request.
+export function todayCardSummary(events = [], anniversary = () => null) {
+  if (!events.length) return {title: '今天没有纪念日', text: '也可以生成一张「放空日」海报，顺便看看接下来有什么。'};
+  const names = events.slice(0, 2).map(event => {
+    const name = String(event.summary ?? '').replace(/^\p{Extended_Pictographic}️?\s*/u, '').trim();
+    const years = anniversary(event);
+    return years ? `${name}（${years.label}）` : name;
+  });
+  return {
+    title: `今天有 ${events.length} 个纪念日`,
+    text: `${names.join('、')}${events.length > 2 ? ` 等 ${events.length} 个` : ''}`,
+  };
+}
+
 function renderTodayParty() {
   const banner = document.getElementById('today-party');
   if (!banner) return;
-  const events = state.monthEvents.get(state.todayKey) ?? [];
-  if (!events.length) {
-    banner.hidden = true;
-    return;
-  }
-  const names = events.slice(0, 2).map(event => {
-    const name = String(event.summary ?? '').replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '');
-    const years = anniversaryOf(event);
-    return years ? `${name}（${years.label}）` : name;
-  });
+  const key = state.todayKey;
+  const events = dayPosterEvents(visibleEvents(key));
+  const lead = events.find(event => state.favorites.has(event.calendarId)) ?? events[0];
+  const [year, month, day] = key.split('-').map(Number);
+  const date = new Date(year, month - 1, day, 12);
+  if (lead) banner.style.setProperty('--today-accent', lead.visual?.accent ?? lead.visual?.colors?.[0] ?? '#c7486c');
+  else banner.style.removeProperty('--today-accent');
+  banner.classList.toggle('is-empty', !events.length);
+
+  const tile = document.createElement('span');
+  tile.className = 'today-party__tile';
+  tile.setAttribute('aria-hidden', 'true');
+  appendText(tile, 'span', `${month}月`, 'today-party__tile-month');
+  appendText(tile, 'span', String(day), 'today-party__tile-day');
+  appendText(tile, 'span', WEEKDAYS[date.getDay()], 'today-party__tile-week');
+  if (events.length) appendText(tile, 'span', '🎂', 'today-party__cake');
+
+  const summary = todayCardSummary(events, anniversaryOf);
+  const text = document.createElement('div');
+  text.className = 'today-party__text';
+  const kicker = document.createElement('p');
+  kicker.className = 'today-party__kicker';
+  appendText(kicker, 'span', `今天 · ${month}月${day}日 ${WEEKDAYS[date.getDay()]}`);
+  text.append(kicker);
+  appendText(text, 'p', summary.title, 'today-party__title');
+  appendText(text, 'p', summary.text, 'today-party__names');
+
+  const share = createButton('');
+  share.className = 'today-party__poster';
+  share.setAttribute('aria-label', '一键生成今天的纪念日分享海报');
   const art = document.createElement('span');
   art.className = 'today-party__art';
-  art.append(mascotSvg(mascotFor(events[0]), 'mascot'));
-  appendText(art, 'span', '🎂', 'today-party__cake');
-  const text = document.createElement('p');
-  appendText(text, 'strong', '今天是');
-  text.append(` ${names.join('、')}${events.length > 2 ? ` 等 ${events.length} 个纪念日` : ''}`);
-  const button = createButton('撒花 🎉');
-  button.className = 'today-party__button';
-  button.addEventListener('click', () => {
-    burstConfetti(button, 32, events);
-    replayClass(art, 'is-hopping');
-  });
-  const share = createButton('分享今天');
-  share.className = 'today-party__button today-party__button--share';
-  share.setAttribute('aria-label', '分享今天的纪念日海报');
-  share.addEventListener('click', () => openDayShareSheet(state.todayKey, share));
-  const buttons = document.createElement('span');
+  art.append(mascotSvg(lead ? mascotFor(lead) : 'pagey', 'mascot'));
+  share.append(art);
+  appendText(share, 'span', '一键生成今日海报', 'today-party__poster-label');
+  appendText(share, 'span', '→', 'today-party__poster-arrow');
+  share.addEventListener('click', () => openDayShareSheet(key, share));
+  const buttons = document.createElement('div');
   buttons.className = 'today-party__buttons';
-  buttons.append(button, share);
-  banner.replaceChildren(art, text, buttons);
+  buttons.append(share);
+  if (events.length) {
+    const party = createButton('');
+    party.className = 'today-party__button';
+    party.setAttribute('aria-label', '撒花');
+    appendText(party, 'span', '撒花', 'today-party__button-label');
+    party.append(' 🎉');
+    party.addEventListener('click', () => {
+      burstConfetti(party, 32, events);
+      replayClass(art, 'is-hopping');
+    });
+    buttons.append(party);
+  }
+  banner.replaceChildren(tile, text, buttons);
   banner.hidden = false;
+
+  // Lunar date and festival come with the poster module, fetched when the
+  // browser is idle so the poster also opens faster.
+  const idle = globalThis.requestIdleCallback ?? (fn => setTimeout(fn, 1200));
+  idle(() => {
+    loadDayPoster().then(module => {
+      if (!kicker.isConnected) return;
+      const lunar = module.lunarLabel(key);
+      const festival = module.festivalOf(key, lunar);
+      const extra = [lunar, festival].filter(Boolean).join(' · ');
+      if (!extra) return;
+      kicker.append(' ');
+      appendText(kicker, 'span', `· ${extra}`);
+    }).catch(() => {});
+  });
+
+  if (!events.length) return;
   let seen = '';
   try { seen = globalThis.localStorage?.getItem('ics-shelf:party') ?? ''; } catch {}
-  if (seen !== state.todayKey) {
+  if (seen !== key) {
     setTimeout(() => burstConfetti(art, 30, events), 600);
-    try { globalThis.localStorage?.setItem('ics-shelf:party', state.todayKey); } catch {}
+    try { globalThis.localStorage?.setItem('ics-shelf:party', key); } catch {}
   }
 }
 
