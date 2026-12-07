@@ -121,7 +121,7 @@ export function anniversarySince(component) {
   return opening && Number(opening[1]) === start.year ? start.year : null;
 }
 
-export function previewEvents(calendar, fromYear, toYear = fromYear, {includeOneOff = true} = {}) {
+export function previewEvents(calendar, fromYear, toYear = fromYear, {includeOneOff = true, markOneOff = false} = {}) {
   const from = String(fromYear) + '-01-01';
   const until = String(toYear + 1) + '-01-01';
   const components = calendar.getAllSubcomponents('vevent');
@@ -148,7 +148,7 @@ export function previewEvents(calendar, fromYear, toYear = fromYear, {includeOne
     const calendarEvent = new ICAL.Event(c, { exceptions: exceptions.get(uid) ?? [] });
     const summary = calendarEvent.summary?.trim() || '未命名事件';
     if (!calendarEvent.isRecurring()) {
-      const info = eventInfo(c);
+      const info = {...eventInfo(c), ...(markOneOff ? {oneOff:true} : {})};
       const date = info.localStart?.slice(0,10) ?? keyOf(start);
       const end = c.getFirstPropertyValue('dtend');
       const last = new Date(`${info.localEnd?.slice(0,10) ?? (start.isDate && end?.isDate ? keyOf(end) : date)}T00:00:00Z`);

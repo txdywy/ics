@@ -509,7 +509,13 @@ def brand(img, cx, baseline, accent, size=30):
 def meta_line(spec):
     if spec["slug"] == "site":
         return f"{spec.get('calendarCount', len(spec['highlights']))} 份日历 · {spec['eventCount']} 个纪念日"
-    return f"{spec['eventCount']} 个纪念日 · 每年自动循环"
+    count = spec["eventCount"]
+    one_off = spec.get("oneOffCount", 0)
+    if one_off == count and one_off > 0:
+        return f"{count} 个事件 · 均为一次性"
+    if one_off > 0:
+        return f"{count} 个事件 · 含 {one_off} 个一次性"
+    return f"{count} 个纪念日 · 每年自动循环"
 
 
 # ---------- the poster ----------
@@ -699,15 +705,21 @@ def og_image(spec):
 
 
 def main():
+    if sys.argv[1:] not in ([], ["--one-off-only"]):
+        sys.exit("Usage: render-share-images.py [--one-off-only]")
+    one_off_only = bool(sys.argv[1:])
     specs = json.loads(subprocess.run(["node", str(ROOT / "scripts" / "share.mjs")], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
     OUT.mkdir(parents=True, exist_ok=True)
-    manifest = {}
+    manifest_path = OUT / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if one_off_only else {}
     for spec in specs:
+        if one_off_only and not spec.get("oneOffCount"):
+            continue
         poster(spec).save(OUT / f"{spec['slug']}.jpg", quality=88, optimize=True, progressive=True)
         og_image(spec).save(OUT / f"{spec['slug']}-og.jpg", quality=86, optimize=True, progressive=True)
         manifest[spec["slug"]] = spec["hash"]
         print(f"rendered {spec['slug']}")
-    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

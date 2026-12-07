@@ -1371,34 +1371,73 @@ function makeCalendarLink(url, label, description, download = false, className =
   return link;
 }
 
-function appendCalendarLinks(actions, calendar, more = actions) {
+// Action names describe the whole calendar, even when launched from one date.
+function createAddCalendar(calendar, {fromDay = false} = {}) {
+  const detail = document.createElement('details');
+  detail.className = 'calendar-add';
+  const summary = appendText(detail, 'summary', fromDay ? '添加整份日历' : '添加到日历', 'button button--primary calendar-add__toggle');
+  const title = calendar.calendarTitle ?? calendar.title ?? '';
+  if (title) summary.setAttribute('aria-label', `${summary.textContent}：${title}`);
+  const body = document.createElement('div');
+  body.className = 'calendar-add__body';
+  detail.append(body);
+  if (fromDay) appendText(body, 'p', '这里添加的是这条事件所在的整份日历，不是单条事件。', 'calendar-add__explain');
   const subscriptionSource = sanitizeDownloadUrl(calendar.downloadUrl) || sanitizeDownloadUrl(calendar.url);
-  const subscription = makeCalendarLink(
-    sanitizeSubscriptionUrl(calendar.webcalUrl, subscriptionSource), '订阅（只读）', '自动同步，不能逐条删除；可取消订阅', false, 'button button--primary');
-  const editable = makeCalendarLink(
-    sanitizeImportUrl(calendar.importUrl), '下载可编辑版 .ics', '下载整份，导入自己新建的日历；可逐条删除，不会随源文件更新', true);
-  if (subscription) actions.append(subscription);
-  if (editable) actions.append(editable);
-  const google = makeCalendarLink(
-    createGoogleCalendarUrl(subscriptionSource && calendar.webcalUrl), 'Google 日历订阅', '在 Google 日历网页中添加这份订阅，Android 手机会随帐号同步', false, 'link-button');
-  if (google) {
-    google.target = '_blank';
-    google.rel = 'noopener';
-    more.append(google);
+  if (isInAppBrowser(navigator.userAgent)) {
+    appendText(body, 'p', '请先在 Safari 或系统浏览器打开此页，再添加日历。', 'calendar-add__explain');
+    body.append(makeCalendarLink('#in-app-notice', '查看打开方法', '内置浏览器的打开方法', false, 'link-button'));
+    return detail;
   }
-  const quiet = makeCalendarLink(
-    sanitizeImportUrl(calendar.quietUrl,true), '无提醒版 .ics', '同一份可编辑日历，只移除文件自带提醒', true, 'link-button');
-  if (quiet) {
-    quiet.download = decodeURIComponent(quiet.getAttribute('href').split('/').pop()).replace(/\.ics$/i,'-无提醒.ics');
-    more.append(quiet);
+
+  const subscription = makeCalendarLink(sanitizeSubscriptionUrl(calendar.webcalUrl, subscriptionSource),
+    'Apple 日历 / 系统日历', '订阅整份日历，自动更新');
+  const google = makeCalendarLink(createGoogleCalendarUrl(subscriptionSource && calendar.webcalUrl),
+    'Google 日历', '在 Google 日历网页中订阅，手机随账号同步');
+  const copyUrl = sanitizeCopyUrl(subscriptionSource);
+  if (subscription || google || copyUrl) {
+    appendText(body, 'h3', '订阅 · 自动更新', 'calendar-add__heading');
+    appendText(body, 'p', '只读，不能逐条删除；不想看时可取消整份订阅。', 'calendar-add__explain');
+    const choices = document.createElement('div');
+    choices.className = 'calendar-add__options';
+    if (subscription) choices.append(subscription);
+    if (google) { google.target = '_blank'; google.rel = 'noopener'; choices.append(google); }
+    if (copyUrl) {
+      const copy = createButton('复制订阅地址');
+      copy.className = 'link-button';
+      copy.addEventListener('click', async () => {
+        const copied = await copyText(copyUrl, body);
+        setTemporaryLabel(copy, copied ? '已复制订阅地址' : '请手动复制下方地址', '复制订阅地址');
+      });
+      choices.append(copy);
+    }
+    body.append(choices);
   }
-  return {subscriptionSource};
+
+  const editable = makeCalendarLink(sanitizeImportUrl(calendar.importUrl),
+    '下载可编辑版 .ics', '导入自己新建的日历，不会随源文件更新', true);
+  const quiet = makeCalendarLink(sanitizeImportUrl(calendar.quietUrl,true),
+    '下载无提醒版 .ics', '同一份可编辑日历，只移除文件自带提醒', true);
+  if (editable || quiet) {
+    appendText(body, 'h3', '导入 · 可以逐条删除', 'calendar-add__heading');
+    appendText(body, 'p', '下载到一份新建的空白日历，不会自动更新。两种方式选一种，避免重复。', 'calendar-add__explain');
+    const choices = document.createElement('div');
+    choices.className = 'calendar-add__options';
+    if (editable) choices.append(editable);
+    if (quiet) {
+      quiet.download = decodeURIComponent(quiet.getAttribute('href').split('/').pop()).replace(/\.ics$/i,'-无提醒.ics');
+      choices.append(quiet);
+    }
+    body.append(choices);
+  }
+  if (!subscription && !google && !copyUrl && !editable && !quiet)
+    appendText(body, 'p', '暂时没有可用的日历地址。', 'calendar-add__explain');
+  return detail;
 }
 
 function createMonthEventActions(event) {
   const actions = document.createElement('div');
   actions.className = 'day-detail__actions';
-  appendCalendarLinks(actions,event);
+  actions.append(createAddCalendar(event, {fromDay:true}));
   return actions;
 }
 
@@ -1814,53 +1853,10 @@ function initializeMonthControls() {
 function createActions(calendar) {
   const wrapper = document.createElement('div');
   wrapper.className = 'card__footer';
-  const actions = document.createElement('div');
-  actions.className = 'card__actions';
-  const more = document.createElement('div');
-  more.className = 'card__more';
-  wrapper.append(actions, more);
-
-  const {subscriptionSource} = appendCalendarLinks(actions,calendar,more);
-  const copyUrl = sanitizeCopyUrl(subscriptionSource);
-
-  const copyButton = createButton(copyUrl ? '复制订阅地址' : '订阅地址不可用');
-  copyButton.className = 'link-button';
-  copyButton.disabled = !copyUrl;
-  copyButton.addEventListener('click', async () => {
-    if (!copyUrl) {
-      return;
-    }
-
-    try {
-      if (!navigator.clipboard?.writeText) {
-        throw new Error('Clipboard unavailable');
-      }
-      await navigator.clipboard.writeText(copyUrl);
-      copyButton.textContent = '已复制 ✓';
-      replayClass(copyButton, 'is-done', 2000);
-      clearTimeout(copyButton.resetTimer);
-      copyButton.resetTimer = setTimeout(() => { copyButton.textContent = '复制订阅地址'; }, 2000);
-    } catch {
-      let field = wrapper.querySelector('input');
-      if (!field) {
-        field = document.createElement('input');
-        field.readOnly = true;
-        field.className = 'card__copy-field';
-        field.setAttribute('aria-label','订阅地址，手动复制');
-        wrapper.append(field);
-      }
-      field.value = copyUrl;
-      field.focus();
-      field.select();
-    }
-  });
-  more.append(copyButton);
-
   const shareButton = createButton(calendar.share ? '分享 · 海报' : '分享');
-  shareButton.className = 'link-button share-button';
+  shareButton.className = 'button share-button';
   shareButton.addEventListener('click', () => openShareSheet(calendar, shareButton, state.siteShare?.url));
-  more.prepend(shareButton);
-
+  wrapper.append(createAddCalendar(calendar), shareButton);
   return wrapper;
 }
 
@@ -1870,10 +1866,11 @@ function cardPreview(calendar) {
   return previewCache.get(calendar);
 }
 
-function createCard(calendar) {
+function createCard(calendar, {shared = false} = {}) {
   const card = document.createElement('article');
   card.className = 'calendar-card';
   card.dataset.mascot = mascotFor(calendar);
+  if (!shared) { card.id = `cal-${calendar.id}`; card.tabIndex = -1; }
   const colors = calendar.visual?.colors ?? calendar.category?.colors ?? [];
   card.style.setProperty('--card-accent', calendar.visual?.accent ?? '#c7486c');
   if (colors[0]) {
@@ -1904,12 +1901,14 @@ function createCard(calendar) {
     appendText(body, 'p', `解析提示：${calendar.parseWarning}`, 'card__warning');
   }
 
-  const preview = state.showPreview ? cardPreview(calendar) : null;
+  body.append(createActions(calendar));
+
+  const preview = state.showPreview || shared ? cardPreview(calendar) : null;
   if (preview?.events.length) {
     appendText(body, 'p', preview.upcoming ? '接下来' : '事件预览', 'card__events-title');
     const list = document.createElement('ul');
     list.className = 'card__events';
-    for (const event of preview.events) {
+    for (const event of shared ? preview.events.slice(0,3) : preview.events) {
       const item = document.createElement('li');
       const time = appendText(item, 'time', formatEventDate(event.date, state.todayKey));
       if (isValidDateKey(String(event.date ?? ''))) time.dateTime = event.date;
@@ -1926,9 +1925,49 @@ function createCard(calendar) {
     body.append(list);
   }
 
-  body.append(createActions(calendar));
   card.append(body);
   return card;
+}
+
+function renderQuickResults(calendars) {
+  const results = document.getElementById('quick-results');
+  if (!results) return;
+  results.hidden = !state.query.trim() && state.selectedCategory === 'all';
+  if (results.hidden) { results.replaceChildren(); return; }
+  if (!calendars.length) {
+    const empty = document.createElement('div');
+    appendText(empty,'p','没找到匹配的日历。试试换个关键词，或切回「全部」。');
+    const reset = createButton('清空筛选');
+    reset.className = 'link-button';
+    reset.addEventListener('click',resetCalendarFilters);
+    empty.append(reset);
+    results.replaceChildren(empty);
+    return;
+  }
+  const list = document.createElement('ul');
+  for (const calendar of calendars.slice(0,4)) {
+    const item = document.createElement('li');
+    const link = appendText(item,'a',`${calendar.visual?.emoji ?? '🗓️'} ${calendar.title}`);
+    link.href = `#cal-${encodeURIComponent(calendar.id)}`;
+    list.append(item);
+  }
+  if (calendars.length > 4) {
+    const item = document.createElement('li');
+    const link = appendText(item,'a',`查看全部 ${calendars.length} 个结果 ↓`);
+    link.href = '#catalog-controls';
+    list.append(item);
+  }
+  results.replaceChildren(list);
+}
+
+function resetCalendarFilters() {
+  state.query = '';
+  state.selectedCategory = 'all';
+  const search = document.getElementById('search-input');
+  if (search) search.value = '';
+  renderCategoryFilters();
+  renderCalendars();
+  search?.focus({preventScroll:true});
 }
 
 function renderCalendars() {
@@ -1944,6 +1983,7 @@ function renderCalendars() {
   }), state.sortMode, state.favorites);
 
   document.body?.classList.toggle('is-compact-view', state.viewMode === 'compact');
+  renderQuickResults(calendars);
 
   if (calendars.length === 0) {
     const empty = document.createElement('article');
@@ -1957,22 +1997,14 @@ function renderCalendars() {
     appendText(empty, 'p', '请尝试清空搜索词或切换分类。');
     const reset = createButton('清空搜索和分类');
     reset.className = 'button button--primary empty-card__reset';
-    reset.addEventListener('click', () => {
-      state.query = '';
-      state.selectedCategory = 'all';
-      const search = document.getElementById('search-input');
-      if (search) search.value = '';
-      renderCategoryFilters();
-      renderCalendars();
-      search?.focus({preventScroll: true});
-    });
+    reset.addEventListener('click',resetCalendarFilters);
     empty.append(reset);
     grid.replaceChildren(empty);
     setStatus('没有找到匹配的日历。');
     return;
   }
 
-  grid.replaceChildren(...calendars.map(createCard));
+  grid.replaceChildren(...calendars.map(calendar => createCard(calendar)));
   // Cards rise in once when the page opens, not on every search keystroke.
   if (!grid.dataset.rendered) {
     grid.dataset.rendered = '1';
@@ -2015,7 +2047,7 @@ function bindControls() {
   searchInput?.addEventListener('compositionend', runSearch);
   // "/" jumps to the search box, as on many sites; Esc clears it.
   document.addEventListener('keydown', event => {
-    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || !searchInput) return;
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || !searchInput || document.documentElement.classList.contains('has-share-sheet')) return;
     if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
     event.preventDefault();
     searchInput.focus();
@@ -2057,39 +2089,57 @@ function bindControls() {
   });
 }
 
+export function upcomingSections(grouped, todayKey, days, include = () => true) {
+  const get = (limit, predicate) => upcomingAcrossCalendars(grouped,todayKey,days,limit,
+    event => include(event) && predicate(event));
+  const schedules = get(3,event => event.oneOff);
+  const recurring = get(6-schedules.length,event => !event.oneOff);
+  return [
+    ...(schedules.length ? [{title:'演出、开售与新活动', events:schedules}] : []),
+    ...(recurring.length ? [{title:schedules.length ? '纪念日与生日' : '', events:recurring}] : []),
+  ];
+}
+
 function renderUpcoming() {
   const list = document.getElementById('upcoming-list');
   if (!list) return;
   const favoritesOnly = state.upcomingScope === 'favorites' && state.favorites.size > 0;
   renderUpcomingScope(favoritesOnly);
-  const events = upcomingAcrossCalendars(state.monthEvents, state.todayKey, favoritesOnly ? 60 : 14, 6,
-    favoritesOnly ? event => state.favorites.has(event.calendarId) : null);
+  const sections = upcomingSections(state.monthEvents, state.todayKey, favoritesOnly ? 60 : 14,
+    event => !favoritesOnly || state.favorites.has(event.calendarId));
   const heading = document.getElementById('upcoming-title');
   if (heading) heading.textContent = favoritesOnly ? '收藏的接下来' : '接下来两周';
-  if (!events.length) {
+  if (!sections.length) {
     const empty = document.createElement('li');
     empty.className = 'upcoming__empty';
-    empty.append(sleepingMascot(favoritesOnly ? '收藏的日历两个月内没有纪念日，去收藏更多吧。' : '接下来两周没有纪念日，适合发呆和喝奶茶。'));
+    empty.append(sleepingMascot(favoritesOnly ? '收藏的日历两个月内没有事件，去收藏更多吧。' : '接下来两周没有事件。'));
     list.replaceChildren(empty);
     return;
   }
-  list.replaceChildren(...events.map(event => {
-    const item = document.createElement('li');
-    const button = createButton('');
-    button.className = 'upcoming__item';
-    button.dataset.date = event.date;
-    button.style.setProperty('--event-color', event.visual?.accent ?? event.visual?.colors?.[0] ?? '#c7486c');
-    const when = event.daysAway === 0 ? '今天' : event.daysAway === 1 ? '明天' : formatDayLabel(event.date).split(' ')[0];
-    const whenBox = appendText(button, 'span', when, 'upcoming__when');
-    if (event.daysAway > 1) appendText(whenBox, 'small', relativeDayLabel(event.date, state.todayKey));
-    const title = appendText(button, 'span', '', 'upcoming__title');
-    appendText(title, 'span', event.summary ?? '未命名事件', 'upcoming__text');
-    const badge = anniversaryBadge(event);
-    if (badge) title.append(badge);
-    appendText(button, 'span', event.calendarTitle ?? '', 'upcoming__calendar').prepend(miniMascot(event));
-    if (event.daysAway === 0) button.classList.add('is-today');
-    item.append(button);
-    return item;
+  list.replaceChildren(...sections.flatMap(({title:label,events}) => {
+    const rows = events.map(event => {
+      const item = document.createElement('li');
+      const button = createButton('');
+      button.className = 'upcoming__item';
+      button.dataset.date = event.date;
+      button.style.setProperty('--event-color', event.visual?.accent ?? event.visual?.colors?.[0] ?? '#c7486c');
+      const when = event.daysAway === 0 ? '今天' : event.daysAway === 1 ? '明天' : formatDayLabel(event.date).split(' ')[0];
+      const whenBox = appendText(button, 'span', when, 'upcoming__when');
+      if (event.daysAway > 1) appendText(whenBox, 'small', relativeDayLabel(event.date, state.todayKey));
+      const title = appendText(button, 'span', '', 'upcoming__title');
+      appendText(title, 'span', event.summary ?? '未命名事件', 'upcoming__text');
+      const badge = anniversaryBadge(event);
+      if (badge) title.append(badge);
+      appendText(button, 'span', event.calendarTitle ?? '', 'upcoming__calendar').prepend(miniMascot(event));
+      if (event.daysAway === 0) button.classList.add('is-today');
+      item.append(button);
+      return item;
+    });
+    if (!label) return rows;
+    const group = document.createElement('li');
+    group.className = 'upcoming__group';
+    group.textContent = label;
+    return [group,...rows];
   }));
 }
 
@@ -2256,12 +2306,15 @@ export function shareDetails(calendar, siteUrl = '') {
   const url = sanitizeAbsoluteUrl(normalizeCalendarUrl(calendar?.share?.url ?? ''), SAFE_DOWNLOAD_PROTOCOLS) ||
     sanitizeAbsoluteUrl(normalizeCalendarUrl(siteUrl), SAFE_DOWNLOAD_PROTOCOLS);
   const title = `${calendar?.visual?.emoji ?? '🗓️'} ${calendar?.title ?? 'ICS Calendar Shelf'}`.trim();
-  const count = calendar?.eventCount ? `${calendar.eventCount} 个纪念日，` : '';
+  const count = calendar?.eventCount ? `${calendar.eventCount} 个事件，` : '';
+  const poster = sanitizeSharePoster(calendar?.share?.poster);
+  const version = calendar?.share?.posterVersion;
+  const suffix = typeof version === 'string' && /^[0-9a-f]{10}$/.test(version) ? `?v=${version}` : '';
   return {
     url,
     title,
-    text: `${title}：${count}一键订阅进手机日历，每年自动提醒。`,
-    poster: sanitizeSharePoster(calendar?.share?.poster),
+    text: `${title}：${count}可订阅或下载到手机日历。`,
+    poster: poster ? poster + suffix : '',
     fileName: `${String(calendar?.title ?? '日历').replace(/[\\/:*?"<>|\s]+/g, '')}-日历分享.jpg`,
   };
 }
@@ -2281,9 +2334,10 @@ export function shareCapabilities(userAgent = '', nav = {}) {
 }
 
 async function copyText(text, fallbackParent) {
+  const getText = typeof text === 'function' ? text : () => text;
   try {
     if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-    await navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(getText());
     return true;
   } catch {
     let field = fallbackParent.querySelector('.share-sheet__copy-field');
@@ -2295,7 +2349,7 @@ async function copyText(text, fallbackParent) {
       field.setAttribute('aria-label', '分享文字和链接，手动复制');
       fallbackParent.append(field);
     }
-    field.value = text;
+    field.value = getText();
     field.focus();
     field.select();
     try {
@@ -2310,7 +2364,7 @@ let activeShare = null;
 
 // While the share sheet is open, screen readers must not wander behind it.
 function setPageInert(on) {
-  for (const el of document.querySelectorAll('body > header, body > main, body > footer, body > .skip-link, body > .shared-calendar')) {
+  for (const el of document.querySelectorAll('body > header, body > main, body > footer, body > .skip-link, body > .shared-calendar, body > .in-app-notice')) {
     if (on) el.setAttribute('inert', '');
     else el.removeAttribute('inert');
   }
@@ -2435,7 +2489,7 @@ function appendShareActions(sheet, details, caps) {
   const copy = createButton('复制链接');
   copy.className = 'button';
   copy.addEventListener('click', async () => {
-    const copied = await copyText(`${details.text}\n${details.url}`, sheet);
+    const copied = await copyText(() => `${details.text}\n${details.url}`, sheet);
     setTemporaryLabel(copy, copied ? '已复制，去粘贴给朋友吧' : '请手动复制下面的文字', '复制链接');
   });
   actions.append(copy);
@@ -2454,6 +2508,11 @@ function appendShareActions(sheet, details, caps) {
 
   return {
     setPoster(src, posterFile = null) {
+      file = null;
+      save.removeAttribute('href');
+      save.hidden = true;
+      imageShare.hidden = true;
+      if (linkShare) linkShare.className = 'button button--primary';
       if (src && caps.download) {
         save.href = src;
         save.hidden = false;
@@ -2527,14 +2586,15 @@ export function dayPosterEvents(events = []) {
   });
 }
 
-export function dayShareDetails(key, events, siteUrl = '', todayKey = key) {
+export function dayShareDetails(key, events, siteUrl = '', todayKey = key, {onlyFavorites = false} = {}) {
   const base = sanitizeAbsoluteUrl(normalizeCalendarUrl(siteUrl), SAFE_DOWNLOAD_PROTOCOLS).replace(/[#?].*$/, '');
   const [, m, d] = key.split('-').map(Number);
   const label = key === todayKey ? '今天' : `${m}月${d}日`;
   const names = events.slice(0, 3).map(event => String(event.summary ?? '').replace(/^\p{Extended_Pictographic}️?\s*/u, ''));
+  const scope = onlyFavorites ? '我收藏的日历里，' : '';
   const text = events.length
-    ? `${label}有 ${events.length} 个纪念日：${names.join('、')}${events.length > 3 ? ' 等' : ''}。来 ICS Calendar Shelf 一键订阅吧。`
-    : `${label}没有纪念日，来 ICS Calendar Shelf 看看接下来有什么吧。`;
+    ? `${scope}${label}有 ${events.length} 个纪念日：${names.join('、')}${events.length > 3 ? ' 等' : ''}。来 ICS Calendar Shelf 一键订阅吧。`
+    : `${scope}${label}没有纪念日，来 ICS Calendar Shelf 看看接下来有什么吧。`;
   return {
     url: base ? `${base}#d=${key}` : '',
     title: `🗓️ ${label}的纪念日 · ICS Calendar Shelf`,
@@ -2553,8 +2613,7 @@ function svgImage(markup) {
   });
 }
 
-async function paintDayPoster(module, key, events, onlyFavorites) {
-  const shown = onlyFavorites ? events.filter(event => state.favorites.has(event.calendarId)) : events;
+async function paintDayPoster(module, key, shown) {
   const next = new Date(`${key}T12:00:00`);
   next.setDate(next.getDate() + 1);
   const upcoming = shown.length ? [] : upcomingAcrossCalendars(state.monthEvents, toDateKey(next), 60, 3,
@@ -2595,7 +2654,8 @@ export function openDayShareSheet(key, opener) {
   if (!details.url) return;
   const caps = shareCapabilities(navigator.userAgent, navigator);
   const {sheet, show} = mountShareSheet(`分享${details.label}的纪念日`, opener);
-  const favoriteCount = events.filter(event => state.favorites.has(event.calendarId)).length;
+  const favoriteEvents = events.filter(event => state.favorites.has(event.calendarId));
+  const favoriteCount = favoriteEvents.length;
   let onlyFavorites = false;
   let paintId = 0;
 
@@ -2641,12 +2701,22 @@ export function openDayShareSheet(key, opener) {
 
   async function paint() {
     const id = ++paintId;
+    const shown = onlyFavorites ? favoriteEvents : events;
+    Object.assign(details, dayShareDetails(key, shown, siteUrl, state.todayKey, {onlyFavorites}));
+    const copyField = sheet.querySelector('.share-sheet__copy-field');
+    if (copyField) copyField.value = `${details.text}\n${details.url}`;
+    actions.setPoster();
+    image.hidden = true;
+    image.removeAttribute('src');
+    placeholder.hidden = false;
+    placeholder.lastElementChild.textContent = '正在画海报……';
     figure.classList.add('is-loading');
     figure.setAttribute('aria-busy', 'true');
     tip.textContent = posterTip(caps, '', false);
     try {
       const module = await loadDayPoster();
-      const poster = await paintDayPoster(module, key, events, onlyFavorites);
+      if (id !== paintId || !figure.isConnected) return;
+      const poster = await paintDayPoster(module, key, shown);
       if (id !== paintId || !figure.isConnected) return;
       image.src = poster.src;
       image.width = poster.width;
@@ -2659,7 +2729,7 @@ export function openDayShareSheet(key, opener) {
       const file = poster.blob && typeof File === 'function' ? new File([poster.blob], details.fileName, {type: 'image/jpeg'}) : null;
       actions.setPoster(poster.src, file);
     } catch {
-      if (id !== paintId) return;
+      if (id !== paintId || !figure.isConnected) return;
       placeholder.lastElementChild.textContent = '海报没画出来，可以先复制链接分享。';
       figure.classList.remove('is-loading');
       figure.removeAttribute('aria-busy');
@@ -2687,10 +2757,10 @@ function renderSharedCalendar() {
   heading.className = 'shared-calendar__header';
   appendText(heading, 'h2', `📮 朋友分享给你：${calendar.title}`).id = 'shared-calendar-title';
   const all = document.createElement('a');
-  all.href = '#calendar-grid';
+  all.href = '#catalog-controls';
   all.textContent = `看看全部 ${state.calendars.length} 份日历`;
   heading.append(all);
-  section.append(heading, createCard(calendar));
+  section.append(heading, createCard(calendar, {shared:true}));
   // Above the hero, so a friend opening the link sees the calendar first.
   const hero = document.querySelector('.hero');
   if (hero) hero.before(section);
@@ -2724,11 +2794,22 @@ function bindSiteShare() {
 
 function renderInAppNotice() {
   if (!isInAppBrowser(navigator.userAgent)) return;
-  const notice = document.createElement('p');
+  const notice = document.createElement('aside');
+  notice.id = 'in-app-notice';
   notice.className = 'in-app-notice';
   notice.setAttribute('role', 'note');
-  notice.textContent = '你正在 App 内置浏览器里浏览，这里通常无法订阅或下载日历。请点右上角「···」，选择「在浏览器打开」后再添加。';
-  document.querySelector('main')?.prepend(notice);
+  notice.setAttribute('aria-label', '在浏览器打开');
+  notice.tabIndex = -1;
+  appendText(notice,'strong',isWeChat(navigator.userAgent) ? '微信里打开的日历' : '正在使用 App 内置浏览器');
+  appendText(notice,'p','先点右上角「···」→「在浏览器打开」，再添加。没有这一项，可以复制网页地址到 Safari 或系统浏览器。');
+  const copy = createButton('复制网页地址');
+  copy.className = 'button';
+  copy.addEventListener('click',async () => {
+    const copied = await copyText(location.href,notice);
+    setTemporaryLabel(copy,copied ? '已复制网页地址' : '请手动复制下方地址','复制网页地址');
+  });
+  notice.append(copy);
+  document.querySelector('.hero')?.before(notice);
 }
 
 // The production build embeds the index in the page; calendars.json stays

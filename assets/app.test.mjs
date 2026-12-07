@@ -260,7 +260,7 @@ test('share details use the calendar page, a local poster and copy-friendly text
     share: {url: 'https://ics.hackx64.eu.org/genshin.html', poster: 'assets/share/genshin.jpg'}}, 'https://ics.hackx64.eu.org/');
   assert.equal(details.url, 'https://ics.hackx64.eu.org/genshin.html');
   assert.equal(details.poster, 'assets/share/genshin.jpg');
-  assert.match(details.text, /^⭐ 原神角色生日：124 个纪念日/);
+  assert.match(details.text, /^⭐ 原神角色生日：124 个事件/);
   assert.equal(details.fileName, '原神角色生日-日历分享.jpg');
   const unsafe = shareDetails({title: 'x', share: {url: 'javascript:alert(1)', poster: '../secret.jpg'}}, 'https://ics.hackx64.eu.org/');
   assert.equal(unsafe.url, 'https://ics.hackx64.eu.org/');
