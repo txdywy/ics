@@ -12,6 +12,7 @@ export const CATEGORIES = {
   fantasy: { id: 'fantasy', label: '影视 / 魔法', emoji: '✨', colors: ['#d9ccff', '#b8e6ff'] },
   music: { id: 'music', label: '音乐 / 演出', emoji: '🎵', colors: ['#ffd1ba', '#ffe680'] },
   kpop: { id: 'kpop', label: 'K-pop 女团', emoji: '💖', colors: ['#ffd6ea', '#e2dcff'] },
+  anime: { id: 'anime', label: '动漫 / 特摄', emoji: '📺', colors: ['#ffe0d2', '#dfe8ff'] },
   game: { id: 'game', label: '游戏 / 二次元', emoji: '🎮', colors: ['#c9f0e6', '#d9e4ff'] },
   birthday: { id: 'birthday', label: '生日 / 纪念日', emoji: '🎂', colors: ['#ffe2f2', '#d8f8e1'] },
   other: { id: 'other', label: '其他', emoji: '🗓️', colors: ['#dce8ff', '#f4e4ff'] },
@@ -34,6 +35,10 @@ export const CALENDAR_VISUALS = {
   'le_sserafim_cn.ics': { emoji: '🔥', colors: ['#ffd9c2', '#fff0c4'], accent: '#d4561f', mascot: 'flame' },
   'illit_cn.ics': { emoji: '🧲', colors: ['#ffd6ea', '#fff3c4'], accent: '#e0559a', mascot: 'magnet' },
   'rescene_cn.ics': { emoji: '🌸', colors: ['#cff0e4', '#ffe2ec'], accent: '#2e957a', mascot: 'perfume' },
+  'pokemon_cn.ics': { emoji: '⚡', colors: ['#fff1a8', '#d6f0ff'], accent: '#b07800', mascot: 'capsule' },
+  'zelda_cn.ics': { emoji: '🗡️', colors: ['#d6f0d6', '#f5ecc4'], accent: '#2e8b57', mascot: 'sprout' },
+  'ultraman_cn.ics': { emoji: '🌟', colors: ['#ffd9dc', '#e4e9f2'], accent: '#d7263d', mascot: 'hero' },
+  'slam_dunk_cn.ics': { emoji: '🏀', colors: ['#ffdcc4', '#ffe9a8'], accent: '#d0451b', mascot: 'hoop' },
   'twice_cn.ics': { emoji: '🍭', colors: ['#ffe2cc', '#ffd8ec'], accent: '#d83f87', mascot: 'candy' },
   'babymonster_cn.ics': { emoji: '👾', colors: ['#ffd9d9', '#ebe5f0'], accent: '#d7333f', mascot: 'monster' },
   'itzy_cn.ics': { emoji: '⚡', colors: ['#fff1b8', '#dbe8ff'], accent: '#2f6fd6', mascot: 'bolt' },
@@ -110,6 +115,16 @@ export function extractCalendarDescription(icsContent) {
 export function inferCategory(fileName, icsContent) {
   const title = extractCalendarTitle(fileName, icsContent);
   const haystack = `${fileName} ${title} ${icsContent}`.toLowerCase();
+
+  // Named franchises first: their event text mentions music, birthdays and
+  // films, which would otherwise pull them into the wrong shelf.
+  if (haystack.includes('ultraman') || haystack.includes('奥特曼') || haystack.includes('slam dunk') || haystack.includes('灌篮高手')) {
+    return CATEGORIES.anime;
+  }
+
+  if (haystack.includes('pokemon') || haystack.includes('宝可梦') || haystack.includes('zelda') || haystack.includes('塞尔达')) {
+    return CATEGORIES.game;
+  }
 
   if (haystack.includes('genshin') || haystack.includes('原神') || haystack.includes('hoyoverse')) {
     return CATEGORIES.game;

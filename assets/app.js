@@ -173,6 +173,53 @@ export const MASCOTS = {
       ${face(78, 13)}
       <g transform="translate(90 92)"><circle cx="0" cy="-8" r="6" fill="#ffb3c7"/><circle cx="7.6" cy="-2.5" r="6" fill="#ffb3c7"/><circle cx="4.7" cy="6.5" r="6" fill="#ffb3c7"/><circle cx="-4.7" cy="6.5" r="6" fill="#ffb3c7"/><circle cx="-7.6" cy="-2.5" r="6" fill="#ffb3c7"/><circle cx="0" cy="0" r="4" fill="#ffe066"/></g>`,
   },
+  capsule: {
+    name: '扭扭', theme: '冒险扭蛋',
+    lines: ['训练家，今天也去冒险吧', '纪念日已收入图鉴', '扭一下，好日子掉出来', '2 月 27 日别忘了庆祝！'],
+    art: `<path d="M60 20 C58 12 60 8 64 5" fill="none"/>
+      <path d="M63 8 C70 0 80 1 83 5 C78 11 69 12 63 8Z" fill="#8fd16a"/>
+      <path d="M22 62 C22 36 39 20 60 20 C81 20 98 36 98 62Z" fill="#ffd84d"/>
+      <path d="M22 62 H98 C98 90 81 108 60 108 C39 108 22 90 22 62Z" fill="#fff"/>
+      <path d="M33 44 C36 34 44 28 53 26" fill="none" stroke="#fff6c2" stroke-width="3.4"/>
+      ${face(80, 13, '#ff9f7a')}
+      <path d="M104 14 L94 32 L101 32 L95 46 L111 26 L103 26 L109 14Z" fill="#ffd84d" stroke-width="2.4"/>
+      <circle cx="12" cy="98" r="3" fill="${INK}" stroke="none" opacity=".5"/><circle cx="18" cy="108" r="3" fill="${INK}" stroke="none" opacity=".5"/>`,
+  },
+  hero: {
+    name: '光仔', theme: '光之星',
+    lines: ['光之能量充满！', '7 月 10 日，一起变身！', '每一部开播日我都记着', '守护你的每一个纪念日'],
+    art: `<path d="M30 58 C20 82 22 102 34 110 H86 C98 102 100 82 90 58Z" fill="#e8394d"/>
+      <circle cx="60" cy="62" r="34" fill="#e9edf5"/>
+      <path d="M36 44 C40 36 48 31 56 30" fill="none" stroke="#fff" stroke-width="3.4"/>
+      ${face(60, 13, '#ffb3c7')}
+      <circle cx="60" cy="88" r="10" fill="#bfefff" stroke="none" opacity=".7"/>
+      <circle cx="60" cy="88" r="5.5" fill="#4fc3ff"/>
+      ${sparkle(18, 22, 9, '#ffd75e')}${sparkle(104, 20, 7, '#6fd3ff')}${sparkle(106, 52, 4, '#ffd75e')}`,
+  },
+  hoop: {
+    name: '篮篮', theme: '热血球场',
+    lines: ['灌篮！纪念日得分', '热血不止，篮下见', '放弃的话，比赛就结束啦', '今天也要练一百次投篮'],
+    art: `<circle cx="60" cy="68" r="40" fill="#ff8a3d"/>
+      <path d="M33 38 C45 54 45 82 33 98 M87 38 C75 54 75 82 87 98" fill="none" stroke-width="2.4"/>
+      <path d="M22 52 C40 43 80 43 98 52 L97 62 C80 54 40 54 23 62Z" fill="#e8394d"/>
+      <path d="M97 54 L111 46 L109 60Z" fill="#e8394d"/>
+      ${face(78, 13, '#ffcf9e')}
+      <path d="M101 74 C96 81 98 88 102 88 C106 88 108 81 101 74Z" fill="#9fdcff" stroke-width="2.2"/>
+      <path d="M4 70 H13 M2 81 H11 M6 92 H14" fill="none" stroke-width="2.4"/>`,
+  },
+  sprout: {
+    name: '芽芽', theme: '森之秘境',
+    lines: ['海拉鲁的风吹来了', '新的冒险就在前方', '纪念日藏在宝箱里', '跟着风去探险吧'],
+    art: `<path d="M60 32 C52 18 40 14 31 18 C35 30 48 35 60 32Z" fill="#4fae5c"/>
+      <path d="M60 32 C66 16 78 10 89 14 C87 28 72 35 60 32Z" fill="#6cc46b"/>
+      <path d="M60 30 C84 30 100 50 100 76 C100 98 84 110 60 110 C36 110 20 98 20 76 C20 50 36 30 60 30Z" fill="#a8e08f"/>
+      ${face(74, 13, '#ffb38a')}
+      <path d="M84 82 H106 V95 C106 103 100 108 95 111 C90 108 84 103 84 95Z" fill="#c98b52"/>
+      <path d="M95 86 C91 92 92 99 95 104 C98 99 99 92 95 86Z" fill="#ffd75e" stroke="none"/>
+      <circle cx="20" cy="30" r="7" fill="#d6f6ff"/>
+      <path d="M14 24 C8 17 5 26 12 28 M26 24 C32 17 35 26 28 28" fill="none" stroke="#7fc4ff" stroke-width="2.2"/>
+      ${sparkle(106, 26, 7, '#ffd75e')}`,
+  },
   candy: {
     name: '糖糖', theme: '糖果派对',
     lines: ['ONCE，糖分补给到！', '甜甜地数着每个纪念日', '九种口味，一颗都不能少', '心动得像 TT 一样'],
@@ -232,7 +279,7 @@ export const MASCOTS = {
   },
 };
 
-const CATEGORY_MASCOTS = {cute: 'dango', fantasy: 'owl', music: 'guitar', game: 'star', kpop: 'heartpop'};
+const CATEGORY_MASCOTS = {cute: 'dango', fantasy: 'owl', music: 'guitar', game: 'star', kpop: 'heartpop', anime: 'hero'};
 
 export function mascotFor(calendar) {
   const named = calendar?.visual?.mascot;

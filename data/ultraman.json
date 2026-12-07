@@ -1,0 +1,477 @@
+{
+  "slug": "ultraman",
+  "file": "ultraman_cn.ics",
+  "calendar": {
+    "name": "奥特曼纪念日",
+    "description": "收录奥特曼系列历代 TV 作品开播日、奥特曼之日、圆谷英二与圆谷制作纪念日及已官宣的新作上映日。",
+    "prodid": "-//ics.hackx64.eu.org//Ultraman Milestones CN//ZH",
+    "color": "#D7263D",
+    "timezone": "Asia/Tokyo"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "ウルトラシリーズ - Wikipedia（日文）",
+      "url": "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+    },
+    {
+      "title": "ウルトラマンの日 圆谷制作新闻稿（ReseMom/PR TIMES）",
+      "url": "https://resemom.jp/release/prtimes/20200710/63846.html"
+    },
+    {
+      "title": "円谷英二 - Wikipedia（日文）",
+      "url": "https://ja.wikipedia.org/wiki/円谷英二"
+    },
+    {
+      "title": "円谷プロダクション - Wikipedia（日文）",
+      "url": "https://ja.wikipedia.org/wiki/円谷プロダクション"
+    },
+    {
+      "title": "『ウルトラマンテオ』7月4日放送開始（PHILE WEB）",
+      "url": "https://www.phileweb.com/sp/news/hobby/202604/17/8198.html"
+    },
+    {
+      "title": "『ウルトラマンオメガ』7/5からオンエア（PHILE WEB）",
+      "url": "https://www.phileweb.com/news/hobby/202504/24/7564.html"
+    },
+    {
+      "title": "劇場版ウルトラマンテオ 逆襲のメネシアス（映画.com）",
+      "url": "https://eiga.com/movie/107450/"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程只在当年出现。开播与上映日期均采用日本首播／首映日期（日本时间）。",
+  "events": [
+    {
+      "id": "birthday-eiji-tsuburaya",
+      "date": "1901-07-07",
+      "summary": "🎂 圆谷英二诞辰",
+      "description": "1901 年：“特摄之神”、奥特曼之父圆谷英二出生（户籍记为 7 月 10 日，圆谷制作采用 7 月 7 日）。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Eiji_Tsuburaya",
+        "https://ja.wikipedia.org/wiki/円谷英二"
+      ]
+    },
+    {
+      "id": "founding-tsuburaya",
+      "date": "1963-04-12",
+      "summary": "🏢 圆谷制作创立纪念",
+      "description": "1963 年：圆谷英二创立“圆谷特技制作”，即后来的圆谷制作。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/円谷プロダクション",
+        "https://en.wikipedia.org/wiki/Tsuburaya_Productions"
+      ]
+    },
+    {
+      "id": "tv-ultra-q",
+      "date": "1966-01-02",
+      "summary": "📺 《奥特Q》开播纪念",
+      "description": "1966 年：奥特系列的起点《奥特Q》在 TBS 首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "ultraman-day",
+      "date": "1966-07-10",
+      "summary": "🎉 奥特曼之日",
+      "description": "1966 年：TBS 播出特别节目《奥特曼前夜祭 奥特曼诞生》，奥特曼首次出现在电视上；圆谷制作将这一天定为“奥特曼之日”，并在日本纪念日协会登记。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://resemom.jp/release/prtimes/20200710/63846.html",
+        "https://zatsuneta.com/archives/107105.html"
+      ]
+    },
+    {
+      "id": "tv-ultraman",
+      "date": "1966-07-17",
+      "summary": "📺 《奥特曼》开播纪念",
+      "description": "1966 年：初代奥特曼登场的《奥特曼》在 TBS 正式开播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ",
+        "https://en.wikipedia.org/wiki/Ultraman_(1966_TV_series)"
+      ]
+    },
+    {
+      "id": "tv-ultraseven",
+      "date": "1967-10-01",
+      "summary": "📺 《赛文奥特曼》开播纪念",
+      "description": "1967 年：赛文奥特曼主演的《赛文奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ",
+        "https://en.wikipedia.org/wiki/Ultraseven"
+      ]
+    },
+    {
+      "id": "rename-tsuburaya",
+      "date": "1968-12-06",
+      "summary": "🏢 圆谷制作更名纪念",
+      "description": "1968 年：圆谷特技制作更名为“圆谷制作”（円谷プロダクション）。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/円谷プロダクション"
+      ]
+    },
+    {
+      "id": "memorial-eiji-tsuburaya",
+      "date": "1970-01-25",
+      "summary": "🕯️ 圆谷英二忌日",
+      "description": "1970 年：圆谷英二在静冈县伊东市逝世，享年 68 岁。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/円谷英二",
+        "https://en.wikipedia.org/wiki/Eiji_Tsuburaya"
+      ]
+    },
+    {
+      "id": "tv-return-of-ultraman",
+      "date": "1971-04-02",
+      "summary": "📺 《归来的奥特曼》开播纪念",
+      "description": "1971 年：杰克奥特曼（归来的奥特曼）登场的《归来的奥特曼》首播，开启“第二次怪兽热潮”。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-ace",
+      "date": "1972-04-07",
+      "summary": "📺 《艾斯奥特曼》开播纪念",
+      "description": "1972 年：《艾斯奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-taro",
+      "date": "1973-04-06",
+      "summary": "📺 《泰罗奥特曼》开播纪念",
+      "description": "1973 年：《泰罗奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-leo",
+      "date": "1974-04-12",
+      "summary": "📺 《雷欧奥特曼》开播纪念",
+      "description": "1974 年：《雷欧奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-80",
+      "date": "1980-04-02",
+      "summary": "📺 《爱迪奥特曼》开播纪念",
+      "description": "1980 年：爱迪奥特曼（奥特曼80）主演的《爱迪奥特曼》在 TBS 首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ultraman_80"
+      ]
+    },
+    {
+      "id": "tv-tiga",
+      "date": "1996-09-07",
+      "summary": "📺 《迪迦奥特曼》开播纪念",
+      "description": "1996 年：平成首部 TV 作品《迪迦奥特曼》首播，奥特系列时隔多年回归荧屏。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ",
+        "https://en.wikipedia.org/wiki/Ultraman_Tiga"
+      ]
+    },
+    {
+      "id": "tv-dyna",
+      "date": "1997-09-06",
+      "summary": "📺 《戴拿奥特曼》开播纪念",
+      "description": "1997 年：《戴拿奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-gaia",
+      "date": "1998-09-05",
+      "summary": "📺 《盖亚奥特曼》开播纪念",
+      "description": "1998 年：《盖亚奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-cosmos",
+      "date": "2001-07-07",
+      "summary": "📺 《高斯奥特曼》开播纪念",
+      "description": "2001 年：《高斯奥特曼》首播，正值奥特系列 35 周年。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-nexus",
+      "date": "2004-10-02",
+      "summary": "📺 《奈克瑟斯奥特曼》开播纪念",
+      "description": "2004 年：《奈克瑟斯奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-max",
+      "date": "2005-07-02",
+      "summary": "📺 《麦克斯奥特曼》开播纪念",
+      "description": "2005 年：《麦克斯奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-mebius",
+      "date": "2006-04-08",
+      "summary": "📺 《梦比优斯奥特曼》开播纪念",
+      "description": "2006 年：奥特系列 40 周年纪念作《梦比优斯奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-ginga",
+      "date": "2013-07-10",
+      "summary": "📺 《银河奥特曼》开播纪念",
+      "description": "2013 年：新生代系列首作《银河奥特曼》在奥特曼之日首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-x",
+      "date": "2015-07-14",
+      "summary": "📺 《艾克斯奥特曼》开播纪念",
+      "description": "2015 年：《艾克斯奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-orb",
+      "date": "2016-07-09",
+      "summary": "📺 《欧布奥特曼》开播纪念",
+      "description": "2016 年：奥特系列 50 周年纪念作《欧布奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-geed",
+      "date": "2017-07-08",
+      "summary": "📺 《捷德奥特曼》开播纪念",
+      "description": "2017 年：《捷德奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-rb",
+      "date": "2018-07-07",
+      "summary": "📺 《罗布奥特曼》开播纪念",
+      "description": "2018 年：《罗布奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-taiga",
+      "date": "2019-07-06",
+      "summary": "📺 《泰迦奥特曼》开播纪念",
+      "description": "2019 年：《泰迦奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-z",
+      "date": "2020-06-20",
+      "summary": "📺 《泽塔奥特曼》开播纪念",
+      "description": "2020 年：《泽塔奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-trigger",
+      "date": "2021-07-10",
+      "summary": "📺 《特利迦奥特曼》开播纪念",
+      "description": "2021 年：迪迦 25 周年企划《特利迦奥特曼 NEW GENERATION TIGA》在奥特曼之日首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "movie-shin-ultraman",
+      "date": "2022-05-13",
+      "summary": "🎬 电影《新·奥特曼》上映纪念",
+      "description": "2022 年：庵野秀明编剧、樋口真嗣执导的《新·奥特曼》在日本上映。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Shin_Ultraman",
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-decker",
+      "date": "2022-07-09",
+      "summary": "📺 《德凯奥特曼》开播纪念",
+      "description": "2022 年：《德凯奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-blazar",
+      "date": "2023-07-08",
+      "summary": "📺 《布莱泽奥特曼》开播纪念",
+      "description": "2023 年：《布莱泽奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-arc",
+      "date": "2024-07-06",
+      "summary": "📺 《阿克奥特曼》开播纪念",
+      "description": "2024 年：《阿克奥特曼》首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ウルトラシリーズ"
+      ]
+    },
+    {
+      "id": "tv-omega",
+      "date": "2025-07-05",
+      "summary": "📺 《欧米伽奥特曼》开播纪念",
+      "description": "2025 年：《欧米伽奥特曼》在东京电视台系首播。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://www.phileweb.com/news/hobby/202504/24/7564.html",
+        "https://tsuburaya-prod.com/news/8446"
+      ]
+    },
+    {
+      "id": "tv-teo",
+      "date": "2026-07-04",
+      "summary": "📺 《提欧奥特曼》开播纪念",
+      "description": "2026 年：奥特系列 60 周年纪念作《提欧奥特曼》在东京电视台系首播，并在全球同步多语言播出。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://www.phileweb.com/sp/news/hobby/202604/17/8198.html",
+        "https://www.bilibili.com/read/cv47905784"
+      ]
+    },
+    {
+      "id": "movie-teo-2027",
+      "date": "2027-02-23",
+      "summary": "🎬 《剧场版提欧奥特曼》上映",
+      "description": "2027 年：《剧场版提欧奥特曼 逆袭的梅尼西亚斯》在日本上映。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://eiga.com/movie/107450/",
+        "https://animeanime.jp/article/2026/11/26/105106.html"
+      ],
+      "once": true
+    }
+  ]
+}
