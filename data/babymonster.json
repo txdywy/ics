@@ -284,10 +284,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.ticketmaster.co.nz/babymonster-tickets/artist/3323809",
         "https://www.aucklandnz.com/events/all-events/babymonster-choom-2026-27-world-tour",
         "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/"
       ],
-      "once": true
+      "once": true,
+      "start": "19:00+13:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-melbourne-2026-12-11",
@@ -299,25 +303,32 @@
         "K-pop"
       ],
       "sources": [
+        "https://rodlaverarena.com.au/event/babymonster-world-tour-choom-melbourne-2026/",
         "https://secretsydney.com/babymonster-sydney-australia-2026/",
         "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/"
       ],
-      "once": true
+      "once": true,
+      "start": "19:00+11:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-sydney-2026-12-13",
       "date": "2026-12-13",
       "summary": "🎫 CHOOM 世巡 悉尼站",
-      "description": "BABYMONSTER《CHOOM》世界巡演悉尼 Afterpay Arena（原 Qudos Bank Arena）站，晚 7 点开演；场馆官网与多数报道为 12 月 13 日，Rolling Stone AU 一篇报道写作 12 日。",
+      "description": "BABYMONSTER《CHOOM》世界巡演悉尼站，地点为 Afterpay Arena（原 Qudos Bank Arena），当地时间 19:00 开演。",
       "categories": [
         "BABYMONSTER",
         "K-pop"
       ],
       "sources": [
         "https://afterpayarena.com.au/event/babymonster",
-        "https://secretsydney.com/babymonster-sydney-australia-2026/"
+        "https://ygfamily.com/ko/artists/babymonster/notice/247"
       ],
-      "once": true
+      "once": true,
+      "start": "19:00+11:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "sbs-gayo-daejeon-2026",
@@ -329,10 +340,13 @@
         "K-pop"
       ],
       "sources": [
+        "https://news.sbs.co.kr/news/endPage.do?news_id=N1008837439",
         "https://www.soompi.com/article/1880971wpp/2026-sbs-gayo-daejeon-announces-1st-lineup",
         "https://www.soompi.com/article/1882479wpp/guide-to-2026-year-end-shows-and-upcoming-awards-shows-schedules-lineups-nominees-and-more"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-hongkong-2027-01-08",
@@ -344,10 +358,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.livenation.hk/en/event/2026-27-babymonster-world-tour-%EC%B6%A4-choom-in-hong-kong-hong-kong-tickets-edp1696758",
         "https://global.hk01.com/众乐迷/60348695/babymonster演唱会2027香港-门票优先公售攻略-购票连结-座位表",
         "https://themusicuniverse.com/babymonster-announces-new-2027-tour-dates/"
       ],
-      "once": true
+      "once": true,
+      "start": "20:00+08:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-hongkong-2027-01-09",
@@ -359,10 +377,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.livenation.hk/en/event/2026-27-babymonster-world-tour-%EC%B6%A4-choom-in-hong-kong-hong-kong-tickets-edp1696758",
         "https://global.hk01.com/众乐迷/60348695/babymonster演唱会2027香港-门票优先公售攻略-购票连结-座位表",
         "https://themusicuniverse.com/babymonster-announces-new-2027-tour-dates/"
       ],
-      "once": true
+      "once": true,
+      "start": "18:00+08:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-hongkong-2027-01-10",
@@ -374,10 +396,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.livenation.hk/en/event/2026-27-babymonster-world-tour-%EC%B6%A4-choom-in-hong-kong-hong-kong-tickets-edp1696758",
         "https://global.hk01.com/众乐迷/60348695/babymonster演唱会2027香港-门票优先公售攻略-购票连结-座位表",
         "https://themusicuniverse.com/babymonster-announces-new-2027-tour-dates/"
       ],
-      "once": true
+      "once": true,
+      "start": "18:00+08:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-mexico-city-2027-03-11",
@@ -389,10 +415,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.ticketmaster.com.mx/babymonster-ciudad-de-mexico-11-03-2027/event/14006550A6CF82B7",
         "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/",
         "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
       ],
-      "once": true
+      "once": true,
+      "start": "19:30-06:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-bogota-2027-03-14",
@@ -404,10 +434,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://tuboleta.com/es/eventos/babymonster-2027",
         "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/",
         "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
       ],
-      "once": true
+      "once": true,
+      "start": "19:30-05:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-santiago-2027-03-16",
@@ -419,10 +453,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://cdnp.puntoticket.com/babymonster-live-scl-2027",
         "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/",
         "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
       ],
-      "once": true
+      "once": true,
+      "start": "19:30-03:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-sao-paulo-2027-03-18",
@@ -434,10 +472,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.ticketmaster.com.br/event/babymonster-sao-paulo",
         "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/",
         "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
       ],
-      "once": true
+      "once": true,
+      "start": "19:30-03:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-london-2027-03-31",
@@ -449,10 +491,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.axs.com/uk/events/1602483/babymonster-tickets",
         "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/",
         "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
       ],
-      "once": true
+      "once": true,
+      "start": "19:30+01:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-brussels-2027-04-02",
@@ -464,10 +510,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.livenation.be/event/2026-27-babymonster-world-tour-choom-in-brussels-brussels-tickets-edp1699648",
         "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/",
         "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
       ],
-      "once": true
+      "once": true,
+      "start": "19:30+02:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-amsterdam-2027-04-04",
@@ -479,10 +529,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.ticketmaster.nl/event/2026-27-babymonster-world-tour-choom-in-amsterdam-tickets/416662591?language=en-us",
         "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/",
         "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
       ],
-      "once": true
+      "once": true,
+      "start": "19:30+02:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "coachella-2027-weekend1",
@@ -494,10 +548,13 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/babymonster/notice/41428?hl=ko",
         "https://www.soompi.com/article/1885928wpp/blackpinks-jisoo-nct-and-babymonster-announced-for-coachella-2027-lineup",
         "https://sports.khan.co.kr/en/article/202611111545007"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "coachella-2027-weekend2",
@@ -509,10 +566,13 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/babymonster/notice/41428?hl=ko",
         "https://www.soompi.com/article/1885928wpp/blackpinks-jisoo-nct-and-babymonster-announced-for-coachella-2027-lineup",
         "https://sports.khan.co.kr/en/article/202611111545007"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-encore-saitama-2027-04-24",
@@ -524,10 +584,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://yg-babymonster-official.jp/?p=2878",
         "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/",
         "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
       ],
-      "once": true
+      "once": true,
+      "start": "18:00+09:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-encore-saitama-2027-04-25",
@@ -539,10 +603,14 @@
         "K-pop"
       ],
       "sources": [
+        "https://yg-babymonster-official.jp/?p=2878",
         "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/",
         "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
       ],
-      "once": true
+      "once": true,
+      "start": "18:00+09:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-encore-seoul-2027-05-07",
@@ -554,10 +622,13 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/babymonster/notice/41428?hl=ko",
         "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/",
         "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-encore-seoul-2027-05-08",
@@ -569,10 +640,13 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/babymonster/notice/41428?hl=ko",
         "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/",
         "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "choom-encore-seoul-2027-05-09",
@@ -584,10 +658,13 @@
         "K-pop"
       ],
       "sources": [
+        "https://weverse.io/babymonster/notice/41428?hl=ko",
         "https://www.ticketnews.com/2026/12/babymonster-choom-world-tour-latin-america-europe/",
         "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     }
   ]
 }

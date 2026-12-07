@@ -26,6 +26,7 @@ DESCRIPTION:2023 年：Google 公布 AI 聊天服务 Bard，3 月 21 日开
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Google_Bard
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -39,6 +40,7 @@ DESCRIPTION:2005 年：Google 地图发布。
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Google_Maps
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -53,6 +55,7 @@ DESCRIPTION:2016 年：DeepMind 的 AlphaGo 在首尔五番棋中以 4:1
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -67,6 +70,7 @@ DESCRIPTION:2004 年：Gmail 以邀请制测试版发布，1 GB 空间在
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Gmail
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -82,6 +86,7 @@ DESCRIPTION:2008 年：首届开发者大会 Google I/O 在旧金山举行
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Google_I/O
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -95,6 +100,7 @@ DESCRIPTION:2015 年：Google 相册（Google Photos）发布。
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Google_Photos
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -109,6 +115,7 @@ DESCRIPTION:2017 年：Google 研究人员的论文《Attention Is All You
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://arxiv.org/abs/1706.03762
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -122,6 +129,7 @@ DESCRIPTION:2015 年：Google 宣布重组，成立母公司 Alphabet。
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://blog.google/alphabet/google-alphabet/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -135,6 +143,7 @@ DESCRIPTION:2004 年：Google 在纳斯达克上市。
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/History_of_Google
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -148,6 +157,7 @@ DESCRIPTION:2008 年：Chrome 浏览器测试版发布。
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Google_Chrome
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -161,6 +171,7 @@ DESCRIPTION:1998 年：Google 在加州正式注册成立。
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/History_of_Google
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -175,6 +186,7 @@ DESCRIPTION:1997 年：拉里·佩奇和谢尔盖·布林注册了 google.c
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/History_of_Google
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -189,6 +201,7 @@ DESCRIPTION:2008 年：首款 Android 手机 T-Mobile G1（HTC Dream）发
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/HTC_Dream
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -202,6 +215,7 @@ DESCRIPTION:2016 年：第一代 Pixel 手机发布。
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Pixel_(1st_generation)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -215,6 +229,7 @@ DESCRIPTION:2006 年：Google 宣布以 16.5 亿美元收购 YouTube。
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Google
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -229,6 +244,7 @@ DESCRIPTION:2007 年：Android 系统和开放手机联盟（OHA）一同
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Open_Handset_Alliance
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -242,6 +258,7 @@ DESCRIPTION:2025 年：Gemini 3 发布。
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://blog.google/products/gemini/gemini-3-collection/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -256,6 +273,7 @@ DESCRIPTION:2019 年：拉里·佩奇和谢尔盖·布林卸任，桑达尔
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://blog.google/alphabet/letter-from-larry-and-sergey/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -269,6 +287,7 @@ DESCRIPTION:2023 年：Gemini 1.0 模型发布。
 CATEGORIES:Google
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://blog.google/technology/ai/google-gemini-ai/
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

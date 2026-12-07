@@ -332,11 +332,15 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.le-sserafim.jp/news/34281e5b5c57",
         "https://en.wikipedia.org/wiki/Pureflow_Tour",
         "https://www.dipe.co.kr/2347383",
         "https://ground.news/article/le-seraphim-makes-first-entry-into-kyocera-dome-in-december-unstoppable-global-march"
       ],
-      "once": true
+      "once": true,
+      "start": "17:00+09:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "pureflow-tour-osaka-kyocera-dome-day2-2026",
@@ -348,11 +352,15 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.le-sserafim.jp/news/34281e5b5c57",
         "https://en.wikipedia.org/wiki/Pureflow_Tour",
         "https://www.dipe.co.kr/2347383",
         "https://ground.news/article/le-seraphim-makes-first-entry-into-kyocera-dome-in-december-unstoppable-global-march"
       ],
-      "once": true
+      "once": true,
+      "start": "16:00+09:00",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "japan-4th-anniversary-greeting-osaka-2027",

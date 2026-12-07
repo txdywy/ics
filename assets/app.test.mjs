@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterCalendars, sortCalendars, formatDateRange, createSubscriptionUrl, sanitizeDownloadUrl, sanitizeSubscriptionUrl, sanitizeCopyUrl, buildMonthGrid, groupEventsByDate, getYearOptions, toDateKey, createGoogleCalendarUrl, formatDayLabel, upcomingAcrossCalendars } from './app.js';
+import { filterCalendars, sortCalendars, formatDateRange, createSubscriptionUrl, sanitizeDownloadUrl, sanitizeSubscriptionUrl, sanitizeCopyUrl, buildMonthGrid, groupEventsByDate, getYearOptions, toDateKey, createGoogleCalendarUrl, formatDayLabel, upcomingAcrossCalendars, upcomingEvents } from './app.js';
 
 const calendars = [
   { title: 'Chiikawa 小可爱主题日历', category: { id: 'cute', label: '角色 / 萌系' }, eventCount: 3, keywords: ['Chiikawa', '生日'], previewEvents: [{ summary: 'Chiikawa 生日', date: '2026-05-01' }], dateRange: { start: '2026-05-01', end: '2026-06-01' }, downloadUrl: 'https://example.com/Chiikawa.ics' },
@@ -289,4 +289,16 @@ test('shared links open on their calendar from the page or a #c= hash', async ()
   assert.equal(sharedSlug('', '#calendar-grid'), '');
   assert.equal(sanitizeSharePoster('assets/share/site.jpg'), 'assets/share/site.jpg');
   assert.equal(sanitizeSharePoster('https://evil.example/a.jpg'), '');
+});
+
+test('one multi-day event uses one slot in upcoming summaries but stays on each calendar day', () => {
+  const calendar = {id: 'test', eventSeries: [
+    ['展览','202703202027032120270322',{rangeStart:'2027-03-20',rangeEnd:'2027-03-22',sourceUrl:'https://example.com/exhibit'}],
+    ['放映','20270321',{localStart:'2027-03-21T19:30+09:00'}],
+  ]};
+  const grouped = groupEventsByDate([calendar]);
+  assert.equal(grouped.get('2027-03-21').length, 2);
+  assert.equal(grouped.get('2027-03-20')[0].sourceUrl,'https://example.com/exhibit');
+  assert.deepEqual(upcomingAcrossCalendars(grouped,'2027-03-20').map(e=>e.summary),['展览','放映']);
+  assert.deepEqual(upcomingEvents(calendar,'2027-03-20').events.map(e=>e.summary),['展览','放映']);
 });

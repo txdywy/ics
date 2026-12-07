@@ -23,6 +23,7 @@ DESCRIPTION:2026 年：Claude Opus 4.6 发布。
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.anthropic.com/news/claude-opus-4-6
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -37,6 +38,7 @@ DESCRIPTION:2025 年：Claude 3.7 Sonnet 发布，命令行编程工具 Cla
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.anthropic.com/news/claude-3-7-sonnet
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -50,6 +52,7 @@ DESCRIPTION:2024 年：Claude 3 Haiku、Sonnet、Opus 三款模型发布。
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.anthropic.com/news/claude-3-family
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -63,6 +66,7 @@ DESCRIPTION:2023 年：第一代 Claude 通过聊天界面和 API 开放。
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.anthropic.com/news/introducing-claude
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -77,6 +81,7 @@ DESCRIPTION:2025 年：Claude Opus 4 和 Claude Sonnet 4 发布，Claude Co
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.anthropic.com/news/claude-4
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -92,6 +97,8 @@ DESCRIPTION:2021 年：Anthropic 宣布完成 1.24 亿美元 A 轮融资，
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.anthropic.com/news/anthropic-raises-124-million-to-build-mo
+ re-reliable-general-ai-systems
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -105,6 +112,7 @@ DESCRIPTION:2026 年：Claude Fable 5 向公众发布。
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.anthropic.com/news/claude-fable-5-mythos-5
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -119,6 +127,7 @@ DESCRIPTION:2024 年：Claude 3.5 Sonnet 发布，同时推出 Artifacts。
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Claude_(language_model)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -132,6 +141,7 @@ DESCRIPTION:2023 年：Claude 2 发布，并推出 claude.ai 网页版。
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.anthropic.com/news/claude-2
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -145,6 +155,8 @@ DESCRIPTION:2026 年：Claude Opus 5 发布。
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://fortune.com/2026/07/24/anthropic-debuts-claude-opus-5-with-feat
+ ure-that-lets-users-toggle-between-cost-and-capability/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -159,6 +171,7 @@ DESCRIPTION:2023 年：Anthropic 发布负责任扩展政策（RSP），按
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.anthropic.com/news/anthropics-responsible-scaling-policy
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -172,6 +185,7 @@ DESCRIPTION:2025 年：Claude Sonnet 4.5 发布。
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.anthropic.com/news/claude-sonnet-4-5
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -186,6 +200,7 @@ DESCRIPTION:2024 年：升级版 Claude 3.5 Sonnet 和 Claude 3.5 Haiku 发
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.anthropic.com/news/3-5-models-and-computer-use
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -199,6 +214,7 @@ DESCRIPTION:2025 年：Claude Opus 4.5 发布。
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.anthropic.com/news/claude-opus-4-5
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -213,6 +229,7 @@ DESCRIPTION:2024 年：开放标准 Model Context Protocol（MCP）开源
 CATEGORIES:Anthropic,Claude
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.anthropic.com/news/model-context-protocol
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

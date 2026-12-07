@@ -343,7 +343,12 @@ export function shareTitle(calendar) {
 
 export function shareDescription(calendar) {
   const lead = calendar.description || `${calendar.title}的纪念日。`;
-  return `${lead.trim()}共 ${calendar.eventCount ?? 0} 个纪念日，每年自动循环，可加入 iPhone、Mac、安卓、Google、Outlook 和华为日历。`;
+  const oneOff = calendar.oneOffCount ?? 0;
+  const count = calendar.eventCount ?? 0;
+  const cadence = oneOff
+    ? (oneOff === count ? '均为一次性日程' : `含 ${oneOff} 个一次性日程，其余为周期事件`)
+    : '纪念日按设定重复';
+  return `${lead.trim()}共 ${count} 个事件，${cadence}，可加入 iPhone、Mac、安卓、Google、Outlook 和华为日历。`;
 }
 
 // A copy of the built index page whose title and preview tags describe one

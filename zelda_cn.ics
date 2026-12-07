@@ -26,11 +26,14 @@ DESCRIPTION:1987 年：续作《塞尔达传说2 林克的冒险》在日
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:zelda-concert-40th-tokyo@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
+SEQUENCE:1
+LAST-MODIFIED:20261207T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:🎻 40 周年音乐会东京首演
@@ -39,6 +42,7 @@ DESCRIPTION:2027 年：《塞尔达传说》40 周年纪念音乐会在东
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.nintendo.com/jp/character/zelda/concert/index.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -53,19 +57,23 @@ DESCRIPTION:1986 年：系列首作《塞尔达传说》在日本登陆 FC
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:zelda-concert-40th-chicago@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
+SEQUENCE:1
+LAST-MODIFIED:20261207T000000Z
 DTSTART;VALUE=DATE:20270222
-DTEND;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
 SUMMARY:🎻 40 周年音乐会北美首站
 DESCRIPTION:2027 年：40 周年纪念音乐会北美巡演在芝加哥交
  响乐中心开演（2 月 22–23 日）。
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://zelda.gameconcerts.com/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -80,6 +88,7 @@ DESCRIPTION:2001 年：《塞尔达传说 不可思议的果实》大地之
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -95,6 +104,7 @@ DESCRIPTION:2017 年：开放世界巨作《塞尔达传说 旷野之息》
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -109,6 +119,7 @@ DESCRIPTION:1963 年：自《时之笛》起参与开发、长年担任系
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Eiji_Aonuma
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -123,11 +134,14 @@ DESCRIPTION:2004 年：《塞尔达传说 四支剑+》（Four Swords Adven
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:zelda-concert-40th-london@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
+SEQUENCE:1
+LAST-MODIFIED:20261207T000000Z
 DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270404
 SUMMARY:🎻 40 周年音乐会伦敦站
@@ -136,6 +150,7 @@ DESCRIPTION:2027 年：40 周年纪念音乐会欧洲巡演在伦敦皇家
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://zelda.gameconcerts.com/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -151,11 +166,14 @@ DESCRIPTION:2000 年：《塞尔达传说 姆吉拉的假面》在日本登
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:zelda-film-release-2027@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
+SEQUENCE:1
+LAST-MODIFIED:20261207T000000Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:🎬 真人电影《塞尔达传说》上映
@@ -165,6 +183,8 @@ DESCRIPTION:2027 年：《塞尔达传说》真人电影全球上映。原
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.nintendo.com/us/whatsnew/the-legend-of-zelda-40th-anniversa
+ ry-celebration-revealed-in-new-nintendo-direct-presentation/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -180,19 +200,23 @@ DESCRIPTION:2023 年：《旷野之息》续作《塞尔达传说 王国之
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:zelda-concert-40th-melbourne@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
+SEQUENCE:1
+LAST-MODIFIED:20261207T000000Z
 DTSTART;VALUE=DATE:20270513
-DTEND;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270517
 SUMMARY:🎻 40 周年音乐会墨尔本站
 DESCRIPTION:2027 年：40 周年纪念音乐会澳大利亚巡演在墨尔
  本 Hamer Hall 开演（5 月 13–16 日）。
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://zelda.gameconcerts.com/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -208,6 +232,8 @@ DESCRIPTION:2025 年：《旷野之息》《王国之泪》的 Nintendo Swi
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.rpgsite.net/news/17120-nintendo-switch-2-botw-totk-pokemon-
+ legends-z-a-upgrades-physical-release
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -222,6 +248,7 @@ DESCRIPTION:1993 年：系列首部掌机作品《塞尔达传说 织梦岛
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -236,6 +263,7 @@ DESCRIPTION:2011 年：3DS 复刻版《塞尔达传说 时之笛 3D》在
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -250,6 +278,7 @@ DESCRIPTION:2007 年：《风之杖》的续作《塞尔达传说 幻影沙
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -264,6 +293,7 @@ DESCRIPTION:2021 年：高清版《塞尔达传说 天空之剑 HD》在全
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -278,6 +308,7 @@ DESCRIPTION:2014 年：与光荣特库摩合作的割草动作游戏《塞
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -292,6 +323,7 @@ DESCRIPTION:2019 年：以玩具箱画风全面重制的《塞尔达传说
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -306,6 +338,7 @@ DESCRIPTION:2024 年：首次以塞尔达公主为主角的《塞尔达传
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -320,6 +353,7 @@ DESCRIPTION:2013 年：Wii U 高清版《塞尔达传说 风之杖 HD》在
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -334,6 +368,7 @@ DESCRIPTION:2015 年：三人合作的《塞尔达传说 三角力量三剑
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -348,6 +383,7 @@ DESCRIPTION:2004 年：《塞尔达传说 缩小帽》在日本登陆 Game
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -363,6 +399,7 @@ DESCRIPTION:2026 年：为系列 40 周年从零重制的《塞尔达传说
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.nintendo.com/sg/games/switch2/aa9ja/index.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -378,6 +415,8 @@ DESCRIPTION:2025 年：描绘《王国之泪》前史“封印战争”的
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.rpgsite.net/news/18416-hyrule-warriors-age-of-imprisonment-
+ releases-simultaneously-worldwide-on-november-6
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -393,6 +432,8 @@ DESCRIPTION:2023 年：任天堂宣布与 Arad Productions 合作制作《
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://ja.wikipedia.org/wiki/%E3%82%BC%E3%83%AB%E3%83%80%E3%81%AE%E4%B
+ C%9D%E8%AA%AC%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -407,6 +448,7 @@ DESCRIPTION:1952 年：《塞尔达传说》之父宫本茂出生于日本
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Shigeru_Miyamoto
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -421,6 +463,7 @@ DESCRIPTION:2011 年：系列 25 周年之作《塞尔达传说 天空之
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -436,6 +479,7 @@ DESCRIPTION:2006 年：《塞尔达传说 黄昏公主》随 Wii 首发率
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -450,6 +494,7 @@ DESCRIPTION:2020 年：讲述《旷野之息》百年前大灾厄的《塞
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -464,6 +509,7 @@ DESCRIPTION:1991 年：《塞尔达传说 众神的三角力量》在日本
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -478,6 +524,7 @@ DESCRIPTION:1998 年：系列首部 3D 作品《塞尔达传说 时之笛
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -492,6 +539,7 @@ DESCRIPTION:2013 年：《塞尔达传说 众神的三角力量2》在欧
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -507,6 +555,7 @@ DESCRIPTION:2002 年：GBA《塞尔达传说 众神的三角力量与四支
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -522,6 +571,7 @@ DESCRIPTION:2009 年：《塞尔达传说 大地之汽笛》率先在北美
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -536,6 +586,7 @@ DESCRIPTION:2002 年：卡通渲染风格的《塞尔达传说 风之杖》
 CATEGORIES:塞尔达传说
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_The_Legend_of_Zelda_media
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

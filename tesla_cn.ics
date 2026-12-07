@@ -26,6 +26,7 @@ DESCRIPTION:2020 年：上海超级工厂生产的 Model 3 交付首批车
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Giga_Shanghai
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -39,6 +40,7 @@ DESCRIPTION:2017 年：公司名称从 Tesla Motors 改为 Tesla\, Inc.。
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/History_of_Tesla_Inc.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -52,6 +54,8 @@ DESCRIPTION:2020 年：Model Y 开始交付车主。
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://cleantechnica.com/2020/03/13/1st-tesla-model-y-deliveries-start
+ ed-today/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -65,6 +69,7 @@ DESCRIPTION:2019 年：Model Y 在洛杉矶设计工作室亮相。
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Tesla_Model_Y
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -79,6 +84,7 @@ DESCRIPTION:2022 年：柏林超级工厂正式开业（德国当地日期
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Giga_Berlin
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -92,6 +98,7 @@ DESCRIPTION:2009 年：Model S 原型车在加州霍桑亮相。
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Tesla_Model_S
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -105,6 +112,7 @@ DESCRIPTION:2016 年：Model 3 亮相并开放预订。
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Tesla_Model_3
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -119,6 +127,7 @@ DESCRIPTION:2022 年：得州超级工厂举行开业活动（得州当地
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Tesla,_Inc.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -132,6 +141,8 @@ DESCRIPTION:2012 年：Model S 在弗里蒙特工厂交付首批车主。
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://ir.tesla.com/press-release/tesla-motors-delivers-worlds-first-p
+ remium-electric-sedan
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -146,6 +157,8 @@ DESCRIPTION:2025 年：特斯拉在奥斯汀开始提供邀请制 Robotaxi
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://techcrunch.com/2025/06/22/tesla-launches-robotaxi-rides-in-aust
+ in-with-big-promises-and-unanswered-questions
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -159,6 +172,7 @@ DESCRIPTION:2010 年：特斯拉在纳斯达克上市。
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/History_of_Tesla_Inc.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -173,6 +187,7 @@ DESCRIPTION:2003 年：马丁·艾伯哈德和马克·塔彭宁注册成立
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/History_of_Tesla_Inc.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -187,6 +202,7 @@ DESCRIPTION:2006 年：第一款车型 Roadster 在圣莫尼卡机场亮相
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Tesla_Roadster_(first_generation)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -200,6 +216,8 @@ DESCRIPTION:2017 年：首批 30 辆 Model 3 在弗里蒙特交付。
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://money.cnn.com/2017/07/29/technology/business/tesla-model-3/inde
+ x.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -214,6 +232,7 @@ DESCRIPTION:2012 年：超级充电网络亮相，首批 6 座充电站位
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Tesla_Supercharger
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -228,6 +247,7 @@ DESCRIPTION:2015 年：鹰翼门 SUV Model X 发布，同场交付首批车
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Tesla_Model_X
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -243,6 +263,8 @@ DESCRIPTION:2021 年：特斯拉在得州超级工厂举行的股东大会
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://techcrunch.com/2021/10/07/elon-musk-announces-tesla-to-move-hea
+ dquarters-to-austin
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -256,6 +278,7 @@ DESCRIPTION:2019 年：Cybertruck 在洛杉矶亮相。
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Tesla_Cybertruck
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -270,6 +293,7 @@ DESCRIPTION:2023 年：Cybertruck 在得州超级工厂举行交付活动
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Tesla_Cybertruck
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -283,6 +307,7 @@ DESCRIPTION:2020 年：特斯拉被纳入标普 500 指数。
 CATEGORIES:特斯拉,Tesla
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Tesla,_Inc.
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

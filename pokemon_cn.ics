@@ -24,6 +24,7 @@ DESCRIPTION:2022 年：《宝可梦传说 阿尔宙斯》全球发售，故
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -38,20 +39,25 @@ DESCRIPTION:2004 年：初代重制作《宝可梦 火红／叶绿》在日
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:pokemon-pokepark-kanto-open@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
+SEQUENCE:1
+LAST-MODIFIED:20261207T000000Z
 DTSTART;VALUE=DATE:20260205
 DTEND;VALUE=DATE:20260206
 RRULE:FREQ=YEARLY
 SUMMARY:🎡 PokéPark KANTO 开园纪念
 DESCRIPTION:2026 年：首个常设宝可梦户外主题园区 PokéPark KA
- NTO 在川崎市读卖乐园内开园。
+ NTO 在东京稻城市与神奈川县川崎市多摩区交界的读卖乐
+ 园内开园。
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.pokepark-kanto.co.jp/ppark/faq/index?languageKind=en_US
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -66,6 +72,8 @@ DESCRIPTION:1996 年：初代《宝可梦 红／绿》在日本发售，宝
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://ja.wikipedia.org/wiki/%E3%83%9D%E3%82%B1%E3%83%83%E3%83%88%E3%8
+ 3%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC_(%E3%82%B2%E3%83%BC%E3%83%A0)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -80,6 +88,8 @@ DESCRIPTION:2026 年：生活模拟游戏《宝可梦 Pokopia》在 Switch
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://press.pokemon.com/en/releases/Create-Your-Own-Pokemon-Paradise-
+ with-Pokemon-Pokopia-Available-Now
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -94,6 +104,7 @@ DESCRIPTION:1999 年：N64 拍照游戏《宝可梦随乐拍》在日本发
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -108,6 +119,7 @@ DESCRIPTION:2023 年：以小智为主角的 TV 动画系列播出最后一
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Pok%C3%A9mon_(TV_series)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -122,6 +134,7 @@ DESCRIPTION:1997 年：TV 动画《宝可梦》在东京电视台首播，
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Pok%C3%A9mon_(TV_series)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -136,6 +149,8 @@ DESCRIPTION:2026 年：对战游戏《Pokémon Champions》在 Switch 发
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://www.rpgsite.net/news/19954-pokemon-champions-releases-on-april-
+ 8-for-nintendo-switch-and-switch-2
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -150,6 +165,7 @@ DESCRIPTION:2023 年：新 TV 动画系列《宝可梦 地平线》开播
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Pok%C3%A9mon_(TV_series)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -164,6 +180,7 @@ DESCRIPTION:2019 年：首部好莱坞真人宝可梦电影《大侦探皮
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Detective_Pikachu_(film)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -178,6 +195,7 @@ DESCRIPTION:2016 年：《Pokémon GO》在澳大利亚、新西兰和美
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -192,6 +210,7 @@ DESCRIPTION:1998 年：首部宝可梦剧场版《超梦的逆袭》在日
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Pok%C3%A9mon:_The_First_Movie
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -206,20 +225,24 @@ DESCRIPTION:2021 年：宝可梦团队对战游戏《宝可梦大集结》
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:pokemon-worlds-2027-singapore@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
+SEQUENCE:1
+LAST-MODIFIED:20261207T000000Z
 DTSTART;VALUE=DATE:20270813
-DTEND;VALUE=DATE:20270814
-SUMMARY:🏆 2027 宝可梦世界锦标赛开幕
+DTEND;VALUE=DATE:20270816
+SUMMARY:🏆 2027 宝可梦世界锦标赛
 DESCRIPTION:2027 年：宝可梦世界锦标赛 8 月 13–15 日首次在
  新加坡举行，主赛场为新加坡博览中心，决赛日移师新
  加坡室内体育馆。
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://worlds.pokemon.com/zh-hans
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -234,6 +257,7 @@ DESCRIPTION:2009 年：《金／银》重制作《宝可梦 心金／魂银
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -248,6 +272,7 @@ DESCRIPTION:1998 年：《宝可梦 皮卡丘》（海外称“黄”版）
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -262,6 +287,7 @@ DESCRIPTION:2010 年：第五世代《宝可梦 黑／白》在日本发售
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -276,6 +302,7 @@ DESCRIPTION:2006 年：第四世代《宝可梦 钻石／珍珠》在日本
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -290,6 +317,7 @@ DESCRIPTION:2013 年：第六世代《宝可梦 X／Y》全球同步发售
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -304,6 +332,8 @@ DESCRIPTION:1996 年：《宝可梦 蓝》在日本发售，修正了《红
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://ja.wikipedia.org/wiki/%E3%83%9D%E3%82%B1%E3%83%83%E3%83%88%E3%8
+ 3%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC_(%E3%82%B2%E3%83%BC%E3%83%A0)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -318,6 +348,7 @@ DESCRIPTION:2025 年：《宝可梦传说 Z-A》在 Switch 与 Switch 2 全
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Z-A
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -332,6 +363,7 @@ DESCRIPTION:1996 年：宝可梦集换式卡牌游戏（PTCG）首套卡牌
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Pok%C3%A9mon_Trading_Card_Game
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -346,6 +378,7 @@ DESCRIPTION:2024 年：手机卡牌游戏《Pokémon TCG Pocket》全球上
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Pok%C3%A9mon_Trading_Card_Game
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -360,6 +393,7 @@ DESCRIPTION:2019 年：第八世代《宝可梦 剑／盾》全球发售，
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -374,6 +408,7 @@ DESCRIPTION:2018 年：《宝可梦 Let's Go! 皮卡丘／Let's Go! 伊布
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -388,6 +423,7 @@ DESCRIPTION:2005 年：《宝可梦不可思议的迷宫 青之救助队／
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -402,6 +438,7 @@ DESCRIPTION:2022 年：第九世代《宝可梦 朱／紫》全球发售，
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Pok%C3%A9mon_Scarlet_and_Violet
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -416,6 +453,7 @@ DESCRIPTION:2016 年：第七世代《宝可梦 太阳／月亮》发售，
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -430,6 +468,7 @@ DESCRIPTION:2021 年：第四世代重制作《宝可梦 晶灿钻石／明
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -444,6 +483,7 @@ DESCRIPTION:1999 年：第二世代《宝可梦 金／银》在日本发售
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -458,6 +498,7 @@ DESCRIPTION:2014 年：第三世代重制作《宝可梦 终极红宝石／
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -472,6 +513,7 @@ DESCRIPTION:2002 年：第三世代《宝可梦 红宝石／蓝宝石》在
 CATEGORIES:宝可梦
 CLASS:PUBLIC
 STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Pok%C3%A9mon_video_games
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

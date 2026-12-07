@@ -442,11 +442,14 @@
         "塞尔达传说"
       ],
       "sources": [
+        "https://www.nintendo.com/us/whatsnew/the-legend-of-zelda-40th-anniversary-celebration-revealed-in-new-nintendo-direct-presentation/",
         "https://www.nintendo.com/jp/nintendo-direct/description/20260908_en-US.html",
         "https://www.nintendolife.com/news/2026/05/the-live-action-zelda-movie-has-a-new-worldwide-release-date",
         "https://www.gematsu.com/2026/05/the-legend-of-zelda-live-action-film-release-date-moved-up-to-april-30-2027"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "concert-40th-tokyo",
@@ -457,10 +460,13 @@
         "塞尔达传说"
       ],
       "sources": [
+        "https://www.nintendo.com/jp/character/zelda/concert/index.html",
         "https://www.videogameschronicle.com/news/nintendo-is-touring-a-zelda-40th-anniversary-concert-first-dates-and-venues-confirmed/",
         "https://www.nintendolife.com/guides/zelda-40th-anniversary-concert-tour-dates-locations-sale"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "concert-40th-chicago",
@@ -471,10 +477,14 @@
         "塞尔达传说"
       ],
       "sources": [
+        "https://zelda.gameconcerts.com/",
         "https://www.videogameschronicle.com/news/nintendo-is-touring-a-zelda-40th-anniversary-concert-first-dates-and-venues-confirmed/",
         "https://www.nintendolife.com/guides/zelda-40th-anniversary-concert-tour-dates-locations-sale"
       ],
-      "once": true
+      "once": true,
+      "endDate": "2027-02-23",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "concert-40th-london",
@@ -485,10 +495,13 @@
         "塞尔达传说"
       ],
       "sources": [
+        "https://zelda.gameconcerts.com/",
         "https://www.videogameschronicle.com/news/nintendo-is-touring-a-zelda-40th-anniversary-concert-first-dates-and-venues-confirmed/",
         "https://www.nintendolife.com/guides/zelda-40th-anniversary-concert-tour-dates-locations-sale"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     },
     {
       "id": "concert-40th-melbourne",
@@ -499,10 +512,14 @@
         "塞尔达传说"
       ],
       "sources": [
+        "https://zelda.gameconcerts.com/",
         "https://www.videogameschronicle.com/news/nintendo-is-touring-a-zelda-40th-anniversary-concert-first-dates-and-venues-confirmed/",
         "https://www.nintendolife.com/guides/zelda-40th-anniversary-concert-tour-dates-locations-sale"
       ],
-      "once": true
+      "once": true,
+      "endDate": "2027-05-16",
+      "sequence": 1,
+      "modifiedAt": "20261207T000000Z"
     }
   ]
 }
