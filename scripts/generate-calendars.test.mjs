@@ -38,7 +38,7 @@ test('the K-pop and anime calendars get their own categories; the other feeds ke
   const root = new URL('../', import.meta.url);
   const expected = {
     'blackpink_cn.ics': 'kpop', 'ive_cn.ics': 'kpop', 'aespa_cn.ics': 'kpop', 'le_sserafim_cn.ics': 'kpop', 'illit_cn.ics': 'kpop', 'rescene_cn.ics': 'kpop',
-    'apple_cn.ics': 'tech', 'labubu_cn.ics': 'cute', 'duffy_friends_cn.ics': 'cute', 'openai_cn.ics': 'tech', 'anthropic_cn.ics': 'tech', 'google_cn.ics': 'tech', 'microsoft_cn.ics': 'tech', 'tesla_cn.ics': 'tech', 'spacex_cn.ics': 'tech',
+    'apple_cn.ics': 'tech', 'labubu_cn.ics': 'cute', 'duffy_friends_cn.ics': 'cute', 'mickey_friends_cn.ics': 'cute', 'openai_cn.ics': 'tech', 'anthropic_cn.ics': 'tech', 'google_cn.ics': 'tech', 'microsoft_cn.ics': 'tech', 'tesla_cn.ics': 'tech', 'spacex_cn.ics': 'tech',
     'twice_cn.ics': 'kpop', 'babymonster_cn.ics': 'kpop', 'itzy_cn.ics': 'kpop', 'i_dle_cn.ics': 'kpop', 'loona_cn.ics': 'kpop',
     'mayday_ios_icloud_named_calendar.ics': 'music', 'jay_chou_cn.ics': 'music', 'genshin_birthdays_cn.ics': 'game',
     'sanrio_birthdays_cn.ics': 'cute', 'hp_birthdays_cn_ios_strict.ics': 'fantasy', 'Chiikawa小可爱主题日历_中文版_Apple兼容.ics': 'cute',

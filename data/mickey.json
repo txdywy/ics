@@ -1,0 +1,206 @@
+{
+  "slug": "mickey",
+  "file": "mickey_friends_cn.ics",
+  "calendar": {
+    "name": "米奇和朋友们",
+    "description": "迪士尼经典六位：米奇、米妮、唐老鸭、黛丝、高飞、布鲁托，加上奇奇蒂蒂的官方生日和登场纪念日，以及华特·迪士尼、迪士尼公司和第一座迪士尼乐园的纪念日。",
+    "prodid": "-//ics.hackx64.eu.org//Mickey and Friends CN//ZH",
+    "color": "#D7263D"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "D23 · Disney History This Day",
+      "url": "https://d23.com/this-day/mickeys-revue-is-released/"
+    },
+    {
+      "title": "Mickey Mouse (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Mickey_Mouse"
+    }
+  ],
+  "notes": "生日以迪士尼官方或 D23 认定的首次登场日为准。米奇 2028 年满 100 岁，目前只公布了年份，没有具体活动日期，暂不收。高飞 D23 记 5 月 25 日，维基百科记 5 月 27 日，按 D23。",
+  "events": [
+    {
+      "id": "walt-disney-birthday-19011205",
+      "date": "1901-12-05",
+      "summary": "🎂 华特·迪士尼诞辰",
+      "description": "1901 年 12 月 5 日，华特·迪士尼出生于芝加哥。米奇最早的声音就是他本人配的。",
+      "categories": [
+        "迪士尼",
+        "华特·迪士尼"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Walt_Disney"
+      ]
+    },
+    {
+      "id": "disney-company-founded-19231016",
+      "date": "1923-10-16",
+      "summary": "🏢 迪士尼公司成立",
+      "description": "1923 年 10 月 16 日，华特和哥哥罗伊签下第一份动画合同，迪士尼公司以这一天为正式创立日。",
+      "categories": [
+        "迪士尼"
+      ],
+      "sources": [
+        "https://d23.com/?p=614"
+      ]
+    },
+    {
+      "id": "plane-crazy-test-screening-19280515",
+      "date": "1928-05-15",
+      "summary": "✈️ 《疯狂的飞机》试映",
+      "description": "1928 年 5 月 15 日，米奇和米妮的第一部短片《疯狂的飞机》在好莱坞试映。当时是无声片，没能找到发行商，后来配上声音才重新上映。",
+      "categories": [
+        "迪士尼",
+        "米奇",
+        "米妮"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mickey_Mouse"
+      ]
+    },
+    {
+      "id": "mickey-minnie-birthday-19281118",
+      "date": "1928-11-18",
+      "summary": "🐭 米奇和米妮生日",
+      "description": "1928 年 11 月 18 日，有声短片《汽船威利号》在纽约首映，迪士尼把这一天定为米奇和米妮的生日。1978 年米奇 50 岁生日这天，他在好莱坞星光大道拿到了星星。",
+      "categories": [
+        "迪士尼",
+        "米奇",
+        "米妮",
+        "生日"
+      ],
+      "sources": [
+        "https://thewaltdisneycompany.com/news/happy-birthday-to-mickey-the-mouse-who-started-it-all/",
+        "https://en.wikipedia.org/wiki/Steamboat_Willie",
+        "https://en.wikipedia.org/wiki/Mickey_Mouse"
+      ]
+    },
+    {
+      "id": "pluto-birthday-19300905",
+      "date": "1930-09-05",
+      "summary": "🐶 布鲁托生日",
+      "description": "1930 年 9 月 5 日，《Chain Gang》上映，片中一只追捕米奇的猎犬就是后来的布鲁托。D23 把这一天当作布鲁托的生日。",
+      "categories": [
+        "迪士尼",
+        "布鲁托",
+        "生日"
+      ],
+      "sources": [
+        "https://d23.com/this-day/the-chain-gang-premieres/",
+        "https://en.wikipedia.org/wiki/Pluto_(Disney)"
+      ]
+    },
+    {
+      "id": "goofy-birthday-19320525",
+      "date": "1932-05-25",
+      "summary": "🎩 高飞生日",
+      "description": "1932 年 5 月 25 日，《Mickey's Revue》上映，高飞以“Dippy Dawg”的身份在观众席里第一次登场。日期按 D23；维基百科记作 5 月 27 日。",
+      "categories": [
+        "迪士尼",
+        "高飞",
+        "生日"
+      ],
+      "sources": [
+        "https://d23.com/this-day/mickeys-revue-is-released/",
+        "https://en.wikipedia.org/wiki/Goofy"
+      ]
+    },
+    {
+      "id": "donald-birthday-19340609",
+      "date": "1934-06-09",
+      "summary": "🦆 唐老鸭生日",
+      "description": "1934 年 6 月 9 日，唐老鸭在糊涂交响曲《聪明的小母鸡》里第一次登场，迪士尼官方把这天定为他的生日。",
+      "categories": [
+        "迪士尼",
+        "唐老鸭",
+        "生日"
+      ],
+      "sources": [
+        "https://thewaltdisneycompany.com/news/happy-80th-anniversary-donald-duck/",
+        "https://en.wikipedia.org/wiki/Donald_Duck"
+      ]
+    },
+    {
+      "id": "daisy-birthday-19400607",
+      "date": "1940-06-07",
+      "summary": "🎀 黛丝生日",
+      "description": "1940 年 6 月 7 日，《Mr. Duck Steps Out》上映，黛丝以现在的名字和样子第一次登场（1937 年的 Donna Duck 被视为她的前身）。",
+      "categories": [
+        "迪士尼",
+        "黛丝",
+        "生日"
+      ],
+      "sources": [
+        "https://d23.com/this-day/mr-duck-steps-out/",
+        "https://en.wikipedia.org/wiki/Daisy_Duck"
+      ]
+    },
+    {
+      "id": "chip-dale-debut-19430402",
+      "date": "1943-04-02",
+      "summary": "🐿️ 奇奇和蒂蒂首次登场",
+      "description": "1943 年 4 月 2 日，《Private Pluto》上映，两只捣蛋花栗鼠第一次出现，那时还没有名字。",
+      "categories": [
+        "迪士尼",
+        "奇奇蒂蒂"
+      ],
+      "sources": [
+        "https://d23.com/this-day/private-pluto-is-released-2/",
+        "https://en.wikipedia.org/wiki/Chip_%27n%27_Dale"
+      ]
+    },
+    {
+      "id": "chip-dale-named-19471128",
+      "date": "1947-11-28",
+      "summary": "🌰 奇奇和蒂蒂得名",
+      "description": "1947 年 11 月 28 日，短片《Chip an' Dale》上映，两只花栗鼠第一次以奇奇和蒂蒂的名字登场。",
+      "categories": [
+        "迪士尼",
+        "奇奇蒂蒂"
+      ],
+      "sources": [
+        "https://d23.com/this-day/chip-an-dale-is-released-2/"
+      ]
+    },
+    {
+      "id": "disneyland-opens-19550717",
+      "date": "1955-07-17",
+      "summary": "🏰 迪士尼乐园开园",
+      "description": "1955 年 7 月 17 日，加州阿纳海姆的迪士尼乐园开园，这是世界上第一座迪士尼乐园。",
+      "categories": [
+        "迪士尼",
+        "乐园"
+      ],
+      "sources": [
+        "https://www.history.com/this-day-in-history/july-17/disneyland-opens"
+      ]
+    },
+    {
+      "id": "mickey-mouse-club-19551003",
+      "date": "1955-10-03",
+      "summary": "📺 《米老鼠俱乐部》开播",
+      "description": "1955 年 10 月 3 日，《米老鼠俱乐部》在美国 ABC 电视网首播，一直播到 1959 年。",
+      "categories": [
+        "迪士尼",
+        "米奇"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Mickey_Mouse_Club"
+      ]
+    },
+    {
+      "id": "minnie-walk-of-fame-20180122",
+      "date": "2018-01-22",
+      "summary": "⭐ 米妮登上星光大道",
+      "description": "2018 年 1 月 22 日，为庆祝登场 90 周年，米妮在好莱坞星光大道拿到了自己的星星。",
+      "categories": [
+        "迪士尼",
+        "米妮"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Minnie_Mouse"
+      ]
+    }
+  ]
+}

@@ -467,6 +467,22 @@ export const MASCOTS = {
       <circle cx="60" cy="103" r="4.5" fill="#6fb9e3"/>
       ${sparkle(106, 30, 7, '#ffd75e')}${sparkle(14, 92, 6, '#9bd3f0')}`,
   },
+  popcorn: {
+    name: '爆爆', theme: '经典小剧场',
+    lines: ['掌声响起，经典登场！', '今天是谁过生日呀？', '爆米花准备好啦', '一起重温老动画吧'],
+    art: `<circle cx="40" cy="52" r="9" fill="#fff6dc"/><circle cx="52" cy="44" r="10" fill="#fff6dc"/>
+      <circle cx="66" cy="43" r="10" fill="#fff1c8"/><circle cx="80" cy="51" r="9" fill="#fff6dc"/>
+      <circle cx="60" cy="54" r="9" fill="#ffeab0"/>
+      <path d="M30 60 L90 60 L82 112 L38 112Z" fill="#fff"/>
+      <path d="M30 60 H42 L46.8 112 H38Z M54 60 H66 L64.4 112 H55.6Z M78 60 H90 L82 112 H73.2Z" fill="#e2384f" stroke="none"/>
+      <path d="M30 60 L90 60 L82 112 L38 112Z" fill="none"/>
+      <rect x="26" y="55" width="68" height="9" rx="4.5" fill="#ffd36b"/>
+      <ellipse cx="60" cy="86" rx="19" ry="16" fill="#fff8ec"/>
+      ${face(83, 8, '#ff9fb0')}
+      <path d="M52 101 L60 97 L68 101 L60 105Z" fill="#ffd36b" stroke-width="1.6"/>
+      <circle cx="100" cy="70" r="5" fill="#fff6dc"/>
+      ${sparkle(104, 34, 8, '#ffd36b')}${sparkle(15, 90, 6, '#e2384f')}`,
+  },
   pagey: {
     name: '日历本', theme: '暖心书架',
     lines: ['点我换个主题吧', '每一天都值得纪念', '翻开新的一页吧', '我会把好日子都记下来'],
