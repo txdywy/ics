@@ -1285,7 +1285,8 @@ function toggleFavorite(id, origin) {
   else state.favorites.delete(id);
   savePrefs();
   if (adding) burstConfetti(origin, 10);
-  const hadFocus = document.activeElement === origin;
+  // Only a star inside the shelf is rebuilt; the shared-calendar card's star survives.
+  const refocus = document.activeElement === origin && Boolean(origin?.closest('#calendar-grid'));
   const favoritesView = state.selectedCategory === 'favorites';
   if (!state.favorites.size && favoritesView) state.selectedCategory = 'all';
   if (!state.favorites.size) state.upcomingScope = 'all';
@@ -1299,7 +1300,7 @@ function toggleFavorite(id, origin) {
     if (button.dataset.favorite !== id) continue;
     syncFavoriteButton(button);
     if (adding) replayClass(button, 'is-popping', 500);
-    if (hadFocus && button.closest('#calendar-grid')) button.focus({preventScroll: true});
+    if (refocus && button.closest('#calendar-grid')) button.focus({preventScroll: true});
   }
   if (!favoritesView) setStatus(adding ? '已收藏，已排到最前面。' : '已取消收藏，恢复原来的顺序。');
 }
