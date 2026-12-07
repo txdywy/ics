@@ -1,0 +1,466 @@
+{
+  "slug": "star-wars",
+  "file": "star_wars_cn.ics",
+  "calendar": {
+    "name": "星球大战纪念日",
+    "description": "收录《星球大战》系列电影上映、Disney+ 剧集开播、星战日、创作者生日及已官宣的未来上映与活动日期。",
+    "prodid": "-//ics.hackx64.eu.org//Star Wars Milestones CN//ZH",
+    "color": "#2B2D42",
+    "timezone": "America/Los_Angeles"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "List of Star Wars films – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Star_Wars_films"
+    },
+    {
+      "title": "List of Star Wars television series – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series"
+    },
+    {
+      "title": "Star Wars Movies in Order – Rotten Tomatoes",
+      "url": "https://editorial.rottentomatoes.com/guide/star-wars-movies-in-order/"
+    },
+    {
+      "title": "星球大战 – Disney+（简体中文）",
+      "url": "https://www.disneyplus.com/zh-hans/brand/star-wars"
+    },
+    {
+      "title": "Lucasfilm – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lucasfilm"
+    },
+    {
+      "title": "Star Wars: Starfighter – StarWars.com",
+      "url": "https://www.starwars.com/films/star-wars-starfighter"
+    },
+    {
+      "title": "Ahsoka Season 2 release date – StarWars.com",
+      "url": "https://www.starwars.com/news/d23-ahsoka-season-2-teaser-trailer-release-date"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程只在当年出现。电影与剧集日期均采用美国上映／首播日期。",
+  "events": [
+    {
+      "id": "film-a-new-hope",
+      "date": "1977-05-25",
+      "summary": "🎬 《星球大战：新希望》上映纪念",
+      "description": "1977 年：第一部《星球大战》（后定名《星球大战：新希望》）在美国上映，系列由此诞生。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_films",
+        "https://editorial.rottentomatoes.com/guide/star-wars-movies-in-order/",
+        "https://www.disneyplus.com/zh-hans/brand/star-wars"
+      ]
+    },
+    {
+      "id": "film-empire-strikes-back",
+      "date": "1980-05-21",
+      "summary": "🎬 《星球大战：帝国反击战》上映纪念",
+      "description": "1980 年：正传第二部《星球大战：帝国反击战》在美国上映。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_films",
+        "https://editorial.rottentomatoes.com/guide/star-wars-movies-in-order/",
+        "https://www.disneyplus.com/zh-hans/brand/star-wars"
+      ]
+    },
+    {
+      "id": "film-return-of-the-jedi",
+      "date": "1983-05-25",
+      "summary": "🎬 《星球大战：绝地归来》上映纪念",
+      "description": "1983 年：正传三部曲完结篇《星球大战：绝地归来》在美国上映。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_films",
+        "https://editorial.rottentomatoes.com/guide/star-wars-movies-in-order/",
+        "https://www.disneyplus.com/zh-hans/brand/star-wars"
+      ]
+    },
+    {
+      "id": "film-phantom-menace",
+      "date": "1999-05-19",
+      "summary": "🎬 《星球大战：幽灵的威胁》上映纪念",
+      "description": "1999 年：前传三部曲首部《星球大战：幽灵的威胁》在美国上映，时隔 16 年系列重返大银幕。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_films",
+        "https://editorial.rottentomatoes.com/guide/star-wars-movies-in-order/",
+        "https://www.disneyplus.com/zh-hans/brand/star-wars"
+      ]
+    },
+    {
+      "id": "film-attack-of-the-clones",
+      "date": "2002-05-16",
+      "summary": "🎬 《星球大战：克隆人的进攻》上映纪念",
+      "description": "2002 年：前传第二部《星球大战：克隆人的进攻》在美国上映。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_films",
+        "https://editorial.rottentomatoes.com/guide/star-wars-movies-in-order/",
+        "https://www.disneyplus.com/zh-hans/brand/star-wars"
+      ]
+    },
+    {
+      "id": "film-revenge-of-the-sith",
+      "date": "2005-05-19",
+      "summary": "🎬 《星球大战：西斯的复仇》上映纪念",
+      "description": "2005 年：前传完结篇《星球大战：西斯的复仇》在美国上映，讲述安纳金堕落为达斯·维达。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_films",
+        "https://editorial.rottentomatoes.com/guide/star-wars-movies-in-order/",
+        "https://www.disneyplus.com/zh-hans/brand/star-wars"
+      ]
+    },
+    {
+      "id": "film-clone-wars",
+      "date": "2008-08-15",
+      "summary": "🎬 动画电影《克隆人战争》上映纪念",
+      "description": "2008 年：动画电影《星球大战：克隆人战争》在美国上映，同名动画剧集随后开播。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_films",
+        "https://editorial.rottentomatoes.com/guide/star-wars-movies-in-order/"
+      ]
+    },
+    {
+      "id": "film-force-awakens",
+      "date": "2015-12-18",
+      "summary": "🎬 《星球大战：原力觉醒》上映纪念",
+      "description": "2015 年：续集三部曲首部《星球大战：原力觉醒》在美国上映，是迪士尼收购卢卡斯影业后的第一部星战电影。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_films",
+        "https://editorial.rottentomatoes.com/guide/star-wars-movies-in-order/",
+        "https://www.disneyplus.com/zh-hans/brand/star-wars"
+      ]
+    },
+    {
+      "id": "film-rogue-one",
+      "date": "2016-12-16",
+      "summary": "🎬 《星球大战外传：侠盗一号》上映",
+      "description": "2016 年：首部外传电影《星球大战外传：侠盗一号》在美国上映，讲述义军夺取死星设计图的故事。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_films",
+        "https://editorial.rottentomatoes.com/guide/star-wars-movies-in-order/",
+        "https://www.nbd.com.cn/articles/2017-01-05/1067681.html"
+      ]
+    },
+    {
+      "id": "film-last-jedi",
+      "date": "2017-12-15",
+      "summary": "🎬 《星球大战：最后的绝地武士》上映",
+      "description": "2017 年：续集第二部《星球大战：最后的绝地武士》在美国上映。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_films",
+        "https://editorial.rottentomatoes.com/guide/star-wars-movies-in-order/",
+        "https://www.disneyplus.com/zh-hans/brand/star-wars"
+      ]
+    },
+    {
+      "id": "film-solo",
+      "date": "2018-05-25",
+      "summary": "🎬 《游侠索罗：星球大战外传》上映",
+      "description": "2018 年：讲述韩·索罗青年时代的《游侠索罗：星球大战外传》在美国上映。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_films",
+        "https://editorial.rottentomatoes.com/guide/star-wars-movies-in-order/",
+        "https://www.chinawriter.com.cn/n1/2018/0517/c404093-29996467.html"
+      ]
+    },
+    {
+      "id": "film-rise-of-skywalker",
+      "date": "2019-12-20",
+      "summary": "🎬 《星球大战：天行者崛起》上映纪念",
+      "description": "2019 年：天行者传奇九部曲完结篇《星球大战：天行者崛起》在美国上映。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_films",
+        "https://editorial.rottentomatoes.com/guide/star-wars-movies-in-order/",
+        "https://www.disneyplus.com/zh-hans/brand/star-wars"
+      ]
+    },
+    {
+      "id": "film-mandalorian-and-grogu",
+      "date": "2026-05-22",
+      "summary": "🎬 《曼达洛人与古古》上映纪念",
+      "description": "2026 年：《星球大战：曼达洛人与古古》在北美与中国内地同步上映，是《天行者崛起》后首部星战电影。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Mandalorian_and_Grogu",
+        "https://m.thepaper.cn/newsDetail_forward_33009622",
+        "https://editorial.rottentomatoes.com/guide/star-wars-movies-in-order/"
+      ]
+    },
+    {
+      "id": "tv-clone-wars",
+      "date": "2008-10-03",
+      "summary": "📺 《克隆人战争》动画剧集开播",
+      "description": "2008 年：动画剧集《星球大战：克隆人战争》在美国开播，前后共推出七季。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series"
+      ]
+    },
+    {
+      "id": "tv-rebels",
+      "date": "2014-10-03",
+      "summary": "📺 《星球大战：义军崛起》开播",
+      "description": "2014 年：动画剧集《星球大战：义军崛起》在美国开播，是迪士尼时代首部星战剧集。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series",
+        "https://www.disneyplus.com/zh-hans/brand/star-wars"
+      ]
+    },
+    {
+      "id": "tv-mandalorian",
+      "date": "2019-11-12",
+      "summary": "📺 《曼达洛人》开播纪念",
+      "description": "2019 年：首部星战真人剧集《曼达洛人》随 Disney+ 上线首播，“尤达宝宝”古古一举走红。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series",
+        "https://m.thepaper.cn/newsDetail_forward_33009622"
+      ]
+    },
+    {
+      "id": "tv-bad-batch",
+      "date": "2021-05-04",
+      "summary": "📺 《异等小队》开播纪念",
+      "description": "2021 年：动画剧集《星球大战：异等小队》在星战日当天于 Disney+ 首播。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series"
+      ]
+    },
+    {
+      "id": "tv-book-of-boba-fett",
+      "date": "2021-12-29",
+      "summary": "📺 《波巴·费特之书》开播",
+      "description": "2021 年：真人剧集《波巴·费特之书》在 Disney+ 首播。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series"
+      ]
+    },
+    {
+      "id": "tv-obi-wan-kenobi",
+      "date": "2022-05-27",
+      "summary": "📺 《欧比旺·克诺比》开播纪念",
+      "description": "2022 年：伊万·麦克格雷格回归主演的真人剧集《欧比旺·克诺比》在 Disney+ 首播。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series",
+        "https://www.disneyplus.com/zh-hans/brand/star-wars"
+      ]
+    },
+    {
+      "id": "tv-andor",
+      "date": "2022-09-21",
+      "summary": "📺 《安多》开播纪念",
+      "description": "2022 年：《侠盗一号》前传剧集《安多》在 Disney+ 首播。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series"
+      ]
+    },
+    {
+      "id": "tv-ahsoka",
+      "date": "2023-08-22",
+      "summary": "📺 《阿索卡》开播纪念",
+      "description": "2023 年：真人剧集《阿索卡》在 Disney+ 首播，阿索卡·塔诺首次以真人剧主角登场。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series"
+      ]
+    },
+    {
+      "id": "tv-acolyte",
+      "date": "2024-06-04",
+      "summary": "📺 《侍者》开播纪念",
+      "description": "2024 年：设定在“共和国鼎盛时期”的真人剧集《侍者》在 Disney+ 首播。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series"
+      ]
+    },
+    {
+      "id": "tv-skeleton-crew",
+      "date": "2024-12-02",
+      "summary": "📺 《骨干兵团》开播纪念",
+      "description": "2024 年：以孩子冒险为主角的真人剧集《骨干兵团》在 Disney+ 首播（美国时间）。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series"
+      ]
+    },
+    {
+      "id": "tv-andor-s2",
+      "date": "2025-04-22",
+      "summary": "📺 《安多》第二季开播",
+      "description": "2025 年：《安多》第二季也是最终季在 Disney+ 首播，故事直接衔接《侠盗一号》。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series"
+      ]
+    },
+    {
+      "id": "star-wars-day",
+      "date": "1979-05-04",
+      "summary": "✨ 星战日 May the 4th",
+      "description": "1979 年：“May the Fourth be with you”谐音梗最早见诸英国报端；迪士尼自 2013 年起每年 5 月 4 日官方庆祝星战日。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Star_Wars_Day"
+      ]
+    },
+    {
+      "id": "birthday-george-lucas",
+      "date": "1944-05-14",
+      "summary": "🎂 乔治·卢卡斯生日",
+      "description": "1944 年：星球大战创作者乔治·卢卡斯生于美国加州莫德斯托。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/George_Lucas"
+      ]
+    },
+    {
+      "id": "lucasfilm-founded",
+      "date": "1971-12-10",
+      "summary": "🏢 卢卡斯影业创立纪念",
+      "description": "1971 年：乔治·卢卡斯在加州马林县创立卢卡斯影业。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lucasfilm"
+      ]
+    },
+    {
+      "id": "disney-acquires-lucasfilm",
+      "date": "2012-10-30",
+      "summary": "🤝 迪士尼宣布收购卢卡斯影业",
+      "description": "2012 年：迪士尼宣布以约 40.5 亿美元收购卢卡斯影业，交易于同年 12 月 21 日完成。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lucasfilm",
+        "https://en.wikipedia.org/wiki/George_Lucas"
+      ]
+    },
+    {
+      "id": "galaxys-edge-disneyland",
+      "date": "2019-05-31",
+      "summary": "🏰 星球大战：银河边缘开园",
+      "description": "2019 年：主题园区“星球大战：银河边缘”在加州迪士尼乐园开放，同年 8 月 29 日登陆奥兰多好莱坞影城。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Star_Wars:_Galaxy%27s_Edge"
+      ]
+    },
+    {
+      "id": "tv-ahsoka-s2-2027",
+      "date": "2027-01-20",
+      "summary": "📺 《阿索卡》第二季开播",
+      "description": "2027 年：官方宣布《阿索卡》第二季于 1 月 20 日在 Disney+ 首播。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://www.starwars.com/news/d23-ahsoka-season-2-teaser-trailer-release-date",
+        "https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series"
+      ],
+      "once": true
+    },
+    {
+      "id": "celebration-2027",
+      "date": "2027-04-01",
+      "summary": "🎉 星战庆典 2027 洛杉矶开幕",
+      "description": "2027 年：为纪念系列 50 周年，星球大战庆典于 4 月 1 日至 4 日在洛杉矶会展中心举行。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://wdwnt.com/2025/04/disney-announces-dates-and-location-for-star-wars-celebration-2027",
+        "https://www.engadget.com/entertainment/the-next-star-wars-celebration-will-be-held-in-la-in-2027-for-the-50th-anniversary-of-the-first-film-194628408.html"
+      ],
+      "once": true,
+      "endDate": "2027-04-04"
+    },
+    {
+      "id": "film-starfighter-2027",
+      "date": "2027-05-28",
+      "summary": "🎬 星战新片《Starfighter》上映",
+      "description": "2027 年：肖恩·利维执导、瑞恩·高斯林主演的《Star Wars: Starfighter》官宣于 5 月 28 日在美国上映（中文片名以官方为准）。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://www.starwars.com/films/star-wars-starfighter",
+        "https://thewaltdisneycompany.com/?p=31136",
+        "https://www.thewrap.com/shawn-levy-and-ryan-goslings-star-wars-film-gets-title-and-memorial-day-weekend-2027-release"
+      ],
+      "once": true
+    }
+  ]
+}

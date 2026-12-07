@@ -1,0 +1,501 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ics.hackx64.eu.org//Star Wars Milestones CN//ZH
+CALSCALE:GREGORIAN
+X-WR-CALNAME:星球大战纪念日
+NAME:星球大战纪念日
+X-WR-CALDESC:收录《星球大战》系列电影上映、Disney+ 剧集开
+ 播、星战日、创作者生日及已官宣的未来上映与活动日
+ 期。
+DESCRIPTION:收录《星球大战》系列电影上映、Disney+ 剧集开
+ 播、星战日、创作者生日及已官宣的未来上映与活动日
+ 期。
+X-WR-TIMEZONE:America/Los_Angeles
+X-APPLE-CALENDAR-COLOR:#2B2D42
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:star-wars-tv-ahsoka-s2-2027@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:📺 《阿索卡》第二季开播
+DESCRIPTION:2027 年：官方宣布《阿索卡》第二季于 1 月 20 日
+ 在 Disney+ 首播。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.starwars.com/news/d23-ahsoka-season-2-teaser-trailer-releas
+ e-date
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-celebration-2027@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270405
+SUMMARY:🎉 星战庆典 2027 洛杉矶开幕
+DESCRIPTION:2027 年：为纪念系列 50 周年，星球大战庆典于 4 
+ 月 1 日至 4 日在洛杉矶会展中心举行。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://wdwnt.com/2025/04/disney-announces-dates-and-location-for-star-
+ wars-celebration-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-tv-andor-s2@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20250422
+DTEND;VALUE=DATE:20250423
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《安多》第二季开播
+DESCRIPTION:2025 年：《安多》第二季也是最终季在 Disney+ 首
+ 播，故事直接衔接《侠盗一号》。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-star-wars-day@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19790504
+DTEND;VALUE=DATE:19790505
+RRULE:FREQ=YEARLY
+SUMMARY:✨ 星战日 May the 4th
+DESCRIPTION:1979 年：“May the Fourth be with you”谐音梗最早见
+ 诸英国报端；迪士尼自 2013 年起每年 5 月 4 日官方庆祝
+ 星战日。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Star_Wars_Day
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-tv-bad-batch@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20210504
+DTEND;VALUE=DATE:20210505
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《异等小队》开播纪念
+DESCRIPTION:2021 年：动画剧集《星球大战：异等小队》在星
+ 战日当天于 Disney+ 首播。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-birthday-george-lucas@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19440514
+DTEND;VALUE=DATE:19440515
+RRULE:FREQ=YEARLY
+SUMMARY:🎂 乔治·卢卡斯生日
+DESCRIPTION:1944 年：星球大战创作者乔治·卢卡斯生于美国
+ 加州莫德斯托。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/George_Lucas
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-film-attack-of-the-clones@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20020516
+DTEND;VALUE=DATE:20020517
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《星球大战：克隆人的进攻》上映纪念
+DESCRIPTION:2002 年：前传第二部《星球大战：克隆人的进攻
+ 》在美国上映。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-film-phantom-menace@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19990519
+DTEND;VALUE=DATE:19990520
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《星球大战：幽灵的威胁》上映纪念
+DESCRIPTION:1999 年：前传三部曲首部《星球大战：幽灵的威
+ 胁》在美国上映，时隔 16 年系列重返大银幕。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-film-revenge-of-the-sith@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20050519
+DTEND;VALUE=DATE:20050520
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《星球大战：西斯的复仇》上映纪念
+DESCRIPTION:2005 年：前传完结篇《星球大战：西斯的复仇》
+ 在美国上映，讲述安纳金堕落为达斯·维达。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-film-empire-strikes-back@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19800521
+DTEND;VALUE=DATE:19800522
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《星球大战：帝国反击战》上映纪念
+DESCRIPTION:1980 年：正传第二部《星球大战：帝国反击战》
+ 在美国上映。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-film-mandalorian-and-grogu@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20260522
+DTEND;VALUE=DATE:20260523
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《曼达洛人与古古》上映纪念
+DESCRIPTION:2026 年：《星球大战：曼达洛人与古古》在北美
+ 与中国内地同步上映，是《天行者崛起》后首部星战电
+ 影。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/The_Mandalorian_and_Grogu
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-film-a-new-hope@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19770525
+DTEND;VALUE=DATE:19770526
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《星球大战：新希望》上映纪念
+DESCRIPTION:1977 年：第一部《星球大战》（后定名《星球大
+ 战：新希望》）在美国上映，系列由此诞生。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-film-return-of-the-jedi@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19830525
+DTEND;VALUE=DATE:19830526
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《星球大战：绝地归来》上映纪念
+DESCRIPTION:1983 年：正传三部曲完结篇《星球大战：绝地归
+ 来》在美国上映。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-film-solo@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20180525
+DTEND;VALUE=DATE:20180526
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《游侠索罗：星球大战外传》上映
+DESCRIPTION:2018 年：讲述韩·索罗青年时代的《游侠索罗：
+ 星球大战外传》在美国上映。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-tv-obi-wan-kenobi@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20220527
+DTEND;VALUE=DATE:20220528
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《欧比旺·克诺比》开播纪念
+DESCRIPTION:2022 年：伊万·麦克格雷格回归主演的真人剧集
+ 《欧比旺·克诺比》在 Disney+ 首播。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-film-starfighter-2027@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
+SUMMARY:🎬 星战新片《Starfighter》上映
+DESCRIPTION:2027 年：肖恩·利维执导、瑞恩·高斯林主演的《
+ Star Wars: Starfighter》官宣于 5 月 28 日在美国上映（中文片
+ 名以官方为准）。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.starwars.com/films/star-wars-starfighter
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-galaxys-edge-disneyland@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20190531
+DTEND;VALUE=DATE:20190601
+RRULE:FREQ=YEARLY
+SUMMARY:🏰 星球大战：银河边缘开园
+DESCRIPTION:2019 年：主题园区“星球大战：银河边缘”在加
+ 州迪士尼乐园开放，同年 8 月 29 日登陆奥兰多好莱坞影
+ 城。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Star_Wars:_Galaxy%27s_Edge
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-tv-acolyte@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20240604
+DTEND;VALUE=DATE:20240605
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《侍者》开播纪念
+DESCRIPTION:2024 年：设定在“共和国鼎盛时期”的真人剧集
+ 《侍者》在 Disney+ 首播。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-film-clone-wars@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20080815
+DTEND;VALUE=DATE:20080816
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 动画电影《克隆人战争》上映纪念
+DESCRIPTION:2008 年：动画电影《星球大战：克隆人战争》在
+ 美国上映，同名动画剧集随后开播。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-tv-ahsoka@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20230822
+DTEND;VALUE=DATE:20230823
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《阿索卡》开播纪念
+DESCRIPTION:2023 年：真人剧集《阿索卡》在 Disney+ 首播，阿
+ 索卡·塔诺首次以真人剧主角登场。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-tv-andor@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20220921
+DTEND;VALUE=DATE:20220922
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《安多》开播纪念
+DESCRIPTION:2022 年：《侠盗一号》前传剧集《安多》在 Disney
+ + 首播。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-tv-clone-wars@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20081003
+DTEND;VALUE=DATE:20081004
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《克隆人战争》动画剧集开播
+DESCRIPTION:2008 年：动画剧集《星球大战：克隆人战争》在
+ 美国开播，前后共推出七季。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-tv-rebels@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20141003
+DTEND;VALUE=DATE:20141004
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《星球大战：义军崛起》开播
+DESCRIPTION:2014 年：动画剧集《星球大战：义军崛起》在美
+ 国开播，是迪士尼时代首部星战剧集。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-disney-acquires-lucasfilm@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20121030
+DTEND;VALUE=DATE:20121031
+RRULE:FREQ=YEARLY
+SUMMARY:🤝 迪士尼宣布收购卢卡斯影业
+DESCRIPTION:2012 年：迪士尼宣布以约 40.5 亿美元收购卢卡斯
+ 影业，交易于同年 12 月 21 日完成。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Lucasfilm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-tv-mandalorian@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20191112
+DTEND;VALUE=DATE:20191113
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《曼达洛人》开播纪念
+DESCRIPTION:2019 年：首部星战真人剧集《曼达洛人》随 Disney
+ + 上线首播，“尤达宝宝”古古一举走红。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-tv-skeleton-crew@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20241202
+DTEND;VALUE=DATE:20241203
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《骨干兵团》开播纪念
+DESCRIPTION:2024 年：以孩子冒险为主角的真人剧集《骨干兵
+ 团》在 Disney+ 首播（美国时间）。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-lucasfilm-founded@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19711210
+DTEND;VALUE=DATE:19711211
+RRULE:FREQ=YEARLY
+SUMMARY:🏢 卢卡斯影业创立纪念
+DESCRIPTION:1971 年：乔治·卢卡斯在加州马林县创立卢卡斯
+ 影业。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Lucasfilm
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-film-last-jedi@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20171215
+DTEND;VALUE=DATE:20171216
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《星球大战：最后的绝地武士》上映
+DESCRIPTION:2017 年：续集第二部《星球大战：最后的绝地武
+ 士》在美国上映。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-film-rogue-one@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20161216
+DTEND;VALUE=DATE:20161217
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《星球大战外传：侠盗一号》上映
+DESCRIPTION:2016 年：首部外传电影《星球大战外传：侠盗一
+ 号》在美国上映，讲述义军夺取死星设计图的故事。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-film-force-awakens@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20151218
+DTEND;VALUE=DATE:20151219
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《星球大战：原力觉醒》上映纪念
+DESCRIPTION:2015 年：续集三部曲首部《星球大战：原力觉醒
+ 》在美国上映，是迪士尼收购卢卡斯影业后的第一部星
+ 战电影。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-film-rise-of-skywalker@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20191220
+DTEND;VALUE=DATE:20191221
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《星球大战：天行者崛起》上映纪念
+DESCRIPTION:2019 年：天行者传奇九部曲完结篇《星球大战：
+ 天行者崛起》在美国上映。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-tv-book-of-boba-fett@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20211229
+DTEND;VALUE=DATE:20211230
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《波巴·费特之书》开播
+DESCRIPTION:2021 年：真人剧集《波巴·费特之书》在 Disney+ 
+ 首播。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

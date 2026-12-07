@@ -83,6 +83,38 @@ export const SHARE_CONFIG = {
     slug: 'zelda',
     highlights: ['初代发售', '时之笛》发售', '旷野之息', '王国之泪', '宫本茂生日'],
   },
+  'doraemon_cn.ics': {
+    slug: 'doraemon',
+    highlights: ['哆啦A梦生日', '大雄生日', '漫画连载开始', '朝日电视台版动画开播', '伴我同行》上映'],
+  },
+  'chibi_maruko_cn.ics': {
+    slug: 'chibi-maruko',
+    highlights: ['小丸子生日', 'TV 动画第一部开播', 'TV 动画第二部开播', '《大家来跳舞》单曲', '作者樱桃子生日'],
+  },
+  'crayon_shinchan_cn.ics': {
+    slug: 'crayon-shinchan',
+    highlights: ['TV 动画开播纪念', '单行本第 1 卷', '首部剧场版', '大人帝国', '臼井仪人生日'],
+  },
+  'conan_cn.ics': {
+    slug: 'conan',
+    highlights: ['连载开始', 'TV 动画开播', '工藤新一', '怪盗基德', '青山刚昌生日'],
+  },
+  'saint_seiya_cn.ics': {
+    slug: 'saint-seiya',
+    highlights: ['星矢生日', '《周刊少年Jump》连载开始', 'TV 动画开播', '冥王哈迪斯十二宫篇', '车田正美生日'],
+  },
+  'transformers_cn.ics': {
+    slug: 'transformers',
+    highlights: ['初代 G1 动画开播', '《变形金刚大电影》', '中国首播', '真人电影《变形金刚》', '《大黄蜂》上映'],
+  },
+  'avengers_cn.ics': {
+    slug: 'avengers',
+    highlights: ['漫画第 1 期', '《钢铁侠》上映', '《复仇者联盟》上映', '终局之战', '斯坦·李诞辰'],
+  },
+  'star_wars_cn.ics': {
+    slug: 'star-wars',
+    highlights: ['新希望', '星战日', '原力觉醒', '《曼达洛人》开播', '乔治·卢卡斯生日'],
+  },
   'twice_cn.ics': {
     slug: 'twice',
     highlights: ['TWICE 出道纪念日', '粉丝名 ONCE', '首个大赏', '首次登顶 Billboard 200', 'NAYEON'],
@@ -155,6 +187,14 @@ const POSTER_LINES = {
   hero: '光之能量充满！',
   hoop: '热血不止，篮下见',
   sprout: '新的冒险就在前方',
+  bell: '口袋里装满了好日子',
+  cherry: '今天也悠哉悠哉地过吧',
+  crayon: '把好日子涂成彩色',
+  sleuth: '线索指向：今天是纪念日',
+  cosmo: '小宇宙燃烧起来啦',
+  gearbot: '变形，出发！',
+  cape: '集结！纪念日出动',
+  planet: '愿好日子与你同在',
   candy: '甜甜地数着每个纪念日',
   monster: '嗷呜～纪念日到啦',
   bolt: '闪电出发，与众不同',

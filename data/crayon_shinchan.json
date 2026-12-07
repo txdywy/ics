@@ -1,0 +1,554 @@
+{
+  "slug": "crayon-shinchan",
+  "file": "crayon_shinchan_cn.ics",
+  "calendar": {
+    "name": "蜡笔小新纪念日",
+    "description": "收录《蜡笔小新》原作漫画、TV 动画、历年剧场版等重要纪念日，以及原作者臼井仪人的生日与忌日。",
+    "prodid": "-//ics.hackx64.eu.org//Crayon Shin-chan Milestones CN//ZH",
+    "color": "#F2A900",
+    "timezone": "Asia/Tokyo"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Crayon Shin-chan - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Crayon_Shin-chan"
+    },
+    {
+      "title": "クレヨンしんちゃん - Wikipedia（日文）",
+      "url": "https://ja.wikipedia.org/wiki/クレヨンしんちゃん"
+    },
+    {
+      "title": "List of Crayon Shin-chan films - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films"
+    },
+    {
+      "title": "シネマトゥデイ：『映画クレヨンしんちゃん』歴代シリーズ",
+      "url": "https://www.cinematoday.jp/page/A0009274"
+    },
+    {
+      "title": "Yoshito Usui - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Yoshito_Usui"
+    },
+    {
+      "title": "臼井儀人 - Wikipedia（日文）",
+      "url": "https://ja.wikipedia.org/wiki/臼井儀人"
+    },
+    {
+      "title": "野原ひまわり - Wikipedia（日文）",
+      "url": "https://ja.wikipedia.org/wiki/野原ひまわり"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程只在当年出现。发售、开播、上映日期一律采用日本日期，另单列《我们的恐龙日记》中国内地上映日。",
+  "events": [
+    {
+      "id": "birthday-usui-yoshito",
+      "date": "1958-04-21",
+      "summary": "🎂 臼井仪人生日",
+      "description": "1958 年：《蜡笔小新》原作者臼井仪人出生于日本静冈县静冈市。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Yoshito_Usui",
+        "https://ja.wikipedia.org/wiki/臼井儀人"
+      ]
+    },
+    {
+      "id": "manga-volume-1",
+      "date": "1992-04-11",
+      "summary": "📚 单行本第 1 卷发售纪念",
+      "description": "1992 年：双叶社出版的《蜡笔小新》单行本第 1 卷发售，比 TV 动画开播早两天。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/クレヨンしんちゃん",
+        "https://en.wikipedia.org/wiki/Crayon_Shin-chan"
+      ]
+    },
+    {
+      "id": "anime-tv-premiere",
+      "date": "1992-04-13",
+      "summary": "📺 TV 动画开播纪念",
+      "description": "1992 年：TV 动画《蜡笔小新》在朝日电视台开播，最初安排在周一晚 7 点档。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/クレヨンしんちゃん",
+        "https://en.wikipedia.org/wiki/Crayon_Shin-chan"
+      ]
+    },
+    {
+      "id": "game-first",
+      "date": "1993-04-09",
+      "summary": "🎮 首部游戏发售纪念",
+      "description": "1993 年：系列首部电子游戏、Game Boy 版《蜡笔小新 我和小白是好朋友》发售。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Crayon_Shin-chan"
+      ]
+    },
+    {
+      "id": "film-01-action-kamen",
+      "date": "1993-07-24",
+      "summary": "🎬 首部剧场版上映纪念",
+      "description": "1993 年：剧场版第 1 作《蜡笔小新：动感超人VS高叉魔王》在日本上映，此后几乎每年推出新作。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-02-buriburi",
+      "date": "1994-04-23",
+      "summary": "🎬 《布里布里王国的秘宝》上映",
+      "description": "1994 年：剧场版第 2 作《蜡笔小新：布里布里王国的秘宝》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-03-unkokusai",
+      "date": "1995-04-15",
+      "summary": "🎬 《云黑斋的野心》上映纪念",
+      "description": "1995 年：剧场版第 3 作《蜡笔小新：云黑斋的野心》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-04-henderland",
+      "date": "1996-04-13",
+      "summary": "🎬 《亨德兰的大冒险》上映纪念",
+      "description": "1996 年：剧场版第 4 作《蜡笔小新：亨德兰的大冒险》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://ja.wikipedia.org/wiki/クレヨンしんちゃん_ヘンダーランドの大冒険"
+      ]
+    },
+    {
+      "id": "himawari-birth-special",
+      "date": "1996-09-27",
+      "summary": "👶 小葵诞生特别篇播出",
+      "description": "1996 年：TV 特别篇《宝宝出生了》播出，野原家二女儿小葵在动画中诞生。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/野原ひまわり"
+      ]
+    },
+    {
+      "id": "himawari-named-episode",
+      "date": "1996-10-18",
+      "summary": "🌻 小葵命名篇播出纪念",
+      "description": "1996 年：动画播出原创故事，在出生登记期限前为妹妹定下名字“小葵”（日文：向日葵）。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/野原ひまわり"
+      ]
+    },
+    {
+      "id": "film-05-tamatama",
+      "date": "1997-04-19",
+      "summary": "🎬 《暗黑珠珠大追踪》上映纪念",
+      "description": "1997 年：剧场版第 5 作《蜡笔小新：暗黑珠珠大追踪》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-06-buta-no-hizume",
+      "date": "1998-04-18",
+      "summary": "🎬 《电击！猪蹄大作战》上映",
+      "description": "1998 年：剧场版第 6 作《蜡笔小新：电击！猪蹄大作战》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-07-onsen",
+      "date": "1999-04-17",
+      "summary": "🎬 《温泉乐翻天大决战》上映",
+      "description": "1999 年：剧场版第 7 作《蜡笔小新：爆发！温泉乐翻天大决战》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-08-jungle",
+      "date": "2000-04-22",
+      "summary": "🎬 《呼风唤雨的丛林》上映",
+      "description": "2000 年：剧场版第 8 作《蜡笔小新：呼风唤雨的丛林》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-09-otona-teikoku",
+      "date": "2001-04-21",
+      "summary": "🎬 《大人帝国的反击》上映纪念",
+      "description": "2001 年：剧场版第 9 作《蜡笔小新：呼风唤雨！猛烈！大人帝国的反击》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274",
+        "https://m.jiemian.com/article/12044538.html"
+      ]
+    },
+    {
+      "id": "film-10-sengoku",
+      "date": "2002-04-20",
+      "summary": "🎬 《战国大合战》上映纪念",
+      "description": "2002 年：剧场版第 10 作《蜡笔小新：呼风唤雨！战国大合战》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-11-yakiniku-road",
+      "date": "2003-04-19",
+      "summary": "🎬 《光荣的烤肉之路》上映",
+      "description": "2003 年：剧场版第 11 作《蜡笔小新：呼风唤雨！光荣的烤肉之路》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274",
+        "https://m.jiemian.com/article/12044538.html"
+      ]
+    },
+    {
+      "id": "film-12-kasukabe-boys",
+      "date": "2004-04-17",
+      "summary": "🎬 《夕阳下的春日部男孩》上映",
+      "description": "2004 年：剧场版第 12 作《蜡笔小新：呼风唤雨！夕阳下的春日部男孩》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274",
+        "https://m.jiemian.com/article/12044538.html"
+      ]
+    },
+    {
+      "id": "film-14-amigo",
+      "date": "2006-04-15",
+      "summary": "🎬 《跳吧！阿米哥！》上映纪念",
+      "description": "2006 年：剧场版第 14 作《蜡笔小新：呼唤传说！跳吧！阿米哥！》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-16-kinpoko",
+      "date": "2008-04-19",
+      "summary": "🎬 《金矛勇者》上映纪念",
+      "description": "2008 年：剧场版第 16 作《蜡笔小新：超级呼风唤雨 金矛勇者》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "usui-yoshito-memorial",
+      "date": "2009-09-11",
+      "summary": "🕯️ 臼井仪人忌日",
+      "description": "2009 年：原作者臼井仪人在荒船山登山时坠落身亡，终年 51 岁；遗体于 9 月 19 日被发现。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Yoshito_Usui",
+        "https://ja.wikipedia.org/wiki/臼井儀人",
+        "https://en.wikipedia.org/wiki/Crayon_Shin-chan"
+      ]
+    },
+    {
+      "id": "manga-original-end",
+      "date": "2010-02-05",
+      "summary": "📖 原作漫画完结纪念",
+      "description": "2010 年：刊载最终话（第 1126 话）的《漫画Town》2010 年 3 月号发售，原作版《蜡笔小新》完结。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Crayon_Shin-chan",
+        "https://ja.wikipedia.org/wiki/クレヨンしんちゃん"
+      ]
+    },
+    {
+      "id": "film-18-hanayome",
+      "date": "2010-04-17",
+      "summary": "🎬 《呼风唤雨的我的新娘》上映",
+      "description": "2010 年：剧场版第 18 作《蜡笔小新：超时空！呼风唤雨的我的新娘》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-20-space-princess",
+      "date": "2012-04-14",
+      "summary": "🎬 《我与宇宙公主》上映纪念",
+      "description": "2012 年：剧场版第 20 作《蜡笔小新：呼风唤雨！我与宇宙公主》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-22-robo-tochan",
+      "date": "2014-04-19",
+      "summary": "🎬 《逆袭的机器人爸爸》上映",
+      "description": "2014 年：剧场版第 22 作《蜡笔小新：决一胜负！逆袭的机器人爸爸》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274",
+        "https://m.jiemian.com/article/12044538.html"
+      ]
+    },
+    {
+      "id": "film-23-cactus",
+      "date": "2015-04-18",
+      "summary": "🎬 《仙人掌大袭击》上映纪念",
+      "description": "2015 年：剧场版第 23 作《蜡笔小新：我的搬家物语 仙人掌大袭击》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-24-yumemy-world",
+      "date": "2016-04-16",
+      "summary": "🎬 《梦境世界大突击》上映纪念",
+      "description": "2016 年：剧场版第 24 作《蜡笔小新：爆睡！梦境世界大突击》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-25-shiriri",
+      "date": "2017-04-15",
+      "summary": "🎬 《袭来！！宇宙人希里里》上映",
+      "description": "2017 年：剧场版第 25 作《蜡笔小新：袭来！！宇宙人希里里》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-26-kung-fu-boys",
+      "date": "2018-04-13",
+      "summary": "🎬 《功夫男孩～拉面大乱～》上映",
+      "description": "2018 年：剧场版第 26 作《蜡笔小新：爆盛！功夫男孩～拉面大乱～》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "voice-shinnosuke-kobayashi",
+      "date": "2018-07-06",
+      "summary": "🎙️ 小新第二代声优登场",
+      "description": "2018 年：小林由美子接替矢岛晶子为野原新之助配音，从当天播出的一集起正式登场。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://www.j-cast.com/2018/07/06333276.html?p=all",
+        "https://www.inside-games.jp/article/2018/06/15/115470.html"
+      ]
+    },
+    {
+      "id": "film-27-honeymoon",
+      "date": "2019-04-19",
+      "summary": "🎬 《新婚旅行飓风》上映纪念",
+      "description": "2019 年：剧场版第 27 作《蜡笔小新：新婚旅行飓风～遗失的野原广志～》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-28-rakuga-kingdom",
+      "date": "2020-09-11",
+      "summary": "🎬 《涂鸦王国》上映纪念",
+      "description": "2020 年：剧场版第 28 作《蜡笔小新：激战！涂鸦王国和约四名勇者》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-29-tenkasu-gakuen",
+      "date": "2021-07-30",
+      "summary": "🎬 《花之天下春日部学院》上映",
+      "description": "2021 年：剧场版第 29 作《蜡笔小新：谜团！花之天下春日部学院》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274",
+        "https://m.jiemian.com/article/12044538.html"
+      ]
+    },
+    {
+      "id": "film-30-ninja",
+      "date": "2022-04-22",
+      "summary": "🎬 《妖怪忍者珍风传》上映纪念",
+      "description": "2022 年：剧场版第 30 作《蜡笔小新：妖怪忍者珍风传》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "film-3dcg-shin-jigen",
+      "date": "2023-08-04",
+      "summary": "🎬 首部 3DCG 剧场版上映纪念",
+      "description": "2023 年：系列首部 3DCG 剧场版《蜡笔小新：新次元！超能力大决战》在日本上映，不计入正式编号。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274",
+        "https://m.jiemian.com/article/12044538.html"
+      ]
+    },
+    {
+      "id": "film-31-dinosaur-diary",
+      "date": "2024-08-09",
+      "summary": "🎬 《我们的恐龙日记》上映纪念",
+      "description": "2024 年：剧场版第 31 作《蜡笔小新：我们的恐龙日记》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://www.cinematoday.jp/page/A0009274"
+      ]
+    },
+    {
+      "id": "china-dinosaur-diary",
+      "date": "2024-11-23",
+      "summary": "🎬 《恐龙日记》内地上映纪念",
+      "description": "2024 年：《蜡笔小新：我们的恐龙日记》在中国内地上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://www.ithome.com/0/807/088.htm"
+      ]
+    },
+    {
+      "id": "film-32-kasukabe-dancers",
+      "date": "2025-08-08",
+      "summary": "🎬 《灼热的春日部舞者》上映",
+      "description": "2025 年：剧场版第 32 作《蜡笔小新：超华丽！灼热的春日部舞者》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films"
+      ]
+    },
+    {
+      "id": "film-33-yokai-vacation",
+      "date": "2026-07-31",
+      "summary": "🎬 《我的妖怪假期》上映纪念",
+      "description": "2026 年：剧场版第 33 作《蜡笔小新：奇奇怪怪！我的妖怪假期》在日本上映。",
+      "categories": [
+        "蜡笔小新"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films",
+        "https://press.moviewalker.jp/news/article/1328017/"
+      ]
+    }
+  ]
+}

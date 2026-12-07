@@ -1,0 +1,452 @@
+{
+  "slug": "avengers",
+  "file": "avengers_cn.ics",
+  "calendar": {
+    "name": "复仇者联盟纪念日",
+    "description": "收录《复仇者联盟》漫画创刊、两位创作者诞辰、漫威电影宇宙主要电影的北美上映纪念日，以及已官宣的《复仇者联盟》新作上映日。",
+    "prodid": "-//ics.hackx64.eu.org//Avengers Milestones CN//ZH",
+    "color": "#8E1B1B",
+    "timezone": "America/Los_Angeles"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "List of Marvel Cinematic Universe films - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+    },
+    {
+      "title": "Marvel Studios' Avengers: Doomsday - Marvel.com",
+      "url": "https://www.marvel.com/movies/avengers-doomsday"
+    },
+    {
+      "title": "Avengers Delayed: Marvel Pushes Doomsday and Secret Wars to December 2026 and 2027 - Variety",
+      "url": "https://au.variety.com/2025/film/global/avengers-delayed-doomsday-secret-wars-december-22910/"
+    },
+    {
+      "title": "This Week in Marvel History: June 28-July 4 - Marvel.com",
+      "url": "https://www.marvel.com/articles/culture-lifestyle/this-week-in-marvel-history-june-28-july-4"
+    },
+    {
+      "title": "Marvel's 2 most important superhero teams debuted on the same day - ComicBook.com",
+      "url": "https://comicbook.com/comics/feature/marvels-2-most-important-superhero-teams-debuted-on-the-same-day-63-years-ago-today/"
+    },
+    {
+      "title": "Stan Lee - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Stan_Lee"
+    },
+    {
+      "title": "Jack Kirby - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jack_Kirby"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程只在当年出现。电影日期一律采用美国（北美）院线上映日，漫画日期为美国上市日。",
+  "events": [
+    {
+      "id": "comic-avengers-1",
+      "date": "1963-07-02",
+      "summary": "📖 《复仇者联盟》漫画第 1 期面世",
+      "description": "1963 年：斯坦·李与杰克·科比创作的《复仇者联盟》第 1 期上市（封面日期为同年 9 月），钢铁侠、雷神、浩克、蚁人与黄蜂女首次组队。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://www.marvel.com/articles/culture-lifestyle/this-week-in-marvel-history-june-28-july-4",
+        "https://comicbook.com/comics/feature/marvels-2-most-important-superhero-teams-debuted-on-the-same-day-63-years-ago-today/",
+        "https://en.wikipedia.org/wiki/Avengers_(comic_book)"
+      ]
+    },
+    {
+      "id": "birthday-stan-lee",
+      "date": "1922-12-28",
+      "summary": "🎂 斯坦·李诞辰",
+      "description": "1922 年：漫威传奇编剧、复仇者联盟联合创作者斯坦·李出生于纽约（2018 年 11 月 12 日辞世）。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Stan_Lee"
+      ]
+    },
+    {
+      "id": "birthday-jack-kirby",
+      "date": "1917-08-28",
+      "summary": "🎂 杰克·科比诞辰",
+      "description": "1917 年：“漫画之王”杰克·科比出生于纽约曼哈顿，他与斯坦·李共同创作了复仇者联盟、美国队长等角色。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jack_Kirby"
+      ]
+    },
+    {
+      "id": "film-iron-man",
+      "date": "2008-05-02",
+      "summary": "🎬 《钢铁侠》上映纪念",
+      "description": "2008 年：《钢铁侠》在北美上映，小罗伯特·唐尼饰演托尼·斯塔克，漫威电影宇宙由此开篇。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-incredible-hulk",
+      "date": "2008-06-13",
+      "summary": "🎬 《无敌浩克》上映纪念",
+      "description": "2008 年：《无敌浩克》在北美上映，是漫威电影宇宙的第二部作品。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-iron-man-2",
+      "date": "2010-05-07",
+      "summary": "🎬 《钢铁侠2》上映纪念",
+      "description": "2010 年：《钢铁侠2》在北美上映，黑寡妇首次登场。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-thor",
+      "date": "2011-05-06",
+      "summary": "🎬 《雷神》上映纪念",
+      "description": "2011 年：《雷神》在北美上映，克里斯·海姆斯沃斯首次饰演雷神索尔。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-captain-america",
+      "date": "2011-07-22",
+      "summary": "🎬 《美国队长》上映纪念",
+      "description": "2011 年：《美国队长》在北美上映，克里斯·埃文斯饰演史蒂夫·罗杰斯。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-avengers",
+      "date": "2012-05-04",
+      "summary": "🎬 《复仇者联盟》上映纪念",
+      "description": "2012 年：《复仇者联盟》在北美上映，六位英雄首次在大银幕集结，为漫威电影宇宙第一阶段收官。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films",
+        "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)"
+      ]
+    },
+    {
+      "id": "film-iron-man-3",
+      "date": "2013-05-03",
+      "summary": "🎬 《钢铁侠3》上映纪念",
+      "description": "2013 年：《钢铁侠3》在北美上映，开启漫威电影宇宙第二阶段。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-thor-dark-world",
+      "date": "2013-11-08",
+      "summary": "🎬 《雷神2：黑暗世界》上映纪念",
+      "description": "2013 年：《雷神2：黑暗世界》在北美上映。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-captain-america-2",
+      "date": "2014-04-04",
+      "summary": "🎬 《美国队长2》上映纪念",
+      "description": "2014 年：《美国队长2：冬日战士》在北美上映。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-guardians-of-the-galaxy",
+      "date": "2014-08-01",
+      "summary": "🎬 《银河护卫队》上映纪念",
+      "description": "2014 年：《银河护卫队》在北美上映，星爵一行首次登场。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-avengers-age-of-ultron",
+      "date": "2015-05-01",
+      "summary": "🎬 《复仇者联盟2：奥创纪元》上映纪念",
+      "description": "2015 年：《复仇者联盟2：奥创纪元》在北美上映，幻视、旺达与快银加入战局。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-ant-man",
+      "date": "2015-07-17",
+      "summary": "🎬 《蚁人》上映纪念",
+      "description": "2015 年：《蚁人》在北美上映，为漫威电影宇宙第二阶段收官。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-captain-america-civil-war",
+      "date": "2016-05-06",
+      "summary": "🎬 《美国队长3》上映纪念",
+      "description": "2016 年：《美国队长3：英雄内战》在北美上映，复仇者内部分裂，黑豹与蜘蛛侠加入漫威电影宇宙。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-doctor-strange",
+      "date": "2016-11-04",
+      "summary": "🎬 《奇异博士》上映纪念",
+      "description": "2016 年：《奇异博士》在北美上映，本尼迪克特·康伯巴奇饰演斯特兰奇。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-spider-man-homecoming",
+      "date": "2017-07-07",
+      "summary": "🎬 《蜘蛛侠：英雄归来》上映纪念",
+      "description": "2017 年：《蜘蛛侠：英雄归来》在北美上映，汤姆·赫兰德主演的首部蜘蛛侠独立电影。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-thor-ragnarok",
+      "date": "2017-11-03",
+      "summary": "🎬 《雷神3：诸神黄昏》上映纪念",
+      "description": "2017 年：《雷神3：诸神黄昏》在北美上映。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-black-panther",
+      "date": "2018-02-16",
+      "summary": "🎬 《黑豹》上映纪念",
+      "description": "2018 年：《黑豹》在北美上映，查德维克·博斯曼饰演瓦坎达国王特查拉。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-avengers-infinity-war",
+      "date": "2018-04-27",
+      "summary": "🎬 《复仇者联盟3：无限战争》上映纪念",
+      "description": "2018 年：《复仇者联盟3：无限战争》在北美上映，灭霸集齐无限宝石。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-captain-marvel",
+      "date": "2019-03-08",
+      "summary": "🎬 《惊奇队长》上映纪念",
+      "description": "2019 年：《惊奇队长》在北美上映，布丽·拉尔森饰演卡罗尔·丹弗斯。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-avengers-endgame",
+      "date": "2019-04-26",
+      "summary": "🎬 《复仇者联盟4：终局之战》上映纪念",
+      "description": "2019 年：《复仇者联盟4：终局之战》在北美上映，为“无限传奇”画上句号。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films",
+        "https://en.wikipedia.org/wiki/Avengers:_Endgame"
+      ]
+    },
+    {
+      "id": "film-spider-man-far-from-home",
+      "date": "2019-07-02",
+      "summary": "🎬 《蜘蛛侠：英雄远征》上映纪念",
+      "description": "2019 年：《蜘蛛侠：英雄远征》在北美上映，为漫威电影宇宙第三阶段收官。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-black-widow",
+      "date": "2021-07-09",
+      "summary": "🎬 《黑寡妇》上映纪念",
+      "description": "2021 年：《黑寡妇》在北美上映，开启漫威电影宇宙第四阶段的电影部分。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-shang-chi",
+      "date": "2021-09-03",
+      "summary": "🎬 《尚气与十环传奇》上映纪念",
+      "description": "2021 年：《尚气与十环传奇》在北美上映，刘思慕饰演尚气。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-spider-man-no-way-home",
+      "date": "2021-12-17",
+      "summary": "🎬 《蜘蛛侠：英雄无归》上映纪念",
+      "description": "2021 年：《蜘蛛侠：英雄无归》在北美上映，多元宇宙的三代蜘蛛侠同框。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-captain-america-4",
+      "date": "2025-02-14",
+      "summary": "🎬 《美国队长4》上映纪念",
+      "description": "2025 年：《美国队长4》（美国队长：美丽新世界）在北美上映，山姆·威尔逊正式接过盾牌。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-thunderbolts",
+      "date": "2025-05-02",
+      "summary": "🎬 《雷霆特攻队*》上映纪念",
+      "description": "2025 年：《雷霆特攻队*》在北美上映，为漫威电影宇宙第五阶段收官。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-fantastic-four-first-steps",
+      "date": "2025-07-25",
+      "summary": "🎬 《神奇四侠：初露锋芒》上映纪念",
+      "description": "2025 年：《神奇四侠：初露锋芒》在北美上映，开启漫威电影宇宙第六阶段。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ]
+    },
+    {
+      "id": "film-spider-man-brand-new-day",
+      "date": "2026-07-31",
+      "summary": "🎬 《蜘蛛侠：崭新之日》上映纪念",
+      "description": "2026 年：《蜘蛛侠：崭新之日》在北美上映，首周末票房刷新纪录。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films",
+        "https://abcnews.com/culture/story/spider-man-brand-new-day-biggest-opening-weekend-135310254"
+      ]
+    },
+    {
+      "id": "film-avengers-doomsday",
+      "date": "2026-12-18",
+      "summary": "🎬 《复仇者联盟：毁灭日》北美上映",
+      "description": "2026 年 12 月 18 日：《复仇者联盟：毁灭日》（中文片名暂译）在北美上映（原定 2026 年 5 月 1 日，后官宣延期）。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://www.marvel.com/movies/avengers-doomsday",
+        "https://au.variety.com/2025/film/global/avengers-delayed-doomsday-secret-wars-december-22910/",
+        "https://www.theweek.in/news/entertainment/2026/11/28/avengers-doomsday-opening-box-office-record-prediction.amp.html",
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ],
+      "once": true
+    },
+    {
+      "id": "film-avengers-secret-wars",
+      "date": "2027-12-17",
+      "summary": "🎬 《复仇者联盟：秘密战争》北美上映",
+      "description": "2027 年 12 月 17 日：《复仇者联盟：秘密战争》（中文片名暂译）定档北美上映（原定 2027 年 5 月 7 日，后官宣延期）。",
+      "categories": [
+        "复仇者联盟"
+      ],
+      "sources": [
+        "https://au.variety.com/2025/film/global/avengers-delayed-doomsday-secret-wars-december-22910/",
+        "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+      ],
+      "once": true
+    }
+  ]
+}

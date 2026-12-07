@@ -1,0 +1,407 @@
+{
+  "slug": "chibi-maruko",
+  "file": "chibi_maruko_cn.ics",
+  "calendar": {
+    "name": "樱桃小丸子纪念日",
+    "description": "收录《樱桃小丸子》漫画单行本、TV 动画、剧场版、主题曲、作者与声优相关纪念日，以及已官宣的原作 40 周年日程。",
+    "prodid": "-//ics.hackx64.eu.org//Chibi Maruko-chan Milestones CN//ZH",
+    "color": "#E8505B",
+    "timezone": "Asia/Tokyo"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Chibi Maruko-chan - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chibi_Maruko-chan"
+    },
+    {
+      "title": "ちびまる子ちゃん - Wikipedia（日文）",
+      "url": "https://ja.wikipedia.org/wiki/ちびまる子ちゃん"
+    },
+    {
+      "title": "Momoko Sakura - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Momoko_Sakura"
+    },
+    {
+      "title": "Odoru Pompokolin - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Odoru_Pompokolin"
+    },
+    {
+      "title": "日本动画公司：まる子誕生日企画新闻稿（2019）",
+      "url": "https://www.nippon-animation.co.jp/nasys/wp-content/uploads/2019/04/20190423_MarukoBD.pdf"
+    },
+    {
+      "title": "ciatr：ちびまる子ちゃん歴代映画一覧",
+      "url": "https://ciatr.jp/topics/340451"
+    },
+    {
+      "title": "Time Out Tokyo：原作40周年特別展",
+      "url": "https://www.timeout.jp/tokyo/ja/news/chibi-maruko-chan-interactive-exhibition-120326"
+    },
+    {
+      "title": "原作40周年記念さくらももこ原作まつり 放送情報",
+      "url": "https://premium.gamepedia.jp/hobby/?p=304839"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程只在当年出现。发售、播出与上映日期一律采用日本当地日期。",
+  "events": [
+    {
+      "id": "sakura-momoko-birthday",
+      "date": "1965-05-08",
+      "summary": "🎂 作者樱桃子生日",
+      "description": "1965 年：《樱桃小丸子》作者樱桃子（さくらももこ）出生于日本静冈县清水市（今静冈市清水区）。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Momoko_Sakura"
+      ]
+    },
+    {
+      "id": "birthday-maruko",
+      "date": "1986-05-08",
+      "summary": "🎂 小丸子生日",
+      "description": "官方设定 5 月 8 日是小丸子的生日；作品中她生于 1965 年 5 月 8 日，与作者同一天。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://www.nippon-animation.co.jp/nasys/wp-content/uploads/2019/04/20190423_MarukoBD.pdf",
+        "https://en.wikipedia.org/wiki/Chibi_Maruko-chan",
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん"
+      ]
+    },
+    {
+      "id": "manga-volume-1",
+      "date": "1987-07-15",
+      "summary": "📚 单行本第 1 卷发售",
+      "description": "1987 年：在《Ribon》1986 年 8 月号开始连载的《樱桃小丸子》，由集英社推出单行本第 1 卷。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん",
+        "https://www.timeout.jp/tokyo/ja/news/chibi-maruko-chan-interactive-exhibition-120326"
+      ]
+    },
+    {
+      "id": "anime-1-premiere",
+      "date": "1990-01-07",
+      "summary": "📺 TV 动画第一部开播",
+      "description": "1990 年：TV 动画《樱桃小丸子》在富士电视台首播，周日傍晚 6 点档从此与小丸子结缘。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chibi_Maruko-chan",
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん",
+        "https://www.oricon.co.jp/news/2139309/full/"
+      ]
+    },
+    {
+      "id": "single-odoru-ponpokorin",
+      "date": "1990-04-04",
+      "summary": "🎵 《大家来跳舞》单曲发售",
+      "description": "1990 年：B.B.Queens 演唱的动画主题曲《大家来跳舞（おどるポンポコリン）》作为出道单曲发售，作词正是樱桃子。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Odoru_Pompokolin"
+      ]
+    },
+    {
+      "id": "ponpokorin-oricon-no1",
+      "date": "1990-07-09",
+      "summary": "🏆 《大家来跳舞》登顶公信榜",
+      "description": "1990 年：《大家来跳舞》登上 Oricon 单曲榜第一，最终累计销量约 190 万张。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Odoru_Pompokolin"
+      ]
+    },
+    {
+      "id": "record-rating",
+      "date": "1990-10-28",
+      "summary": "📈 创 39.9% 收视纪录",
+      "description": "1990 年：当天播出的一集取得 39.9% 的收视率，创下该作历史最高纪录。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chibi_Maruko-chan"
+      ]
+    },
+    {
+      "id": "film-1",
+      "date": "1990-12-15",
+      "summary": "🎬 首部剧场版上映纪念",
+      "description": "1990 年：首部电影《樱桃小丸子 大野君与杉山君》在日本上映，片头曲为《大家来跳舞》。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chibi_Maruko-chan",
+        "https://ciatr.jp/topics/340451"
+      ]
+    },
+    {
+      "id": "japan-record-award",
+      "date": "1990-12-31",
+      "summary": "🏆 日本唱片大奖获奖",
+      "description": "1990 年：第 32 届日本唱片大奖在日本武道馆举行，《大家来跳舞》获流行・摇滚部门大奖。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/32nd_Japan_Record_Awards",
+        "https://en.wikipedia.org/wiki/Odoru_Pompokolin"
+      ]
+    },
+    {
+      "id": "anime-1-finale",
+      "date": "1992-09-27",
+      "summary": "📺 TV 动画第一部完结",
+      "description": "1992 年：TV 动画第一部播出最终回，结束了近三年的首轮放送。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chibi_Maruko-chan",
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん"
+      ]
+    },
+    {
+      "id": "film-2",
+      "date": "1992-12-19",
+      "summary": "🎬 电影《我最喜欢的歌》上映",
+      "description": "1992 年：第二部电影《樱桃小丸子 我最喜欢的歌》在日本上映，片尾曲为高桥由美子的《最喜欢》。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chibi_Maruko-chan",
+        "https://ciatr.jp/topics/340451"
+      ]
+    },
+    {
+      "id": "anime-2-premiere",
+      "date": "1995-01-08",
+      "summary": "📺 TV 动画第二部开播",
+      "description": "1995 年：TV 动画第二部在富士电视台开播，此后一直播出至今。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chibi_Maruko-chan",
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん"
+      ]
+    },
+    {
+      "id": "hd-broadcast",
+      "date": "2005-09-25",
+      "summary": "📺 动画改为高清制作",
+      "description": "2005 年：TV 动画自当天播出的一集起改以高清画质制作播出。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん"
+      ]
+    },
+    {
+      "id": "live-action-2006",
+      "date": "2006-04-18",
+      "summary": "🎥 真人版特别剧播出",
+      "description": "2006 年：首部真人电视剧特别篇在富士电视台播出，同年 10 月 31 日又播出续篇。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chibi_Maruko-chan",
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん"
+      ]
+    },
+    {
+      "id": "ponpokorin-2011",
+      "date": "2011-05-01",
+      "summary": "🎵 《大家来跳舞》新录版启用",
+      "description": "2011 年：为纪念动画 25 周年，B.B.Queens 重新录制《大家来跳舞》，当天起作为片头曲播出并发行单曲。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Odoru_Pompokolin"
+      ]
+    },
+    {
+      "id": "episode-1000",
+      "date": "2012-02-12",
+      "summary": "🎉 动画第 1000 集播出",
+      "description": "2012 年：动画迎来第 1000 集，一小时特别篇《我出生的那天》由樱桃子亲自执笔剧本。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://fast.animenewsnetwork.com/news/2012-01-20/chibi-maruko-chan-1000th-episode-to-air-in-february"
+      ]
+    },
+    {
+      "id": "anime-25th-sp",
+      "date": "2015-01-25",
+      "summary": "🎉 动画 25 周年特别篇",
+      "description": "2015 年：为纪念 TV 动画开播 25 周年，播出全家旅行主题的特别篇。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん"
+      ]
+    },
+    {
+      "id": "film-3",
+      "date": "2015-12-23",
+      "summary": "🎬 电影《来自意大利的少年》上映",
+      "description": "2015 年：第三部电影《樱桃小丸子：来自意大利的少年》在日本上映，距上一部剧场版已隔 23 年。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん",
+        "https://ciatr.jp/topics/340451"
+      ]
+    },
+    {
+      "id": "sakura-momoko-death",
+      "date": "2018-08-15",
+      "summary": "🕯️ 作者樱桃子逝世",
+      "description": "2018 年：樱桃子因乳腺癌病逝，享年 53 岁；消息于 8 月 27 日由集英社等公布。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Momoko_Sakura",
+        "https://gigazine.net/news/20180827-momoko-sakura-passed-away"
+      ]
+    },
+    {
+      "id": "manga-volume-17",
+      "date": "2018-12-25",
+      "summary": "📚 单行本第 17 卷发售",
+      "description": "2018 年：作者去世后，单行本第 17 卷由集英社发行。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chibi_Maruko-chan",
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん"
+      ]
+    },
+    {
+      "id": "anime-30th-sp",
+      "date": "2020-01-19",
+      "summary": "🎉 动画 30 周年特别篇",
+      "description": "2020 年：为纪念 TV 动画开播 30 周年，播出特别篇。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん"
+      ]
+    },
+    {
+      "id": "episode-1500",
+      "date": "2022-05-01",
+      "summary": "🎉 动画第 1500 集播出",
+      "description": "2022 年：TV 动画播出满 1500 集，随后推出「樱桃子原作祭」连续四周特别放送。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://www.nippon-animation.co.jp/system/content/2022/05/2022508_1500kai_momokosakuragensakumatsuri.pdf",
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん"
+      ]
+    },
+    {
+      "id": "manga-volume-18",
+      "date": "2022-10-25",
+      "summary": "📚 单行本第 18 卷发售",
+      "description": "2022 年：单行本第 18 卷由集英社发行。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chibi_Maruko-chan",
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん"
+      ]
+    },
+    {
+      "id": "stage-2022",
+      "date": "2022-12-15",
+      "summary": "🎭 舞台剧首演",
+      "description": "2022 年：舞台剧《樱桃小丸子 はいすくーるでいず》开演，演出至 12 月 25 日。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん",
+        "https://en.wikipedia.org/wiki/Chibi_Maruko-chan"
+      ]
+    },
+    {
+      "id": "tarako-death",
+      "date": "2024-03-04",
+      "summary": "🕯️ 小丸子声优 TARAKO 逝世",
+      "description": "2024 年：自 1990 年首集起为小丸子配音 34 年的声优 TARAKO 去世，消息于 3 月 9 日公布。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://www.cinematoday.jp/news/N0141886",
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん"
+      ]
+    },
+    {
+      "id": "new-maruko-voice",
+      "date": "2024-04-21",
+      "summary": "🎙️ 菊池心接任小丸子配音",
+      "description": "2024 年：自第 1427 集起，由菊池心（菊池こころ）接替为小丸子配音。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/ちびまる子ちゃん"
+      ]
+    },
+    {
+      "id": "ado-opening",
+      "date": "2025-12-28",
+      "summary": "🎵 Ado 版片头曲启用",
+      "description": "2025 年：Ado 翻唱的《大家来跳舞》当天起成为 TV 动画片头曲，次日零时数字发行。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://eiga.com/news/20251223/13/",
+        "https://en.wikipedia.org/wiki/Odoru_Pompokolin"
+      ]
+    },
+    {
+      "id": "exhibition-40th-2027",
+      "date": "2027-02-06",
+      "summary": "🖼️ 原作 40 周年特别展开幕",
+      "description": "2027 年：「樱桃小丸子 原作 40 周年特别展」在东京东急广场涩谷 3 楼开幕，展期至 3 月 28 日。",
+      "categories": [
+        "樱桃小丸子"
+      ],
+      "sources": [
+        "https://www.timeout.jp/tokyo/ja/news/chibi-maruko-chan-interactive-exhibition-120326",
+        "https://koubo.jp/press-release/prtimes/c176647_r3"
+      ],
+      "once": true,
+      "endDate": "2027-03-28"
+    }
+  ]
+}

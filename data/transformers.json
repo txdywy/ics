@@ -1,0 +1,384 @@
+{
+  "slug": "transformers",
+  "file": "transformers_cn.ics",
+  "calendar": {
+    "name": "变形金刚纪念日",
+    "description": "收录变形金刚系列漫画创刊、历代动画开播、动画与真人电影上映、内地上映等纪念日。",
+    "prodid": "-//ics.hackx64.eu.org//Transformers Milestones CN//ZH",
+    "color": "#B71C1C",
+    "timezone": "America/Los_Angeles"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "The Transformers (TV series) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Transformers_(TV_series)"
+    },
+    {
+      "title": "Transformers (film series) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Transformers_(film_series)"
+    },
+    {
+      "title": "Transformers - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Transformers"
+    },
+    {
+      "title": "The Transformers (Marvel Comics) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Transformers_(Marvel_Comics)"
+    },
+    {
+      "title": "Transformers One - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Transformers_One"
+    },
+    {
+      "title": "想当年｜《变形金刚》：30年前上海引领全国的机器人热潮（澎湃新闻）",
+      "url": "https://m.thepaper.cn/newsDetail_forward_2323486"
+    },
+    {
+      "title": "《变形金刚：起源》今日内地上映（IT之家）",
+      "url": "https://www.ithome.com/0/798/740.htm"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程只在当年出现。开播与上映日期采用美国首播／上映日（日本版开播用日本日期），另单列有可靠出处的中国内地上映日及首映礼日期（当地日期）。",
+  "events": [
+    {
+      "id": "comic-marvel-1",
+      "date": "1984-05-08",
+      "summary": "📚 漫威《变形金刚》漫画创刊",
+      "description": "1984 年：漫威漫画《变形金刚》第 1 期发售（封面日期为 1984 年 9 月），原定 4 期的迷你刊后来扩展为长篇连载。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Transformers_(Marvel_Comics)"
+      ]
+    },
+    {
+      "id": "tv-g1-premiere",
+      "date": "1984-09-17",
+      "summary": "📺 初代 G1 动画开播纪念",
+      "description": "1984 年：美国动画《变形金刚》以三集迷你剧开播，擎天柱率领的汽车人与威震天的霸天虎之战由此登上荧屏。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Transformers_(TV_series)",
+        "https://en.wikipedia.org/wiki/Transformers"
+      ]
+    },
+    {
+      "id": "tv-g1-japan",
+      "date": "1985-07-06",
+      "summary": "📺 日本版 G1 动画开播",
+      "description": "1985 年：G1 动画以《战斗！超机械生命体变形金刚》之名在日本电视台开播（日本时间）。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://ja.wikipedia.org/wiki/戦え!超ロボット生命体トランスフォーマー"
+      ]
+    },
+    {
+      "id": "movie-1986",
+      "date": "1986-08-08",
+      "summary": "🎬 《变形金刚大电影》上映纪念",
+      "description": "1986 年：动画电影《变形金刚大电影》在美国上映，擎天柱在片中牺牲，领导模块传给补天士。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Transformers:_The_Movie",
+        "https://en.wikipedia.org/wiki/The_Transformers_(TV_series)"
+      ]
+    },
+    {
+      "id": "tv-g1-season3",
+      "date": "1986-09-15",
+      "summary": "📺 G1 第三季开播",
+      "description": "1986 年：G1 动画第三季开播，故事承接大电影，进入补天士领导汽车人的未来时代。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Transformers_(TV_series)"
+      ]
+    },
+    {
+      "id": "tv-g1-finale",
+      "date": "1987-11-11",
+      "summary": "📺 G1 动画美国完结",
+      "description": "1987 年：G1 动画在美国播出最后一集，第四季仅三集，全剧至此收官。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Transformers_(TV_series)"
+      ]
+    },
+    {
+      "id": "tv-china-1988",
+      "date": "1988-07-30",
+      "summary": "📺 《变形金刚》中国首播纪念",
+      "description": "1988 年：上海电视台首播由上海音像资料馆译制的《变形金刚》动画，掀起一代人的“变形金刚热”。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://m.thepaper.cn/newsDetail_forward_2323486"
+      ]
+    },
+    {
+      "id": "tv-beast-wars",
+      "date": "1996-09-16",
+      "summary": "📺 《超能勇士》开播纪念",
+      "description": "1996 年：全 CG 动画《超能勇士》（Beast Wars）开播，猩猩队长与威震天率领的变形兽展开对决。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Beast_Wars:_Transformers",
+        "https://en.wikipedia.org/wiki/Transformers"
+      ]
+    },
+    {
+      "id": "tv-beast-machines",
+      "date": "1999-09-18",
+      "summary": "📺 《Beast Machines》开播",
+      "description": "1999 年：《超能勇士》续篇《Beast Machines》在美国 Fox Kids 开播。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Beast_Machines"
+      ]
+    },
+    {
+      "id": "tv-armada",
+      "date": "2002-08-23",
+      "summary": "📺 《变形金刚：雷霆舰队》开播",
+      "description": "2002 年：《变形金刚：雷霆舰队》（Armada）在美国卡通频道 Toonami 时段以 90 分钟特别篇首播。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Transformers:_Armada"
+      ]
+    },
+    {
+      "id": "film-2007",
+      "date": "2007-07-03",
+      "summary": "🎬 真人电影《变形金刚》上映纪念",
+      "description": "2007 年：迈克尔·贝执导的首部真人电影《变形金刚》在美国上映，彼得·库伦再度为擎天柱配音。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Transformers_(film)",
+        "https://en.wikipedia.org/wiki/Transformers_(film_series)"
+      ]
+    },
+    {
+      "id": "film-2007-cn",
+      "date": "2007-07-11",
+      "summary": "🎬 《变形金刚》内地上映纪念",
+      "description": "2007 年：真人电影《变形金刚》在中国内地上映，约比北美晚一周。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Transformers_(film)",
+        "https://m.jiemian.com/article/1391745_toutiao.html"
+      ]
+    },
+    {
+      "id": "tv-animated",
+      "date": "2007-12-26",
+      "summary": "📺 《变形金刚 Animated》开播",
+      "description": "2007 年：卡通风格的《Transformers Animated》在美国卡通频道开播，首日连播三集试播篇。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Transformers:_Animated",
+        "https://epguides.com/TransformersAnimated/"
+      ]
+    },
+    {
+      "id": "film-rotf",
+      "date": "2009-06-24",
+      "summary": "🎬 《变形金刚2：堕落者的复仇》上映",
+      "description": "2009 年：《变形金刚2：堕落者的复仇》在美国上映。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Transformers:_Revenge_of_the_Fallen",
+        "https://en.wikipedia.org/wiki/Transformers_(film_series)"
+      ]
+    },
+    {
+      "id": "tv-prime",
+      "date": "2010-11-26",
+      "summary": "📺 《变形金刚：领袖之证》开播",
+      "description": "2010 年：CG 动画《变形金刚：领袖之证》（Prime）在美国 The Hub 频道以感恩节特别预映首播前两集。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Transformers:_Prime",
+        "https://www.previewsworld.com/Article/102005-The-Hub-Presents-Five-Day-Original-Mini-Series-Event-Showcasing-Transformers-Prime"
+      ]
+    },
+    {
+      "id": "film-dotm",
+      "date": "2011-06-29",
+      "summary": "🎬 《变形金刚3：月黑之时》上映",
+      "description": "2011 年：《变形金刚3：月黑之时》在美国上映（较原定 7 月 1 日提前）。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Transformers:_Dark_of_the_Moon",
+        "https://en.wikipedia.org/wiki/Transformers_(film_series)"
+      ]
+    },
+    {
+      "id": "film-aoe",
+      "date": "2014-06-27",
+      "summary": "🎬 《变形金刚4：绝迹重生》上映",
+      "description": "2014 年：《变形金刚4：绝迹重生》在美国与中国内地同日上映，并一度成为中国内地票房冠军。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Transformers:_Age_of_Extinction",
+        "https://cs.com.cn/xwzx/msxf/201406/t20140624_4427280.html"
+      ]
+    },
+    {
+      "id": "tv-rid-2015",
+      "date": "2015-03-14",
+      "summary": "📺 2015 版《RID》动画开播",
+      "description": "2015 年：动画《Transformers: Robots in Disguise》在美国卡通频道以黄金时段特别首播开播，大黄蜂担任主角。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Transformers:_Robots_in_Disguise_(2015_TV_series)"
+      ]
+    },
+    {
+      "id": "film-tlk",
+      "date": "2017-06-21",
+      "summary": "🎬 《变形金刚5：最后的骑士》上映",
+      "description": "2017 年：《变形金刚5：最后的骑士》在美国上映（较原定 6 月 23 日提前）。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Transformers:_The_Last_Knight",
+        "https://en.wikipedia.org/wiki/Transformers_(film_series)"
+      ]
+    },
+    {
+      "id": "tv-cyberverse",
+      "date": "2018-09-01",
+      "summary": "📺 《Cyberverse》开播",
+      "description": "2018 年：动画《Transformers: Cyberverse》在美国卡通频道开播。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Transformers"
+      ]
+    },
+    {
+      "id": "film-bumblebee",
+      "date": "2018-12-21",
+      "summary": "🎬 电影《大黄蜂》上映纪念",
+      "description": "2018 年：首部衍生电影《大黄蜂》在美国上映，故事回到 1987 年的地球。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bumblebee_(film)",
+        "https://en.wikipedia.org/wiki/Transformers_(film_series)"
+      ]
+    },
+    {
+      "id": "film-bumblebee-cn",
+      "date": "2019-01-04",
+      "summary": "🎬 《大黄蜂》内地上映纪念",
+      "description": "2019 年：电影《大黄蜂》在中国内地上映。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://m.jiemian.com/article/2789464.html"
+      ]
+    },
+    {
+      "id": "tv-wfc-siege",
+      "date": "2020-07-30",
+      "summary": "📺 《赛博坦之战：围城》上线",
+      "description": "2020 年：Netflix 动画《变形金刚：赛博坦之战三部曲》首部《围城》上线。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Transformers"
+      ]
+    },
+    {
+      "id": "tv-earthspark",
+      "date": "2022-11-11",
+      "summary": "📺 《EarthSpark》开播",
+      "description": "2022 年：动画《Transformers: EarthSpark》在 Paramount+ 首播，同日登陆尼克国际儿童频道。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Transformers:_EarthSpark",
+        "https://en.wikipedia.org/wiki/Transformers"
+      ]
+    },
+    {
+      "id": "film-rotb",
+      "date": "2023-06-09",
+      "summary": "🎬 《变形金刚：超能勇士崛起》上映",
+      "description": "2023 年：《变形金刚：超能勇士崛起》在美国与中国内地同步上映，猩猩队长等超能勇士登上大银幕。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Transformers:_Rise_of_the_Beasts",
+        "https://finance.sina.com.cn/jjxw/2023-06-09/doc-imywrsqu4352954.shtml"
+      ]
+    },
+    {
+      "id": "film-one",
+      "date": "2024-09-20",
+      "summary": "🎬 《变形金刚：起源》上映纪念",
+      "description": "2024 年：动画电影《变形金刚：起源》在美国上映，讲述奥利安·派克斯与 D-16 如何成为擎天柱与威震天。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Transformers_One",
+        "https://www.ithome.com/0/784/810.htm"
+      ]
+    },
+    {
+      "id": "film-one-cn",
+      "date": "2024-09-27",
+      "summary": "🎬 《变形金刚：起源》内地上映",
+      "description": "2024 年：《变形金刚：起源》在中国内地上映。",
+      "categories": [
+        "变形金刚"
+      ],
+      "sources": [
+        "https://www.ithome.com/0/798/740.htm"
+      ]
+    }
+  ]
+}

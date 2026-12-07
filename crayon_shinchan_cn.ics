@@ -1,0 +1,605 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ics.hackx64.eu.org//Crayon Shin-chan Milestones CN//ZH
+CALSCALE:GREGORIAN
+X-WR-CALNAME:蜡笔小新纪念日
+NAME:蜡笔小新纪念日
+X-WR-CALDESC:收录《蜡笔小新》原作漫画、TV 动画、历年剧
+ 场版等重要纪念日，以及原作者臼井仪人的生日与忌日
+ 。
+DESCRIPTION:收录《蜡笔小新》原作漫画、TV 动画、历年剧场
+ 版等重要纪念日，以及原作者臼井仪人的生日与忌日。
+X-WR-TIMEZONE:Asia/Tokyo
+X-APPLE-CALENDAR-COLOR:#F2A900
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:crayon-shinchan-manga-original-end@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20100205
+DTEND;VALUE=DATE:20100206
+RRULE:FREQ=YEARLY
+SUMMARY:📖 原作漫画完结纪念
+DESCRIPTION:2010 年：刊载最终话（第 1126 话）的《漫画Town》
+ 2010 年 3 月号发售，原作版《蜡笔小新》完结。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Crayon_Shin-chan
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-game-first@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19930409
+DTEND;VALUE=DATE:19930410
+RRULE:FREQ=YEARLY
+SUMMARY:🎮 首部游戏发售纪念
+DESCRIPTION:1993 年：系列首部电子游戏、Game Boy 版《蜡笔小
+ 新 我和小白是好朋友》发售。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Crayon_Shin-chan
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-manga-volume-1@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19920411
+DTEND;VALUE=DATE:19920412
+RRULE:FREQ=YEARLY
+SUMMARY:📚 单行本第 1 卷发售纪念
+DESCRIPTION:1992 年：双叶社出版的《蜡笔小新》单行本第 1 
+ 卷发售，比 TV 动画开播早两天。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://ja.wikipedia.org/wiki/%E3%82%AF%E3%83%AC%E3%83%A8%E3%83%B3%E3%8
+ 1%97%E3%82%93%E3%81%A1%E3%82%83%E3%82%93
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-anime-tv-premiere@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19920413
+DTEND;VALUE=DATE:19920414
+RRULE:FREQ=YEARLY
+SUMMARY:📺 TV 动画开播纪念
+DESCRIPTION:1992 年：TV 动画《蜡笔小新》在朝日电视台开播
+ ，最初安排在周一晚 7 点档。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://ja.wikipedia.org/wiki/%E3%82%AF%E3%83%AC%E3%83%A8%E3%83%B3%E3%8
+ 1%97%E3%82%93%E3%81%A1%E3%82%83%E3%82%93
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-04-henderland@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19960413
+DTEND;VALUE=DATE:19960414
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《亨德兰的大冒险》上映纪念
+DESCRIPTION:1996 年：剧场版第 4 作《蜡笔小新：亨德兰的大
+ 冒险》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-26-kung-fu-boys@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20180413
+DTEND;VALUE=DATE:20180414
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《功夫男孩～拉面大乱～》上映
+DESCRIPTION:2018 年：剧场版第 26 作《蜡笔小新：爆盛！功夫
+ 男孩～拉面大乱～》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-20-space-princess@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20120414
+DTEND;VALUE=DATE:20120415
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《我与宇宙公主》上映纪念
+DESCRIPTION:2012 年：剧场版第 20 作《蜡笔小新：呼风唤雨！
+ 我与宇宙公主》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-03-unkokusai@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19950415
+DTEND;VALUE=DATE:19950416
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《云黑斋的野心》上映纪念
+DESCRIPTION:1995 年：剧场版第 3 作《蜡笔小新：云黑斋的野
+ 心》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-14-amigo@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20060415
+DTEND;VALUE=DATE:20060416
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《跳吧！阿米哥！》上映纪念
+DESCRIPTION:2006 年：剧场版第 14 作《蜡笔小新：呼唤传说！
+ 跳吧！阿米哥！》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-25-shiriri@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20170415
+DTEND;VALUE=DATE:20170416
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《袭来！！宇宙人希里里》上映
+DESCRIPTION:2017 年：剧场版第 25 作《蜡笔小新：袭来！！宇
+ 宙人希里里》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-24-yumemy-world@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20160416
+DTEND;VALUE=DATE:20160417
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《梦境世界大突击》上映纪念
+DESCRIPTION:2016 年：剧场版第 24 作《蜡笔小新：爆睡！梦境
+ 世界大突击》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-07-onsen@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19990417
+DTEND;VALUE=DATE:19990418
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《温泉乐翻天大决战》上映
+DESCRIPTION:1999 年：剧场版第 7 作《蜡笔小新：爆发！温泉
+ 乐翻天大决战》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-12-kasukabe-boys@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20040417
+DTEND;VALUE=DATE:20040418
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《夕阳下的春日部男孩》上映
+DESCRIPTION:2004 年：剧场版第 12 作《蜡笔小新：呼风唤雨！
+ 夕阳下的春日部男孩》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-18-hanayome@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20100417
+DTEND;VALUE=DATE:20100418
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《呼风唤雨的我的新娘》上映
+DESCRIPTION:2010 年：剧场版第 18 作《蜡笔小新：超时空！呼
+ 风唤雨的我的新娘》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-06-buta-no-hizume@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19980418
+DTEND;VALUE=DATE:19980419
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《电击！猪蹄大作战》上映
+DESCRIPTION:1998 年：剧场版第 6 作《蜡笔小新：电击！猪蹄
+ 大作战》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-23-cactus@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20150418
+DTEND;VALUE=DATE:20150419
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《仙人掌大袭击》上映纪念
+DESCRIPTION:2015 年：剧场版第 23 作《蜡笔小新：我的搬家物
+ 语 仙人掌大袭击》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-05-tamatama@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19970419
+DTEND;VALUE=DATE:19970420
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《暗黑珠珠大追踪》上映纪念
+DESCRIPTION:1997 年：剧场版第 5 作《蜡笔小新：暗黑珠珠大
+ 追踪》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-11-yakiniku-road@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20030419
+DTEND;VALUE=DATE:20030420
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《光荣的烤肉之路》上映
+DESCRIPTION:2003 年：剧场版第 11 作《蜡笔小新：呼风唤雨！
+ 光荣的烤肉之路》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-16-kinpoko@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20080419
+DTEND;VALUE=DATE:20080420
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《金矛勇者》上映纪念
+DESCRIPTION:2008 年：剧场版第 16 作《蜡笔小新：超级呼风唤
+ 雨 金矛勇者》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-22-robo-tochan@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20140419
+DTEND;VALUE=DATE:20140420
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《逆袭的机器人爸爸》上映
+DESCRIPTION:2014 年：剧场版第 22 作《蜡笔小新：决一胜负！
+ 逆袭的机器人爸爸》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-27-honeymoon@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20190419
+DTEND;VALUE=DATE:20190420
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《新婚旅行飓风》上映纪念
+DESCRIPTION:2019 年：剧场版第 27 作《蜡笔小新：新婚旅行飓
+ 风～遗失的野原广志～》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-10-sengoku@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20020420
+DTEND;VALUE=DATE:20020421
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《战国大合战》上映纪念
+DESCRIPTION:2002 年：剧场版第 10 作《蜡笔小新：呼风唤雨！
+ 战国大合战》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-birthday-usui-yoshito@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19580421
+DTEND;VALUE=DATE:19580422
+RRULE:FREQ=YEARLY
+SUMMARY:🎂 臼井仪人生日
+DESCRIPTION:1958 年：《蜡笔小新》原作者臼井仪人出生于日
+ 本静冈县静冈市。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Yoshito_Usui
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-09-otona-teikoku@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20010421
+DTEND;VALUE=DATE:20010422
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《大人帝国的反击》上映纪念
+DESCRIPTION:2001 年：剧场版第 9 作《蜡笔小新：呼风唤雨！
+ 猛烈！大人帝国的反击》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-08-jungle@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20000422
+DTEND;VALUE=DATE:20000423
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《呼风唤雨的丛林》上映
+DESCRIPTION:2000 年：剧场版第 8 作《蜡笔小新：呼风唤雨的
+ 丛林》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-30-ninja@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20220422
+DTEND;VALUE=DATE:20220423
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《妖怪忍者珍风传》上映纪念
+DESCRIPTION:2022 年：剧场版第 30 作《蜡笔小新：妖怪忍者珍
+ 风传》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-02-buriburi@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19940423
+DTEND;VALUE=DATE:19940424
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《布里布里王国的秘宝》上映
+DESCRIPTION:1994 年：剧场版第 2 作《蜡笔小新：布里布里王
+ 国的秘宝》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-voice-shinnosuke-kobayashi@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20180706
+DTEND;VALUE=DATE:20180707
+RRULE:FREQ=YEARLY
+SUMMARY:🎙️ 小新第二代声优登场
+DESCRIPTION:2018 年：小林由美子接替矢岛晶子为野原新之助
+ 配音，从当天播出的一集起正式登场。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.j-cast.com/2018/07/06333276.html?p=all
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-01-action-kamen@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19930724
+DTEND;VALUE=DATE:19930725
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 首部剧场版上映纪念
+DESCRIPTION:1993 年：剧场版第 1 作《蜡笔小新：动感超人VS
+ 高叉魔王》在日本上映，此后几乎每年推出新作。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-29-tenkasu-gakuen@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20210730
+DTEND;VALUE=DATE:20210731
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《花之天下春日部学院》上映
+DESCRIPTION:2021 年：剧场版第 29 作《蜡笔小新：谜团！花之
+ 天下春日部学院》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-33-yokai-vacation@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20260731
+DTEND;VALUE=DATE:20260801
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《我的妖怪假期》上映纪念
+DESCRIPTION:2026 年：剧场版第 33 作《蜡笔小新：奇奇怪怪！
+ 我的妖怪假期》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-3dcg-shin-jigen@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20230804
+DTEND;VALUE=DATE:20230805
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 首部 3DCG 剧场版上映纪念
+DESCRIPTION:2023 年：系列首部 3DCG 剧场版《蜡笔小新：新次
+ 元！超能力大决战》在日本上映，不计入正式编号。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-32-kasukabe-dancers@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20250808
+DTEND;VALUE=DATE:20250809
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《灼热的春日部舞者》上映
+DESCRIPTION:2025 年：剧场版第 32 作《蜡笔小新：超华丽！灼
+ 热的春日部舞者》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-31-dinosaur-diary@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20240809
+DTEND;VALUE=DATE:20240810
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《我们的恐龙日记》上映纪念
+DESCRIPTION:2024 年：剧场版第 31 作《蜡笔小新：我们的恐龙
+ 日记》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-film-28-rakuga-kingdom@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20200911
+DTEND;VALUE=DATE:20200912
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《涂鸦王国》上映纪念
+DESCRIPTION:2020 年：剧场版第 28 作《蜡笔小新：激战！涂鸦
+ 王国和约四名勇者》在日本上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/List_of_Crayon_Shin-chan_films
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-usui-yoshito-memorial@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20090911
+DTEND;VALUE=DATE:20090912
+RRULE:FREQ=YEARLY
+SUMMARY:🕯️ 臼井仪人忌日
+DESCRIPTION:2009 年：原作者臼井仪人在荒船山登山时坠落身
+ 亡，终年 51 岁；遗体于 9 月 19 日被发现。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://en.wikipedia.org/wiki/Yoshito_Usui
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-himawari-birth-special@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19960927
+DTEND;VALUE=DATE:19960928
+RRULE:FREQ=YEARLY
+SUMMARY:👶 小葵诞生特别篇播出
+DESCRIPTION:1996 年：TV 特别篇《宝宝出生了》播出，野原家
+ 二女儿小葵在动画中诞生。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://ja.wikipedia.org/wiki/%E9%87%8E%E5%8E%9F%E3%81%B2%E3%81%BE%E3%8
+ 2%8F%E3%82%8A
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-himawari-named-episode@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:19961018
+DTEND;VALUE=DATE:19961019
+RRULE:FREQ=YEARLY
+SUMMARY:🌻 小葵命名篇播出纪念
+DESCRIPTION:1996 年：动画播出原创故事，在出生登记期限前
+ 为妹妹定下名字“小葵”（日文：向日葵）。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://ja.wikipedia.org/wiki/%E9%87%8E%E5%8E%9F%E3%81%B2%E3%81%BE%E3%8
+ 2%8F%E3%82%8A
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crayon-shinchan-china-dinosaur-diary@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20241123
+DTEND;VALUE=DATE:20241124
+RRULE:FREQ=YEARLY
+SUMMARY:🎬 《恐龙日记》内地上映纪念
+DESCRIPTION:2024 年：《蜡笔小新：我们的恐龙日记》在中国
+ 内地上映。
+CATEGORIES:蜡笔小新
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.ithome.com/0/807/088.htm
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
