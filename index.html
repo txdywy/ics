@@ -69,13 +69,26 @@
         </div>
       </dl>
       <div class="theme-picker" role="group" aria-labelledby="theme-picker-label">
-        <p id="theme-picker-label" class="theme-picker__label">换个主题皮肤 · 点点小伙伴</p>
-        <div id="theme-options" class="theme-picker__options"></div>
+        <div class="theme-picker__head">
+          <p id="theme-picker-label" class="theme-picker__label">换个主题皮肤 · 点点小伙伴</p>
+          <button id="theme-expand" class="theme-picker__expand" type="button" aria-expanded="false" aria-controls="theme-options">全部 <span id="theme-count">—</span> 位</button>
+        </div>
+        <div class="theme-picker__rail">
+          <button class="theme-picker__nudge theme-picker__nudge--back" type="button" data-nudge="-1" aria-label="往前看皮肤">‹</button>
+          <div id="theme-options" class="theme-picker__options"></div>
+          <button class="theme-picker__nudge theme-picker__nudge--forward" type="button" data-nudge="1" aria-label="往后看皮肤">›</button>
+        </div>
         <p id="mascot-bubble" class="mascot-bubble" aria-live="polite" hidden></p>
       </div>
     </div>
     <section class="upcoming" aria-labelledby="upcoming-title">
-      <h2 id="upcoming-title">接下来两周</h2>
+      <div class="upcoming__head">
+        <h2 id="upcoming-title">接下来两周</h2>
+        <div id="upcoming-scope" class="segmented" role="group" aria-label="接下来的范围" hidden>
+          <button type="button" data-scope="all" aria-pressed="true">全部</button>
+          <button type="button" data-scope="favorites" aria-pressed="false">★ 收藏</button>
+        </div>
+      </div>
       <ol id="upcoming-list" class="upcoming__list"><li class="upcoming__empty">正在加载……</li></ol>
     </section>
   </header>
@@ -134,8 +147,16 @@
       </div>
       <div class="month-overview__title-row">
         <h3 id="month-heading" aria-live="polite"></h3>
-        <div id="month-legend" class="month-legend" role="group" aria-label="在月历中显示的日历"></div>
+        <div id="legend-bar" class="legend-bar">
+          <p id="legend-summary" class="legend-bar__summary"></p>
+          <div class="legend-bar__actions">
+            <button type="button" class="legend-bar__quick" data-legend="all" aria-pressed="true">全部显示</button>
+            <button type="button" class="legend-bar__quick" data-legend="favorites" aria-pressed="false" hidden>只看收藏</button>
+            <button id="legend-toggle" class="legend-bar__toggle" type="button" aria-expanded="false" aria-controls="month-legend">挑选日历 <span aria-hidden="true">▾</span></button>
+          </div>
+        </div>
       </div>
+      <div id="month-legend" class="month-legend" role="group" aria-label="在月历中显示的日历" hidden></div>
       <div class="month-board">
       <div class="month-main">
       <div class="month-weekdays" aria-hidden="true">

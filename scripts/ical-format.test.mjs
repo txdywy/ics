@@ -4,7 +4,7 @@ import {readFile, readdir, writeFile, mkdtemp, rm, cp, stat} from 'node:fs/promi
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {editableCopy, parseCalendar, previewEvents, validatePublishedCalendar, countCalendarAlarms} from './ical-format.mjs';
+import {editableCopy, parseCalendar, previewEvents, validatePublishedCalendar, countCalendarAlarms, anniversarySince} from './ical-format.mjs';
 import {buildSite, generateCalendarIndex, renderIndexHtml, inlineJson} from './generate-calendars.mjs';
 
 const root = new URL('../',import.meta.url);
@@ -138,4 +138,19 @@ test('page rendering changes the version whenever an asset changes and refuses a
   assert.throws(()=>renderIndexHtml('<p></p>',{assets:{'assets/app.js':'one'}}),/app\.js/);
   assert.equal(inlineJson('{"a":"</script>&\u2028"}'),'{"a":"\\u003c/script\\u003e\\u0026\\u2028"}');
   assert.ok(renderIndexHtml(html,{dataJson:'{"a":"$`$\'"}'}).includes('{"a":"$`$\'"}</script>'));
+});
+
+test('anniversaries carry the year they began only when the description says so', () => {
+  const calendar = parseCalendar(fixture(
+    dated('乐队成军纪念日','19970329',['RRULE:FREQ=YEARLY','DESCRIPTION:1997 年 3 月 29 日，乐队正式成军。']),
+    dated('角色生日','20150501',['RRULE:FREQ=YEARLY','DESCRIPTION:2015 年设定的生日。']),
+    dated('没写年份','20100101',['RRULE:FREQ=YEARLY','DESCRIPTION:每年的这一天。']),
+    dated('年份不一致','20100202',['RRULE:FREQ=YEARLY','DESCRIPTION:2012 年起改为这一天。']),
+    dated('一次性','20200303',['DESCRIPTION:2020 年的一次活动。']),
+  ));
+  const since = Object.fromEntries(calendar.getAllSubcomponents('vevent').map(c => [c.getFirstPropertyValue('summary'), anniversarySince(c)]));
+  assert.deepEqual(since, {'乐队成军纪念日':1997,'角色生日':null,'没写年份':null,'年份不一致':null,'一次性':null});
+  const events = previewEvents(calendar,2027,2027);
+  assert.equal(events.find(e => e.summary === '乐队成军纪念日').since, 1997);
+  assert.ok(!('since' in events.find(e => e.summary === '没写年份')));
 });
