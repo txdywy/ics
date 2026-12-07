@@ -1,0 +1,397 @@
+{
+  "slug": "loona",
+  "file": "loona_cn.ics",
+  "calendar": {
+    "name": "本月少女 LOONA 纪念日",
+    "description": "本月少女（LOONA）十二位成员的生日、企划开启与出道纪念日、代表作和里程碑，生日条目注明成员现在的去向。",
+    "prodid": "-//ics.hackx64.eu.org//LOONA Milestones CN//ZH",
+    "color": "#4B5BC8",
+    "timezone": "Asia/Seoul"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Loona - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Loona"
+    },
+    {
+      "title": "LOONA Members Profile - Kprofiles",
+      "url": "https://kprofiles.com/loona-members-profile/"
+    },
+    {
+      "title": "LOONA: Where Are They Now? - Kprofiles",
+      "url": "https://kprofiles.com/loona-where-are-they-now/"
+    },
+    {
+      "title": "Artms - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Artms"
+    },
+    {
+      "title": "데뷔 준비 1년10개월 '이달의소녀' - 뉴시스",
+      "url": "https://www.newsis.com/view/NISX20180820_0000394824"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处；只收录已官宣的日程，传闻不收。一次性日程（演唱会、颁奖礼等）只在当年出现。",
+  "events": [
+    {
+      "id": "birthday-heejin",
+      "date": "2000-10-19",
+      "summary": "🎂 HeeJin 生日",
+      "description": "2000 年：LOONA 首位公开成员 HeeJin（本名전희진 Jeon Hee-jin）出生。截至 2026 年 12 月为 Modhaus 旗下组合 ARTMS 成员。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Heejin",
+        "https://kprofiles.com/loona-members-profile/",
+        "https://en.wikipedia.org/wiki/Artms"
+      ]
+    },
+    {
+      "id": "birthday-hyunjin",
+      "date": "2000-11-15",
+      "summary": "🎂 HyunJin 生日",
+      "description": "2000 年：LOONA 成员 HyunJin（本名김현진 Kim Hyun-jin）出生。原 Loossemble 队长；该团 2024 年 11 月与经纪公司合约结束后未再活动，她 2025 年创立个人厂牌 Triangle ENM，2026 年 5 月因健康原因退出乐队 Latency，现以个人身份活动。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hyunjin_(Loona_singer)",
+        "https://kprofiles.com/loona-where-are-they-now/"
+      ]
+    },
+    {
+      "id": "birthday-haseul",
+      "date": "1997-08-18",
+      "summary": "🎂 HaSeul（夏瑟）生日",
+      "description": "1997 年：LOONA 队长 HaSeul（本名조하슬 Cho Ha-seul）出生。现为 ARTMS 成员，2026 年 8 月起因肩部手术缺席 ARTMS《Hyper-Ego》宣传。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Haseul",
+        "https://kprofiles.com/loona-members-profile/",
+        "https://www.koreatimes.co.kr/entertainment/k-pop/20260805/reshuffled-lineups-solo-returns-wave-of-debuts-define-augusts-k-pop-releases"
+      ]
+    },
+    {
+      "id": "birthday-yeojin",
+      "date": "2002-11-11",
+      "summary": "🎂 YeoJin 生日",
+      "description": "2002 年：LOONA 忙内 YeoJin（本名임여진 Im Yeo-jin）出生于大邱。2026 年 1 月签约 MUMW 以个人歌手身份活动，6 月起使用新活动名「여진(L∞na)」。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Yeojin",
+        "https://www.starnewskorea.com/en/star/2026/01/26/2026012610572879250",
+        "https://sports.khan.co.kr/en/article/202606231916027/"
+      ]
+    },
+    {
+      "id": "birthday-vivi",
+      "date": "1996-12-09",
+      "summary": "🎂 ViVi（黄珈熙）生日",
+      "description": "1996 年：LOONA 香港籍成员 ViVi（本名黄珈熙 Wong Ka-hei，亦作黄嘉熙）出生。原 Loossemble 成员；截至 2026 年未见公开宣布的新经纪公司或团体活动。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/loona-members-profile/",
+        "https://kprofiles.com/loona-where-are-they-now/",
+        "https://www.ntdtv.com/gb/2020/03/13/a102798865.html"
+      ]
+    },
+    {
+      "id": "birthday-kimlip",
+      "date": "1999-02-10",
+      "summary": "🎂 Kim Lip 生日",
+      "description": "1999 年：LOONA 成员、小分队 ODD EYE CIRCLE 队长 Kim Lip（本名김정은 Kim Jung-eun）出生。现为 ARTMS 成员。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kim_Lip",
+        "https://kprofiles.com/loona-members-profile/",
+        "https://en.wikipedia.org/wiki/Artms"
+      ]
+    },
+    {
+      "id": "birthday-jinsoul",
+      "date": "1997-06-13",
+      "summary": "🎂 JinSoul 生日",
+      "description": "1997 年：LOONA 成员 JinSoul（本名정진솔 Jeong Jin-sol）出生。现为 ARTMS 成员。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jinsoul",
+        "https://kprofiles.com/loona-members-profile/",
+        "https://en.wikipedia.org/wiki/Artms"
+      ]
+    },
+    {
+      "id": "birthday-choerry",
+      "date": "2001-06-04",
+      "summary": "🎂 Choerry 生日",
+      "description": "2001 年：LOONA 成员 Choerry（本名최예림 Choi Ye-rim）出生。现为 ARTMS 成员。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Choerry",
+        "https://kprofiles.com/loona-members-profile/",
+        "https://en.wikipedia.org/wiki/Artms"
+      ]
+    },
+    {
+      "id": "birthday-yves",
+      "date": "1997-05-24",
+      "summary": "🎂 Yves（河秀映）生日",
+      "description": "1997 年：LOONA 成员、小分队 yyxy 队长 Yves（本名하수영 Ha Soo-young）出生于釜山。现为 PAIX PER MIL 旗下个人歌手，2026 年 4 月发行第四张迷你专辑《Nail》。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Yves_(singer)",
+        "https://kprofiles.com/loona-members-profile/",
+        "https://kprofiles.com/loona-where-are-they-now/"
+      ]
+    },
+    {
+      "id": "birthday-chuu",
+      "date": "1999-10-20",
+      "summary": "🎂 Chuu 生日",
+      "description": "1999 年：LOONA 第 10 位公开成员 Chuu（本名김지우 Kim Ji-woo）出生。现为个人歌手兼演员，2026 年 9 月起由其创立的 Chu Company 负责经纪事务。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chuu",
+        "https://kprofiles.com/loona-members-profile/"
+      ]
+    },
+    {
+      "id": "birthday-gowon",
+      "date": "2000-11-19",
+      "summary": "🎂 Go Won（朴彩嫚）生日",
+      "description": "2000 年：LOONA 成员 Go Won（本名박채원 朴彩嫚 Park Chae-won）出生。原 Loossemble 成员，2026 年 1 月签约 PLFIL，开展音乐与演技活动。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://kprofiles.com/loona-members-profile/",
+        "https://www.allkpop.com/article/2026/01/former-loona-member-go-won-signs-with-plfil-entertainment",
+        "https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%9B%90_(%EA%B0%80%EC%88%98)"
+      ]
+    },
+    {
+      "id": "birthday-hyeju",
+      "date": "2001-11-13",
+      "summary": "🎂 HyeJu 生日",
+      "description": "2001 年：LOONA 成员 HyeJu（本名손혜주 Son Hye-ju，原艺名 Olivia Hye）出生。原 Loossemble 成员；截至 2026 年未见公开宣布的新经纪公司或团体活动。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hyeju",
+        "https://kprofiles.com/loona-members-profile/",
+        "https://kprofiles.com/loona-where-are-they-now/"
+      ]
+    },
+    {
+      "id": "predebut-project-start",
+      "date": "2016-10-05",
+      "summary": "✨ 「本月少女」企划开启",
+      "description": "2016 年：首位成员 HeeJin 发行个人单曲专辑《HeeJin》及主打曲〈ViViD〉，LOONA 此后约每月公开一名成员的预出道企划正式展开（HeeJin 已于 9 月 26 日公布为首位成员）。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Heejin",
+        "https://www.newsis.com/view/NISX20180820_0000394824",
+        "https://en.wikipedia.org/wiki/Loona"
+      ]
+    },
+    {
+      "id": "debut-concert-loonabirth",
+      "date": "2018-08-19",
+      "summary": "🎫 出道演唱会 LOONAbirth",
+      "description": "2018 年：12 人完整体在首尔奥林匹克大厅举行出道演唱会《LOONAbirth》，约 3,000 席售罄；部分资料（如韩文维基）也以这一天作为出道日。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.newsis.com/view/NISX20180820_0000394824",
+        "https://kpopping.com/profiles/group/LOONA",
+        "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%8B%AC%EC%9D%98_%EC%86%8C%EB%85%80"
+      ]
+    },
+    {
+      "id": "debut-anniversary",
+      "date": "2018-08-20",
+      "summary": "🎤 LOONA 出道纪念日",
+      "description": "2018 年：LOONA 以 12 人完整体发行首张迷你专辑《[+ +]》正式出道，主打曲〈Hi High〉。（前一天举行出道演唱会，故也有资料记为 8 月 19 日。）",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hi_High",
+        "https://www.newsis.com/view/NISX20180820_0000394824",
+        "https://en.wikipedia.org/wiki/Loona"
+      ]
+    },
+    {
+      "id": "release-butterfly",
+      "date": "2019-02-19",
+      "summary": "💿 〈Butterfly〉发行纪念",
+      "description": "2019 年：发行《[+ +]》改版专辑《[X X]》，主打曲〈Butterfly〉，在美国 Billboard World Digital Song Sales 榜初登场第 6 名，后入选 Melon 历代 K-pop 百大歌曲。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Butterfly_(Loona_song)"
+      ]
+    },
+    {
+      "id": "release-so-what",
+      "date": "2020-02-05",
+      "summary": "💿 《[#]》/〈So What〉发行纪念",
+      "description": "2020 年：发行第二张迷你专辑《[#]》，主打曲〈So What〉；专辑初登场 Gaon 专辑榜第 2 名。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hash_(EP)",
+        "https://en.wikipedia.org/wiki/So_What_(Loona_song)"
+      ]
+    },
+    {
+      "id": "first-music-show-win",
+      "date": "2020-03-12",
+      "summary": "🏆 首个音乐节目一位",
+      "description": "2020 年：LOONA 凭〈So What〉在 Mnet《M Countdown》拿下出道后首个音乐节目一位。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1387868wpp/watch-loona-takes-1st-ever-music-show-win-with-so-what-on-m-countdown-performances-by-itzy-victon-and-more",
+        "https://en.wikipedia.org/wiki/So_What_(Loona_song)"
+      ]
+    },
+    {
+      "id": "release-12-00",
+      "date": "2020-10-19",
+      "summary": "💿 《[12:00]》/〈Why Not?〉发行纪念",
+      "description": "2020 年：发行第三张迷你专辑《[12:00]》，主打曲〈Why Not?〉；专辑登顶 Billboard Heatseekers Albums，World Albums 最高第 4 名。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/12:00_(EP)"
+      ]
+    },
+    {
+      "id": "billboard-200-entry",
+      "date": "2020-11-02",
+      "summary": "✨ 首次进入 Billboard 200",
+      "description": "2020 年：《[12:00]》以第 112 名进入美国 Billboard 200（榜单期为 11 月 7 日，11 月 2 日公布），是 LOONA 首次登上该榜。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1435376wpp/loona-scores-their-1st-billboard-200-entry-with-1200",
+        "https://www.allkpop.com/article/2020/11/loona-scores-their-first-billboard-200-entry-with-1200-midnight",
+        "https://en.wikipedia.org/wiki/12:00_(EP)"
+      ]
+    },
+    {
+      "id": "release-ptt",
+      "date": "2021-06-28",
+      "summary": "💿 《[&]》/〈PTT (Paint The Town)〉发行纪念",
+      "description": "2021 年：发行第四张迷你专辑《[&]》，主打曲〈PTT (Paint The Town)〉；该曲成为 LOONA 首支进入 Gaon 数字榜的歌曲。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/PTT_(Paint_the_Town)",
+        "https://en.wikipedia.org/wiki/%26_(Loona_EP)"
+      ]
+    },
+    {
+      "id": "ptt-first-win",
+      "date": "2021-07-06",
+      "summary": "🏆 〈PTT〉首个音乐节目一位",
+      "description": "2021 年：〈PTT (Paint The Town)〉在 SBS MTV《THE SHOW》拿下一位，是该曲的首个音乐节目一位。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1478097wpp/watch-loona-takes-tearful-1st-win-for-ptt-paint-the-town-on-the-show-performances-by-brave-girls-a-c-e-alexa-and-more",
+        "https://en.wikipedia.org/wiki/PTT_(Paint_the_Town)"
+      ]
+    },
+    {
+      "id": "japan-debut",
+      "date": "2021-09-15",
+      "summary": "✨ 日本出道纪念日",
+      "description": "2021 年：LOONA 发行日本出道单曲〈Hula Hoop〉/〈Star Seed〉，正式进军日本。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Loona"
+      ]
+    },
+    {
+      "id": "release-flip-that",
+      "date": "2022-06-20",
+      "summary": "💿 《Flip That》发行纪念",
+      "description": "2022 年：发行夏日特别迷你专辑《Flip That》，同名主打曲于 6 月 28 日拿下《THE SHOW》一位；此前 LOONA 在《Queendom 2》决赛（6 月 2 日）获得亚军。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flip_That",
+        "https://soompi.com/article/1533270wpp/watch-loona-takes-1st-win-for-flip-that-on-the-show-performances-by-ateez-kep1er-kard-and-more"
+      ]
+    },
+    {
+      "id": "world-tour-opening",
+      "date": "2022-08-01",
+      "summary": "🎫 首次世界巡演开幕",
+      "description": "2022 年：首次世界巡演《LOONATHEWORLD》在美国洛杉矶 The Wiltern 开幕，共 22 场，覆盖北美、欧洲与亚洲，2023 年 3 月 3 日于东京收官。",
+      "categories": [
+        "LOONA",
+        "K-pop"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Loonatheworld_Tour"
+      ]
+    }
+  ]
+}
