@@ -12,6 +12,7 @@ export const CATEGORIES = {
   fantasy: { id: 'fantasy', label: '影视 / 魔法', emoji: '✨', colors: ['#d9ccff', '#b8e6ff'] },
   music: { id: 'music', label: '音乐 / 演出', emoji: '🎵', colors: ['#ffd1ba', '#ffe680'] },
   kpop: { id: 'kpop', label: 'K-pop 女团', emoji: '💖', colors: ['#ffd6ea', '#e2dcff'] },
+  tech: { id: 'tech', label: '科技 / 数码', emoji: '💻', colors: ['#dce9fb', '#eef1f6'] },
   game: { id: 'game', label: '游戏 / 二次元', emoji: '🎮', colors: ['#c9f0e6', '#d9e4ff'] },
   birthday: { id: 'birthday', label: '生日 / 纪念日', emoji: '🎂', colors: ['#ffe2f2', '#d8f8e1'] },
   other: { id: 'other', label: '其他', emoji: '🗓️', colors: ['#dce8ff', '#f4e4ff'] },
@@ -34,6 +35,7 @@ export const CALENDAR_VISUALS = {
   'le_sserafim_cn.ics': { emoji: '🔥', colors: ['#ffd9c2', '#fff0c4'], accent: '#d4561f', mascot: 'flame' },
   'illit_cn.ics': { emoji: '🧲', colors: ['#ffd6ea', '#fff3c4'], accent: '#e0559a', mascot: 'magnet' },
   'rescene_cn.ics': { emoji: '🌸', colors: ['#cff0e4', '#ffe2ec'], accent: '#2e957a', mascot: 'perfume' },
+  'apple_cn.ics': { emoji: '📱', colors: ['#d8e7fb', '#eef1f6'], accent: '#0a62cf', mascot: 'gizmo' },
 };
 
 function getGeneratedYear(generatedAt) {
@@ -108,6 +110,12 @@ export function inferCategory(fileName, icsContent) {
 
   if (haystack.includes('genshin') || haystack.includes('原神') || haystack.includes('hoyoverse')) {
     return CATEGORIES.game;
+  }
+
+  // Before music: the Apple feed mentions Apple Music. The Chiikawa file name
+  // says "Apple兼容", so match the brand in Chinese or the company name only.
+  if (haystack.includes('苹果') || haystack.includes('apple inc')) {
+    return CATEGORIES.tech;
   }
 
   if (haystack.includes('k-pop') || haystack.includes('kpop') || haystack.includes('女团')) {

@@ -67,6 +67,10 @@ export const SHARE_CONFIG = {
     slug: 'rescene',
     highlights: ['RESCENE 出道纪念日', 'LOVE ATTACK', 'Woni', 'Minami', 'Zena'],
   },
+  'apple_cn.ics': {
+    slug: 'apple',
+    highlights: ['苹果公司创立', 'Macintosh 发布', 'iPod 发布', '📱 iPhone 发布', 'iPad 发布'],
+  },
 };
 
 // Bump when the poster layout changes, so committed images count as stale.
@@ -87,6 +91,7 @@ const POSTER_LINES = {
   flame: 'FEARNOT，无所畏惧！',
   magnet: '好日子都被我吸过来啦',
   perfume: '每张专辑都有自己的香气',
+  gizmo: 'One more thing',
 };
 
 // A mascot as a standalone SVG document, for the image renderer.

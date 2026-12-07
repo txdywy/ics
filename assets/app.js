@@ -173,6 +173,22 @@ export const MASCOTS = {
       ${face(78, 13)}
       <g transform="translate(90 92)"><circle cx="0" cy="-8" r="6" fill="#ffb3c7"/><circle cx="7.6" cy="-2.5" r="6" fill="#ffb3c7"/><circle cx="4.7" cy="6.5" r="6" fill="#ffb3c7"/><circle cx="-4.7" cy="6.5" r="6" fill="#ffb3c7"/><circle cx="-7.6" cy="-2.5" r="6" fill="#ffb3c7"/><circle cx="0" cy="0" r="4" fill="#ffe066"/></g>`,
   },
+  gizmo: {
+    name: '芽芽', theme: '数码果园',
+    lines: ['One more thing… 今天是纪念日！', '发布会的日子我都存好了', '电量满格，准备开箱', '芽芽也想换新机'],
+    art: `<path d="M60 26 V15" fill="none"/>
+      <path d="M60 17 C53 8 44 9 43 14 C47 19 54 19 60 17Z" fill="#5cbf5a"/>
+      <path d="M60 15 C66 5 76 6 77 11 C73 17 66 17 60 15Z" fill="#7fd36b"/>
+      <rect x="30" y="25" width="60" height="88" rx="17" fill="#e9edf3"/>
+      <rect x="37" y="34" width="46" height="66" rx="10" fill="#22324f"/>
+      <rect x="52" y="38.5" width="16" height="4.5" rx="2.2" fill="${INK}" stroke="none"/>
+      <ellipse cx="50" cy="62" rx="4.6" ry="5.6" fill="#bfe3ff" stroke="none"/><ellipse cx="70" cy="62" rx="4.6" ry="5.6" fill="#bfe3ff" stroke="none"/>
+      <circle cx="51.8" cy="59.6" r="1.7" fill="#fff" stroke="none"/><circle cx="71.8" cy="59.6" r="1.7" fill="#fff" stroke="none"/>
+      <ellipse cx="43" cy="72" rx="5.2" ry="3" fill="#ff9ab8" stroke="none" opacity=".75"/><ellipse cx="77" cy="72" rx="5.2" ry="3" fill="#ff9ab8" stroke="none" opacity=".75"/>
+      <path d="M55 71 q2.5 3.2 5 0 q2.5 3.2 5 0" fill="none" stroke="#bfe3ff" stroke-width="2.4"/>
+      <rect x="52" y="91" width="16" height="3" rx="1.5" fill="#bfe3ff" stroke="none"/>
+      ${sparkle(103, 32, 8, '#4f9bff')}${sparkle(16, 94, 6, '#ffd75e')}`,
+  },
   pagey: {
     name: '日历本', theme: '暖心书架',
     lines: ['点我换个主题吧', '每一天都值得纪念', '翻开新的一页吧', '我会把好日子都记下来'],
@@ -183,7 +199,7 @@ export const MASCOTS = {
   },
 };
 
-const CATEGORY_MASCOTS = {cute: 'dango', fantasy: 'owl', music: 'guitar', game: 'star', kpop: 'heartpop'};
+const CATEGORY_MASCOTS = {cute: 'dango', fantasy: 'owl', music: 'guitar', game: 'star', kpop: 'heartpop', tech: 'gizmo'};
 
 export function mascotFor(calendar) {
   const named = calendar?.visual?.mascot;

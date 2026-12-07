@@ -354,6 +354,7 @@ MOTIFS = {
     "fantasy": ["star", "sparkle", "moon", "star"],
     "music": ["note", "sparkle", "note", "dot"],
     "kpop": ["heart", "note", "sparkle", "heart"],
+    "tech": ["sparkle", "dot", "star", "sparkle"],
     "game": ["sparkle", "star", "sparkle", "dot"],
     "site": ["heart", "star", "note", "sparkle"],
 }
