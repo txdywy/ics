@@ -1,0 +1,270 @@
+{
+  "slug": "openai",
+  "file": "openai_cn.ics",
+  "calendar": {
+    "name": "OpenAI 纪念日",
+    "description": "OpenAI 成立，GPT 系列、ChatGPT、DALL·E、Whisper、Sora、o1 推理模型等发布纪念日，以及首届 DevDay 和公司架构调整等里程碑。",
+    "prodid": "-//ics.hackx64.eu.org//OpenAI Milestones CN//ZH",
+    "color": "#10A37F",
+    "timezone": "America/Los_Angeles"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "OpenAI (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/OpenAI"
+    },
+    {
+      "title": "OpenAI News",
+      "url": "https://openai.com/news/"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处，日期按事件发生地的当地日期。发布会、开发者大会等日期以公司正式公布为准，公布后再以 once 事件加入；传闻不收。",
+  "events": [
+    {
+      "id": "founded-20151211",
+      "date": "2015-12-11",
+      "summary": "🌱 OpenAI 宣布成立",
+      "description": "2015 年：OpenAI 以非营利研究机构的身份宣布成立。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/introducing-openai/",
+        "https://en.wikipedia.org/wiki/OpenAI"
+      ]
+    },
+    {
+      "id": "gpt-2-20190214",
+      "date": "2019-02-14",
+      "summary": "📝 GPT-2 发布",
+      "description": "2019 年：OpenAI 公布语言模型 GPT-2，起初只分阶段开放。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/better-language-models/"
+      ]
+    },
+    {
+      "id": "openai-lp-20190311",
+      "date": "2019-03-11",
+      "summary": "🏛️ 成立 OpenAI LP",
+      "description": "2019 年：成立「利润封顶」的 OpenAI LP，由非营利机构控制。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/openai-lp/"
+      ]
+    },
+    {
+      "id": "gpt-3-20200528",
+      "date": "2020-05-28",
+      "summary": "📄 GPT-3 论文发布",
+      "description": "2020 年：GPT-3 论文《Language Models are Few-Shot Learners》上传 arXiv。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/2005.14165"
+      ]
+    },
+    {
+      "id": "dall-e-20210105",
+      "date": "2021-01-05",
+      "summary": "🎨 DALL·E 发布",
+      "description": "2021 年：文字生成图像模型 DALL·E 发布。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/dall-e/",
+        "https://en.wikipedia.org/wiki/DALL-E"
+      ]
+    },
+    {
+      "id": "codex-20210810",
+      "date": "2021-08-10",
+      "summary": "👩‍💻 Codex 开放测试",
+      "description": "2021 年：代码模型 Codex 通过 API 开放测试。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/openai-codex/"
+      ]
+    },
+    {
+      "id": "dall-e-2-20220406",
+      "date": "2022-04-06",
+      "summary": "🖼️ DALL·E 2 发布",
+      "description": "2022 年：DALL·E 2 发布。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/DALL-E"
+      ]
+    },
+    {
+      "id": "whisper-20220921",
+      "date": "2022-09-21",
+      "summary": "🎙️ Whisper 开源",
+      "description": "2022 年：语音识别模型 Whisper 开源。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/whisper/"
+      ]
+    },
+    {
+      "id": "chatgpt-20221130",
+      "date": "2022-11-30",
+      "summary": "💬 ChatGPT 上线",
+      "description": "2022 年：ChatGPT 以研究预览的形式上线。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/chatgpt/"
+      ]
+    },
+    {
+      "id": "gpt-4-20230314",
+      "date": "2023-03-14",
+      "summary": "🧠 GPT-4 发布",
+      "description": "2023 年：GPT-4 发布，可以读图。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/gpt-4-research/",
+        "https://en.wikipedia.org/wiki/OpenAI"
+      ]
+    },
+    {
+      "id": "chatgpt-ios-20230518",
+      "date": "2023-05-18",
+      "summary": "📱 ChatGPT iOS App 上线",
+      "description": "2023 年：ChatGPT 的 iPhone App 上线。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/introducing-the-chatgpt-app-for-ios/"
+      ]
+    },
+    {
+      "id": "devday-20231106",
+      "date": "2023-11-06",
+      "summary": "🛠️ 首届 DevDay",
+      "description": "2023 年：首届开发者大会 DevDay 在旧金山举行，发布 GPT-4 Turbo 和 Assistants API。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/new-models-and-developer-products-announced-at-devday/"
+      ]
+    },
+    {
+      "id": "sora-preview-20240215",
+      "date": "2024-02-15",
+      "summary": "🎬 Sora 首次亮相",
+      "description": "2024 年：文字生成视频模型 Sora 首次公开演示。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sora_(text-to-video_model)"
+      ]
+    },
+    {
+      "id": "gpt-4o-20240513",
+      "date": "2024-05-13",
+      "summary": "🗣️ GPT-4o 发布",
+      "description": "2024 年：能同时处理文字、语音和图像的 GPT-4o 发布。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/hello-gpt-4o/"
+      ]
+    },
+    {
+      "id": "o1-20240912",
+      "date": "2024-09-12",
+      "summary": "🤔 o1 推理模型发布",
+      "description": "2024 年：第一款推理模型 o1-preview 发布。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/introducing-openai-o1-preview/"
+      ]
+    },
+    {
+      "id": "sora-20241209",
+      "date": "2024-12-09",
+      "summary": "🎞️ Sora 向公众开放",
+      "description": "2024 年：Sora 向公众开放。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/sora-is-here/",
+        "https://en.wikipedia.org/wiki/Sora_(text-to-video_model)"
+      ]
+    },
+    {
+      "id": "operator-20250123",
+      "date": "2025-01-23",
+      "summary": "🤖 Operator 智能体预览",
+      "description": "2025 年：能操作网页的智能体 Operator 开放研究预览。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/introducing-operator/"
+      ]
+    },
+    {
+      "id": "gpt-5-20250807",
+      "date": "2025-08-07",
+      "summary": "🚀 GPT-5 发布",
+      "description": "2025 年：GPT-5 发布。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/introducing-gpt-5/"
+      ]
+    },
+    {
+      "id": "recap-20251028",
+      "date": "2025-10-28",
+      "summary": "🏢 完成架构调整",
+      "description": "2025 年：OpenAI 完成重组，营利部门改为公益公司（PBC），由 OpenAI 基金会控制。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/index/built-to-benefit-everyone/",
+        "https://en.wikipedia.org/wiki/OpenAI"
+      ]
+    },
+    {
+      "id": "gpt-6-20261007",
+      "date": "2026-10-07",
+      "summary": "🌍 GPT-6 向全球用户推出",
+      "description": "2026 年：GPT-6 向全球 ChatGPT 用户推出，付费用户先用上，免费用户次日开放；一个月前已先向部分付费用户分批开放。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://openai.com/th-TH/index/gpt-6-for-everyone/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "slug": "anthropic",
+  "file": "anthropic_cn.ics",
+  "calendar": {
+    "name": "Anthropic 纪念日",
+    "description": "Anthropic 首次公开亮相，Claude 历代模型、负责任扩展政策、MCP、Claude Code 等发布纪念日。",
+    "prodid": "-//ics.hackx64.eu.org//Anthropic Milestones CN//ZH",
+    "color": "#D97757",
+    "timezone": "America/Los_Angeles"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Anthropic (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Anthropic"
+    },
+    {
+      "title": "Claude (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Claude_(language_model)"
+    },
+    {
+      "title": "Anthropic News",
+      "url": "https://www.anthropic.com/news/"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处，日期按事件发生地的当地日期。发布会、开发者大会等日期以公司正式公布为准，公布后再以 once 事件加入；传闻不收。",
+  "events": [
+    {
+      "id": "debut-20210528",
+      "date": "2021-05-28",
+      "summary": "🌱 Anthropic 首次公开亮相",
+      "description": "2021 年：Anthropic 宣布完成 1.24 亿美元 A 轮融资，这是公司第一次公开发布消息。公司由达里奥·阿莫代伊和丹妮拉·阿莫代伊等人在 2021 年创立。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems",
+        "https://en.wikipedia.org/wiki/Anthropic"
+      ]
+    },
+    {
+      "id": "claude-20230314",
+      "date": "2023-03-14",
+      "summary": "💬 Claude 发布",
+      "description": "2023 年：第一代 Claude 通过聊天界面和 API 开放。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://www.anthropic.com/news/introducing-claude"
+      ]
+    },
+    {
+      "id": "claude-2-20230711",
+      "date": "2023-07-11",
+      "summary": "📝 Claude 2 发布",
+      "description": "2023 年：Claude 2 发布，并推出 claude.ai 网页版。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://www.anthropic.com/news/claude-2"
+      ]
+    },
+    {
+      "id": "rsp-20230919",
+      "date": "2023-09-19",
+      "summary": "📜 负责任扩展政策发布",
+      "description": "2023 年：Anthropic 发布负责任扩展政策（RSP），按模型能力分级设定安全措施。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://www.anthropic.com/news/anthropics-responsible-scaling-policy"
+      ]
+    },
+    {
+      "id": "claude-3-20240304",
+      "date": "2024-03-04",
+      "summary": "🎼 Claude 3 系列发布",
+      "description": "2024 年：Claude 3 Haiku、Sonnet、Opus 三款模型发布。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://www.anthropic.com/news/claude-3-family"
+      ]
+    },
+    {
+      "id": "claude-3-5-20240620",
+      "date": "2024-06-20",
+      "summary": "✨ Claude 3.5 Sonnet 与 Artifacts",
+      "description": "2024 年：Claude 3.5 Sonnet 发布，同时推出 Artifacts。Anthropic 官网页面按协调世界时记为 6 月 21 日。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Claude_(language_model)",
+        "https://www.anthropic.com/news/claude-3-5-sonnet"
+      ]
+    },
+    {
+      "id": "computer-use-20241022",
+      "date": "2024-10-22",
+      "summary": "🖱️ 计算机使用功能公测",
+      "description": "2024 年：升级版 Claude 3.5 Sonnet 和 Claude 3.5 Haiku 发布，Claude 开始公测操作电脑的能力。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://www.anthropic.com/news/3-5-models-and-computer-use"
+      ]
+    },
+    {
+      "id": "mcp-20241125",
+      "date": "2024-11-25",
+      "summary": "🔌 MCP 开源",
+      "description": "2024 年：开放标准 Model Context Protocol（MCP）开源，用来连接 AI 和外部数据与工具。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://www.anthropic.com/news/model-context-protocol"
+      ]
+    },
+    {
+      "id": "claude-3-7-20250224",
+      "date": "2025-02-24",
+      "summary": "🧑‍💻 Claude 3.7 Sonnet 与 Claude Code",
+      "description": "2025 年：Claude 3.7 Sonnet 发布，命令行编程工具 Claude Code 开放研究预览。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://www.anthropic.com/news/claude-3-7-sonnet"
+      ]
+    },
+    {
+      "id": "claude-4-20250522",
+      "date": "2025-05-22",
+      "summary": "🚀 Claude 4 发布",
+      "description": "2025 年：Claude Opus 4 和 Claude Sonnet 4 发布，Claude Code 正式上线。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://www.anthropic.com/news/claude-4"
+      ]
+    },
+    {
+      "id": "sonnet-4-5-20250929",
+      "date": "2025-09-29",
+      "summary": "🛠️ Claude Sonnet 4.5 发布",
+      "description": "2025 年：Claude Sonnet 4.5 发布。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://www.anthropic.com/news/claude-sonnet-4-5"
+      ]
+    },
+    {
+      "id": "opus-4-5-20251124",
+      "date": "2025-11-24",
+      "summary": "🧠 Claude Opus 4.5 发布",
+      "description": "2025 年：Claude Opus 4.5 发布。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://www.anthropic.com/news/claude-opus-4-5"
+      ]
+    },
+    {
+      "id": "opus-4-6-20260205",
+      "date": "2026-02-05",
+      "summary": "🧠 Claude Opus 4.6 发布",
+      "description": "2026 年：Claude Opus 4.6 发布。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://www.anthropic.com/news/claude-opus-4-6"
+      ]
+    },
+    {
+      "id": "fable-5-20260609",
+      "date": "2026-06-09",
+      "summary": "📖 Claude Fable 5 发布",
+      "description": "2026 年：Claude Fable 5 向公众发布。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+      ]
+    },
+    {
+      "id": "opus-5-20260724",
+      "date": "2026-07-24",
+      "summary": "🧠 Claude Opus 5 发布",
+      "description": "2026 年：Claude Opus 5 发布。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://fortune.com/2026/07/24/anthropic-debuts-claude-opus-5-with-feature-that-lets-users-toggle-between-cost-and-capability/",
+        "https://en.wikipedia.org/wiki/Claude_(language_model)"
+      ]
+    }
+  ]
+}

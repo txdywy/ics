@@ -1,0 +1,286 @@
+{
+  "slug": "tesla",
+  "file": "tesla_cn.ics",
+  "calendar": {
+    "name": "特斯拉纪念日",
+    "description": "特斯拉成立和上市，Roadster、Model S、Model 3、Model X、Model Y、Cybertruck 的亮相和首批交付纪念日，超级充电网络、上海和柏林超级工厂、Robotaxi 等里程碑。",
+    "prodid": "-//ics.hackx64.eu.org//Tesla Milestones CN//ZH",
+    "color": "#CC0000",
+    "timezone": "America/Los_Angeles"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Tesla, Inc. (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Tesla,_Inc."
+    },
+    {
+      "title": "History of Tesla (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/History_of_Tesla_Inc."
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处，日期按事件发生地的当地日期。发布会、开发者大会等日期以公司正式公布为准，公布后再以 once 事件加入；传闻不收。",
+  "events": [
+    {
+      "id": "founded-20030701",
+      "date": "2003-07-01",
+      "summary": "🔌 Tesla Motors 成立",
+      "description": "2003 年：马丁·艾伯哈德和马克·塔彭宁注册成立 Tesla Motors。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_Tesla_Inc."
+      ]
+    },
+    {
+      "id": "roadster-20060719",
+      "date": "2006-07-19",
+      "summary": "🏎️ Roadster 亮相",
+      "description": "2006 年：第一款车型 Roadster 在圣莫尼卡机场亮相。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tesla_Roadster_(first_generation)"
+      ]
+    },
+    {
+      "id": "model-s-proto-20090326",
+      "date": "2009-03-26",
+      "summary": "🚗 Model S 原型亮相",
+      "description": "2009 年：Model S 原型车在加州霍桑亮相。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tesla_Model_S"
+      ]
+    },
+    {
+      "id": "ipo-20100629",
+      "date": "2010-06-29",
+      "summary": "📈 特斯拉上市",
+      "description": "2010 年：特斯拉在纳斯达克上市。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_Tesla_Inc."
+      ]
+    },
+    {
+      "id": "model-s-20120622",
+      "date": "2012-06-22",
+      "summary": "🚗 Model S 首批交付",
+      "description": "2012 年：Model S 在弗里蒙特工厂交付首批车主。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://ir.tesla.com/press-release/tesla-motors-delivers-worlds-first-premium-electric-sedan"
+      ]
+    },
+    {
+      "id": "supercharger-20120924",
+      "date": "2012-09-24",
+      "summary": "⚡ 超级充电网络亮相",
+      "description": "2012 年：超级充电网络亮相，首批 6 座充电站位于加州。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tesla_Supercharger"
+      ]
+    },
+    {
+      "id": "model-x-20150929",
+      "date": "2015-09-29",
+      "summary": "🦅 Model X 发布并交付",
+      "description": "2015 年：鹰翼门 SUV Model X 发布，同场交付首批车主。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tesla_Model_X"
+      ]
+    },
+    {
+      "id": "model-3-unveil-20160331",
+      "date": "2016-03-31",
+      "summary": "🚙 Model 3 亮相",
+      "description": "2016 年：Model 3 亮相并开放预订。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tesla_Model_3"
+      ]
+    },
+    {
+      "id": "rename-20170201",
+      "date": "2017-02-01",
+      "summary": "🔤 改名 Tesla, Inc.",
+      "description": "2017 年：公司名称从 Tesla Motors 改为 Tesla, Inc.。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_Tesla_Inc."
+      ]
+    },
+    {
+      "id": "model-3-20170728",
+      "date": "2017-07-28",
+      "summary": "🚙 Model 3 首批交付",
+      "description": "2017 年：首批 30 辆 Model 3 在弗里蒙特交付。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://money.cnn.com/2017/07/29/technology/business/tesla-model-3/index.html"
+      ]
+    },
+    {
+      "id": "model-y-unveil-20190314",
+      "date": "2019-03-14",
+      "summary": "🚙 Model Y 亮相",
+      "description": "2019 年：Model Y 在洛杉矶设计工作室亮相。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tesla_Model_Y"
+      ]
+    },
+    {
+      "id": "cybertruck-unveil-20191121",
+      "date": "2019-11-21",
+      "summary": "🛻 Cybertruck 亮相",
+      "description": "2019 年：Cybertruck 在洛杉矶亮相。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tesla_Cybertruck"
+      ]
+    },
+    {
+      "id": "shanghai-20200107",
+      "date": "2020-01-07",
+      "summary": "🏭 上海超级工厂首批交付",
+      "description": "2020 年：上海超级工厂生产的 Model 3 交付首批车主（上海当地日期）。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Giga_Shanghai"
+      ]
+    },
+    {
+      "id": "model-y-20200313",
+      "date": "2020-03-13",
+      "summary": "🚙 Model Y 首批交付",
+      "description": "2020 年：Model Y 开始交付车主。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://cleantechnica.com/2020/03/13/1st-tesla-model-y-deliveries-started-today/"
+      ]
+    },
+    {
+      "id": "sp500-20201221",
+      "date": "2020-12-21",
+      "summary": "📊 纳入标普 500 指数",
+      "description": "2020 年：特斯拉被纳入标普 500 指数。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tesla,_Inc."
+      ]
+    },
+    {
+      "id": "austin-20211007",
+      "date": "2021-10-07",
+      "summary": "🤠 宣布总部迁往奥斯汀",
+      "description": "2021 年：特斯拉在得州超级工厂举行的股东大会上宣布总部迁往奥斯汀（得州当地日期），12 月 1 日生效。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://techcrunch.com/2021/10/07/elon-musk-announces-tesla-to-move-headquarters-to-austin",
+        "https://en.wikipedia.org/wiki/Tesla,_Inc."
+      ]
+    },
+    {
+      "id": "berlin-20220322",
+      "date": "2022-03-22",
+      "summary": "🏭 柏林超级工厂开业",
+      "description": "2022 年：柏林超级工厂正式开业（德国当地日期）。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Giga_Berlin"
+      ]
+    },
+    {
+      "id": "texas-20220407",
+      "date": "2022-04-07",
+      "summary": "🏭 得州超级工厂开业",
+      "description": "2022 年：得州超级工厂举行开业活动（得州当地日期）。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tesla,_Inc."
+      ]
+    },
+    {
+      "id": "cybertruck-20231130",
+      "date": "2023-11-30",
+      "summary": "🛻 Cybertruck 首批交付",
+      "description": "2023 年：Cybertruck 在得州超级工厂举行交付活动（得州当地日期）。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tesla_Cybertruck"
+      ]
+    },
+    {
+      "id": "robotaxi-20250622",
+      "date": "2025-06-22",
+      "summary": "🚕 奥斯汀 Robotaxi 开始载客",
+      "description": "2025 年：特斯拉在奥斯汀开始提供邀请制 Robotaxi 载客服务，车上有安全员（得州当地日期）。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://techcrunch.com/2025/06/22/tesla-launches-robotaxi-rides-in-austin-with-big-promises-and-unanswered-questions"
+      ]
+    }
+  ]
+}

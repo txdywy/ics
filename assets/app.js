@@ -270,8 +270,8 @@ export const MASCOTS = {
       ${sparkle(108, 22, 7, '#7d8cff')}${sparkle(14, 100, 6, '#ffe89a')}`,
   },
   gizmo: {
-    name: '芽芽', theme: '数码果园',
-    lines: ['One more thing… 今天是纪念日！', '发布会的日子我都存好了', '电量满格，准备开箱', '芽芽也想换新机'],
+    name: '屏宝', theme: '数码果园',
+    lines: ['One more thing… 今天是纪念日！', '发布会的日子我都存好了', '电量满格，准备开箱', '屏宝也想换新机'],
     art: `<path d="M60 26 V15" fill="none"/>
       <path d="M60 17 C53 8 44 9 43 14 C47 19 54 19 60 17Z" fill="#5cbf5a"/>
       <path d="M60 15 C66 5 76 6 77 11 C73 17 66 17 60 15Z" fill="#7fd36b"/>
@@ -284,6 +284,62 @@ export const MASCOTS = {
       <path d="M55 71 q2.5 3.2 5 0 q2.5 3.2 5 0" fill="none" stroke="#bfe3ff" stroke-width="2.4"/>
       <rect x="52" y="91" width="16" height="3" rx="1.5" fill="#bfe3ff" stroke="none"/>
       ${sparkle(103, 32, 8, '#4f9bff')}${sparkle(16, 94, 6, '#ffd75e')}`,
+  },
+  bubble: {
+    name: '泡泡', theme: '对话气泡',
+    lines: ['你好呀，今天想聊点什么？', '正在生成纪念日…', '提示词：别忘了今天', '每个回答都从一个问题开始'],
+    art: `<path d="M20 30 C20 20 28 14 38 14 H82 C92 14 100 20 100 30 V70 C100 80 92 86 82 86 H56 L36 104 L40 86 H38 C28 86 20 80 20 70Z" fill="#c9f2e3"/>
+      ${face(48)}
+      <circle cx="80" cy="102" r="4" fill="#0d8a6a" stroke="none"/><circle cx="92" cy="102" r="4" fill="#0d8a6a" stroke="none" opacity=".7"/><circle cx="104" cy="102" r="4" fill="#0d8a6a" stroke="none" opacity=".45"/>
+      ${sparkle(106, 12, 7, '#ffd75e')}`,
+  },
+  lantern: {
+    name: '暖暖', theme: '暖光书房',
+    lines: ['慢慢想，认真答', '今天也替你点亮一盏灯', '纪念日记在纸上啦', '有问题，一起想想看'],
+    art: `<path d="M50 18 C50 7 70 7 70 18" fill="none"/>
+      <rect x="44" y="15" width="32" height="9" rx="3" fill="#8a5a44"/>
+      <path d="M30 32 C30 25 36 22 44 22 H76 C84 22 90 25 90 32 V90 C90 98 84 102 76 102 H44 C36 102 30 98 30 90Z" fill="#f4c9a8"/>
+      <ellipse cx="60" cy="62" rx="22" ry="30" fill="#ffe9bd" stroke="none"/>
+      <rect x="44" y="100" width="32" height="9" rx="3" fill="#8a5a44"/>
+      ${face(60, 12, '#ff9a7a')}
+      ${sparkle(102, 26, 7, '#d97757')}${sparkle(18, 94, 5, '#ffd75e')}`,
+  },
+  lens: {
+    name: '搜搜', theme: '彩虹搜索',
+    lines: ['手气不错，今天是纪念日！', '搜到啦，就是今天', '正在为你检索好日子', '放大看看，有惊喜'],
+    art: `<path d="M82 74 L104 98" fill="none" stroke="${INK}" stroke-width="15"/><path d="M82 74 L104 98" fill="none" stroke="#f5b400" stroke-width="9"/>
+      <circle cx="60" cy="50" r="34" fill="#fff"/>
+      <circle cx="60" cy="50" r="27" fill="#e8f0fe" stroke="#5b7cf0" stroke-width="5"/>
+      ${face(48, 10)}
+      ${sparkle(18, 98, 6, '#ea4335')}${sparkle(16, 20, 6, '#34a853')}${sparkle(106, 22, 7, '#4285f4')}`,
+  },
+  cloud: {
+    name: '云宝', theme: '晴空云端',
+    lines: ['云端同步完毕，纪念日已就位', '今天也是晴天', '开机！今天是纪念日', '把好日子都存到云上'],
+    art: `<path d="M30 92 C14 92 8 78 14 68 C18 60 26 58 32 60 C32 44 44 34 58 36 C66 24 86 24 94 38 C108 38 116 52 110 64 C118 72 112 92 98 92Z" fill="#dff1ff"/>
+      ${face(66)}
+      ${sparkle(104, 16, 7, '#ffb900')}${sparkle(16, 106, 6, '#2aa8e0')}${sparkle(100, 108, 5, '#7fd36b')}`,
+  },
+  battery: {
+    name: '电电', theme: '满电出发',
+    lines: ['电量 100%，出发！', '充电中…纪念日马上到', '今天也全速前进', '满电冲向纪念日'],
+    art: `<rect x="50" y="10" width="20" height="10" rx="3" fill="#c8ccd4"/>
+      <rect x="28" y="18" width="64" height="94" rx="16" fill="#f2f3f5"/>
+      <rect x="35" y="62" width="50" height="43" rx="9" fill="#7ad37a" stroke="none"/>
+      <path d="M64 26 L48 50 H60 L54 64 L74 40 H62Z" fill="#ffd23f"/>
+      ${face(82, 12, '#ff8fa3')}
+      ${sparkle(104, 30, 7, '#e8333a')}${sparkle(14, 96, 5, '#ffd23f')}`,
+  },
+  rocket: {
+    name: '冲冲', theme: '星际发射',
+    lines: ['3、2、1，点火！', '着陆成功，纪念日到啦', '下一站：火星', '回收火箭，也回收好心情'],
+    art: `<path d="M38 62 L22 86 L40 80Z" fill="#5b6b8c"/><path d="M82 62 L98 86 L80 80Z" fill="#5b6b8c"/>
+      <path d="M46 80 C46 96 54 106 60 114 C66 106 74 96 74 80Z" fill="#ffb347"/>
+      <path d="M53 80 C53 92 57 98 60 104 C63 98 67 92 67 80Z" fill="#ffe066" stroke="none"/>
+      <path d="M60 6 C79 20 85 46 82 80 H38 C35 46 41 20 60 6Z" fill="#f4f6fa"/>
+      <circle cx="60" cy="36" r="10" fill="#9fd0ff"/>
+      ${face(60, 9)}
+      ${sparkle(102, 22, 7, '#ffd75e')}${sparkle(16, 30, 5, '#9fd0ff')}${sparkle(104, 104, 4, '#ffd75e')}`,
   },
   pagey: {
     name: '日历本', theme: '暖心书架',

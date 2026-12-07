@@ -107,6 +107,30 @@ export const SHARE_CONFIG = {
     slug: 'apple',
     highlights: ['苹果公司创立', 'Macintosh 发布', 'iPod 发布', '📱 iPhone 发布', 'iPad 发布'],
   },
+  'openai_cn.ics': {
+    slug: 'openai',
+    highlights: ['OpenAI 宣布成立', 'ChatGPT 上线', 'GPT-4 发布', 'GPT-5 发布', 'GPT-6'],
+  },
+  'anthropic_cn.ics': {
+    slug: 'anthropic',
+    highlights: ['Anthropic 首次公开亮相', 'Claude 发布', 'Claude 3 系列', 'MCP 开源', 'Claude 4 发布'],
+  },
+  'google_cn.ics': {
+    slug: 'google',
+    highlights: ['Google 公司成立', 'Gmail 发布', 'Android 亮相', 'Chrome 浏览器发布', 'Gemini 1.0'],
+  },
+  'microsoft_cn.ics': {
+    slug: 'microsoft',
+    highlights: ['微软创立', 'Windows 1.0', 'Windows 95', '初代 Xbox', '纳德拉出任 CEO'],
+  },
+  'tesla_cn.ics': {
+    slug: 'tesla',
+    highlights: ['Tesla Motors 成立', 'Roadster 亮相', 'Model S 首批交付', 'Model 3 首批交付', 'Cybertruck 亮相'],
+  },
+  'spacex_cn.ics': {
+    slug: 'spacex',
+    highlights: ['SpaceX 成立', 'Falcon 9 首次回收', '载人龙飞船首次载人', '发射塔首次夹住助推器', '星舰首次入轨'],
+  },
 };
 
 // Bump when the poster layout changes, so committed images count as stale.
@@ -135,7 +159,14 @@ const POSTER_LINES = {
   monster: '嗷呜～纪念日到啦',
   bolt: '闪电出发，与众不同',
   card: '翻开看看，是纪念日哦',
-  moon: '月亮替你记住纪念日',  gizmo: 'One more thing',
+  moon: '月亮替你记住纪念日',
+  gizmo: 'One more thing',
+  bubble: '你好呀，今天聊点啥？',
+  lantern: '今天也替你点亮一盏灯',
+  lens: '搜到啦，就是今天',
+  cloud: '把好日子都存到云上',
+  battery: '电量 100%，出发！',
+  rocket: '3、2、1，点火！',
 };
 
 // A mascot as a standalone SVG document, for the image renderer.

@@ -1,0 +1,259 @@
+{
+  "slug": "google",
+  "file": "google_cn.ics",
+  "calendar": {
+    "name": "Google 纪念日",
+    "description": "Google 成立和上市，Gmail、地图、Chrome、Android、Pixel、Gemini 等产品的发布纪念日，首届 Google I/O、Alphabet 成立和 Transformer 论文等里程碑。",
+    "prodid": "-//ics.hackx64.eu.org//Google Milestones CN//ZH",
+    "color": "#1A73E8",
+    "timezone": "America/Los_Angeles"
+  },
+  "dtstamp": "20261207T000000Z",
+  "sources": [
+    {
+      "title": "Google (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Google"
+    },
+    {
+      "title": "History of Google (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/History_of_Google"
+    },
+    {
+      "title": "The Keyword (Google blog)",
+      "url": "https://blog.google/"
+    }
+  ],
+  "notes": "各事件的 sources 字段列出逐条出处，日期按事件发生地的当地日期。发布会、开发者大会等日期以公司正式公布为准，公布后再以 once 事件加入；传闻不收。",
+  "events": [
+    {
+      "id": "domain-19970915",
+      "date": "1997-09-15",
+      "summary": "🌐 google.com 域名注册",
+      "description": "1997 年：拉里·佩奇和谢尔盖·布林注册了 google.com 域名。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_Google"
+      ]
+    },
+    {
+      "id": "incorporated-19980904",
+      "date": "1998-09-04",
+      "summary": "🏢 Google 公司成立",
+      "description": "1998 年：Google 在加州正式注册成立。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_Google",
+        "https://en.wikipedia.org/wiki/Google"
+      ]
+    },
+    {
+      "id": "gmail-20040401",
+      "date": "2004-04-01",
+      "summary": "📧 Gmail 发布",
+      "description": "2004 年：Gmail 以邀请制测试版发布，1 GB 空间在当时被不少人当成愚人节玩笑。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gmail"
+      ]
+    },
+    {
+      "id": "ipo-20040819",
+      "date": "2004-08-19",
+      "summary": "📈 Google 上市",
+      "description": "2004 年：Google 在纳斯达克上市。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/History_of_Google"
+      ]
+    },
+    {
+      "id": "maps-20050208",
+      "date": "2005-02-08",
+      "summary": "🗺️ Google 地图发布",
+      "description": "2005 年：Google 地图发布。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Google_Maps"
+      ]
+    },
+    {
+      "id": "youtube-20061009",
+      "date": "2006-10-09",
+      "summary": "▶️ 宣布收购 YouTube",
+      "description": "2006 年：Google 宣布以 16.5 亿美元收购 YouTube。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Google"
+      ]
+    },
+    {
+      "id": "android-20071105",
+      "date": "2007-11-05",
+      "summary": "🤖 Android 亮相",
+      "description": "2007 年：Android 系统和开放手机联盟（OHA）一同公布。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Open_Handset_Alliance"
+      ]
+    },
+    {
+      "id": "io-20080528",
+      "date": "2008-05-28",
+      "summary": "🎤 首届 Google I/O",
+      "description": "2008 年：首届开发者大会 Google I/O 在旧金山举行（5 月 28–29 日）。I/O 的日期通常在每年二月前后公布。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Google_I/O"
+      ]
+    },
+    {
+      "id": "chrome-20080902",
+      "date": "2008-09-02",
+      "summary": "🌈 Chrome 浏览器发布",
+      "description": "2008 年：Chrome 浏览器测试版发布。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Google_Chrome"
+      ]
+    },
+    {
+      "id": "g1-20080923",
+      "date": "2008-09-23",
+      "summary": "📱 首款 Android 手机发布",
+      "description": "2008 年：首款 Android 手机 T-Mobile G1（HTC Dream）发布。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/HTC_Dream"
+      ]
+    },
+    {
+      "id": "photos-20150528",
+      "date": "2015-05-28",
+      "summary": "🖼️ Google 相册发布",
+      "description": "2015 年：Google 相册（Google Photos）发布。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Google_Photos"
+      ]
+    },
+    {
+      "id": "alphabet-20150810",
+      "date": "2015-08-10",
+      "summary": "🔤 Alphabet 成立公布",
+      "description": "2015 年：Google 宣布重组，成立母公司 Alphabet。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://blog.google/alphabet/google-alphabet/"
+      ]
+    },
+    {
+      "id": "alphago-20160315",
+      "date": "2016-03-15",
+      "summary": "♟️ AlphaGo 4:1 战胜李世石",
+      "description": "2016 年：DeepMind 的 AlphaGo 在首尔五番棋中以 4:1 战胜李世石（首尔当地日期）。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+      ]
+    },
+    {
+      "id": "pixel-20161004",
+      "date": "2016-10-04",
+      "summary": "📱 Pixel 手机发布",
+      "description": "2016 年：第一代 Pixel 手机发布。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pixel_(1st_generation)"
+      ]
+    },
+    {
+      "id": "transformer-20170612",
+      "date": "2017-06-12",
+      "summary": "📄 Transformer 论文发表",
+      "description": "2017 年：Google 研究人员的论文《Attention Is All You Need》上传 arXiv，提出 Transformer 架构。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://arxiv.org/abs/1706.03762"
+      ]
+    },
+    {
+      "id": "pichai-20191203",
+      "date": "2019-12-03",
+      "summary": "👔 皮查伊兼任 Alphabet CEO",
+      "description": "2019 年：拉里·佩奇和谢尔盖·布林卸任，桑达尔·皮查伊兼任 Alphabet 和 Google 的 CEO。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://blog.google/alphabet/letter-from-larry-and-sergey/"
+      ]
+    },
+    {
+      "id": "bard-20230206",
+      "date": "2023-02-06",
+      "summary": "💬 Bard 发布",
+      "description": "2023 年：Google 公布 AI 聊天服务 Bard，3 月 21 日开放早期体验，2024 年改名 Gemini。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Google_Bard"
+      ]
+    },
+    {
+      "id": "gemini-20231206",
+      "date": "2023-12-06",
+      "summary": "✨ Gemini 1.0 发布",
+      "description": "2023 年：Gemini 1.0 模型发布。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://blog.google/technology/ai/google-gemini-ai/",
+        "https://en.wikipedia.org/wiki/Gemini_(language_model)"
+      ]
+    },
+    {
+      "id": "gemini-3-20251118",
+      "date": "2025-11-18",
+      "summary": "🌟 Gemini 3 发布",
+      "description": "2025 年：Gemini 3 发布。",
+      "categories": [
+        "Google"
+      ],
+      "sources": [
+        "https://blog.google/products/gemini/gemini-3-collection/"
+      ]
+    }
+  ]
+}
