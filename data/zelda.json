@@ -520,6 +520,20 @@
       "endDate": "2027-05-16",
       "sequence": 1,
       "modifiedAt": "20261207T000000Z"
+    },
+    {
+      "id": "game-age-of-calamity-definitive-2027",
+      "date": "2027-02-25",
+      "summary": "⚔️ 《塞尔达无双 灾厄启示录》Switch 2 决定版发售",
+      "description": "2027 年：《塞尔达无双 灾厄启示录 决定版》（Hyrule Warriors: Age of Calamity – Definitive Edition，中文名暂译）登陆 Nintendo Switch 2。",
+      "categories": [
+        "塞尔达传说"
+      ],
+      "sources": [
+        "https://www.nintendo.com/sg/news/article/5J7H0wFR4HoYaH14KipxRJ",
+        "https://www.gematsu.com/2026/09/hyrule-warriors-age-of-calamity-definitive-edition-announced-for-switch-2"
+      ],
+      "once": true
     }
   ]
 }

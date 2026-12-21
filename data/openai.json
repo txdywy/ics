@@ -278,6 +278,19 @@
       "sources": [
         "https://openai.com/index/gpt-6-for-everyone/"
       ]
+    },
+    {
+      "id": "skydive-20261214",
+      "date": "2026-12-14",
+      "summary": "🪂 Skydive 语音操控电脑上线",
+      "description": "2026 年：OpenAI 在 ChatGPT 桌面版推出 Skydive，用说话或打字就能让 AI 直接操作电脑，先向 macOS 上的 Pro 用户开放。",
+      "categories": [
+        "OpenAI"
+      ],
+      "sources": [
+        "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+        "https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html"
+      ]
     }
   ]
 }
