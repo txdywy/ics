@@ -77,6 +77,22 @@ URL:https://zelda.gameconcerts.com/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:zelda-game-age-of-calamity-definitive-2027@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:⚔️ 《塞尔达无双 灾厄启示录》Switch 2 决定版发
+ 售
+DESCRIPTION:2027 年：《塞尔达无双 灾厄启示录 决定版》（Hy
+ rule Warriors: Age of Calamity – Definitive Edition，中文名暂译）
+ 登陆 Nintendo Switch 2。
+CATEGORIES:塞尔达传说
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.nintendo.com/sg/news/article/5J7H0wFR4HoYaH14KipxRJ
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:zelda-game-oracle@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20010227

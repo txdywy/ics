@@ -359,6 +359,19 @@
       ]
     },
     {
+      "id": "tv-maul-shadow-lord",
+      "date": "2026-04-06",
+      "summary": "📺 《摩尔：暗影之主》开播纪念",
+      "description": "2026 年：动画剧集《星球大战：摩尔——暗影之主》（Maul – Shadow Lord，中文片名暂译）在 Disney+ 首播，每周两集，5 月 4 日星战日完结。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://www.starwars.com/news/star-wars-maul-shadow-lord-trailer",
+        "https://www.engadget.com/entertainment/streaming/darth-mauls-standalone-series-premieres-on-disney-on-april-6-224036720.html"
+      ]
+    },
+    {
       "id": "star-wars-day",
       "date": "1979-05-04",
       "summary": "✨ 星战日 May the 4th",
@@ -434,6 +447,20 @@
       "once": true
     },
     {
+      "id": "rerelease-star-wars-50th-2027",
+      "date": "2027-02-19",
+      "summary": "🎬 50 周年修复版《星球大战》重映",
+      "description": "2027 年：为纪念系列 50 周年，修复版初代《星球大战》（1977，后定名《新希望》）2 月 19 日起在全球影院限时重映，部分 IMAX 70mm 影厅放映。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://www.starwars.com/news/star-wars-50th-anniversary-theatrical-release",
+        "https://thewaltdisneycompany.com/news/star-wars-50th-anniversary-celebration/"
+      ],
+      "once": true
+    },
+    {
       "id": "celebration-2027",
       "date": "2027-04-01",
       "summary": "🎉 星战庆典 2027 洛杉矶开幕",
@@ -447,6 +474,20 @@
       ],
       "once": true,
       "endDate": "2027-04-04"
+    },
+    {
+      "id": "doc-hero-awakens-2027",
+      "date": "2027-05-04",
+      "summary": "🎞️ 50 周年纪录片《The Hero Awakens》上线",
+      "description": "2027 年：星战 50 周年纪录片《The Hero Awakens》（中文片名暂未公布）在星战日登陆 Disney+。",
+      "categories": [
+        "星球大战"
+      ],
+      "sources": [
+        "https://thewaltdisneycompany.com/news/star-wars-50th-anniversary-celebration/",
+        "https://abc13.com/post/star-wars-50th-anniversary-movies-events-celebrations-coming-2027/20036583/"
+      ],
+      "once": true
     },
     {
       "id": "film-starfighter-2027",

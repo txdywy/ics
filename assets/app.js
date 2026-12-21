@@ -1405,7 +1405,7 @@ function createAddCalendar(calendar, {fromDay = false} = {}) {
       const copy = createButton('复制订阅地址');
       copy.className = 'link-button';
       copy.addEventListener('click', async () => {
-        const copied = await copyText(copyUrl, body);
+        const copied = await copyText(copyUrl, body, '订阅地址，手动复制');
         setTemporaryLabel(copy, copied ? '已复制订阅地址' : '请手动复制下方地址', '复制订阅地址');
       });
       choices.append(copy);
@@ -1655,7 +1655,7 @@ function sourceLink(value) {
   } catch { return ''; }
 }
 
-function renderDayDetailEvent(event) {
+function renderDayDetailEvent(event, withActions = true) {
   const item = document.createElement('article');
   item.className = 'day-detail__event';
   appendText(item, 'h4', event.summary ?? '未命名事件');
@@ -1671,7 +1671,8 @@ function renderDayDetailEvent(event) {
     const link = appendText(item,'a','查阅资料来源','link-button');
     link.href = source; link.target = '_blank'; link.rel = 'noopener noreferrer';
   }
-  item.append(createMonthEventActions(event));
+  // One 添加整份日历 block per calendar is enough when it has several events that day.
+  if (withActions) item.append(createMonthEventActions(event));
   return item;
 }
 
@@ -1704,8 +1705,10 @@ function renderSelectedDayDetail() {
 
   const list = document.createElement('div');
   list.className = 'day-detail__list';
+  const offered = new Set();
   for (const event of events) {
-    list.append(renderDayDetailEvent(event));
+    list.append(renderDayDetailEvent(event, !offered.has(event.calendarId)));
+    offered.add(event.calendarId);
   }
   detail.append(list);
 }
@@ -1860,7 +1863,7 @@ function createActions(calendar) {
   return wrapper;
 }
 
-const previewCache = new WeakMap();
+let previewCache = new WeakMap();
 function cardPreview(calendar) {
   if (!previewCache.has(calendar)) previewCache.set(calendar, upcomingEvents(calendar, state.todayKey));
   return previewCache.get(calendar);
@@ -2333,7 +2336,7 @@ export function shareCapabilities(userAgent = '', nav = {}) {
   };
 }
 
-async function copyText(text, fallbackParent) {
+async function copyText(text, fallbackParent, label = '分享文字和链接，手动复制') {
   const getText = typeof text === 'function' ? text : () => text;
   try {
     if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
@@ -2346,9 +2349,9 @@ async function copyText(text, fallbackParent) {
       field.readOnly = true;
       field.rows = 2;
       field.className = 'share-sheet__copy-field';
-      field.setAttribute('aria-label', '分享文字和链接，手动复制');
       fallbackParent.append(field);
     }
+    field.setAttribute('aria-label', label);
     field.value = getText();
     field.focus();
     field.select();
@@ -2805,7 +2808,7 @@ function renderInAppNotice() {
   const copy = createButton('复制网页地址');
   copy.className = 'button';
   copy.addEventListener('click',async () => {
-    const copied = await copyText(location.href,notice);
+    const copied = await copyText(location.href, notice, '网页链接，手动复制');
     setTemporaryLabel(copy,copied ? '已复制网页地址' : '请手动复制下方地址','复制网页地址');
   });
   notice.append(copy);
@@ -2860,6 +2863,7 @@ async function init() {
   state.categories = Array.isArray(index.categories) ? index.categories : [];
   state.siteShare = index.share && typeof index.share === 'object' ? index.share : null;
   state.monthEvents = groupEventsByDate(state.calendars);
+  pruneStalePrefs();
   const range = document.getElementById('preview-range');
   if (range && index.previewYears) range.textContent =
     `循环事件预览：${index.previewYears.start}–${index.previewYears.end} 年。下载和订阅不受此范围限制。`;
@@ -2874,6 +2878,44 @@ async function init() {
   renderSharedCalendar();
   renderSharedDay();
   addEventListener('hashchange', renderSharedDay);
+  // A tab left open past midnight should move "today" along with the clock.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') refreshToday();
+  });
+  addEventListener('focus', () => refreshToday());
+}
+
+// Favourites and hidden calendars are stored by id; drop ids whose calendar
+// was renamed or removed so they can't leave an empty 收藏 view behind.
+function pruneStalePrefs() {
+  const known = new Set(state.calendars.map(calendar => calendar.id));
+  const favorites = new Set([...state.favorites].filter(id => known.has(id)));
+  const hidden = new Set([...state.hiddenCalendars].filter(id => known.has(id)));
+  if (favorites.size === state.favorites.size && hidden.size === state.hiddenCalendars.size) return;
+  state.favorites = favorites;
+  state.hiddenCalendars = hidden;
+  if (!favorites.size) state.upcomingScope = 'all';
+  savePrefs();
+}
+
+export function refreshToday(now = new Date()) {
+  const key = toDateKey(now);
+  if (key === state.todayKey) return false;
+  const followToday = state.selectedDate === state.todayKey;
+  state.todayKey = key;
+  if (followToday) {
+    state.selectedDate = key;
+    state.monthYear = now.getFullYear();
+    state.month = now.getMonth() + 1;
+    syncMonthSelects();
+  }
+  previewCache = new WeakMap();
+  if (!state.calendars.length) return true;
+  renderMonthCalendar();
+  renderUpcoming();
+  renderCalendars();
+  renderTodayParty();
+  return true;
 }
 
 if (hasDocument) {

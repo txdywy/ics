@@ -541,8 +541,8 @@
     {
       "id": "film-avengers-doomsday",
       "date": "2026-12-18",
-      "summary": "🎬 《复仇者联盟5：毁灭之日》北美上映",
-      "description": "2026 年 12 月 18 日：《复仇者联盟5：毁灭之日》在北美上映；中国内地定档 12 月 16 日，比北美早两天上映（北美原定 2026 年 5 月 1 日，后官宣延期）。",
+      "summary": "🎬 《复仇者联盟5：毁灭之日》上映纪念",
+      "description": "2026 年：《复仇者联盟5：毁灭之日》12 月 18 日在北美上映（中国内地 12 月 16 日上映，比北美早两天；原定 2026 年 5 月 1 日，后官宣延期）。",
       "categories": [
         "复仇者联盟"
       ],
@@ -552,7 +552,8 @@
         "https://tech.ifeng.com/c/8x9rC0bD2PI",
         "https://au.variety.com/2025/film/global/avengers-delayed-doomsday-secret-wars-december-22910/"
       ],
-      "once": true
+      "sequence": 1,
+      "modifiedAt": "20261221T000000Z"
     },
     {
       "id": "film-avengers-secret-wars",

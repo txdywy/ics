@@ -330,6 +330,40 @@
       "modifiedAt": "20261207T000000Z"
     },
     {
+      "id": "mbc-gayo-2026",
+      "date": "2026-12-31",
+      "summary": "🎤 2026 MBC 歌谣大祭典",
+      "description": "RESCENE 确认出演《2026 MBC 歌谣大祭典：SHOUT OUT》，12 月 31 日韩国时间 20:50 起 MBC 直播，跨年倒数在首尔乐天世界大厦现场连线。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.mydaily.co.kr/page/view/2026121408062245340",
+        "https://www.kpopstarz.com/articles/323583/20261214/2026-mbc-gayo-daejejeon-lineup.htm",
+        "https://www.esquirekorea.co.kr/article/1915017"
+      ],
+      "once": true,
+      "start": "20:50+09:00"
+    },
+    {
+      "id": "golden-disc-2027",
+      "date": "2027-01-09",
+      "endDate": "2027-01-10",
+      "summary": "🏆 第 41 届金唱片奖（河内）",
+      "description": "RESCENE 确认出演第 41 届金唱片奖（Golden Disc Awards），2027 年 1 月 9–10 日在越南河内 VEC 越南国家展览中心户外特设舞台连办两天；具体出演哪一天尚未公布。RESCENE 入选首批出演阵容，并入围数字音源本赏。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1891014wpp/41st-golden-disc-awards-announces-1st-artist-lineup",
+        "https://www.slist.kr/news/articleView.html?idxno=787732",
+        "https://www.koreajoongangdaily.com/entertainment/jay-park-ive-and-hwasa-join-2027-golden-disc-awards-lineup/13009271"
+      ],
+      "once": true
+    },
+    {
       "id": "concert-seoul-2027-02-19",
       "date": "2027-02-19",
       "summary": "🎫 RESCENE 首尔演唱会 NOTES : BLOOMING（第 1 场）",

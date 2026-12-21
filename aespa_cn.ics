@@ -5,10 +5,11 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:aespa 纪念日
 NAME:aespa 纪念日
 X-WR-CALDESC:aespa 四位成员的生日、出道纪念日、代表作发
- 行日、大赏和巨蛋里程碑，以及已官宣的欧洲巡演场次
- 。
+ 行日、大赏和巨蛋里程碑，以及已官宣的年末舞台、欧
+ 洲巡演和日本巨蛋场次。
 DESCRIPTION:aespa 四位成员的生日、出道纪念日、代表作发行
- 日、大赏和巨蛋里程碑，以及已官宣的欧洲巡演场次。
+ 日、大赏和巨蛋里程碑，以及已官宣的年末舞台、欧洲
+ 巡演和日本巨蛋场次。
 X-WR-TIMEZONE:Asia/Seoul
 X-APPLE-CALENDAR-COLOR:#7B5CE0
 REFRESH-INTERVAL;VALUE=DURATION:P1D
@@ -202,6 +203,64 @@ CATEGORIES:aespa,K-pop
 CLASS:PUBLIC
 STATUS:CONFIRMED
 URL:https://en.wikipedia.org/wiki/Synk:_Hyper_Line
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aespa-tour-complaexity-tokyo-dome-2027-03-06@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART:20270306T093000Z
+X-ICS-LOCAL-START:2027-03-06T18:30+09:00
+SUMMARY:🎫 SYNK : COMPLæXITY 东京巨蛋（第 1 场）
+DESCRIPTION:《2027 aespa LIVE TOUR - SYNK : COMPLæXITY in JAPAN》第二
+ 次日本巨蛋巡演，东京巨蛋第 1 场（16:30 开场、18:30 开
+ 演，以官方公告为准）。
+CATEGORIES:aespa,K-pop
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://aespa-official.jp/news/dometour2027-fc/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aespa-tour-complaexity-tokyo-dome-2027-03-07@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART:20270307T070000Z
+X-ICS-LOCAL-START:2027-03-07T16:00+09:00
+SUMMARY:🎫 SYNK : COMPLæXITY 东京巨蛋（第 2 场）
+DESCRIPTION:《2027 aespa LIVE TOUR - SYNK : COMPLæXITY in JAPAN》东京
+ 巨蛋第 2 场（14:00 开场、16:00 开演）。
+CATEGORIES:aespa,K-pop
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://aespa-official.jp/news/dometour2027-fc/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aespa-tour-complaexity-kyocera-dome-2027-04-03@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART:20270403T093000Z
+X-ICS-LOCAL-START:2027-04-03T18:30+09:00
+SUMMARY:🎫 SYNK : COMPLæXITY 大阪京瓷巨蛋（第 1 场）
+DESCRIPTION:《2027 aespa LIVE TOUR - SYNK : COMPLæXITY in JAPAN》大阪
+ 京瓷巨蛋第 1 场（16:30 开场、18:30 开演）。
+CATEGORIES:aespa,K-pop
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://aespa-official.jp/news/dometour2027-fc/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aespa-tour-complaexity-kyocera-dome-2027-04-04@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART:20270404T070000Z
+X-ICS-LOCAL-START:2027-04-04T16:00+09:00
+SUMMARY:🎫 SYNK : COMPLæXITY 大阪京瓷巨蛋（第 2 场）
+DESCRIPTION:《2027 aespa LIVE TOUR - SYNK : COMPLæXITY in JAPAN》大阪
+ 京瓷巨蛋第 2 场（14:00 开场、16:00 开演），按目前公布
+ 日程为巡演收官场。
+CATEGORIES:aespa,K-pop
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://aespa-official.jp/news/dometour2027-fc/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -513,6 +572,22 @@ CATEGORIES:aespa,K-pop
 CLASS:PUBLIC
 STATUS:CONFIRMED
 URL:https://www.music-bank.jp/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aespa-mbc-gayo-2026@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART:20261231T115000Z
+X-ICS-LOCAL-START:2026-12-31T20:50+09:00
+SUMMARY:🎤 2026 MBC 歌谣大祭典
+DESCRIPTION:aespa 确认出演《2026 MBC 歌谣大祭典：SHOUT OUT》，
+ 12 月 31 日韩国时间 20:50 起 MBC 直播，跨年倒数在首尔乐
+ 天世界大厦现场连线。成员 KARINA 首次担任年末歌谣节目
+  MC（与 SHINee 珉豪、TWS 道勋共同主持）。
+CATEGORIES:aespa,K-pop
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.mydaily.co.kr/page/view/2026121408062245340
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

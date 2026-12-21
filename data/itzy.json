@@ -421,6 +421,23 @@
       "once": true,
       "sequence": 2,
       "modifiedAt": "20261207T000000Z"
+    },
+    {
+      "id": "mbc-gayo-2026",
+      "date": "2026-12-31",
+      "summary": "🎤 2026 MBC 歌谣大祭典",
+      "description": "ITZY 确认出演《2026 MBC 歌谣大祭典：SHOUT OUT》，12 月 31 日韩国时间 20:50 起 MBC 直播，跨年倒数在首尔乐天世界大厦现场连线。",
+      "categories": [
+        "ITZY",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.mydaily.co.kr/page/view/2026121408062245340",
+        "https://www.kpopstarz.com/articles/323583/20261214/2026-mbc-gayo-daejejeon-lineup.htm",
+        "https://www.esquirekorea.co.kr/article/1915017"
+      ],
+      "once": true,
+      "start": "20:50+09:00"
     }
   ]
 }

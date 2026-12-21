@@ -321,4 +321,21 @@ STATUS:CONFIRMED
 URL:https://openai.com/index/introducing-openai/
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:openai-skydive-20261214@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+RRULE:FREQ=YEARLY
+SUMMARY:🪂 Skydive 语音操控电脑上线
+DESCRIPTION:2026 年：OpenAI 在 ChatGPT 桌面版推出 Skydive，用说
+ 话或打字就能让 AI 直接操作电脑，先向 macOS 上的 Pro 用
+ 户开放。
+CATEGORIES:OpenAI
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voi
+ ce-controlled-computer-use/
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR

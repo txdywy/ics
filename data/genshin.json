@@ -651,6 +651,21 @@
       ]
     },
     {
+      "id": "danica",
+      "date": "2020-04-09",
+      "summary": "⚡ 达妮卡生日",
+      "description": "至冬 · 雷元素 · 五星角色 · 7.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://wiki.biligame.com/ys/%E8%BE%BE%E5%A6%AE%E5%8D%A1",
+        "https://news.17173.com/content/12162026/115346049.shtml"
+      ]
+    },
+    {
       "id": "charlotte",
       "date": "2020-04-10",
       "summary": "❄️ 夏洛蒂生日",
@@ -1905,6 +1920,22 @@
         "https://lootbar.gg/blog/en/genshin-impact-character-birthdays-dates.html",
         "https://www.npmjs.com/package/genshin-db",
         "https://sportskeeda.com/esports/list-genshin-impact-character-birthdays"
+      ]
+    },
+    {
+      "id": "anastasya",
+      "date": "2020-12-22",
+      "summary": "❄️ 安娜丝塔夏生日",
+      "description": "至冬 · 冰元素 · 五星角色 · 7.3 版本登场",
+      "categories": [
+        "原神",
+        "Genshin Impact",
+        "角色生日"
+      ],
+      "sources": [
+        "https://game8.jp/genshin/793245",
+        "https://genshinimpact.wiki.fextralife.com/Anastasya",
+        "https://news.17173.com/content/12162026/115346049.shtml"
       ]
     },
     {

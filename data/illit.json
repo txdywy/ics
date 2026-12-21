@@ -379,16 +379,21 @@
       "id": "kohaku-2026",
       "date": "2026-12-31",
       "summary": "✨ 第77届 NHK 红白歌合战",
-      "description": "ILLIT 出演第 77 届 NHK 红白歌合战（NHK 综合频道直播），连续第三年出场，也是本届唯一的 K-pop 组合；出演由 BELIFT LAB 于 11 月 13 日确认。",
+      "description": "ILLIT 出演第 77 届 NHK 红白歌合战（NHK 综合频道 19:20–23:45 直播），连续第三年出场，也是本届唯一的韩国 K-pop 组合，演唱曲目为〈It's Me〉；出演由 BELIFT LAB 于 11 月 13 日确认。",
       "categories": [
         "ILLIT",
         "K-pop"
       ],
       "sources": [
         "https://www.thefirsttimes.jp/?p=918199",
-        "https://sports.khan.co.kr/en/article/202611131417007"
+        "https://sports.khan.co.kr/en/article/202611131417007",
+        "https://kstyle.com/article.ksn?articleNo=2287737"
       ],
-      "once": true
+      "once": true,
+      "start": "19:20+09:00",
+      "end": "23:45+09:00",
+      "sequence": 1,
+      "modifiedAt": "20261221T000000Z"
     }
   ]
 }

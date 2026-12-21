@@ -402,7 +402,7 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
     for (const file of (await readdir(path.join(root, SHARE_DIR))).filter(f=>f.endsWith('.jpg'))) {
       await copyFile(path.join(root, SHARE_DIR, file), path.join(stage, SHARE_DIR, file));
     }
-    const ready = new Set(specs.filter(spec => spec.oneOffCount && !images.stale.includes(spec.slug)).map(spec => spec.slug));
+    const ready = new Set(specs.filter(spec => !images.stale.includes(spec.slug)).map(spec => spec.slug));
     for (const calendar of index.calendars.filter(c => ready.has(c.share?.slug))) {
       calendar.share.posterVersion = contentVersion(await readFile(path.join(root,calendar.share.poster)));
     }

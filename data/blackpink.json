@@ -3,7 +3,7 @@
   "file": "blackpink_cn.ics",
   "calendar": {
     "name": "BLACKPINK 纪念日",
-    "description": "BLACKPINK 四位成员的生日、出道与 BLINK 纪念日、代表作发行日、Coachella 和世界巡演等里程碑。",
+    "description": "BLACKPINK 四位成员的生日、出道与 BLINK 纪念日、代表作发行日、Coachella 和世界巡演等里程碑，以及成员已官宣的格莱美和 Coachella 日程。",
     "prodid": "-//ics.hackx64.eu.org//BLACKPINK Milestones CN//ZH",
     "color": "#E8447A",
     "timezone": "Asia/Seoul"
@@ -340,6 +340,50 @@
         "https://en.wikipedia.org/wiki/Deadline_(EP)",
         "https://www.hankyung.com/article/202601151860H"
       ]
+    },
+    {
+      "id": "jennie-grammy-2027",
+      "date": "2027-02-07",
+      "summary": "🏆 JENNIE 入围第 69 届格莱美",
+      "description": "JENNIE 与 Tame Impala 合作的〈Dracula〉混音版入围“年度制作”（Record of the Year）与“最佳流行组合/团体表演”，是她首次获格莱美提名；颁奖典礼于 2027 年 2 月 7 日在洛杉矶 Crypto.com Arena 举行（美国当地时间）。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.cp24.com/news/entertainment/2026/12/17/tame-impala-and-jennie-are-shocked-by-how-huge-dracula-became-now-its-headed-to-the-grammys/",
+        "https://koreajoongangdaily.com/entertainment/jennie-ive-and-kiiikiii-earn-grammy-nominations/12973440",
+        "https://www.grammy.com/news/2027-grammys-show-air-date-nominations-announced/"
+      ],
+      "once": true
+    },
+    {
+      "id": "jisoo-coachella-2027-weekend1",
+      "date": "2027-04-09",
+      "summary": "✨ JISOO 登上 Coachella 2027（第一周末）",
+      "description": "JISOO 以个人身份登上 Coachella 2027，第一周末周五（4 月 9 日，美国当地时间）在加州 Indio 演出。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1885928wpp/blackpinks-jisoo-nct-and-babymonster-announced-for-coachella-2027-lineup"
+      ],
+      "once": true
+    },
+    {
+      "id": "jisoo-coachella-2027-weekend2",
+      "date": "2027-04-16",
+      "summary": "✨ JISOO 登上 Coachella 2027（第二周末）",
+      "description": "JISOO 在 Coachella 2027 第二周末周五（4 月 16 日，美国当地时间）于加州 Indio 再度演出。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1885928wpp/blackpinks-jisoo-nct-and-babymonster-announced-for-coachella-2027-lineup"
+      ],
+      "once": true
     }
   ]
 }

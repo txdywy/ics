@@ -30,6 +30,22 @@ URL:https://www.starwars.com/news/d23-ahsoka-season-2-teaser-trailer-releas
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:star-wars-rerelease-star-wars-50th-2027@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:🎬 50 周年修复版《星球大战》重映
+DESCRIPTION:2027 年：为纪念系列 50 周年，修复版初代《星球
+ 大战》（1977，后定名《新希望》）2 月 19 日起在全球影
+ 院限时重映，部分 IMAX 70mm 影厅放映。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.starwars.com/news/star-wars-50th-anniversary-theatrical-rel
+ ease
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:star-wars-celebration-2027@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270401
@@ -45,6 +61,22 @@ URL:https://www.starwars.com/news/star-wars-celebration-2027-key-art-ticket
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:star-wars-tv-maul-shadow-lord@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20260406
+DTEND;VALUE=DATE:20260407
+RRULE:FREQ=YEARLY
+SUMMARY:📺 《摩尔：暗影之主》开播纪念
+DESCRIPTION:2026 年：动画剧集《星球大战：摩尔——暗影之
+ 主》（Maul – Shadow Lord，中文片名暂译）在 Disney+ 首播，
+ 每周两集，5 月 4 日星战日完结。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.starwars.com/news/star-wars-maul-shadow-lord-trailer
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:star-wars-tv-andor-s2@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20250422
@@ -57,6 +89,21 @@ CATEGORIES:星球大战
 CLASS:PUBLIC
 STATUS:CONFIRMED
 URL:https://en.wikipedia.org/wiki/List_of_Star_Wars_television_series
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:star-wars-doc-hero-awakens-2027@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:🎞️ 50 周年纪录片《The Hero Awakens》上线
+DESCRIPTION:2027 年：星战 50 周年纪录片《The Hero Awakens》（
+ 中文片名暂未公布）在星战日登陆 Disney+。
+CATEGORIES:星球大战
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://thewaltdisneycompany.com/news/star-wars-50th-anniversary-celebr
+ ation/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

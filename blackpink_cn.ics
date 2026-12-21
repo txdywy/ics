@@ -5,9 +5,11 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:BLACKPINK 纪念日
 NAME:BLACKPINK 纪念日
 X-WR-CALDESC:BLACKPINK 四位成员的生日、出道与 BLINK 纪念日、
- 代表作发行日、Coachella 和世界巡演等里程碑。
+ 代表作发行日、Coachella 和世界巡演等里程碑，以及成员
+ 已官宣的格莱美和 Coachella 日程。
 DESCRIPTION:BLACKPINK 四位成员的生日、出道与 BLINK 纪念日、
- 代表作发行日、Coachella 和世界巡演等里程碑。
+ 代表作发行日、Coachella 和世界巡演等里程碑，以及成员
+ 已官宣的格莱美和 Coachella 日程。
 X-WR-TIMEZONE:Asia/Seoul
 X-APPLE-CALENDAR-COLOR:#E8447A
 REFRESH-INTERVAL;VALUE=DURATION:P1D
@@ -57,6 +59,23 @@ CATEGORIES:BLACKPINK,K-pop
 CLASS:PUBLIC
 STATUS:CONFIRMED
 URL:https://en.wikipedia.org/wiki/Blackpink
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:blackpink-jennie-grammy-2027@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:🏆 JENNIE 入围第 69 届格莱美
+DESCRIPTION:JENNIE 与 Tame Impala 合作的〈Dracula〉混音版入围“
+ 年度制作”（Record of the Year）与“最佳流行组合/团体表
+ 演”，是她首次获格莱美提名；颁奖典礼于 2027 年 2 月 7
+  日在洛杉矶 Crypto.com Arena 举行（美国当地时间）。
+CATEGORIES:BLACKPINK,K-pop
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.cp24.com/news/entertainment/2026/12/17/tame-impala-and-jenn
+ ie-are-shocked-by-how-huge-dracula-became-now-its-headed-to-the-grammys/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -123,6 +142,21 @@ URL:https://en.wikipedia.org/wiki/Kill_This_Love_(EP)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:blackpink-jisoo-coachella-2027-weekend1@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+SUMMARY:✨ JISOO 登上 Coachella 2027（第一周末）
+DESCRIPTION:JISOO 以个人身份登上 Coachella 2027，第一周末周五
+ （4 月 9 日，美国当地时间）在加州 Indio 演出。
+CATEGORIES:BLACKPINK,K-pop
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.soompi.com/article/1885928wpp/blackpinks-jisoo-nct-and-baby
+ monster-announced-for-coachella-2027-lineup
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:blackpink-coachella-2019@ics.hackx64.eu.org
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20190412
@@ -151,6 +185,21 @@ CATEGORIES:BLACKPINK,K-pop
 CLASS:PUBLIC
 STATUS:CONFIRMED
 URL:https://abc7.com/post/coachella-indio-blackpink-korean/13135070/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:blackpink-jisoo-coachella-2027-weekend2@ics.hackx64.eu.org
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:✨ JISOO 登上 Coachella 2027（第二周末）
+DESCRIPTION:JISOO 在 Coachella 2027 第二周末周五（4 月 16 日，
+ 美国当地时间）于加州 Indio 再度演出。
+CATEGORIES:BLACKPINK,K-pop
+CLASS:PUBLIC
+STATUS:CONFIRMED
+URL:https://www.soompi.com/article/1885928wpp/blackpinks-jisoo-nct-and-baby
+ monster-announced-for-coachella-2027-lineup
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

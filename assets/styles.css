@@ -1126,10 +1126,6 @@ select {
   font-weight: var(--fw-semibold);
 }
 
-.day-detail__empty {
-  color: var(--ink-muted);
-}
-
 .day-detail__list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
@@ -1487,34 +1483,6 @@ input::placeholder {
   gap: 0.45rem;
   margin-top: auto;
   padding-top: 0.35rem;
-}
-
-.card__actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.45rem;
-}
-
-@container (max-width: 17rem) {
-  .card__actions {
-    grid-template-columns: 1fr;
-  }
-}
-
-.card__more {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.card__copy-field {
-  width: 100%;
-  min-height: var(--tap);
-  padding: 0 0.85rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--field);
-  font-size: var(--fs-small);
 }
 
 /* Buttons */
@@ -2425,11 +2393,6 @@ body.is-compact-view .card__footer {
     animation: drift 2.4s ease-in-out infinite;
   }
 
-  .button.is-done,
-  .link-button.is-done {
-    animation: bubble-pop 320ms var(--ease-out);
-  }
-
   .today-party__cake {
     animation: mascot-float 2.6s ease-in-out infinite;
   }
@@ -2447,10 +2410,6 @@ body.is-compact-view .card__footer {
   .theme-option:hover .theme-option__mascot {
     animation: mascot-wiggle 900ms ease-in-out;
   }
-}
-
-.link-button.is-done {
-  color: var(--accent-ink);
 }
 
 @keyframes mascot-hop {
