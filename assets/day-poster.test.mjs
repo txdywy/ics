@@ -30,6 +30,16 @@ test('lunar dates and festivals', () => {
   assert.equal(festivalOf('2026-02-17'), '🧧 春节');
   assert.equal(festivalOf('2026-12-25'), '🎄 圣诞节');
   assert.equal(festivalOf('2026-12-07'), '');
+  // ICU starts 2027's 正月 a day late; the official 春节 is 2027-02-06.
+  assert.equal(lunarLabel('2027-02-06'), '农历正月初一');
+  assert.equal(lunarLabel('2027-02-20'), '农历正月十五');
+  assert.equal(lunarLabel('2027-03-07'), '农历正月三十');
+  assert.equal(lunarLabel('2027-03-08'), '农历二月初一');
+  assert.equal(festivalOf('2027-02-06'), '🧧 春节');
+  assert.equal(festivalOf('2027-02-20'), '🏮 元宵节');
+  assert.equal(festivalOf('2027-02-05'), '🧨 除夕');
+  assert.equal(festivalOf('2026-02-16'), '🧨 除夕');
+  assert.equal(festivalOf('2027-02-07'), '');
 });
 
 test('day facts count the days of the year', () => {

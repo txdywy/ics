@@ -255,10 +255,19 @@ const LUNAR_DAYS = ['初一', '初二', '初三', '初四', '初五', '初六', 
   '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
   '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'];
 
+// Lunar months where ICU's astronomical model disagrees with the official
+// Chinese calendar (the new moon falls just before midnight Beijing time).
+// 2027's 正月初一 is 2027-02-06, but ICU 78 starts 正月 a day late.
+const LUNAR_FIXES = [{from: '2027-02-06', to: '2027-03-07', month: '正月'}];
+const DAY_MS = 86400000;
+const utcDay = key => Date.UTC(...key.split('-').map((n, i) => Number(n) - (i === 1 ? 1 : 0)));
+
 // Lunar date from the browser's own Chinese calendar; older engines without
 // it simply leave the line out.
 export function lunarLabel(dateKey) {
   try {
+    const fix = LUNAR_FIXES.find(({from, to}) => dateKey >= from && dateKey <= to);
+    if (fix) return `农历${fix.month}${LUNAR_DAYS[Math.round((utcDay(dateKey) - utcDay(fix.from)) / DAY_MS)]}`;
     const [y, m, d] = dateKey.split('-').map(Number);
     const parts = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', {month: 'long', day: 'numeric'})
       .formatToParts(new Date(y, m - 1, d, 12));
@@ -281,8 +290,17 @@ const LUNAR_FESTIVALS = {
   '正月初一': '🧧 春节', '正月十五': '🏮 元宵节', '五月初五': '🐉 端午节', '七月初七': '💞 七夕',
   '八月十五': '🥮 中秋节', '九月初九': '🍂 重阳节', '腊月初八': '🥣 腊八节',
 };
+// 除夕 is the last day of 腊月, which may be 廿九 or 三十, so look at tomorrow.
+function isNewYearsEve(dateKey) {
+  if (!/^\d{4}-(01|02)-/.test(dateKey)) return false;
+  const next = new Date(utcDay(dateKey) + DAY_MS).toISOString().slice(0, 10);
+  return lunarLabel(next) === '农历正月初一';
+}
 export function festivalOf(dateKey, lunar = lunarLabel(dateKey)) {
-  return LUNAR_FESTIVALS[lunar.replace(/^农历/, '')] ?? SOLAR_FESTIVALS[dateKey.slice(5)] ?? '';
+  const lunarFestival = LUNAR_FESTIVALS[lunar.replace(/^农历/, '')];
+  if (lunarFestival) return lunarFestival;
+  if (isNewYearsEve(dateKey)) return '🧨 除夕';
+  return SOLAR_FESTIVALS[dateKey.slice(5)] ?? '';
 }
 
 const LEAD_EMOJI = /^(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|\p{Emoji_Modifier})*)️?\s*/u;
