@@ -2882,7 +2882,7 @@ async function init() {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') refreshToday();
   });
-  addEventListener('focus', refreshToday);
+  addEventListener('focus', () => refreshToday());
 }
 
 // Favourites and hidden calendars are stored by id; drop ids whose calendar
