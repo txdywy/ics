@@ -1788,7 +1788,8 @@ export function eventTiming(event, timeZone) {
     const venue = `${event.rangeStart ? `${start[1]} ` : ''}${start[2]}${ending}`;
     const mine = visitorTime(event.localStart, timeZone);
     if (!mine) return venue;
-    return `当地 ${venue} · 你这里 ${mine.date === start[1] ? '' : `${formatDayLabel(mine.date).split(' ')[0]} `}${mine.time}`;
+    // Non-breaking spaces keep each label on the same line as its time.
+    return `当地\u00a0${venue} · 你这里\u00a0${mine.date === start[1] ? '' : `${formatDayLabel(mine.date).split(' ')[0]} `}${mine.time}`;
   }
   if (event.rangeStart && event.rangeEnd) return `${event.rangeStart} 至 ${event.rangeEnd}`;
   return '';
@@ -2164,6 +2165,7 @@ function renderCategoryBundle() {
   box.hidden = !category;
   if (box.dataset.category === (category?.id ?? '')) return;
   box.dataset.category = category?.id ?? '';
+  box.setAttribute('aria-label', '整个分类的合集');
   if (!category) { box.replaceChildren(); return; }
   const members = state.calendars.filter(calendar => calendar.category?.id === category.id);
   const title = `${category.label}合集`;
@@ -2198,6 +2200,7 @@ function renderFavoritesBundle(box) {
   box.hidden = !members.length;
   if (box.dataset.category === key) return;
   box.dataset.category = key;
+  box.setAttribute('aria-label', '我的收藏合集');
   const text = document.createElement('div');
   text.className = 'category-bundle__text';
   appendText(text, 'h2', '★ 我的收藏合集');
