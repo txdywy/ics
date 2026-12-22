@@ -460,6 +460,15 @@ main,
   white-space: nowrap;
 }
 
+/* Two lines, so 「第 1 场」 at the end of a tour date stays readable. */
+.upcoming__text {
+  display: -webkit-box;
+  line-height: 1.4;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 /* "N 周年" on anniversaries; round numbers get a little gold. */
 .anniversary {
   flex: none;
