@@ -13,8 +13,8 @@
   --surface-3: rgba(255, 255, 255, 0.7);
   --field: #fffdf9;
   --ink: #37251d;
-  --ink-soft: #6b5242;
-  --ink-muted: #85695b;
+  --ink-soft: #614839;
+  --ink-muted: #725749;
   --tea: #7b4b2f;
   --caramel: #b36b3c;
   --accent: #c7486c;
@@ -83,7 +83,7 @@
     --field: #2d221c;
     --ink: #f7ecdf;
     --ink-soft: #dcc6b1;
-    --ink-muted: #b39a85;
+    --ink-muted: #c6ae99;
     --tea: #f4c999;
     --caramel: #e5a774;
     --accent: #ff8fb0;
@@ -291,7 +291,7 @@ main,
   padding: 0.38rem 0.75rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  color: var(--accent);
+  color: var(--accent-ink);
   background: var(--surface-3);
   font-size: var(--fs-caption);
   font-weight: var(--fw-semibold);
@@ -896,7 +896,7 @@ select {
 }
 
 .legend-chip__star {
-  color: #c9921a;
+  color: #8a5f00;
   font-size: 0.8em;
 }
 
@@ -992,7 +992,7 @@ select {
 }
 
 .month-day.is-outside-month .month-event-pill {
-  opacity: 0.6;
+  opacity: 0.78;
 }
 
 .month-day__number {
@@ -2770,7 +2770,7 @@ body.is-compact-view .card__footer {
 }
 
 .card__fav[aria-pressed="true"] {
-  color: #d39a12;
+  color: #9a6b00;
 }
 
 .card__fav[aria-pressed="true"]::before {
@@ -3142,7 +3142,7 @@ body.is-compact-view .card__fav {
   border: 0;
   border-radius: var(--radius-md);
   color: #fff;
-  background: linear-gradient(135deg, var(--today-band), color-mix(in oklab, var(--today-accent) 70%, #ff8a5c));
+  background: linear-gradient(135deg, var(--today-band), color-mix(in oklab, var(--today-band) 72%, #c2410c));
   box-shadow: 0 10px 22px color-mix(in srgb, var(--today-accent) 32%, transparent);
   font-size: 1rem;
   font-weight: var(--fw-bold);
@@ -3162,7 +3162,7 @@ body.is-compact-view .card__fav {
   width: 1.9rem;
   height: 1.9rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.16);
   font-size: 1rem;
   line-height: 1;
 }
@@ -3558,3 +3558,11 @@ body.is-compact-view .card__fav {
    where every calendar can be reached without it. */
 .load-hint { visibility: hidden; animation: load-hint 0s 6s forwards; }
 @keyframes load-hint { to { visibility: visible; } }
+
+/* A calendar opened from its own page: on a wide screen the cover stands
+   beside the details instead of leaving half the row empty. */
+@media (min-width: 900px) {
+  .shared-calendar .calendar-card { display: grid; grid-template-columns: minmax(15rem, 0.7fr) minmax(0, 1.6fr); max-width: none; }
+  .shared-calendar .card__cover { height: auto; place-items: center; }
+  .shared-calendar .card__cover .mascot { width: 10rem; height: 10rem; }
+}

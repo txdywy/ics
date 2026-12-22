@@ -1267,7 +1267,7 @@ function updateThemeRail() {
 
 function bindThemePicker() {
   const container = document.getElementById('theme-options');
-  const bubble = document.getElementById('mascot-bubble');
+  const bubble = document.getElementById('mascot-says');
   const picker = container?.closest('.theme-picker');
   let railFrame = 0;
   container?.addEventListener('scroll', () => {

@@ -183,7 +183,10 @@ function auditPage(where) {
     if (!el) return [[255, 255, 255]];
     if (behind.has(el)) return behind.get(el);
     const style = getComputedStyle(el);
-    const base = rgba(style.backgroundColor);
+    // A badge drawn by ::before under its text counts as the background.
+    const under = getComputedStyle(el, '::before');
+    const plate = under.position === 'absolute' && Number(under.zIndex) < 0 ? rgba(under.backgroundColor) : null;
+    const base = plate?.[3] === 1 ? plate : rgba(style.backgroundColor);
     let colors = base[3] === 1 ? [base.slice(0, 3)] : backgrounds(el.parentElement).map(under => over(base, under));
     if (style.backgroundImage.includes('gradient')) {
       const stops = [...new Set(style.backgroundImage.replace(/url\([^)]*\)/g, '').match(COLOR) ?? [])].map(rgba);
@@ -205,7 +208,8 @@ function auditPage(where) {
     if (!/[\p{L}\p{N}★☆→↓＋−]/u.test(text) || el.closest('script, style, option, noscript, .mascot-sprite, [disabled]')) continue;
     if (!el.checkVisibility({checkOpacity: true, checkVisibilityCSS: true}) || !el.getClientRects().length) continue;
     const style = getComputedStyle(el);
-    if (parseFloat(style.fontSize) < 2) continue;
+    const box = el.getBoundingClientRect();
+    if (parseFloat(style.fontSize) < 2 || box.width <= 2 || box.height <= 2) continue;
     let opacity = 1;
     for (let up = el; up; up = up.parentElement) opacity *= Number(getComputedStyle(up).opacity);
     const ink = rgba(style.webkitTextFillColor || style.color);
@@ -357,6 +361,13 @@ const checks = {
     const events = text.match(/BEGIN:VEVENT/g).length;
     assert.ok(events > 60);
     assert.equal(text.match(/BEGIN:VALARM/g).length, events);
+    await page.evaluate("localStorage.clear()");
+  },
+  async 'a mascot speaks when its skin is picked'(page, site) {
+    await page.goto(site);
+    await page.evaluate("document.querySelector('#theme-options [data-theme=star]').click()");
+    assert.equal(await page.evaluate("document.documentElement.dataset.theme"), 'star');
+    assert.match(await page.evaluate("(b => b.checkVisibility() ? b.textContent : '')(document.querySelector('.mascot-bubble'))"), /星星仔：/);
     await page.evaluate("localStorage.clear()");
   },
   async 'the light and dark switch overrides the device and is remembered'(page, site) {
