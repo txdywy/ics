@@ -8,7 +8,7 @@
     "color": "#2F6FD6",
     "timezone": "Asia/Seoul"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Itzy - Wikipedia",
@@ -416,11 +416,13 @@
         "https://global.topstarnews.net/en/articleView.html?idxno=16272135",
         "https://www.soompi.com/article/1882479wpp/guide-to-2026-year-end-shows-and-upcoming-awards-shows-schedules-lineups-nominees-and-more",
         "https://news.sbs.co.kr/news/endPage.do?news_id=N1008837439",
-        "https://inmusicblog.com/k-pop/2026-sbs-gayo-daejeon-lineup/"
+        "https://inmusicblog.com/k-pop/2026-sbs-gayo-daejeon-lineup/",
+        "https://www.joynews24.com/view/2038565"
       ],
       "once": true,
-      "sequence": 2,
-      "modifiedAt": "20261207T000000Z"
+      "sequence": 3,
+      "modifiedAt": "20261222T140000Z",
+      "start": "17:30+09:00"
     },
     {
       "id": "mbc-gayo-2026",

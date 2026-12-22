@@ -8,7 +8,7 @@
     "color": "#D97757",
     "timezone": "America/Los_Angeles"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Anthropic (Wikipedia)",
@@ -222,6 +222,20 @@
       "sources": [
         "https://www.anthropic.com/news/claude-opus-5",
         "https://fortune.com/2026/07/24/anthropic-debuts-claude-opus-5-with-feature-that-lets-users-toggle-between-cost-and-capability/"
+      ]
+    },
+    {
+      "id": "ipo-20261119",
+      "date": "2026-11-19",
+      "summary": "📈 Anthropic 在纳斯达克上市",
+      "description": "2026 年：Anthropic 股票在纳斯达克开始交易，代码 ANT，发行价 83 美元。",
+      "categories": [
+        "Anthropic",
+        "Claude"
+      ],
+      "sources": [
+        "https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo",
+        "https://www.techrepublic.com/article/news-anthropic-ipo-nasdaq-trading-debut/"
       ]
     }
   ]

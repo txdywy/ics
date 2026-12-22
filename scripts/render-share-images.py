@@ -705,15 +705,18 @@ def og_image(spec):
 
 
 def main():
-    if sys.argv[1:] not in ([], ["--one-off-only"]):
-        sys.exit("Usage: render-share-images.py [--one-off-only]")
-    one_off_only = bool(sys.argv[1:])
+    if sys.argv[1:] not in ([], ["--one-off-only"], ["--stale"]):
+        sys.exit("Usage: render-share-images.py [--one-off-only | --stale]")
+    mode = sys.argv[1] if sys.argv[1:] else ""
     specs = json.loads(subprocess.run(["node", str(ROOT / "scripts" / "share.mjs")], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
     OUT.mkdir(parents=True, exist_ok=True)
     manifest_path = OUT / "manifest.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if one_off_only else {}
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if mode else {}
     for spec in specs:
-        if one_off_only and not spec.get("oneOffCount"):
+        if mode == "--one-off-only" and not spec.get("oneOffCount"):
+            continue
+        # The deploy redraws only what no longer matches its calendar.
+        if mode == "--stale" and manifest.get(spec["slug"]) == spec["hash"]:
             continue
         poster(spec).save(OUT / f"{spec['slug']}.jpg", quality=88, optimize=True, progressive=True)
         og_image(spec).save(OUT / f"{spec['slug']}-og.jpg", quality=86, optimize=True, progressive=True)

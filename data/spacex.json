@@ -8,7 +8,7 @@
     "color": "#1F2A44",
     "timezone": "America/Chicago"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "SpaceX (Wikipedia)",
@@ -217,6 +217,19 @@
       ],
       "sources": [
         "https://www.opb.org/article/2026/09/28/spacexs-starship-launches-on-first-orbital-mission-from-texas/"
+      ]
+    },
+    {
+      "id": "ship-catch-20261114",
+      "date": "2026-11-14",
+      "summary": "🥢 星舰飞船首次被发射塔接住",
+      "description": "2026 年：星舰第 15 次试飞中，飞船在轨飞行约 22 小时后返回，首次被发射塔的机械臂接住（得州当地日期）。",
+      "categories": [
+        "SpaceX"
+      ],
+      "sources": [
+        "https://www.aljazeera.com/news/2026/11/15/spacexs-starship-captured-by-launchpad-arms-in-dramatic-first",
+        "https://www.dailywire.com/news/spacex-makes-history-with-starship-catch-after-booster-bails-on-landing"
       ]
     }
   ]

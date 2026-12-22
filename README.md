@@ -22,10 +22,10 @@ python3 -m http.server 8080 --directory dist
 | 日历 | 内容 | 数据来源 |
 | --- | --- | --- |
 | Chiikawa 小可爱日历 | 角色生日、登场与动画/出版纪念、粉丝主题日 | 手工维护；官方与粉丝日期在描述里分开写明 |
-| 魔法世界生日 | 《哈利·波特》《神奇动物》角色生日 | J.K. 罗琳官网、Wizarding World |
-| 五月天 | 成员生日、成军、专辑与演唱会里程碑 | 手工维护 |
-| 三丽鸥角色生日 | 25 位三丽鸥角色生日 | `data/sanrio.json`，三丽鸥官网角色资料 |
-| 周杰伦纪念日 | 生日、16 张专辑、金曲金马、电影、巡演首场 | `data/jay_chou.json`，逐条附出处 |
+| 魔法世界生日 | 《哈利·波特》《神奇动物》角色生日，HBO 新剧首播 | J.K. 罗琳官网、Wizarding World |
+| 五月天 | 成员生日、成军、专辑与演唱会里程碑，已官宣的演唱会电影 | 手工维护 |
+| 三丽鸥角色生日 | 25 位三丽鸥角色生日，玉桂狗 25 周年官方活动 | `data/sanrio.json`，三丽鸥官网角色资料 |
+| 周杰伦纪念日 | 生日、16 张专辑、金曲金马、电影、巡演首场，已官宣的演唱会场次 | `data/jay_chou.json`，逐条附出处 |
 | 原神角色生日 | 可玩角色生日、派蒙生日、公测纪念日 | `data/genshin.json`，游戏数据 + BWIKI 等交叉核对 |
 | BLACKPINK 纪念日 | 成员生日、出道与 BLINK 纪念日、代表作、Coachella 和巡演里程碑 | `data/blackpink.json`，逐条附出处 |
 | IVE 纪念日 | 成员生日、出道与 DIVE DAY、代表作、大赏，已官宣的年末舞台和安可演唱会 | `data/ive.json`，逐条附出处 |
@@ -75,14 +75,14 @@ python3 -m http.server 8080 --directory dist
 
 每个日历有自己的分享页（如 `genshin.html`），标题、描述、`og:image` 都对应这份日历，QQ、Telegram、Slack、X 等读 Open Graph 的应用能显示预览卡。旧链接 `#c=<短名>` 也会打开对应日历。
 
-海报（1080×1440）和预览图（1200×630）是提前渲染好、提交在 `assets/share/` 里的 JPEG。改了日历的标题、描述、数量或 `scripts/share.mjs` 里的精选纪念日后，重新渲染：
+海报（1080×1440）和预览图（1200×630）是 `assets/share/` 里的 JPEG。改了日历的标题、描述、数量或 `scripts/share.mjs` 里的精选纪念日后不用手动重画：CI 每次构建都会用 `--stale` 把和日历对不上的那几张重画，线上始终是新的；画不出来时退回仓库里提交的旧图。想在本地重画并提交：
 
 ```sh
-python3 -m pip install Pillow qrcode cairosvg
-python3 scripts/render-share-images.py
+python3 -m pip install -r scripts/requirements-share.txt
+python3 scripts/render-share-images.py            # 全部；加 --stale 只画过期的
 ```
 
-海报上是每份日历自己的吉祥物（和网站同一份原创 SVG）、日历 emoji 贴纸、撕页式日期和带站点 logo 的二维码。脚本需要带粗体的简体中文字体（macOS 自带 PingFang；Linux 装 `fonts-noto-cjk`），加 Apple 或 Noto Color Emoji 彩色表情字体，以及 cairosvg 用的 libcairo。改了海报版式时把 `scripts/share.mjs` 里的 `POSTER_DESIGN` 加一。图片缺失时构建会失败；内容过期只会警告，因为 CI 没有字体。新加日历时在 `scripts/share.mjs` 的 `SHARE_CONFIG` 里给它一个英文短名。
+海报上是每份日历自己的吉祥物（和网站同一份原创 SVG）、日历 emoji 贴纸、撕页式日期和带站点 logo 的二维码。脚本需要带粗体的简体中文字体（macOS 自带 PingFang；Linux 装 `fonts-noto-cjk`），加 Apple 或 Noto Color Emoji 彩色表情字体，以及 cairosvg 用的 libcairo。改了海报版式时把 `scripts/share.mjs` 里的 `POSTER_DESIGN` 加一。图片缺失时构建会失败，所以新加日历要先在本地画一次；内容过期只会警告。新加日历时在 `scripts/share.mjs` 的 `SHARE_CONFIG` 里给它一个英文短名。
 
 ### 单条事件、事件说明和带提醒的订阅
 
@@ -113,6 +113,7 @@ python3 scripts/render-share-images.py
 #### 一次性日程格式
 
 - 只知道场地日期时只填 `date`；跨天全天日程加 `endDate`（含最后一天，输出 ICS 时自动加一天，因为 DTEND 不包含结束日）。
+- 展览、乐园活动这类开很久的，超过两周就只记开幕日，起止日期写进描述，免得在日历里天天占一行。
 - 已官宣开演时间时填 `start`，如 `18:30+09:00`；只有官方公布散场时间才填 `end`，跨午夜时再填最后一日 `endDate`。ICS 用 UTC，网页显示场地当地时间和偏移；不拿入场时间当开演时间。
 - 改期或取消时保留同一个 `id`，增加 `sequence`，并填 UTC `modifiedAt`。取消用 `status: "CANCELLED"`，保留订阅数据里的事件记录，不再展示为待发生事项。各客户端有自己的刷新周期；之前一次性导入的副本不会同步更正。
 - 售罄、余票和临时入场安排不要写成长期事实；标注公布过的时间并链接主办方或票务公告。

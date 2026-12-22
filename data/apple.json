@@ -8,7 +8,7 @@
     "color": "#0A66D8",
     "timezone": "America/Los_Angeles"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Apple Inc. (Wikipedia)",
@@ -500,6 +500,19 @@
       ],
       "sources": [
         "https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/"
+      ]
+    },
+    {
+      "id": "iphone-duo-20260909",
+      "date": "2026-09-09",
+      "summary": "📖 iPhone Duo 发布",
+      "description": "2026 年：苹果发布折叠屏 iPhone——iPhone Duo，10 月 23 日开卖。",
+      "categories": [
+        "苹果",
+        "Apple"
+      ],
+      "sources": [
+        "https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/"
       ]
     }
   ]

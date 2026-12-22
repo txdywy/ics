@@ -3,10 +3,10 @@
 // way of sharing that works reliably inside WeChat), and a wide preview image
 // for apps that read Open Graph tags.
 //
-// The images are rendered ahead of time by scripts/render-share-images.py from
-// the specs this module builds, and committed under assets/share/. That keeps
-// the poster a real https image (long-press in WeChat works best on those) and
-// keeps the CI build free of fonts and image libraries.
+// The images are rendered by scripts/render-share-images.py from the specs this
+// module builds, and committed under assets/share/; the deploy redraws the ones
+// whose calendar changed since. That keeps the poster a real https image
+// (long-press in WeChat works best on those).
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -453,9 +453,9 @@ export function renderSharePage(html, calendar, baseUrl) {
   return page;
 }
 
-// Posters are committed files, so a missing one fails the build; a stale one
-// (data changed since rendering) only warns, because rendering needs fonts
-// that CI does not have.
+// Posters are committed files, so a missing one fails the build. A stale one
+// (data changed since rendering) only warns: the deploy redraws those itself
+// (render-share-images.py --stale), and a local build may lack the fonts.
 export async function checkShareImages(root, specs) {
   let manifest = {};
   try {

@@ -8,7 +8,7 @@
     "color": "#D7263D",
     "timezone": "Asia/Tokyo"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "ウルトラシリーズ - Wikipedia（日文）",
@@ -488,6 +488,20 @@
       "once": true,
       "sequence": 1,
       "modifiedAt": "20261207T000000Z"
+    },
+    {
+      "id": "heroes-expo-newyear-2027",
+      "date": "2026-12-25",
+      "endDate": "2027-01-03",
+      "summary": "🎪 奥特英雄 EXPO 2027 新年庆典",
+      "description": "「奥特英雄 EXPO 2027 新年庆典」2026 年 12 月 25 日至 2027 年 1 月 3 日在东京巨蛋城 Prism Hall 举行。",
+      "categories": [
+        "奥特曼"
+      ],
+      "sources": [
+        "https://www.inside-games.jp/release/prtimes/20260918/308058.html"
+      ],
+      "once": true
     }
   ]
 }

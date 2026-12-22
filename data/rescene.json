@@ -8,7 +8,7 @@
     "color": "#3FA88A",
     "timezone": "Asia/Seoul"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Rescene - Wikipedia",
@@ -321,13 +321,15 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.joynews24.com/view/2038565",
         "https://news.sbs.co.kr/news/endPage.do?news_id=N1008837439",
         "https://www.kbcs.kr/news/article.html?no=464559",
         "https://www.slist.kr/news/articleView.html?idxno=775875"
       ],
       "once": true,
-      "sequence": 1,
-      "modifiedAt": "20261207T000000Z"
+      "sequence": 2,
+      "modifiedAt": "20261222T140000Z",
+      "start": "16:30+09:00"
     },
     {
       "id": "mbc-gayo-2026",
@@ -348,20 +350,22 @@
     },
     {
       "id": "golden-disc-2027",
-      "date": "2027-01-09",
-      "endDate": "2027-01-10",
+      "date": "2027-01-10",
       "summary": "🏆 RESCENE 出席第 41 届金唱片奖（河内）",
-      "description": "RESCENE 确认出演第 41 届金唱片奖（Golden Disc Awards），2027 年 1 月 9–10 日在越南河内 VEC 越南国家展览中心户外特设舞台连办两天；具体出演哪一天尚未公布。RESCENE 入选首批出演阵容，并入围数字音源本赏。",
+      "description": "RESCENE 出演第 41 届金唱片奖（Golden Disc Awards）第二天，2027 年 1 月 10 日，越南河内 VEC 越南国家展览中心户外特设舞台；同时入围数字音源本赏。开演时间以官方公告为准。",
       "categories": [
         "RESCENE",
         "K-pop"
       ],
       "sources": [
+        "https://www.kosmo.com.my/2026/12/10/maiseat-named-official-ticketing-platform-for-41st-golden-disc-awards-with-tickets-going-on-sale-dec-10/",
         "https://www.soompi.com/article/1891014wpp/41st-golden-disc-awards-announces-1st-artist-lineup",
         "https://www.slist.kr/news/articleView.html?idxno=787732",
         "https://www.koreajoongangdaily.com/entertainment/jay-park-ive-and-hwasa-join-2027-golden-disc-awards-lineup/13009271"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261222T140000Z"
     },
     {
       "id": "concert-seoul-2027-02-19",
@@ -434,6 +438,50 @@
         "https://lp.p.pia.jp/event/music/507665/index.html"
       ],
       "once": true
+    },
+    {
+      "id": "kbs-entertainment-awards-2026",
+      "date": "2026-12-26",
+      "summary": "🎤 RESCENE 出演 2026 KBS 演艺大赏",
+      "description": "RESCENE 在《2026 KBS 演艺大赏》带来祝贺舞台，12 月 26 日 21:20（韩国时间）起由 KBS2 直播，地点首尔汝矣岛 KBS Hall。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/en/article/202612101143007"
+      ],
+      "once": true,
+      "start": "21:20+09:00"
+    },
+    {
+      "id": "d-awards-2027",
+      "date": "2027-01-16",
+      "summary": "🏆 RESCENE 出席 2027 D Awards（仁川）",
+      "description": "RESCENE 确认出演 D Awards 2027，1 月 16 日在仁川南洞体育馆举行；颁奖礼原定巴黎，后改到仁川。开演时间待公布。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1894887wpp/d-awards-2027-cancels-paris-edition-announces-new-venue-and-lineup",
+        "https://isplus.com/article/view/isp202612080049"
+      ],
+      "once": true
+    },
+    {
+      "id": "kgma-2026",
+      "date": "2026-11-07",
+      "summary": "🏆 RESCENE 获 KGMA 2026 最高荣誉",
+      "description": "2026 年：在首尔高尺天空巨蛋举行的 Korea Grand Music Awards 上获得 Grand Honor’s Choice，同时获得 Best Artist、Best Memory 和 Berriz Global Fans’ Choice。",
+      "categories": [
+        "RESCENE",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1884897wpp/winners-of-2026-korea-grand-music-awards-artist-day",
+        "https://sports.khan.co.kr/en/article/202611080842007/"
+      ]
     }
   ]
 }

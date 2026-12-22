@@ -8,7 +8,7 @@
     "color": "#E8447A",
     "timezone": "Asia/Seoul"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Blackpink - Wikipedia",
@@ -384,6 +384,22 @@
         "https://www.soompi.com/article/1885928wpp/blackpinks-jisoo-nct-and-babymonster-announced-for-coachella-2027-lineup"
       ],
       "once": true
+    },
+    {
+      "id": "jisoo-sbs-gayo-2026",
+      "date": "2026-12-25",
+      "summary": "🎤 JISOO 主持并出演 2026 SBS 歌谣大战",
+      "description": "JISOO 担任《2026 SBS 歌谣大战》第二天（12 月 25 日）的 MC 并带来舞台，京畿道高阳一山 KINTEX，韩国时间 17:30 直播。",
+      "categories": [
+        "BLACKPINK",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.specialtimes.co.kr/news/articleView.html?idxno=497108",
+        "https://www.joynews24.com/view/2038565"
+      ],
+      "once": true,
+      "start": "17:30+09:00"
     }
   ]
 }

@@ -6,7 +6,7 @@ X-WR-CALNAME:魔法世界生日
 X-WR-CALDESC:《哈利·波特》与《神奇动物》系列角色生日，
  日期取自原著、J.K. 罗琳官网与访谈、Wizarding World（原 Po
  ttermore）等官方资料，逐条出处见 Harry Potter Lexicon 生日
- 表。
+ 表；另收 HBO 新剧首播。
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 X-WR-TIMEZONE:Asia/Shanghai
@@ -568,6 +568,21 @@ RRULE:FREQ=YEARLY
 CATEGORIES:斯莱特林
 DESCRIPTION:权力终将吞噬自身。☠️\n生年：1926
 URL:https://www.hp-lexicon.org/thing/calendar-of-birthdays/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:hp-hbo-series-premiere-20261225@ics.hackx64.eu.org
+DTSTAMP:20261222T140000Z
+DTSTART:20261225T080000Z
+X-ICS-LOCAL-START:2026-12-25T16:00+08:00
+SUMMARY:⚡ HBO 剧集《哈利·波特与魔法石》首播
+DESCRIPTION:HBO 新剧第一季全球首播，当天连播两集，北京
+ 时间 12 月 25 日 16:00 上线；1 月 4 日起每周一 9:00（北京
+ 时间）更新一集，到 2 月 8 日。
+URL:https://www.businesstoday.com.my/2026/12/02/hbo-original-series-harry-p
+ otter-and-the-philosophers-stone-to-debut-around-the-world-on-christmas-da
+ y-with-two-episode-premiere/
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
