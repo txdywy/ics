@@ -40,6 +40,15 @@ test('lunar dates and festivals', () => {
   assert.equal(festivalOf('2027-02-05'), '🧨 除夕');
   assert.equal(festivalOf('2026-02-16'), '🧨 除夕');
   assert.equal(festivalOf('2027-02-07'), '');
+  // Month starts from the Hong Kong Observatory tables, leap month included.
+  for (const [date, month] of [['2028-01-26', '正月'], ['2028-05-24', '五月'], ['2028-06-23', '闰五月'], ['2028-07-22', '六月'],
+    ['2028-12-16', '冬月'], ['2030-01-04', '腊月'], ['2030-02-03', '正月'], ['2030-03-04', '二月'], ['2030-12-25', '腊月']]) {
+    assert.equal(lunarLabel(date), `农历${month}初一`, date);
+  }
+  assert.equal(festivalOf('2030-02-02'), '🧨 除夕');
+  assert.equal(festivalOf('2026-12-22'), '🥟 冬至');
+  assert.equal(festivalOf('2027-04-05'), '🌿 清明');
+  assert.equal(festivalOf('2028-04-04'), '🌿 清明');
 });
 
 test('day facts count the days of the year', () => {

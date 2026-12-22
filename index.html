@@ -43,6 +43,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://ics.hackx64.eu.org/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="日历收藏架">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -215,7 +217,7 @@
       </label>
     </section>
 
-    <noscript><p class="status">需要开启 JavaScript 才能浏览日历；也可以直接打开仓库中的 .ics 文件。</p></noscript>
+    <noscript><p class="status">需要开启 JavaScript 才能浏览日历；也可以从页面底部的「日历目录」打开每份日历，或直接下载仓库中的 .ics 文件。</p></noscript>
     <section id="status" class="status" role="status" aria-live="polite">正在加载日历……</section>
 
     <section id="calendar-grid" class="calendar-grid" aria-label="日历列表"></section>
@@ -248,6 +250,7 @@
   </main>
 
   <footer class="site-footer">
+    <!-- calendar-directory -->
     <p>日历内容整理自公开资料，角色与作品版权归各自权利方所有。发现日期有误？欢迎到 <a href="https://github.com/txdywy/ics">GitHub 仓库</a> 提出。</p>
     <p><button id="share-site" class="button share-site" type="button">📮 把这个网站分享给朋友</button></p>
   </footer>

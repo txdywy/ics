@@ -66,7 +66,7 @@ test('one-time events remain at original dates and future recurrence previews ro
 test('build publishes unchanged feeds and cleanly prunes obsolete downloads on rebuild', async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(),'ics-build-'));
   try {
-    for (const name of ['index.html','favicon.svg','CNAME','manifest.webmanifest','assets']) await cp(new URL(name,root),path.join(dir,name),{recursive:true});
+    for (const name of ['index.html','404.html','favicon.svg','CNAME','manifest.webmanifest','assets']) await cp(new URL(name,root),path.join(dir,name),{recursive:true});
     const file = path.join(dir,'example.ics');
     const raw = fixture(dated('original','20270101',['RRULE:FREQ=YEARLY']));
     await writeFile(file,raw);
@@ -112,7 +112,7 @@ test('publish validation rejects scheduling methods, bad timestamps, duplicate I
 test('built page embeds the index safely and cache-busts assets by content', async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(),'ics-page-'));
   try {
-    for (const name of ['index.html','favicon.svg','CNAME','manifest.webmanifest','assets']) await cp(new URL(name,root),path.join(dir,name),{recursive:true});
+    for (const name of ['index.html','404.html','favicon.svg','CNAME','manifest.webmanifest','assets']) await cp(new URL(name,root),path.join(dir,name),{recursive:true});
     await writeFile(path.join(dir,'example.ics'),fixture(dated('</script><!--','20270101')));
     const dist = path.join(dir,'dist');
     await buildSite(dir,dist);

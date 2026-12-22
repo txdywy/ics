@@ -664,18 +664,6 @@ function orderCalendars(calendars, sortMode) {
   });
 }
 
-export function formatDateRange(dateRange) {
-  if (!dateRange?.start && !dateRange?.end) {
-    return '日期待整理';
-  }
-
-  if (dateRange.start && dateRange.end) {
-    return `${dateRange.start} → ${dateRange.end}`;
-  }
-
-  return dateRange.start ?? dateRange.end;
-}
-
 export function toDateKey(date) {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -1973,6 +1961,21 @@ function resetCalendarFilters() {
   search?.focus({preventScroll:true});
 }
 
+// Cards are built once and moved around, so sorting, starring or searching
+// never folds an open 添加到日历 menu and typing stays quick on phones. They
+// are rebuilt only when what they show changes: the preview switch or the day.
+let shelfCards = {key: '', byId: new Map()};
+function shelfCard(calendar) {
+  const key = `${state.todayKey} ${state.showPreview}`;
+  if (shelfCards.key !== key) shelfCards = {key, byId: new Map()};
+  let card = shelfCards.byId.get(calendar.id);
+  if (!card) shelfCards.byId.set(calendar.id, card = createCard(calendar));
+  // A card filtered out of view may have missed a change to its star.
+  const star = card.querySelector('.card__fav');
+  if (star) syncFavoriteButton(star);
+  return card;
+}
+
 function renderCalendars() {
   const grid = document.getElementById('calendar-grid');
   if (!grid) {
@@ -2007,7 +2010,7 @@ function renderCalendars() {
     return;
   }
 
-  grid.replaceChildren(...calendars.map(calendar => createCard(calendar)));
+  grid.replaceChildren(...calendars.map(shelfCard));
   // Cards rise in once when the page opens, not on every search keystroke.
   if (!grid.dataset.rendered) {
     grid.dataset.rendered = '1';

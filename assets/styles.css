@@ -3429,3 +3429,31 @@ body.is-compact-view .card__fav {
   .card__events .card__event-text { -webkit-line-clamp: 2; overflow-wrap: anywhere; }
   #catalog-controls, #month-overview, .calendar-card[id], #in-app-notice { scroll-margin-top: 1rem; }
 }
+
+/* A plain list of every calendar page: for crawlers, for visitors without
+   JavaScript and for anyone who prefers an index to a shelf. */
+.site-directory {
+  margin-bottom: 1.25rem;
+  padding: 0.35rem 1rem;
+  text-align: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.site-directory summary { min-height: var(--tap); align-content: center; color: var(--ink-soft); font-weight: var(--fw-semibold); cursor: pointer; }
+.site-directory section { padding-block: 0.4rem 0.7rem; }
+.site-directory h2 { margin: 0 0 0.25rem; color: var(--ink); font-size: var(--fs-small); }
+.site-directory ul { display: flex; flex-wrap: wrap; gap: 0 1rem; margin: 0; padding: 0; list-style: none; }
+.site-directory a { display: block; padding-block: 0.5rem; color: var(--ink-soft); text-underline-offset: 0.25em; }
+
+.not-found {
+  display: grid;
+  min-height: 100vh;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: var(--gutter);
+  text-align: center;
+}
+.not-found h1, .not-found p { margin: 0; }
+.not-found p { max-width: 32rem; color: var(--ink-soft); line-height: var(--lh-text); }
