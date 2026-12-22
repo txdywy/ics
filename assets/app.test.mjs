@@ -135,12 +135,12 @@ test('quiet download can only use its own local directory', async () => {
   assert.equal(sanitizeImportUrl('./import-quiet/%2Fa.ics',true),'');
 });
 
-test('card previews show what comes next, falling back to the built preview', async () => {
+test('card previews show what comes next, falling back to the latest ones', async () => {
   const {upcomingEvents} = await import('./app.js');
-  const calendar = {previewEvents:[{summary:'Old',date:'2026-01-01'}],eventSeries:[['B','2026120620270101'],['A','2026120120261206']]};
+  const calendar = {eventSeries:[['B','2026120620270101'],['A','2026120120261206']]};
   assert.deepEqual(upcomingEvents(calendar,'2026-12-02',2),{upcoming:true,events:[
     {summary:'A',date:'2026-12-06'},{summary:'B',date:'2026-12-06'}]});
-  assert.deepEqual(upcomingEvents(calendar,'2030-01-01'),{upcoming:false,events:[{summary:'Old',date:'2026-01-01'}]});
+  assert.deepEqual(upcomingEvents(calendar,'2030-01-01',1),{upcoming:false,events:[{summary:'B',date:'2027-01-01'}]});
 });
 
 test('in-app browsers that block calendar links are recognised', async () => {
@@ -383,4 +383,39 @@ test('todayCardSummary names up to two events and counts the rest', () => {
   assert.equal(summary.title, '今天有 3 个纪念日');
   assert.equal(summary.text, '《电影》上映（13 周年）、游戏发售 等 3 个');
   assert.equal(todayCardSummary(events.slice(1, 2)).text, '游戏发售');
+});
+
+test('event search finds each event at its next date, soonest first, and past ones last', async () => {
+  const {searchEvents} = await import('./app.js');
+  const calendars = [
+    {id: 'p', title: '宝可梦', eventSeries: [['⚡ 皮卡丘上映', '202605102027051020280510'], ['🎂 小智生日', '2027052220280522']]},
+    {id: 'q', title: '塞尔达', eventSeries: [['🎻 皮卡丘客串音乐会', '20260101', {oneOff: true}], ['🎮 皮卡丘联动', '2026122520271225']]},
+  ];
+  const {events, total} = searchEvents(calendars, ' 皮卡丘 ', '2026-12-22', 2);
+  assert.equal(total, 3);
+  assert.deepEqual(events.map(e => [e.summary, e.date, e.calendarId]), [['🎮 皮卡丘联动', '2026-12-25', 'q'], ['⚡ 皮卡丘上映', '2027-05-10', 'p']]);
+  assert.equal(searchEvents(calendars, '皮卡丘', '2026-12-22').events.at(-1).date, '2026-01-01');
+  assert.deepEqual(searchEvents(calendars, '  '), {events: [], total: 0});
+});
+
+test('Google links for one event keep the date span, the hour and the yearly rule', async () => {
+  const {createGoogleEventUrl} = await import('./app.js');
+  const params = (...args) => new URL(createGoogleEventUrl(...args)).searchParams;
+  const yearly = params({summary: '🎂 A & B 生日', date: '2027-02-28'}, {description: '说明', sourceUrl: 'https://a.example/', rule: 'FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1'});
+  assert.equal(yearly.get('dates'), '20270228/20270301');
+  assert.equal(yearly.get('text'), '🎂 A & B 生日');
+  assert.equal(yearly.get('details'), '说明\nhttps://a.example/');
+  assert.equal(yearly.get('recur'), 'RRULE:FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1');
+  const show = params({summary: '演出', date: '2027-01-08', oneOff: true, localStart: '2027-01-08T20:00+08:00'});
+  assert.equal(show.get('dates'), '20270108T120000Z/20270108T120000Z');
+  assert.equal(show.get('recur'), null);
+  assert.equal(params({summary: '展', date: '2027-01-15', oneOff: true, rangeStart: '2027-01-14', rangeEnd: '2027-01-31'}).get('dates'), '20270114/20270201');
+  assert.equal(createGoogleEventUrl({summary: 'x', date: '2027-13-01'}), '');
+});
+
+test('single-event files come only from this site’s own notes', async () => {
+  const {singleEventUrl} = await import('./app.js');
+  assert.equal(singleEventUrl('notes/zelda.json?v=0123456789', 'a1b2c3d4'), 'event/zelda-a1b2c3d4.ics');
+  assert.equal(singleEventUrl('https://evil.example/notes/zelda.json', 'a1b2c3d4'), '');
+  assert.equal(singleEventUrl('notes/zelda.json?v=0123456789', '../x'), '');
 });

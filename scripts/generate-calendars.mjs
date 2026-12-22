@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCalendar, previewEvents, editableCopy, countCalendarAlarms, validatePublishedCalendar } from './ical-format.mjs';
+import { eventBlocks, eventId, eventNotes, reminderFeed, singleEvent } from './event-copies.mjs';
 import { lastModified, renderDirectory, renderRobots, renderSitemap, renderStructuredData } from './site-pages.mjs';
 import { SHARE_DIR, shareInfo, siteShareInfo, renderSharePage, shareSpecs, checkShareImages } from './share.mjs';
 
@@ -231,7 +232,7 @@ export function buildCalendarRecord(fileName, icsContent, baseUrl = DEFAULT_BASE
     downloadUrl,
     webcalUrl: downloadUrl.replace(/^https?:\/\//, 'webcal://'),
     importUrl: `./import/${url}`,
-    ...(countCalendarAlarms(calendar) ? {quietUrl:`./import-quiet/${url}`} : {}),
+    ...(countCalendarAlarms(calendar) ? {quietUrl:`./import-quiet/${url}`} : {remindUrl:`${normalizedBaseUrl}remind/${url}`}),
     eventCount,
     oneOffCount,
     dateRange: {
@@ -313,15 +314,20 @@ export async function generateCalendarIndex(rootDir = process.cwd(), baseUrl = D
   };
 }
 
+// The page ships this index, so it holds only what the first screen needs:
+// event stories and source links wait in notes/, and keywords that merely
+// repeat the title or an event name are already found by the search.
 export function serializeIndex(index) {
-  return JSON.stringify({...index, calendars:index.calendars.map(({events, ...calendar}) => {
+  return JSON.stringify({...index, calendars:index.calendars.map(({events, previewEvents, dateRange, generatedAt, keywords, ...calendar}) => {
     const dates = new Map();
-    for (const {summary, date, ...details} of events) {
+    const searchable = [calendar.title, calendar.description, calendar.category.label, ...events.map(e=>e.summary)].join('\n').toLowerCase();
+    const extra = keywords.filter(word => !searchable.includes(word.toLowerCase()));
+    for (const {summary, date, sourceUrl, ...details} of events) {
       const key = JSON.stringify([summary,details]);
       if (!dates.has(key)) dates.set(key, {summary,details,keys:[]});
       dates.get(key).keys.push(date.replaceAll('-', ''));
     }
-    return {...calendar, eventSeries:[...dates.values()].map(({summary,keys,details})=>
+    return {...calendar, ...(extra.length ? {keywords:extra} : {}), eventSeries:[...dates.values()].map(({summary,keys,details})=>
       [summary,keys.join(''),...(Object.keys(details).length ? [details] : [])])};
   })})+'\n';
 }
@@ -388,6 +394,7 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
     await mkdir(path.join(stage, 'import'));
     await mkdir(path.join(stage, 'import-quiet'));
     await mkdir(path.join(stage, SHARE_DIR));
+    for (const dir of ['notes','event','remind']) await mkdir(path.join(stage, dir));
     // mkdtemp creates a private 0700 directory; the published site must be world-readable.
     await chmod(stage, 0o755);
     const icons = (await readdir(path.join(root,'assets','icons'))).filter(f=>f.endsWith('.png')).map(f=>`assets/icons/${f}`);
@@ -399,13 +406,24 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
     }
     for (const file of HASHED_ASSETS) await writeFile(path.join(stage,file),assets[file],'utf8');
     const modified = {};
-    for (const {fileName, quietUrl} of index.calendars) {
+    for (const calendar of index.calendars) {
+      const {fileName, quietUrl, remindUrl} = calendar;
       const source = await readFile(path.join(root,fileName),'utf8');
       modified[fileName] = lastModified(source);
       validatePublishedCalendar(source);
       await writeFile(path.join(stage,fileName),source,'utf8');
       await writeFile(path.join(stage,'import',fileName),editableCopy(source),'utf8');
       if (quietUrl) await writeFile(path.join(stage,'import-quiet',fileName),editableCopy(source,{quiet:true}),'utf8');
+      if (remindUrl) {
+        const reminding = reminderFeed(source);
+        validatePublishedCalendar(reminding);
+        await writeFile(path.join(stage,'remind',fileName),reminding,'utf8');
+      }
+      const name = calendar.share?.slug ?? contentVersion(fileName);
+      for (const block of eventBlocks(source)) await writeFile(path.join(stage,'event',`${name}-${eventId(block)}.ics`),singleEvent(block),'utf8');
+      const notes = JSON.stringify(eventNotes(source));
+      await writeFile(path.join(stage,'notes',`${name}.json`),notes,'utf8');
+      calendar.notesUrl = `notes/${name}.json?v=${contentVersion(notes)}`;
     }
     const specs = shareSpecs(index, normalizeBaseUrl(baseUrl));
     const images = await checkShareImages(root, specs);
