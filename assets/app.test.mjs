@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterCalendars, sortCalendars, formatDateRange, createSubscriptionUrl, sanitizeDownloadUrl, sanitizeSubscriptionUrl, sanitizeCopyUrl, buildMonthGrid, groupEventsByDate, getYearOptions, toDateKey, createGoogleCalendarUrl, formatDayLabel, upcomingAcrossCalendars, upcomingEvents, formatEventDate, daysBetween, relativeDayLabel, anniversaryOf, dayShareDetails, sharedDayKey, dayPosterEvents, mascotMarkup, todayCardSummary } from './app.js';
+import { filterCalendars, sortCalendars, createSubscriptionUrl, sanitizeDownloadUrl, sanitizeSubscriptionUrl, sanitizeCopyUrl, buildMonthGrid, groupEventsByDate, getYearOptions, toDateKey, createGoogleCalendarUrl, formatDayLabel, upcomingAcrossCalendars, upcomingEvents, formatEventDate, daysBetween, relativeDayLabel, anniversaryOf, dayShareDetails, sharedDayKey, dayPosterEvents, mascotMarkup, todayCardSummary } from './app.js';
 
 const calendars = [
   { title: 'Chiikawa 小可爱主题日历', category: { id: 'cute', label: '角色 / 萌系' }, eventCount: 3, keywords: ['Chiikawa', '生日'], previewEvents: [{ summary: 'Chiikawa 生日', date: '2026-05-01' }], dateRange: { start: '2026-05-01', end: '2026-06-01' }, downloadUrl: 'https://example.com/Chiikawa.ics' },
@@ -19,11 +19,6 @@ test('filterCalendars searches titles, keywords, and event summaries', () => {
 
 test('sortCalendars sorts by event count descending', () => {
   assert.equal(sortCalendars(calendars, 'eventCount')[0].title, 'Mayday Calendar');
-});
-
-test('formatDateRange handles populated and empty ranges', () => {
-  assert.equal(formatDateRange({ start: '2026-05-01', end: '2026-06-01' }), '2026-05-01 → 2026-06-01');
-  assert.equal(formatDateRange({ start: null, end: null }), '日期待整理');
 });
 
 test('sanitizeDownloadUrl allows safe .ics download links', () => {

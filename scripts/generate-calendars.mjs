@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCalendar, previewEvents, editableCopy, countCalendarAlarms, validatePublishedCalendar } from './ical-format.mjs';
+import { lastModified, renderDirectory, renderRobots, renderSitemap, renderStructuredData } from './site-pages.mjs';
 import { SHARE_DIR, shareInfo, siteShareInfo, renderSharePage, shareSpecs, checkShareImages } from './share.mjs';
 
 export const DEFAULT_BASE_URL = 'https://ics.hackx64.eu.org/';
@@ -351,8 +352,16 @@ export function inlineJson(json) {
 // for a second request, and give every asset a content hash so a deploy is
 // never hidden behind an old cached copy (GitHub Pages caches for 10 minutes,
 // in-app browsers often longer).
-export function renderIndexHtml(html, {assets = {}, dataJson = ''} = {}) {
+const DIRECTORY_MARK = '<!-- calendar-directory -->';
+export function renderIndexHtml(html, {assets = {}, dataJson = '', directory = '', structuredData = null} = {}) {
   let output = html;
+  if (directory) {
+    if (!output.includes(DIRECTORY_MARK)) throw new Error('index.html 缺少日历目录的位置');
+    output = output.replace(DIRECTORY_MARK, () => directory);
+  }
+  if (structuredData) {
+    output = output.replace('</head>', () => `  <script type="application/ld+json">${inlineJson(JSON.stringify(structuredData))}</script>\n</head>`);
+  }
   for (const [file, content] of Object.entries(assets)) {
     const pattern = new RegExp(`(["'])${file.replace(/[.]/g, '\\.')}(?:\\?[^"']*)?\\1`, 'g');
     if (!pattern.test(output)) throw new Error(`index.html 没有引用 ${file}`);
@@ -375,21 +384,24 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
   if (broken.length) throw new Error(broken.map(c=>`${c.fileName}: ${c.parseWarning}`).join('\n'));
   const stage = await mkdtemp(path.join(root, '.calendar-build-'));
   try {
-    await mkdir(path.join(stage, 'assets'));
+    await mkdir(path.join(stage, 'assets', 'icons'), {recursive: true});
     await mkdir(path.join(stage, 'import'));
     await mkdir(path.join(stage, 'import-quiet'));
     await mkdir(path.join(stage, SHARE_DIR));
     // mkdtemp creates a private 0700 directory; the published site must be world-readable.
     await chmod(stage, 0o755);
-    const siteFiles = ['favicon.svg','CNAME','manifest.webmanifest',...LAZY_MODULES.map(m=>m.file)];
+    const icons = (await readdir(path.join(root,'assets','icons'))).filter(f=>f.endsWith('.png')).map(f=>`assets/icons/${f}`);
+    const siteFiles = ['favicon.svg','CNAME','404.html','manifest.webmanifest',...icons,...LAZY_MODULES.map(m=>m.file)];
     for (const file of siteFiles) await copyFile(path.join(root,file),path.join(stage,file));
     const assets = Object.fromEntries(await Promise.all(HASHED_ASSETS.map(async (file) => [file, await readFile(path.join(root,file),'utf8')])));
     for (const {file, importer, specifier} of LAZY_MODULES) {
       assets[importer] = stampLazyModule(assets[importer], specifier, await readFile(path.join(root,file)));
     }
     for (const file of HASHED_ASSETS) await writeFile(path.join(stage,file),assets[file],'utf8');
+    const modified = {};
     for (const {fileName, quietUrl} of index.calendars) {
       const source = await readFile(path.join(root,fileName),'utf8');
+      modified[fileName] = lastModified(source);
       validatePublishedCalendar(source);
       await writeFile(path.join(stage,fileName),source,'utf8');
       await writeFile(path.join(stage,'import',fileName),editableCopy(source),'utf8');
@@ -409,10 +421,14 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
     const json = serializeIndex(index);
     await writeFile(path.join(stage,'calendars.json'),json,'utf8');
     const html = await readFile(path.join(root,'index.html'),'utf8');
-    const page = renderIndexHtml(html,{assets,dataJson:json});
-    await writeFile(path.join(stage,'index.html'),page,'utf8');
+    const site = normalizeBaseUrl(baseUrl);
+    const parts = {assets,dataJson:json,directory:renderDirectory(index)};
+    await writeFile(path.join(stage,'index.html'),renderIndexHtml(html,{...parts,structuredData:renderStructuredData(index,site)}),'utf8');
+    await writeFile(path.join(stage,'sitemap.xml'),renderSitemap(index,site,modified),'utf8');
+    await writeFile(path.join(stage,'robots.txt'),renderRobots(site),'utf8');
+    const page = renderIndexHtml(html,parts);
     for (const calendar of index.calendars.filter(c=>c.share)) {
-      await writeFile(path.join(stage,calendar.share.page),renderSharePage(page,calendar,normalizeBaseUrl(baseUrl)),'utf8');
+      await writeFile(path.join(stage,calendar.share.page),renderSharePage(page,calendar,site),'utf8');
     }
     // Never reuse artifacts for a deleted or renamed source calendar.
     await rm(out,{recursive:true,force:true});

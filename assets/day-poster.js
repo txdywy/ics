@@ -255,26 +255,47 @@ const LUNAR_DAYS = ['初一', '初二', '初三', '初四', '初五', '初六', 
   '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
   '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'];
 
-// Lunar months where ICU's astronomical model disagrees with the official
-// Chinese calendar (the new moon falls just before midnight Beijing time).
-// 2027's 正月初一 is 2027-02-06, but ICU 78 starts 正月 a day late.
-const LUNAR_FIXES = [{from: '2027-02-06', to: '2027-03-07', month: '正月'}];
 const DAY_MS = 86400000;
 const utcDay = key => Date.UTC(...key.split('-').map((n, i) => Number(n) - (i === 1 ? 1 : 0)));
 
-// Lunar date from the browser's own Chinese calendar; older engines without
-// it simply leave the line out.
+// The official Chinese calendar, one number per lunar year: bits 15–4 say
+// whether months 1–12 have 30 days, the low four bits name the leap month and
+// bit 16 gives that leap month 30 days. Browsers' own Chinese calendars are
+// astronomical models that start some months a day off (正月 2027 and 2030 in
+// ICU 78) and are missing from older in-app browsers, so they only serve
+// dates outside this table. Checked against the Hong Kong Observatory tables.
+const LUNAR_START = {year: 2024, day: utcDay('2024-02-10')};
+const LUNAR_YEARS = [0x04b60, 0x0a6e6, 0x0a4e0, 0x0d260, 0x0ea65, 0x0d530, 0x05aa0,
+  0x076a3, 0x096d0, 0x04afb, 0x04ad0, 0x0a4d0, 0x1d0b6, 0x0d250];
+const LUNAR_MONTHS = ['正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '冬月', '腊月'];
+
+function tableLunar(dateKey) {
+  let left = Math.round((utcDay(dateKey) - LUNAR_START.day) / DAY_MS);
+  if (!(left >= 0)) return '';
+  for (const info of LUNAR_YEARS) {
+    const leap = info & 0xf;
+    for (let month = 1; month <= 12; month += 1) {
+      const lengths = [info & (0x10000 >> month) ? 30 : 29, ...(month === leap ? [info & 0x10000 ? 30 : 29] : [])];
+      for (const [index, length] of lengths.entries()) {
+        if (left < length) return `农历${index ? '闰' : ''}${LUNAR_MONTHS[month - 1]}${LUNAR_DAYS[left]}`;
+        left -= length;
+      }
+    }
+  }
+  return '';
+}
+
 export function lunarLabel(dateKey) {
+  const known = tableLunar(dateKey);
+  if (known) return known;
   try {
-    const fix = LUNAR_FIXES.find(({from, to}) => dateKey >= from && dateKey <= to);
-    if (fix) return `农历${fix.month}${LUNAR_DAYS[Math.round((utcDay(dateKey) - utcDay(fix.from)) / DAY_MS)]}`;
     const [y, m, d] = dateKey.split('-').map(Number);
     const parts = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', {month: 'long', day: 'numeric'})
       .formatToParts(new Date(y, m - 1, d, 12));
     const month = parts.find(part => part.type === 'month')?.value ?? '';
     const day = Number(parts.find(part => part.type === 'day')?.value);
     if (!/月$/.test(month) || !(day >= 1 && day <= 30)) return '';
-    return `农历${month.replace(/^十一月$/, '冬月').replace(/^十二月$/, '腊月')}${LUNAR_DAYS[day - 1]}`;
+    return `农历${month.replace(/十一月$/, '冬月').replace(/十二月$/, '腊月')}${LUNAR_DAYS[day - 1]}`;
   } catch {
     return '';
   }
@@ -296,10 +317,22 @@ function isNewYearsEve(dateKey) {
   const next = new Date(utcDay(dateKey) + DAY_MS).toISOString().slice(0, 10);
   return lunarLabel(next) === '农历正月初一';
 }
+// 清明 and 冬至 follow the sun; the usual century formula gives their day in
+// Beijing for 2022–2099 (冬至 2021 is its one exception).
+function solarTermOf(dateKey) {
+  const [year, month, day] = dateKey.split('-').map(Number);
+  const short = year % 100;
+  if (year < 2022 || year > 2099) return '';
+  if (month === 4 && day === Math.floor(short * 0.2422 + 4.81) - Math.floor(short / 4)) return '🌿 清明';
+  if (month === 12 && day === Math.floor(short * 0.2422 + 21.94) - Math.floor(short / 4)) return '🥟 冬至';
+  return '';
+}
 export function festivalOf(dateKey, lunar = lunarLabel(dateKey)) {
   const lunarFestival = LUNAR_FESTIVALS[lunar.replace(/^农历/, '')];
   if (lunarFestival) return lunarFestival;
   if (isNewYearsEve(dateKey)) return '🧨 除夕';
+  const term = solarTermOf(dateKey);
+  if (term) return term;
   return SOLAR_FESTIVALS[dateKey.slice(5)] ?? '';
 }
 

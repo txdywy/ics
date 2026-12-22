@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node --test scripts/*.test.mjs assets/*.test.mjs && node scripts/build-sources.mjs --check",
     "build": "node scripts/generate-calendars.mjs --site",
-    "sources": "node scripts/build-sources.mjs"
+    "sources": "node scripts/build-sources.mjs",
+    "check:browser": "node scripts/browser-check.mjs"
   },
   "dependencies": {
     "ical.js": "2.2.1"

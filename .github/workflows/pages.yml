@@ -30,6 +30,19 @@ jobs:
       - run: npm run build
         env:
           SITE_BASE_URL: https://ics.hackx64.eu.org/
+      # Real Chrome at phone, tablet and desktop widths. The runner has Chrome
+      # but no Chinese font, and tofu boxes would hide layout problems.
+      - name: Install Chinese and emoji fonts
+        run: sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-noto-color-emoji
+      - run: npm run check:browser
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-shots
+          path: browser-shots
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
