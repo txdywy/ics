@@ -83,7 +83,7 @@
     --field: #2d221c;
     --ink: #f7ecdf;
     --ink-soft: #dcc6b1;
-    --ink-muted: #c6ae99;
+    --ink-muted: #cdb5a0;
     --tea: #f4c999;
     --caramel: #e5a774;
     --accent: #ff8fb0;
@@ -1082,7 +1082,7 @@ select {
   }
 
   .month-day.is-today .month-day__number {
-    color: var(--accent);
+    color: var(--accent-ink);
     text-decoration: underline 2px;
     text-underline-offset: 3px;
   }
@@ -1305,7 +1305,7 @@ input::placeholder {
   width: fit-content;
   max-width: 100%;
   margin-top: -0.25rem;
-  color: var(--ink-muted);
+  color: var(--ink-soft);
   font-size: var(--fs-small);
   font-weight: var(--fw-semibold);
 }
@@ -3421,7 +3421,7 @@ body.is-compact-view .card__fav {
 .calendar-add__options { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .calendar-add__options + .calendar-add__heading { border-top: 1px solid var(--line); padding-top: 0.55rem; margin-top: 0.2rem; }
 .calendar-add__options .button, .card__footer > .share-button { min-height: 2.6rem; padding-inline: 0.65rem; white-space: normal; }
-.upcoming__group { font-size: var(--fs-caption); color: var(--ink-muted); font-weight: var(--fw-bold); padding: 0.2rem 0.3rem; }
+.upcoming__group { font-size: var(--fs-caption); color: var(--ink-soft); font-weight: var(--fw-bold); padding: 0.2rem 0.3rem; }
 
 @media (max-width: 600px) {
   .card__events li {
@@ -3568,3 +3568,6 @@ body.is-compact-view .card__fav {
   .shared-calendar .card__cover { height: auto; place-items: center; }
   .shared-calendar .card__cover .mascot { width: 10rem; height: 10rem; }
 }
+
+/* On the open page and the hero the skins' glows sit right behind the text. */
+.hero__stats dt, .site-footer p { color: var(--ink-soft); }
