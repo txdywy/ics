@@ -248,7 +248,7 @@
     {
       "id": "tour-choom-opening",
       "date": "2026-06-26",
-      "summary": "🎫 第二次世巡 CHOOM 首尔开幕",
+      "summary": "🎫 BABYMONSTER 第二次世巡 CHOOM 首尔开幕",
       "description": "2026 年：第二次世界巡演《CHOOM》在首尔蚕室室内体育馆开幕（6 月 26–28 日，三场售罄），之后巡演日本、东南亚、大洋洲等地，并扩展至 2027 年。",
       "categories": [
         "BABYMONSTER",
@@ -277,7 +277,7 @@
     {
       "id": "choom-auckland-2026-12-08",
       "date": "2026-12-08",
-      "summary": "🎫 CHOOM 世巡 奥克兰站",
+      "summary": "🎫 BABYMONSTER CHOOM 世巡 奥克兰站",
       "description": "BABYMONSTER《CHOOM》世界巡演新西兰奥克兰 Spark Arena 站，晚 7 点开演。",
       "categories": [
         "BABYMONSTER",
@@ -296,7 +296,7 @@
     {
       "id": "choom-melbourne-2026-12-11",
       "date": "2026-12-11",
-      "summary": "🎫 CHOOM 世巡 墨尔本站",
+      "summary": "🎫 BABYMONSTER CHOOM 世巡 墨尔本站",
       "description": "BABYMONSTER《CHOOM》世界巡演澳大利亚墨尔本 Rod Laver Arena 站，也是团体首次澳洲巡演。",
       "categories": [
         "BABYMONSTER",
@@ -315,7 +315,7 @@
     {
       "id": "choom-sydney-2026-12-13",
       "date": "2026-12-13",
-      "summary": "🎫 CHOOM 世巡 悉尼站",
+      "summary": "🎫 BABYMONSTER CHOOM 世巡 悉尼站",
       "description": "BABYMONSTER《CHOOM》世界巡演悉尼站，地点为 Afterpay Arena（原 Qudos Bank Arena），当地时间 19:00 开演。",
       "categories": [
         "BABYMONSTER",
@@ -351,7 +351,7 @@
     {
       "id": "choom-hongkong-2027-01-08",
       "date": "2027-01-08",
-      "summary": "🎫 CHOOM 世巡 香港站（第 1 场）",
+      "summary": "🎫 BABYMONSTER CHOOM 世巡 香港站（第 1 场）",
       "description": "BABYMONSTER《CHOOM》世界巡演香港亚洲国际博览馆 AsiaWorld-Arena 站，共 3 场（1 月 8、9、10 日，10 日为加场）。",
       "categories": [
         "BABYMONSTER",
@@ -370,7 +370,7 @@
     {
       "id": "choom-hongkong-2027-01-09",
       "date": "2027-01-09",
-      "summary": "🎫 CHOOM 世巡 香港站（第 2 场）",
+      "summary": "🎫 BABYMONSTER CHOOM 世巡 香港站（第 2 场）",
       "description": "BABYMONSTER《CHOOM》世界巡演香港亚洲国际博览馆 AsiaWorld-Arena 站，共 3 场（1 月 8、9、10 日，10 日为加场）。",
       "categories": [
         "BABYMONSTER",
@@ -389,7 +389,7 @@
     {
       "id": "choom-hongkong-2027-01-10",
       "date": "2027-01-10",
-      "summary": "🎫 CHOOM 世巡 香港站（第 3 场）",
+      "summary": "🎫 BABYMONSTER CHOOM 世巡 香港站（第 3 场）",
       "description": "BABYMONSTER《CHOOM》世界巡演香港亚洲国际博览馆 AsiaWorld-Arena 站，共 3 场（1 月 8、9、10 日，10 日为加场）。",
       "categories": [
         "BABYMONSTER",
@@ -408,7 +408,7 @@
     {
       "id": "choom-mexico-city-2027-03-11",
       "date": "2027-03-11",
-      "summary": "🎫 CHOOM 世巡 墨西哥城站",
+      "summary": "🎫 BABYMONSTER CHOOM 世巡 墨西哥城站",
       "description": "BABYMONSTER《CHOOM》世界巡演墨西哥城 Palacio de los Deportes 站，为团体首次拉美巡演首站。",
       "categories": [
         "BABYMONSTER",
@@ -427,7 +427,7 @@
     {
       "id": "choom-bogota-2027-03-14",
       "date": "2027-03-14",
-      "summary": "🎫 CHOOM 世巡 波哥大站",
+      "summary": "🎫 BABYMONSTER CHOOM 世巡 波哥大站",
       "description": "BABYMONSTER《CHOOM》世界巡演哥伦比亚波哥大 El Corazón de Bogotá Arena 站。",
       "categories": [
         "BABYMONSTER",
@@ -446,7 +446,7 @@
     {
       "id": "choom-santiago-2027-03-16",
       "date": "2027-03-16",
-      "summary": "🎫 CHOOM 世巡 圣地亚哥站",
+      "summary": "🎫 BABYMONSTER CHOOM 世巡 圣地亚哥站",
       "description": "BABYMONSTER《CHOOM》世界巡演智利圣地亚哥 Santander Arena 站。",
       "categories": [
         "BABYMONSTER",
@@ -465,7 +465,7 @@
     {
       "id": "choom-sao-paulo-2027-03-18",
       "date": "2027-03-18",
-      "summary": "🎫 CHOOM 世巡 圣保罗站",
+      "summary": "🎫 BABYMONSTER CHOOM 世巡 圣保罗站",
       "description": "BABYMONSTER《CHOOM》世界巡演巴西圣保罗 Suhai Music Hall 站。",
       "categories": [
         "BABYMONSTER",
@@ -484,7 +484,7 @@
     {
       "id": "choom-london-2027-03-31",
       "date": "2027-03-31",
-      "summary": "🎫 CHOOM 世巡 伦敦站",
+      "summary": "🎫 BABYMONSTER CHOOM 世巡 伦敦站",
       "description": "BABYMONSTER《CHOOM》世界巡演英国伦敦 OVO Arena Wembley 站，为欧洲段首站。",
       "categories": [
         "BABYMONSTER",
@@ -503,7 +503,7 @@
     {
       "id": "choom-brussels-2027-04-02",
       "date": "2027-04-02",
-      "summary": "🎫 CHOOM 世巡 布鲁塞尔站",
+      "summary": "🎫 BABYMONSTER CHOOM 世巡 布鲁塞尔站",
       "description": "BABYMONSTER《CHOOM》世界巡演比利时布鲁塞尔 Forest National 站。",
       "categories": [
         "BABYMONSTER",
@@ -522,7 +522,7 @@
     {
       "id": "choom-amsterdam-2027-04-04",
       "date": "2027-04-04",
-      "summary": "🎫 CHOOM 世巡 阿姆斯特丹站",
+      "summary": "🎫 BABYMONSTER CHOOM 世巡 阿姆斯特丹站",
       "description": "BABYMONSTER《CHOOM》世界巡演荷兰阿姆斯特丹 AFAS Live 站。",
       "categories": [
         "BABYMONSTER",
@@ -577,7 +577,7 @@
     {
       "id": "choom-encore-saitama-2027-04-24",
       "date": "2027-04-24",
-      "summary": "🎫 CHOOM 安可场 埼玉站（第 1 场）",
+      "summary": "🎫 BABYMONSTER CHOOM 安可场 埼玉站（第 1 场）",
       "description": "BABYMONSTER《CHOOM》安可演唱会日本埼玉 GMO Arena Saitama 站，共 2 场（4 月 24、25 日）。",
       "categories": [
         "BABYMONSTER",
@@ -596,7 +596,7 @@
     {
       "id": "choom-encore-saitama-2027-04-25",
       "date": "2027-04-25",
-      "summary": "🎫 CHOOM 安可场 埼玉站（第 2 场）",
+      "summary": "🎫 BABYMONSTER CHOOM 安可场 埼玉站（第 2 场）",
       "description": "BABYMONSTER《CHOOM》安可演唱会日本埼玉 GMO Arena Saitama 站，共 2 场（4 月 24、25 日）。",
       "categories": [
         "BABYMONSTER",
@@ -615,7 +615,7 @@
     {
       "id": "choom-encore-seoul-2027-05-07",
       "date": "2027-05-07",
-      "summary": "🎫 CHOOM 安可场 首尔站（第 1 场）",
+      "summary": "🎫 BABYMONSTER CHOOM 安可场 首尔站（第 1 场）",
       "description": "BABYMONSTER《CHOOM》安可演唱会首尔 KSPO DOME 站，共 3 场（5 月 7、8、9 日），为巡演收官。",
       "categories": [
         "BABYMONSTER",
@@ -633,7 +633,7 @@
     {
       "id": "choom-encore-seoul-2027-05-08",
       "date": "2027-05-08",
-      "summary": "🎫 CHOOM 安可场 首尔站（第 2 场）",
+      "summary": "🎫 BABYMONSTER CHOOM 安可场 首尔站（第 2 场）",
       "description": "BABYMONSTER《CHOOM》安可演唱会首尔 KSPO DOME 站，共 3 场（5 月 7、8、9 日），为巡演收官。",
       "categories": [
         "BABYMONSTER",
@@ -651,7 +651,7 @@
     {
       "id": "choom-encore-seoul-2027-05-09",
       "date": "2027-05-09",
-      "summary": "🎫 CHOOM 安可场 首尔站（第 3 场）",
+      "summary": "🎫 BABYMONSTER CHOOM 安可场 首尔站（第 3 场）",
       "description": "BABYMONSTER《CHOOM》安可演唱会首尔 KSPO DOME 站，共 3 场（5 月 7、8、9 日），为巡演收官。",
       "categories": [
         "BABYMONSTER",

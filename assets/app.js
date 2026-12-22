@@ -904,8 +904,11 @@ export function groupEventsByDate(calendars) {
     }
   }
 
+  // What happens on the day itself comes first; a season or exhibition that has
+  // been running for weeks follows, so it doesn't head every day it covers.
+  const underway = event => Number(Boolean(event.rangeStart) && String(event.rangeStart) < String(event.date));
   for (const events of grouped.values()) {
-    events.sort((a, b) => String(a.calendarTitle ?? '').localeCompare(String(b.calendarTitle ?? ''), 'zh-CN') || String(a.summary ?? '').localeCompare(String(b.summary ?? ''), 'zh-CN'));
+    events.sort((a, b) => underway(a) - underway(b) || String(a.calendarTitle ?? '').localeCompare(String(b.calendarTitle ?? ''), 'zh-CN') || String(a.summary ?? '').localeCompare(String(b.summary ?? ''), 'zh-CN'));
   }
 
   return grouped;

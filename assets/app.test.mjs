@@ -84,6 +84,16 @@ test('groupEventsByDate merges events from multiple calendars', () => {
   assert.equal(events[1].summary, 'Two');
 });
 
+test('a season already underway follows the events of the day itself', () => {
+  const season = date => ({date, summary: '季节活动', rangeStart: '2027-01-14', rangeEnd: '2027-03-31'});
+  const grouped = groupEventsByDate([
+    {id: 'a', title: 'A', events: [season('2027-01-14'), season('2027-02-21')]},
+    {id: 'b', title: 'B', events: [{date: '2027-01-14', summary: '生日'}, {date: '2027-02-21', summary: '发售纪念'}]},
+  ]);
+  assert.deepEqual(grouped.get('2027-02-21').map(event => event.summary), ['发售纪念', '季节活动']);
+  assert.deepEqual(grouped.get('2027-01-14').map(event => event.summary), ['季节活动', '生日']);
+});
+
 test('groupEventsByDate skips impossible dates', () => {
   const grouped = groupEventsByDate([
     {
