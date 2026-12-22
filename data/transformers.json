@@ -8,7 +8,7 @@
     "color": "#B71C1C",
     "timezone": "America/Los_Angeles"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "The Transformers (TV series) - Wikipedia",
@@ -56,7 +56,7 @@
     {
       "id": "tv-g1-premiere",
       "date": "1984-09-17",
-      "summary": "📺 初代 G1 动画开播纪念",
+      "summary": "📺 变形金刚初代 G1 动画开播纪念",
       "description": "1984 年：美国动画《变形金刚》以三集迷你剧开播，擎天柱率领的汽车人与威震天的霸天虎之战由此登上荧屏。",
       "categories": [
         "变形金刚"
@@ -69,7 +69,7 @@
     {
       "id": "tv-g1-japan",
       "date": "1985-07-06",
-      "summary": "📺 日本版 G1 动画开播",
+      "summary": "📺 变形金刚日本版 G1 动画开播",
       "description": "1985 年：G1 动画以《战斗！超机械生命体变形金刚》之名在日本电视台开播（日本时间）。",
       "categories": [
         "变形金刚"
@@ -94,7 +94,7 @@
     {
       "id": "tv-g1-season3",
       "date": "1986-09-15",
-      "summary": "📺 G1 第三季开播",
+      "summary": "📺 变形金刚 G1 第三季开播",
       "description": "1986 年：G1 动画第三季开播，故事承接大电影，进入补天士领导汽车人的未来时代。",
       "categories": [
         "变形金刚"
@@ -106,7 +106,7 @@
     {
       "id": "tv-g1-finale",
       "date": "1987-11-11",
-      "summary": "📺 G1 动画美国完结",
+      "summary": "📺 变形金刚 G1 动画美国完结",
       "description": "1987 年：G1 动画在美国播出最后一集，第四季仅三集，全剧至此收官。",
       "categories": [
         "变形金刚"
@@ -143,7 +143,7 @@
     {
       "id": "tv-beast-machines",
       "date": "1999-09-18",
-      "summary": "📺 《Beast Machines》开播",
+      "summary": "📺 变形金刚《Beast Machines》开播",
       "description": "1999 年：《超能勇士》续篇《Beast Machines》（暂无大陆通行译名）在美国 Fox Kids 开播。",
       "categories": [
         "变形金刚"
@@ -285,7 +285,7 @@
     {
       "id": "tv-cyberverse",
       "date": "2018-09-01",
-      "summary": "📺 《Cyberverse》开播",
+      "summary": "📺 变形金刚《Cyberverse》开播",
       "description": "2018 年：动画《Transformers: Cyberverse》（暂无大陆通行译名）在美国卡通频道电视首播，此前 8 月 27 日已在卡通频道 App 上线。",
       "categories": [
         "变形金刚"
@@ -322,7 +322,7 @@
     {
       "id": "tv-wfc-siege",
       "date": "2020-07-30",
-      "summary": "📺 《赛博坦之战：围城》上线",
+      "summary": "📺 变形金刚《赛博坦之战：围城》上线",
       "description": "2020 年：Netflix 动画《变形金刚：赛博坦之战三部曲》首部《围城》上线。",
       "categories": [
         "变形金刚"
@@ -334,7 +334,7 @@
     {
       "id": "tv-earthspark",
       "date": "2022-11-11",
-      "summary": "📺 《EarthSpark》开播",
+      "summary": "📺 变形金刚《EarthSpark》开播",
       "description": "2022 年：动画《Transformers: EarthSpark》（暂无大陆通行译名）在 Paramount+ 首播，同日登陆尼克国际儿童频道。",
       "categories": [
         "变形金刚"

@@ -8,7 +8,7 @@
     "color": "#4B5BC8",
     "timezone": "Asia/Seoul"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "Loona - Wikipedia",
@@ -229,7 +229,7 @@
     {
       "id": "debut-concert-loonabirth",
       "date": "2018-08-19",
-      "summary": "🎫 出道演唱会 LOONAbirth",
+      "summary": "🎫 LOONA 出道演唱会 LOONAbirth",
       "description": "2018 年：12 人完整体在首尔奥林匹克大厅举行出道演唱会《LOONAbirth》，约 3,000 席售罄；部分资料（如韩文维基）也以这一天作为出道日。",
       "categories": [
         "LOONA",
@@ -286,7 +286,7 @@
     {
       "id": "first-music-show-win",
       "date": "2020-03-12",
-      "summary": "🏆 首个音乐节目一位",
+      "summary": "🏆 LOONA 首个音乐节目一位",
       "description": "2020 年：LOONA 凭〈So What〉在 Mnet《M Countdown》拿下出道后首个音乐节目一位。",
       "categories": [
         "LOONA",
@@ -313,7 +313,7 @@
     {
       "id": "billboard-200-entry",
       "date": "2020-11-02",
-      "summary": "✨ 首次进入 Billboard 200",
+      "summary": "✨ LOONA 首次进入 Billboard 200",
       "description": "2020 年：《[12:00]》以第 112 名进入美国 Billboard 200（榜单期为 11 月 7 日，11 月 2 日公布），是 LOONA 首次登上该榜。",
       "categories": [
         "LOONA",
@@ -356,7 +356,7 @@
     {
       "id": "japan-debut",
       "date": "2021-09-15",
-      "summary": "✨ 日本出道纪念日",
+      "summary": "✨ LOONA 日本出道纪念日",
       "description": "2021 年：LOONA 发行日本出道单曲〈Hula Hoop〉/〈Star Seed〉，正式进军日本。",
       "categories": [
         "LOONA",
@@ -383,7 +383,7 @@
     {
       "id": "world-tour-opening",
       "date": "2022-08-01",
-      "summary": "🎫 首次世界巡演开幕",
+      "summary": "🎫 LOONA 首次世界巡演开幕",
       "description": "2022 年：首次世界巡演《LOONATHEWORLD》在美国洛杉矶 The Wiltern 开幕，共 22 场，覆盖北美、欧洲与亚洲，2023 年 3 月 3 日于东京收官。",
       "categories": [
         "LOONA",

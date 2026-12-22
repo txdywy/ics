@@ -182,6 +182,19 @@ const checks = {
     await type('');
     await page.until(`${count} === ${all}`, '清空搜索');
   },
+  async 'a category offers all its calendars as one feed'(page, site, view) {
+    await page.evaluate("document.querySelector('[data-category=\"kpop\"]').click()");
+    await page.until("!document.getElementById('category-bundle').hidden", '分类合集');
+    await page.evaluate("document.querySelector('#category-bundle .calendar-add').open = true");
+    const feed = await page.evaluate("document.querySelector('#category-bundle a[href^=\"webcal:\"]').href");
+    assert.match(feed, /\/bundle\/kpop\.ics$/);
+    const body = await page.evaluate("fetch('bundle/kpop.ics').then(r => r.ok ? r.text() : '')");
+    assert.ok(body.match(/BEGIN:VEVENT/g).length > 200);
+    await noOverflow(page, '分类合集');
+    await page.shot(`${view.name}-11-bundle`, '#category-bundle');
+    await page.evaluate("document.querySelector('[data-category=\"all\"]').click()");
+    assert.equal(await page.evaluate("document.getElementById('category-bundle').hidden"), true);
+  },
   async 'searching an event leads to its day, its story and a single-event file'(page, site, view) {
     await page.goto(site);
     await page.evaluate("(i => { i.value = '初代发售'; i.dispatchEvent(new InputEvent('input', {bubbles: true})); })(document.getElementById('search-input'))");

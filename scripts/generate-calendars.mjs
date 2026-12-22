@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCalendar, previewEvents, editableCopy, countCalendarAlarms, validatePublishedCalendar } from './ical-format.mjs';
-import { eventBlocks, eventId, eventNotes, reminderFeed, singleEvent } from './event-copies.mjs';
+import { bundleFeed, eventBlocks, eventId, eventNotes, reminderFeed, singleEvent } from './event-copies.mjs';
 import { lastModified, renderDirectory, renderRobots, renderSitemap, renderStructuredData } from './site-pages.mjs';
 import { SHARE_DIR, shareInfo, siteShareInfo, renderSharePage, shareSpecs, checkShareImages } from './share.mjs';
 
@@ -394,7 +394,7 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
     await mkdir(path.join(stage, 'import'));
     await mkdir(path.join(stage, 'import-quiet'));
     await mkdir(path.join(stage, SHARE_DIR));
-    for (const dir of ['notes','event','remind']) await mkdir(path.join(stage, dir));
+    for (const dir of ['notes','event','remind','bundle']) await mkdir(path.join(stage, dir));
     // mkdtemp creates a private 0700 directory; the published site must be world-readable.
     await chmod(stage, 0o755);
     const icons = (await readdir(path.join(root,'assets','icons'))).filter(f=>f.endsWith('.png')).map(f=>`assets/icons/${f}`);
@@ -406,10 +406,12 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
     }
     for (const file of HASHED_ASSETS) await writeFile(path.join(stage,file),assets[file],'utf8');
     const modified = {};
+    const sources = {};
     for (const calendar of index.calendars) {
       const {fileName, quietUrl, remindUrl} = calendar;
       const source = await readFile(path.join(root,fileName),'utf8');
       modified[fileName] = lastModified(source);
+      sources[fileName] = source;
       validatePublishedCalendar(source);
       await writeFile(path.join(stage,fileName),source,'utf8');
       await writeFile(path.join(stage,'import',fileName),editableCopy(source),'utf8');
@@ -425,6 +427,19 @@ export async function buildSite(rootDir, outputDir, baseUrl = DEFAULT_BASE_URL) 
       await writeFile(path.join(stage,'notes',`${name}.json`),notes,'utf8');
       calendar.notesUrl = `notes/${name}.json?v=${contentVersion(notes)}`;
     }
+    index.categories = await Promise.all(index.categories.map(async category => {
+      const members = index.calendars.filter(c=>c.category.id === category.id);
+      if (members.length < 2) return category;
+      const feed = bundleFeed({name:`${category.label}合集`,description:`${members.map(c=>c.title).join('、')}，合成一份订阅。`},
+        members.map(c=>({title:c.title,source:sources[c.fileName]})));
+      const reminding = reminderFeed(feed);
+      validatePublishedCalendar(feed);
+      validatePublishedCalendar(reminding);
+      await writeFile(path.join(stage,'bundle',`${category.id}.ics`),feed,'utf8');
+      await writeFile(path.join(stage,'remind',`bundle-${category.id}.ics`),reminding,'utf8');
+      const site = normalizeBaseUrl(baseUrl);
+      return {...category,bundleUrl:`${site}bundle/${category.id}.ics`,remindUrl:`${site}remind/bundle-${category.id}.ics`};
+    }));
     const specs = shareSpecs(index, normalizeBaseUrl(baseUrl));
     const images = await checkShareImages(root, specs);
     if (images.missing.length) throw new Error(`缺少分享图，请运行 python3 scripts/render-share-images.py：${images.missing.join('、')}`);

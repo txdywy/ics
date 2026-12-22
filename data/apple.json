@@ -8,7 +8,7 @@
     "color": "#0A66D8",
     "timezone": "America/Los_Angeles"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "Apple Inc. (Wikipedia)",
@@ -70,7 +70,7 @@
     {
       "id": "ad-1984-19840122",
       "date": "1984-01-22",
-      "summary": "📺 「1984」广告播出",
+      "summary": "📺 苹果「1984」广告播出",
       "description": "1984 年：由雷德利·斯科特执导的「1984」广告在第 18 届超级碗转播中播出，预告两天后发布的 Macintosh。",
       "categories": [
         "苹果",
@@ -122,7 +122,7 @@
     {
       "id": "next-19961220",
       "date": "1996-12-20",
-      "summary": "🔄 收购 NeXT，乔布斯回归",
+      "summary": "🔄 苹果收购 NeXT，乔布斯回归",
       "description": "1996 年：苹果宣布收购乔布斯创办的 NeXT，交易于 1997 年 2 月完成，NeXT 的系统后来成了 Mac OS X 的基础。",
       "categories": [
         "苹果",
@@ -135,7 +135,7 @@
     {
       "id": "interim-ceo-19970916",
       "date": "1997-09-16",
-      "summary": "🧭 乔布斯出任临时 CEO",
+      "summary": "🧭 乔布斯出任苹果临时 CEO",
       "description": "1997 年：乔布斯被正式任命为苹果临时 CEO，同年推出「Think Different」广告。",
       "categories": [
         "苹果",
@@ -308,7 +308,7 @@
     {
       "id": "cook-ceo-20110824",
       "date": "2011-08-24",
-      "summary": "👔 蒂姆·库克接任 CEO",
+      "summary": "👔 蒂姆·库克接任苹果 CEO",
       "description": "2011 年：乔布斯辞去 CEO，董事会任命蒂姆·库克为 CEO。",
       "categories": [
         "苹果",
@@ -426,7 +426,7 @@
     {
       "id": "trillion-20180802",
       "date": "2018-08-02",
-      "summary": "💰 市值首破 1 万亿美元",
+      "summary": "💰 苹果市值首破 1 万亿美元",
       "description": "2018 年：苹果成为第一家市值达到 1 万亿美元的美国上市公司。",
       "categories": [
         "苹果",
@@ -492,7 +492,7 @@
     {
       "id": "ternus-ceo-20260901",
       "date": "2026-09-01",
-      "summary": "🤝 约翰·特努斯接任 CEO",
+      "summary": "🤝 约翰·特努斯接任苹果 CEO",
       "description": "2026 年：苹果 4 月 20 日宣布，蒂姆·库克 9 月 1 日起转任执行董事长，约翰·特努斯接任 CEO。",
       "categories": [
         "苹果",

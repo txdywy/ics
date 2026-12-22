@@ -7,7 +7,7 @@
     "prodid": "-//ics.hackx64.eu.org//Genshin Birthdays CN//ZH",
     "color": "#17917F"
   },
-  "dtstamp": "20261206T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "genshin-db 游戏数据（npm）",
@@ -1989,7 +1989,7 @@
       "id": "launch-anniversary",
       "date": "2020-09-28",
       "summary": "🎉 原神公测纪念日",
-      "description": "《原神》于 2020-09-28 在 PC、iOS、Android 和 PlayStation 全球公测。",
+      "description": "2020 年：《原神》在 PC、iOS、Android 和 PlayStation 全球公测。",
       "categories": [
         "原神",
         "Genshin Impact",

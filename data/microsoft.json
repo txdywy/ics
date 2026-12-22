@@ -8,7 +8,7 @@
     "color": "#0067B8",
     "timezone": "America/Los_Angeles"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "Timeline of Microsoft (Wikipedia)",
@@ -134,7 +134,7 @@
     {
       "id": "bing-20090603",
       "date": "2009-06-03",
-      "summary": "🔍 必应上线",
+      "summary": "🔍 微软必应上线",
       "description": "2009 年：搜索引擎必应（Bing）上线，取代 Live Search。",
       "categories": [
         "微软",
@@ -173,7 +173,7 @@
     {
       "id": "nadella-20140204",
       "date": "2014-02-04",
-      "summary": "👔 纳德拉出任 CEO",
+      "summary": "👔 纳德拉出任微软 CEO",
       "description": "2014 年：萨提亚·纳德拉接替史蒂夫·鲍尔默出任微软 CEO。",
       "categories": [
         "微软",
@@ -199,7 +199,7 @@
     {
       "id": "teams-20170314",
       "date": "2017-03-14",
-      "summary": "👥 Teams 全球上线",
+      "summary": "👥 微软 Teams 全球上线",
       "description": "2017 年：协作软件 Microsoft Teams 面向全球上线。",
       "categories": [
         "微软",
@@ -212,7 +212,7 @@
     {
       "id": "github-20180604",
       "date": "2018-06-04",
-      "summary": "🐙 宣布收购 GitHub",
+      "summary": "🐙 微软宣布收购 GitHub",
       "description": "2018 年：微软宣布以 75 亿美元收购 GitHub。",
       "categories": [
         "微软",
@@ -225,7 +225,7 @@
     {
       "id": "openai-20190722",
       "date": "2019-07-22",
-      "summary": "🤝 与 OpenAI 结成合作",
+      "summary": "🤝 微软与 OpenAI 结成合作",
       "description": "2019 年：微软与 OpenAI 结成合作，投资 10 亿美元。",
       "categories": [
         "微软",
@@ -264,7 +264,7 @@
     {
       "id": "bing-chat-20230207",
       "date": "2023-02-07",
-      "summary": "💬 新必应发布",
+      "summary": "💬 微软新必应发布",
       "description": "2023 年：微软发布接入 AI 聊天的新必应，聊天功能当天开始有限预览。",
       "categories": [
         "微软",
@@ -277,7 +277,7 @@
     {
       "id": "activision-20231013",
       "date": "2023-10-13",
-      "summary": "🎮 完成收购动视暴雪",
+      "summary": "🎮 微软完成收购动视暴雪",
       "description": "2023 年：微软完成对动视暴雪的收购，交易额约 690 亿美元。",
       "categories": [
         "微软",

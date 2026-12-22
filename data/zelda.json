@@ -8,7 +8,7 @@
     "color": "#2E8B57",
     "timezone": "Asia/Tokyo"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "List of The Legend of Zelda media - Wikipedia",
@@ -424,7 +424,7 @@
     {
       "id": "film-announced",
       "date": "2023-11-08",
-      "summary": "🎬 真人电影制作公布纪念",
+      "summary": "🎬 塞尔达真人电影制作公布纪念",
       "description": "2023 年：任天堂宣布与 Arad Productions 合作制作《塞尔达传说》真人电影，由宫本茂与阿维·阿拉德担任制片，索尼影业发行。",
       "categories": [
         "塞尔达传说"
@@ -455,7 +455,7 @@
     {
       "id": "concert-40th-tokyo",
       "date": "2027-01-23",
-      "summary": "🎻 40 周年音乐会东京首演",
+      "summary": "🎻 塞尔达 40 周年音乐会东京首演",
       "description": "2027 年：《塞尔达传说》40 周年纪念音乐会在东京花园剧场（Tokyo Garden Theater）开启日本巡演。",
       "categories": [
         "塞尔达传说"
@@ -472,7 +472,7 @@
     {
       "id": "concert-40th-chicago",
       "date": "2027-02-22",
-      "summary": "🎻 40 周年音乐会北美首站",
+      "summary": "🎻 塞尔达 40 周年音乐会北美首站",
       "description": "2027 年：40 周年纪念音乐会北美巡演在芝加哥交响乐中心开演，2 月 22、23、26 日共三场。",
       "categories": [
         "塞尔达传说"
@@ -489,7 +489,7 @@
     {
       "id": "concert-40th-london",
       "date": "2027-04-03",
-      "summary": "🎻 40 周年音乐会伦敦站",
+      "summary": "🎻 塞尔达 40 周年音乐会伦敦站",
       "description": "2027 年：40 周年纪念音乐会欧洲巡演在伦敦皇家阿尔伯特音乐厅开演，4 月 3、4、6 日共五场。",
       "categories": [
         "塞尔达传说"
@@ -506,7 +506,7 @@
     {
       "id": "concert-40th-melbourne",
       "date": "2027-05-13",
-      "summary": "🎻 40 周年音乐会墨尔本站",
+      "summary": "🎻 塞尔达 40 周年音乐会墨尔本站",
       "description": "2027 年：40 周年纪念音乐会澳大利亚巡演在墨尔本 Hamer Hall 开演（5 月 13–16 日）。",
       "categories": [
         "塞尔达传说"

@@ -8,7 +8,7 @@
     "color": "#1A73E8",
     "timezone": "America/Los_Angeles"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "Google (Wikipedia)",
@@ -89,7 +89,7 @@
     {
       "id": "youtube-20061009",
       "date": "2006-10-09",
-      "summary": "▶️ 宣布收购 YouTube",
+      "summary": "▶️ Google 宣布收购 YouTube",
       "description": "2006 年：Google 宣布以 16.5 亿美元收购 YouTube。",
       "categories": [
         "Google"

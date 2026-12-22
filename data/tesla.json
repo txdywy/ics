@@ -8,7 +8,7 @@
     "color": "#CC0000",
     "timezone": "America/Los_Angeles"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "Tesla, Inc. (Wikipedia)",
@@ -37,7 +37,7 @@
     {
       "id": "roadster-20060719",
       "date": "2006-07-19",
-      "summary": "🏎️ Roadster 亮相",
+      "summary": "🏎️ 特斯拉 Roadster 亮相",
       "description": "2006 年：第一款车型 Roadster 在圣莫尼卡机场亮相。",
       "categories": [
         "特斯拉",
@@ -89,7 +89,7 @@
     {
       "id": "supercharger-20120924",
       "date": "2012-09-24",
-      "summary": "⚡ 超级充电网络亮相",
+      "summary": "⚡ 特斯拉超级充电网络亮相",
       "description": "2012 年：超级充电网络亮相，首批 6 座充电站位于加州。",
       "categories": [
         "特斯拉",
@@ -128,7 +128,7 @@
     {
       "id": "rename-20170201",
       "date": "2017-02-01",
-      "summary": "🔤 改名 Tesla, Inc.",
+      "summary": "🔤 特斯拉改名 Tesla, Inc.",
       "description": "2017 年：公司名称从 Tesla Motors 改为 Tesla, Inc.。",
       "categories": [
         "特斯拉",
@@ -180,7 +180,7 @@
     {
       "id": "shanghai-20200107",
       "date": "2020-01-07",
-      "summary": "🏭 上海超级工厂首批交付",
+      "summary": "🏭 特斯拉上海超级工厂首批交付",
       "description": "2020 年：上海超级工厂生产的 Model 3 首次交付中国公众车主（上海当地日期）；此前 2019 年 12 月 30 日已先向特斯拉员工交付 15 辆。",
       "categories": [
         "特斯拉",
@@ -206,7 +206,7 @@
     {
       "id": "sp500-20201221",
       "date": "2020-12-21",
-      "summary": "📊 纳入标普 500 指数",
+      "summary": "📊 特斯拉纳入标普 500 指数",
       "description": "2020 年：特斯拉被纳入标普 500 指数。",
       "categories": [
         "特斯拉",
@@ -219,7 +219,7 @@
     {
       "id": "austin-20211007",
       "date": "2021-10-07",
-      "summary": "🤠 宣布总部迁往奥斯汀",
+      "summary": "🤠 特斯拉宣布总部迁往奥斯汀",
       "description": "2021 年：特斯拉在得州超级工厂举行的股东大会上宣布总部迁往奥斯汀（得州当地日期），12 月 1 日生效。",
       "categories": [
         "特斯拉",
@@ -233,7 +233,7 @@
     {
       "id": "berlin-20220322",
       "date": "2022-03-22",
-      "summary": "🏭 柏林超级工厂开业",
+      "summary": "🏭 特斯拉柏林超级工厂开业",
       "description": "2022 年：柏林超级工厂正式开业（德国当地日期）。",
       "categories": [
         "特斯拉",
@@ -246,7 +246,7 @@
     {
       "id": "texas-20220407",
       "date": "2022-04-07",
-      "summary": "🏭 得州超级工厂开业",
+      "summary": "🏭 特斯拉得州超级工厂开业",
       "description": "2022 年：得州超级工厂举行名为「Cyber Rodeo」的开业活动，并交付首批在这里生产的车（得州当地日期）。",
       "categories": [
         "特斯拉",
@@ -273,7 +273,7 @@
     {
       "id": "robotaxi-20250622",
       "date": "2025-06-22",
-      "summary": "🚕 奥斯汀 Robotaxi 开始载客",
+      "summary": "🚕 特斯拉奥斯汀 Robotaxi 开始载客",
       "description": "2025 年：特斯拉在奥斯汀开始提供邀请制 Robotaxi 载客服务，车上有安全员（得州当地日期）。",
       "categories": [
         "特斯拉",

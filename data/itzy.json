@@ -8,7 +8,7 @@
     "color": "#2F6FD6",
     "timezone": "Asia/Seoul"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "Itzy - Wikipedia",
@@ -120,7 +120,7 @@
     {
       "id": "first-music-show-win",
       "date": "2019-02-21",
-      "summary": "🏆 首个音乐节目一位",
+      "summary": "🏆 ITZY 首个音乐节目一位",
       "description": "2019 年：ITZY 凭〈Dalla Dalla〉在 Mnet《M Countdown》拿下首个音乐节目一位，距出道仅约 9 天。",
       "categories": [
         "ITZY",
@@ -190,7 +190,7 @@
     {
       "id": "japan-debut",
       "date": "2021-12-22",
-      "summary": "🎤 日本出道纪念日",
+      "summary": "🎤 ITZY 日本出道纪念日",
       "description": "2021 年：发行日本出道专辑《IT'z ITZY》，收录历代主打曲日语版。",
       "categories": [
         "ITZY",
@@ -204,7 +204,7 @@
     {
       "id": "tour-checkmate-opening",
       "date": "2022-08-06",
-      "summary": "🎫 首次世界巡演 CHECKMATE 首尔开幕",
+      "summary": "🎫 ITZY 首次世界巡演 CHECKMATE 首尔开幕",
       "description": "2022 年：ITZY 首次世界巡演《CHECKMATE》在首尔 SK 奥林匹克手球竞技场开幕（8 月 6–7 日）。",
       "categories": [
         "ITZY",
@@ -273,7 +273,7 @@
     {
       "id": "contract-renewal",
       "date": "2025-09-20",
-      "summary": "✨ 五人全员与 JYP 续约",
+      "summary": "✨ ITZY 五人全员与 JYP 续约",
       "description": "2025 年：ITZY 在粉丝见面会《ON AIR》上宣布五名成员全员提前与 JYP 续约，JYP 随后发表官方声明。",
       "categories": [
         "ITZY",
@@ -301,7 +301,7 @@
     {
       "id": "tour-tunnel-vision-opening",
       "date": "2026-02-13",
-      "summary": "🎫 第三次世界巡演 TUNNEL VISION 首尔开幕",
+      "summary": "🎫 ITZY 第三次世界巡演 TUNNEL VISION 首尔开幕",
       "description": "2026 年：ITZY 第三次世界巡演《TUNNEL VISION》在首尔蚕室室内体育馆开幕，途经亚洲、大洋洲、欧洲等地，10 月 3 日于新加坡室内体育馆收官。",
       "categories": [
         "ITZY",
@@ -357,7 +357,7 @@
     {
       "id": "aaa-2026-music-icon",
       "date": "2026-12-05",
-      "summary": "🏆 AAA 2026「Music Icon of the Year」",
+      "summary": "🏆 ITZY 获 AAA 2026「Music Icon of the Year」",
       "description": "2026 年：ITZY 在高雄国家体育场举行的 Asia Artist Awards 2026 获得「Music Icon of the Year」，Star News 将其报道为大奖（Grand Prize）。",
       "categories": [
         "ITZY",
@@ -371,7 +371,7 @@
     {
       "id": "music-bank-global-festival-2026",
       "date": "2026-12-13",
-      "summary": "✨ 2026 Music Bank Global Festival in Japan",
+      "summary": "✨ ITZY 出演 2026 Music Bank Global Festival（东京）",
       "description": "ITZY 出演 KBS《2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN》第二天（12 月 13 日），地点东京国立竞技场（MUFG Stadium）。",
       "categories": [
         "ITZY",
@@ -389,7 +389,7 @@
     {
       "id": "release-all-in-japan",
       "date": "2026-12-22",
-      "summary": "💿 日本数字精选辑《ALL IN》发行",
+      "summary": "💿 ITZY 日本数字精选辑《ALL IN》发行",
       "description": "为纪念日本出道 5 周年，ITZY 将发行数字精选辑《ALL IN》，收录从〈Voltage〉到〈ROCK & ROLL〉的 5 首日本主打曲，以及〈THAT’S A NO NO〉日语版。",
       "categories": [
         "ITZY",
@@ -406,7 +406,7 @@
     {
       "id": "sbs-gayo-daejeon-2026",
       "date": "2026-12-25",
-      "summary": "✨ 2026 SBS 歌谣大战",
+      "summary": "✨ ITZY 出演 2026 SBS 歌谣大战",
       "description": "ITZY 出演《2026 SBS 歌谣大战》（30 周年）第二天（12 月 25 日），地点京畿道高阳 KINTEX。",
       "categories": [
         "ITZY",
@@ -425,7 +425,7 @@
     {
       "id": "mbc-gayo-2026",
       "date": "2026-12-31",
-      "summary": "🎤 2026 MBC 歌谣大祭典",
+      "summary": "🎤 ITZY 出演 2026 MBC 歌谣大祭典",
       "description": "ITZY 确认出演《2026 MBC 歌谣大祭典：SHOUT OUT》，12 月 31 日韩国时间 20:50 起 MBC 直播，跨年倒数在首尔乐天世界大厦现场连线。",
       "categories": [
         "ITZY",
