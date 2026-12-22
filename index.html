@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-faAUaZ1/KxAQE006JcjBVQvWV8THsZxQ/p9+ZZwLSn4=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-faAUaZ1/KxAQE006JcjBVQvWV8THsZxQ/p9+ZZwLSn4=' 'sha256-X4yznB3rwAwi97sy2iVm/vSpAdnAYEJmAPpIeNfdW5g=' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <!-- The CSP hash covers this Google Analytics bootstrap. -->
   <script>
@@ -47,6 +47,29 @@
   <meta name="apple-mobile-web-app-title" content="日历收藏架">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/styles.css">
+  <!-- Light, dark or as the device: points the stylesheet's dark rules at the
+       visitor's own choice before the first paint. The CSP hash covers it. -->
+  <script>
+    (() => {
+      const query = '(prefers-color-scheme: dark)';
+      let rules;
+      let colors;
+      globalThis.applyColorScheme = choice => {
+        const mode = choice === 'light' || choice === 'dark' ? choice : '';
+        rules ??= [...document.styleSheets].flatMap(sheet => [...sheet.cssRules]).filter(rule => rule.media?.mediaText === query);
+        colors ??= [...document.querySelectorAll('meta[name="theme-color"]')].map(meta => ({meta, dark: meta.media === query}));
+        for (const rule of rules) rule.media.mediaText = mode ? (mode === 'dark' ? 'all' : 'not all') : query;
+        for (const {meta, dark} of colors) {
+          meta.media = mode ? (dark === (mode === 'dark') ? 'all' : 'not all') : dark ? query : '(prefers-color-scheme: light)';
+        }
+        document.querySelector('meta[name="color-scheme"]').content = mode || 'light dark';
+      };
+      try {
+        const {scheme} = JSON.parse(localStorage.getItem('ics-shelf:prefs')) ?? {};
+        if (scheme) globalThis.applyColorScheme(scheme);
+      } catch {}
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#catalog-controls">跳到日历列表</a>
@@ -70,6 +93,7 @@
         <nav class="quick-finder__links" aria-label="快速浏览">
           <a href="#catalog-controls">浏览全部日历 ↓</a>
           <a href="#month-overview">查看月历</a>
+          <a href="#agenda">演出时间表</a>
         </nav>
       </section>
       <section id="today-party" class="today-party" aria-label="今天" hidden></section>
@@ -97,7 +121,12 @@
           <div id="theme-options" class="theme-picker__options"></div>
           <button class="theme-picker__nudge theme-picker__nudge--forward" type="button" data-nudge="1" aria-label="往后看皮肤">›</button>
         </div>
-        <p id="mascot-bubble" class="mascot-bubble" aria-live="polite" hidden></p>
+        <p id="mascot-says" class="mascot-bubble" aria-live="polite" hidden></p>
+        <div id="scheme-options" class="segmented theme-picker__scheme" role="group" aria-label="深浅色">
+          <button type="button" data-scheme="" aria-pressed="true">跟随系统</button>
+          <button type="button" data-scheme="light" aria-pressed="false">浅色</button>
+          <button type="button" data-scheme="dark" aria-pressed="false">深色</button>
+        </div>
       </div>
     </div>
     <section class="upcoming" aria-labelledby="upcoming-title">
@@ -109,6 +138,7 @@
         </div>
       </div>
       <ol id="upcoming-list" class="upcoming__list"><li class="upcoming__empty">正在加载……</li></ol>
+      <a id="upcoming-more" class="upcoming__more" href="#agenda" hidden></a>
     </section>
   </header>
 
@@ -193,6 +223,16 @@
       </div>
     </section>
 
+    <section class="agenda" id="agenda" aria-labelledby="agenda-title" hidden>
+      <div class="agenda__header">
+        <h2 id="agenda-title">演出与活动时间表</h2>
+        <p>已官宣的演唱会、上映、展览和发售，按日期排好。点一条看详情，也可以只把这一条加进日历。</p>
+      </div>
+      <div id="agenda-filters" class="chip-row agenda__filters" role="group" aria-label="时间表的范围"></div>
+      <div id="agenda-list" class="agenda__list"></div>
+      <button id="agenda-more" class="button agenda__more" type="button" aria-expanded="false" aria-controls="agenda-list" hidden></button>
+    </section>
+
     <section class="controls" id="catalog-controls" aria-label="日历列表显示选项">
       <label for="sort-select">
         排序
@@ -218,7 +258,7 @@
     </section>
 
     <noscript><p class="status">需要开启 JavaScript 才能浏览日历；也可以从页面底部的「日历目录」打开每份日历，或直接下载仓库中的 .ics 文件。</p></noscript>
-    <section id="status" class="status" role="status" aria-live="polite">正在加载日历……</section>
+    <section id="status" class="status" role="status" aria-live="polite">正在加载日历……<span class="load-hint">一直没出来？可以刷新试试，或者用页面底部的「日历目录」。</span></section>
 
     <section id="category-bundle" class="category-bundle" aria-label="整个分类的合集" hidden></section>
     <section id="calendar-grid" class="calendar-grid" aria-label="日历列表"></section>

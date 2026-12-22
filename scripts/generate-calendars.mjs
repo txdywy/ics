@@ -335,7 +335,7 @@ export function serializeIndex(index) {
 const HASHED_ASSETS = ['assets/app.js','assets/styles.css'];
 // Modules that app.js loads on demand. The build stamps each with its own
 // content hash inside app.js, so app.js's hash changes with them too.
-const LAZY_MODULES = [{file:'assets/day-poster.js', importer:'assets/app.js', specifier:'./day-poster.js'}];
+const LAZY_MODULES = ['day-poster.js','calendar-merge.js'].map(name => ({file:`assets/${name}`, importer:'assets/app.js', specifier:`./${name}`}));
 
 export function stampLazyModule(importerSource, specifier, content) {
   const pattern = new RegExp(`(["'])${specifier.replace(/[.]/g, '\\.')}\\1`, 'g');

@@ -13,8 +13,8 @@
   --surface-3: rgba(255, 255, 255, 0.7);
   --field: #fffdf9;
   --ink: #37251d;
-  --ink-soft: #6b5242;
-  --ink-muted: #85695b;
+  --ink-soft: #614839;
+  --ink-muted: #725749;
   --tea: #7b4b2f;
   --caramel: #b36b3c;
   --accent: #c7486c;
@@ -83,7 +83,7 @@
     --field: #2d221c;
     --ink: #f7ecdf;
     --ink-soft: #dcc6b1;
-    --ink-muted: #b39a85;
+    --ink-muted: #cdb5a0;
     --tea: #f4c999;
     --caramel: #e5a774;
     --accent: #ff8fb0;
@@ -291,7 +291,7 @@ main,
   padding: 0.38rem 0.75rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  color: var(--accent);
+  color: var(--accent-ink);
   background: var(--surface-3);
   font-size: var(--fs-caption);
   font-weight: var(--fw-semibold);
@@ -495,10 +495,6 @@ main,
     border-color: rgba(255, 210, 120, 0.55);
     color: #ffe2a3;
     background: rgba(255, 200, 90, 0.16);
-  }
-
-  .legend-chip__star {
-    color: #ffd27a;
   }
 }
 
@@ -896,8 +892,14 @@ select {
 }
 
 .legend-chip__star {
-  color: #c9921a;
+  color: #8a5f00;
   font-size: 0.8em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .legend-chip__star {
+    color: #ffd27a;
+  }
 }
 
 .legend-chip {
@@ -992,7 +994,7 @@ select {
 }
 
 .month-day.is-outside-month .month-event-pill {
-  opacity: 0.6;
+  opacity: 0.78;
 }
 
 .month-day__number {
@@ -1080,7 +1082,7 @@ select {
   }
 
   .month-day.is-today .month-day__number {
-    color: var(--accent);
+    color: var(--accent-ink);
     text-decoration: underline 2px;
     text-underline-offset: 3px;
   }
@@ -1303,7 +1305,7 @@ input::placeholder {
   width: fit-content;
   max-width: 100%;
   margin-top: -0.25rem;
-  color: var(--ink-muted);
+  color: var(--ink-soft);
   font-size: var(--fs-small);
   font-weight: var(--fw-semibold);
 }
@@ -2770,7 +2772,7 @@ body.is-compact-view .card__footer {
 }
 
 .card__fav[aria-pressed="true"] {
-  color: #d39a12;
+  color: #9a6b00;
 }
 
 .card__fav[aria-pressed="true"]::before {
@@ -3142,7 +3144,7 @@ body.is-compact-view .card__fav {
   border: 0;
   border-radius: var(--radius-md);
   color: #fff;
-  background: linear-gradient(135deg, var(--today-band), color-mix(in oklab, var(--today-accent) 70%, #ff8a5c));
+  background: linear-gradient(135deg, var(--today-band), color-mix(in oklab, var(--today-band) 72%, #c2410c));
   box-shadow: 0 10px 22px color-mix(in srgb, var(--today-accent) 32%, transparent);
   font-size: 1rem;
   font-weight: var(--fw-bold);
@@ -3162,7 +3164,7 @@ body.is-compact-view .card__fav {
   width: 1.9rem;
   height: 1.9rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.16);
   font-size: 1rem;
   line-height: 1;
 }
@@ -3419,7 +3421,7 @@ body.is-compact-view .card__fav {
 .calendar-add__options { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .calendar-add__options + .calendar-add__heading { border-top: 1px solid var(--line); padding-top: 0.55rem; margin-top: 0.2rem; }
 .calendar-add__options .button, .card__footer > .share-button { min-height: 2.6rem; padding-inline: 0.65rem; white-space: normal; }
-.upcoming__group { font-size: var(--fs-caption); color: var(--ink-muted); font-weight: var(--fw-bold); padding: 0.2rem 0.3rem; }
+.upcoming__group { font-size: var(--fs-caption); color: var(--ink-soft); font-weight: var(--fw-bold); padding: 0.2rem 0.3rem; }
 
 @media (max-width: 600px) {
   .card__events li {
@@ -3519,3 +3521,53 @@ body.is-compact-view .card__fav {
 @media (min-width: 900px) {
   .category-bundle { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); }
 }
+
+/* Every announced date still ahead, by month. */
+.agenda {
+  display: grid;
+  gap: clamp(0.75rem, 2vw, 1.1rem);
+  min-width: 0;
+  padding: clamp(0.95rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  scroll-margin-top: 1rem;
+}
+.agenda h2 { color: var(--tea); font-family: var(--display-font); font-size: clamp(1.4rem, 3.4vw, 2rem); font-weight: var(--fw-bold); }
+.agenda__header p { max-width: 40rem; margin-top: 0.35rem; color: var(--ink-soft); font-size: var(--fs-body); line-height: var(--lh-text); }
+.agenda__filters { min-width: 0; }
+.agenda__list { display: grid; gap: 1rem; min-width: 0; }
+.agenda__month { margin-bottom: 0.45rem; color: var(--ink-soft); font-size: var(--fs-body); font-variant-numeric: tabular-nums; }
+.agenda__rows .upcoming__item { min-height: 3.4rem; }
+.agenda__rows .upcoming__calendar { white-space: normal; }
+.agenda__more { justify-self: center; min-width: 12rem; }
+@media (min-width: 760px) {
+  .agenda__rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 0.75rem; }
+  .agenda__rows .upcoming__item { height: 100%; }
+}
+@media (min-width: 900px) {
+  .agenda__filters { flex-wrap: wrap; overflow: visible; }
+}
+.upcoming__more { justify-self: start; padding-block: 0.35rem; color: var(--ink); font-size: var(--fs-small); font-weight: var(--fw-semibold); text-underline-offset: 0.25em; }
+
+.theme-picker__scheme { flex-wrap: wrap; margin-top: 0.2rem; }
+
+.category-bundle__tools { display: grid; gap: 0.4rem; min-width: 0; }
+.shared-calendar > p { color: var(--ink-soft); font-size: var(--fs-body); line-height: var(--lh-text); }
+
+/* The script replaces this line at once; still here after a while, it says
+   where every calendar can be reached without it. */
+.load-hint { visibility: hidden; animation: load-hint 0s 6s forwards; }
+@keyframes load-hint { to { visibility: visible; } }
+
+/* A calendar opened from its own page: on a wide screen the cover stands
+   beside the details instead of leaving half the row empty. */
+@media (min-width: 900px) {
+  .shared-calendar .calendar-card { display: grid; grid-template-columns: minmax(15rem, 0.7fr) minmax(0, 1.6fr); max-width: none; }
+  .shared-calendar .card__cover { height: auto; place-items: center; }
+  .shared-calendar .card__cover .mascot { width: 10rem; height: 10rem; }
+}
+
+/* On the open page and the hero the skins' glows sit right behind the text. */
+.hero__stats dt, .site-footer p { color: var(--ink-soft); }

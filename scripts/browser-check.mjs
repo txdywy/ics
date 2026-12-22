@@ -64,10 +64,28 @@ async function launchChrome() {
   };
 }
 
-async function openPage(port) {
-  const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, {method: 'PUT'})).json();
-  const socket = new WebSocket(target.webSocketDebuggerUrl);
+const connect = async url => {
+  const socket = new WebSocket(url);
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
+  return socket;
+};
+
+// Each page is its own visitor: a separate context, so the stars and choices
+// one width stores never show up in another.
+async function openPage(port) {
+  const browser = await connect((await (await fetch(`http://127.0.0.1:${port}/json/version`)).json()).webSocketDebuggerUrl);
+  const ask = (id, method, params) => new Promise((resolve, reject) => {
+    browser.addEventListener('message', function answer({data}) {
+      const message = JSON.parse(data);
+      if (message.id !== id) return;
+      browser.removeEventListener('message', answer);
+      if (message.error) reject(new Error(message.error.message)); else resolve(message.result);
+    });
+    browser.send(JSON.stringify({id, method, params}));
+  });
+  const {browserContextId} = await ask(1, 'Target.createBrowserContext', {});
+  const {targetId} = await ask(2, 'Target.createTarget', {url: 'about:blank', browserContextId});
+  const socket = await connect(`ws://127.0.0.1:${port}/devtools/page/${targetId}`);
   const waiting = new Map();
   const problems = [];
   let id = 0;
@@ -122,7 +140,7 @@ async function openPage(port) {
       const {data} = await send('Page.captureScreenshot', {format: 'jpeg', quality: 72});
       await writeFile(path.join(SHOTS, `${name}.jpg`), Buffer.from(data, 'base64'));
     },
-    close: () => socket.close(),
+    close: () => { socket.close(); browser.close(); },
   };
 }
 
@@ -136,6 +154,94 @@ const noOverflow = async (page, where) => {
   })()`);
   assert.ok(width <= inner, `${where} 横向溢出 ${width - inner}px：${culprits.join('、')}`);
 };
+
+// Runs inside the page. Text contrast (WCAG AA) against every colour that can
+// lie behind it: solid layers, and both ends of gradients. Plus controls
+// without a name, repeated ids and touch targets under 24px.
+function auditPage(where) {
+  const pixel = Object.assign(document.createElement('canvas'), {width: 1, height: 1}).getContext('2d', {willReadFrequently: true});
+  const parsed = new Map();
+  const rgba = value => {
+    if (!parsed.has(value)) {
+      pixel.clearRect(0, 0, 1, 1);
+      pixel.fillStyle = '#000';
+      pixel.fillStyle = value;
+      pixel.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = pixel.getImageData(0, 0, 1, 1).data;
+      parsed.set(value, [r, g, b, a / 255]);
+    }
+    return parsed.get(value);
+  };
+  const over = ([r, g, b, a], under) => [r, g, b].map((v, i) => v * a + under[i] * (1 - a));
+  const light = color => color.slice(0, 3).map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+    .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => { const [x, y] = [light(a), light(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const extremes = colors => { const sorted = [...colors].sort((a, b) => light(a) - light(b)); return sorted.length > 2 ? [sorted[0], sorted.at(-1)] : sorted; };
+  const COLOR = /(?:rgba?|color|oklab|oklch|lab|lch|hsla?)\((?:[^()]|\([^()]*\))*\)/g;
+  const behind = new Map();
+  const backgrounds = el => {
+    if (!el) return [[255, 255, 255]];
+    if (behind.has(el)) return behind.get(el);
+    const style = getComputedStyle(el);
+    // A badge drawn by ::before under its text counts as the background.
+    const under = getComputedStyle(el, '::before');
+    const plate = under.position === 'absolute' && Number(under.zIndex) < 0 ? rgba(under.backgroundColor) : null;
+    const base = plate?.[3] === 1 ? plate : rgba(style.backgroundColor);
+    let colors = base[3] === 1 ? [base.slice(0, 3)] : backgrounds(el.parentElement).map(under => over(base, under));
+    // Layers paint from the last to the first; each one's stops (a glow has a
+    // transparent one) tint whatever is below.
+    const layers = [];
+    let depth = 0;
+    let start = 0;
+    [...`${style.backgroundImage},`].forEach((char, i, all) => {
+      if (char === '(') depth += 1;
+      else if (char === ')') depth -= 1;
+      else if (char === ',' && !depth) { layers.push(all.slice(start, i).join('')); start = i + 1; }
+    });
+    for (const layer of layers.reverse().filter(text => text.includes('gradient'))) {
+      const stops = [...new Set(layer.match(COLOR) ?? [])].map(rgba);
+      if (stops.length) colors = extremes(stops.flatMap(stop => colors.map(below => over(stop, below))));
+    }
+    colors = extremes(colors);
+    behind.set(el, colors);
+    return colors;
+  };
+  const name = el => el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className ? `.${el.className.trim().split(/\s+/).join('.')}` : el.id ? `#${el.id}` : '');
+  const faint = new Map();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const text = walker.currentNode.data.trim();
+    const el = walker.currentNode.parentElement;
+    if (!/[\p{L}\p{N}★☆→↓＋−]/u.test(text) || el.closest('script, style, option, noscript, .mascot-sprite, [disabled]')) continue;
+    if (!el.checkVisibility({checkOpacity: true, checkVisibilityCSS: true}) || !el.getClientRects().length) continue;
+    const style = getComputedStyle(el);
+    const box = el.getBoundingClientRect();
+    if (parseFloat(style.fontSize) < 2 || box.width <= 2 || box.height <= 2) continue;
+    let opacity = 1;
+    for (let up = el; up; up = up.parentElement) opacity *= Number(getComputedStyle(up).opacity);
+    const ink = rgba(style.webkitTextFillColor || style.color);
+    const color = [...ink.slice(0, 3), ink[3] * opacity];
+    const size = parseFloat(style.fontSize);
+    const need = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700) || /^[★☆→↓＋−›‹]$/.test(text) ? 3 : 4.5;
+    const got = Math.min(...backgrounds(el).map(under => ratio(over(color, under), under)));
+    if (got + 0.005 < need) {
+      const key = name(el);
+      if (!faint.has(key) || faint.get(key).got > got) faint.set(key, {got, need, text: text.slice(0, 16)});
+    }
+  }
+  const found = [...faint].map(([key, {got, need, text}]) => `对比度 ${got.toFixed(2)} < ${need}：${key}「${text}」`);
+  const ids = [...document.querySelectorAll('body [id]')].map(el => el.id);
+  for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) found.push(`重复的 id：${id}`);
+  for (const el of document.querySelectorAll('button, a[href], input, select, summary')) {
+    if (!el.checkVisibility({checkVisibilityCSS: true}) || !el.getClientRects().length) continue;
+    const label = el.getAttribute('aria-label') || el.textContent.trim() || el.title || [...(el.labels ?? [])].map(l => l.textContent.trim()).join('') || document.getElementById(el.getAttribute('aria-labelledby'))?.textContent;
+    if (!label) found.push(`没有名字的控件：${name(el)}`);
+    const {width, height} = el.getBoundingClientRect();
+    // Links inside a sentence are exempt, as in WCAG 2.5.8.
+    if ((width < 24 || height < 24) && !(el.tagName === 'A' && getComputedStyle(el).display === 'inline') && !el.closest('label')) found.push(`点击区域太小 ${Math.round(width)}×${Math.round(height)}：${name(el)}`);
+  }
+  return [...new Set(found)].map(line => `${where} ${line}`);
+}
 
 const checks = {
   async 'the page opens with every calendar and no sideways scrolling'(page, site, view) {
@@ -226,7 +332,88 @@ const checks = {
     await noOverflow(page, '当天详情');
     await page.shot(`${view.name}-5-day`, '#day-detail');
   },
+  async 'the agenda lists announced dates and leads to one'(page, site, view) {
+    await page.goto(site);
+    const rows = "document.querySelectorAll('#agenda-list .upcoming__item').length";
+    const first = await page.evaluate(rows);
+    assert.ok(first > 0 && first <= 8);
+    await page.evaluate("document.querySelector('#agenda-filters [data-scope=\"kpop\"]').click()");
+    await page.evaluate("document.getElementById('agenda-more').click()");
+    assert.ok(await page.evaluate(rows) > 8);
+    await noOverflow(page, '演出时间表');
+    await page.shot(`${view.name}-12-agenda`, '#agenda');
+    const summary = await page.evaluate("(b => { b.click(); return b.dataset.summary; })(document.querySelector('#agenda-list .upcoming__item'))");
+    assert.ok(await page.evaluate(`[...document.querySelectorAll('#day-detail .day-detail__event')].some(el => el.dataset.summary === ${JSON.stringify(summary)})`));
+  },
+  async 'favourites travel by link and pack into one file'(page, site, view) {
+    await page.goto(`${site}#f=ive,jay-chou`);
+    await page.until("document.getElementById('shared-favorites')", '收藏链接');
+    await noOverflow(page, '收藏链接');
+    await page.shot(`${view.name}-13-shared-favorites`);
+    await page.evaluate("document.querySelector('#shared-favorites .button--primary').click()");
+    assert.equal(await page.evaluate("document.querySelectorAll('#calendar-grid .calendar-card').length"), 2);
+    assert.equal(await page.evaluate("document.getElementById('category-bundle').hidden"), false);
+    await noOverflow(page, '收藏合集');
+    await page.shot(`${view.name}-14-favorites`, '#category-bundle');
+    // Catch the file where the browser would save it.
+    await page.evaluate(`(() => {
+      const make = URL.createObjectURL;
+      URL.createObjectURL = blob => { window.packed = blob; return make.call(URL, blob); };
+      HTMLAnchorElement.prototype.click = function () { window.packedName = this.download; };
+      document.querySelector('#category-bundle input').click();
+      document.querySelector('#category-bundle .button--primary').click();
+    })()`);
+    await page.until('window.packedName', '收藏合集文件');
+    const text = await page.evaluate('window.packed.text()');
+    const events = text.match(/BEGIN:VEVENT/g).length;
+    assert.ok(events > 60);
+    assert.equal(text.match(/BEGIN:VALARM/g).length, events);
+    await page.evaluate("localStorage.clear()");
+  },
+  async 'a mascot speaks when its skin is picked'(page, site) {
+    await page.goto(site);
+    await page.evaluate("document.querySelector('#theme-options [data-theme=star]').click()");
+    assert.equal(await page.evaluate("document.documentElement.dataset.theme"), 'star');
+    assert.match(await page.evaluate("(b => b.checkVisibility() ? b.textContent : '')(document.querySelector('.mascot-bubble'))"), /星星仔：/);
+    await page.evaluate("localStorage.clear()");
+  },
+  async 'the light and dark switch overrides the device and is remembered'(page, site) {
+    await page.goto(site);
+    const scheme = "getComputedStyle(document.documentElement).colorScheme";
+    const before = await page.evaluate(scheme);
+    assert.equal(before, 'light');
+    await page.evaluate("document.querySelector('[data-scheme=dark]').click()");
+    assert.equal(await page.evaluate(scheme), 'dark');
+    await page.goto(site);
+    assert.equal(await page.evaluate(scheme), 'dark');
+    assert.equal(await page.evaluate("document.querySelector('[data-scheme=dark]').getAttribute('aria-pressed')"), 'true');
+    await page.evaluate("document.querySelector('[data-scheme=\"\"]').click()");
+    assert.equal(await page.evaluate(scheme), 'light');
+    await page.evaluate("localStorage.clear()");
+  },
+  async 'text stays readable and controls stay usable, light and dark'(page, site, view) {
+    const found = [];
+    for (const dark of [false, true]) {
+      await page.view(view, {dark});
+      await page.goto(`${site}#d=2026-12-31`);
+      await page.evaluate("document.querySelector('.card__fav').click(); document.querySelector('#calendar-grid .calendar-add').open = true; document.querySelector('#day-detail .calendar-add').open = true; document.getElementById('legend-toggle').click()");
+      await sleep(150);
+      found.push(...await page.evaluate(`(${auditPage})(${JSON.stringify(dark ? '深色' : '浅色')})`));
+      // Every skin has its own colours in both modes; one width covers them.
+      if (view.name === 'desktop') {
+        const skins = await page.evaluate("[...document.querySelectorAll('#theme-options button')].map(b => b.dataset.theme)");
+        for (const skin of skins.slice(1)) {
+          await page.evaluate(`document.documentElement.dataset.theme = ${JSON.stringify(skin)}`);
+          found.push(...await page.evaluate(`(${auditPage})(${JSON.stringify(`${dark ? '深色' : '浅色'} ${skin}`)})`));
+        }
+      }
+      await page.evaluate("localStorage.clear()");
+    }
+    await page.view(view);
+    assert.equal(found.length, 0, found.join('\n'));
+  },
   async 'the day poster is drawn'(page, site, view) {
+    await page.goto(`${site}#d=2026-12-31`);
     await page.evaluate("document.querySelector('.day-detail__share').click()");
     await page.until("document.querySelector('.share-sheet__poster img')?.naturalWidth >= 1080", '画好的海报');
     await page.shot(`${view.name}-6-poster`);
@@ -241,7 +428,7 @@ const server = await serve();
 const site = `http://127.0.0.1:${server.address().port}/`;
 const chrome = await launchChrome();
 try {
-  // Each width gets its own tab, so all of them run side by side.
+  // Each width gets its own page, so all of them run side by side.
   await Promise.all(VIEWPORTS.map(async view => {
     const page = await openPage(chrome.port);
     await page.view(view);
@@ -267,5 +454,9 @@ try {
 }
 if (problems.length) {
   console.error(`\n${problems.join('\n')}`);
+  // On GitHub each problem also shows as an annotation on the run.
+  if (process.env.GITHUB_ACTIONS) {
+    for (const problem of problems) console.log(`::error title=浏览器检查::${problem.slice(0, 30000).replaceAll('%', '%25').replaceAll('\n', '%0A')}`);
+  }
   process.exitCode = 1;
 }

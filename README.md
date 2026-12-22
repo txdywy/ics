@@ -95,11 +95,17 @@ python3 scripts/render-share-images.py            # 全部；加 --stale 只画�
 
 事件标题会单独出现在手机通知和日程里，所以要写明属于哪部作品或哪个团体（例如「《灌篮高手》TV 动画开播纪念」，不要只写「TV 动画开播纪念」）。海报上已有日历名，可用 `scripts/share.mjs` 的 `posterText` 把重复的部分去掉。
 
+### 演出时间表、收藏和深浅色
+
+- 「演出与活动时间表」列出所有还没过去的一次性日程（数据里的 `"once": true`），按月排好，可按分类或收藏筛选。写了 `start` 的日程会同时给出场地时间和访客自己时区的时间。
+- 收藏只存在访客的浏览器里。「我的收藏」里可以把它们打包成一个 `.ics`（在浏览器里合并，代码在 `assets/calendar-merge.js`，构建分类合集也用它），或复制 `#f=<短名>,<短名>` 链接带到另一台设备；微信里复制网页地址时也会带上收藏。
+- 深浅色默认跟随系统，也可以手动选。切换逻辑写在 `index.html` 的内联脚本里，直接改写样式表里 `prefers-color-scheme: dark` 的媒体条件，所以深色样式只写一份，条件要保持这个原样写法。改动内联脚本后要更新 CSP 里的哈希（`npm test` 会检查）。
+
 ### 图标、站点地图和浏览器检查
 
 - `assets/icons/` 里的 PNG 图标由 `python3 scripts/render-icons.py` 从 `favicon.svg` 画出（只需要 Pillow），改了 `favicon.svg` 后重新运行。
 - 构建时由 `scripts/site-pages.mjs` 生成 `sitemap.xml`、`robots.txt`、页脚的「日历目录」和首页的结构化数据，不用手动维护。
-- `npm run build && npm run check:browser` 用本机的 Chrome 按手机、平板和电脑宽度走一遍网站（横向溢出、报错、搜索、添加菜单、当天详情、画海报），截图放在 `browser-shots/`。CI 每次都会跑，截图在 Actions 的 `browser-shots` 里保留 7 天。
+- `npm run build && npm run check:browser` 用本机的 Chrome 按手机、平板和电脑宽度走一遍网站（横向溢出、报错、搜索、添加菜单、当天详情、画海报、收藏链接和打包、演出时间表），并检查浅色、深色和每套皮肤的文字对比度、控件名字和点击区域大小，截图放在 `browser-shots/`。CI 每次都会跑，截图在 Actions 的 `browser-shots` 里保留 7 天。
 
 ### 用数据文件维护的日历
 

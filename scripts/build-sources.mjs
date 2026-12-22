@@ -7,6 +7,9 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { escapeText, foldLine } from '../assets/calendar-merge.js';
+
+export { escapeText, foldLine };
 
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
@@ -14,23 +17,6 @@ const UTC_STAMP = /^\d{8}T\d{6}Z$/;
 const CLOCK = /^([01]\d|2[0-3]):([0-5]\d)([+-])((?:0\d|1[0-4])):([0-5]\d)$/;
 const DAY_MS = 86400_000;
 const UID_DOMAIN = 'ics.hackx64.eu.org';
-
-export function escapeText(value) {
-  return String(value).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
-}
-
-// RFC 5545 §3.1: lines are at most 75 octets; never split a UTF-8 character.
-export function foldLine(line) {
-  let result = '';
-  let bytes = 0;
-  for (const char of line) {
-    const length = Buffer.byteLength(char);
-    if (bytes + length > 75) { result += '\r\n '; bytes = 1; }
-    result += char;
-    bytes += length;
-  }
-  return result;
-}
 
 function parseDate(value, where) {
   const match = DATE.exec(String(value ?? ''));
