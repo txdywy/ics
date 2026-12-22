@@ -161,6 +161,17 @@ const checks = {
     assert.equal(await page.evaluate("document.querySelector('#calendar-grid .calendar-card').id"), id, '收藏的日历没有排到最前');
     await page.evaluate(`document.getElementById(${JSON.stringify(id)}).querySelector('.card__fav').click()`);
   },
+  async 'a calendar unstarred inside 我的收藏 shows an empty star again under 全部'(page) {
+    const stars = "[...document.querySelectorAll('#calendar-grid .card__fav')]";
+    const pressed = `${stars}.filter(star => star.getAttribute('aria-pressed') === 'true').length`;
+    await page.evaluate(`${stars}.slice(0, 2).map(star => star.dataset.favorite).forEach(id => document.querySelector('#calendar-grid [data-favorite="' + CSS.escape(id) + '"]').click())`);
+    assert.equal(await page.evaluate(pressed), 2);
+    await page.evaluate("document.querySelector('[data-category=\"favorites\"]').click()");
+    await page.evaluate(`${stars}[0].click()`);
+    await page.evaluate("document.querySelector('[data-category=\"all\"]').click()");
+    assert.equal(await page.evaluate(pressed), 1);
+    await page.evaluate(`${stars}[0].click()`);
+  },
   async 'search narrows the shelf and clears again'(page) {
     const type = text => page.evaluate(`(i => { i.value = ${JSON.stringify(text)}; i.dispatchEvent(new InputEvent('input', {bubbles: true})); })(document.getElementById('search-input'))`);
     const count = "document.querySelectorAll('#calendar-grid .calendar-card').length";

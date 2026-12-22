@@ -1970,6 +1970,9 @@ function shelfCard(calendar) {
   if (shelfCards.key !== key) shelfCards = {key, byId: new Map()};
   let card = shelfCards.byId.get(calendar.id);
   if (!card) shelfCards.byId.set(calendar.id, card = createCard(calendar));
+  // A card filtered out of view may have missed a change to its star.
+  const star = card.querySelector('.card__fav');
+  if (star) syncFavoriteButton(star);
   return card;
 }
 
