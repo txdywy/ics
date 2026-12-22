@@ -3,8 +3,9 @@
 //   - notes/<slug>.json      what the day panel shows about each event
 //   - event/<slug>-<id>.ics  one event to add on its own
 //   - remind/<feed>.ics      the whole feed with a reminder on every event
+//   - bundle/<category>.ics  every calendar of a category in one feed
 import { createHash } from 'node:crypto';
-import { foldLine } from './build-sources.mjs';
+import { escapeText, foldLine } from './build-sources.mjs';
 
 const BLOCK = /BEGIN:VEVENT\r\n[\s\S]*?END:VEVENT\r\n/g;
 const unfold = text => text.replace(/\r\n[ \t]/g, '');
@@ -56,4 +57,37 @@ export function eventNotes(source) {
       ...(rule && rule !== 'FREQ=YEARLY' ? [rule] : [])];
   }
   return notes;
+}
+
+// 「宝可梦纪念日」 → 「宝可梦」: what a calendar is about, in a word or two.
+export function calendarSubject(title) {
+  return title.split(/ · | 与 |｜/)[0].replace(/(?:角色生日|产品纪念日|纪念日|日历|生日)$/, '').trim() || title;
+}
+
+// Other names in titles that already make the subject clear.
+const ALSO_KNOWN = {'名侦探柯南': ['柯南'], '圣斗士星矢': ['星矢'], '塞尔达传说': ['塞尔达'], '星球大战': ['星战'], '本月少女 LOONA': ['LOONA'],
+  '苹果': ['Apple'], '微软': ['Microsoft'], '特斯拉': ['Tesla'], '迪士尼七宝': ['达菲', '迪士尼']};
+const names = (title, subject) => [subject, ...(ALSO_KNOWN[subject] ?? [])].some(name => title.toLowerCase().includes(name.toLowerCase()));
+
+function withTitle(block, title) {
+  return block.replace(/^SUMMARY:.*\r\n(?:[ \t].*\r\n)*/m, () => `${foldLine(`SUMMARY:${escapeText(title)}`)}\r\n`);
+}
+
+// One feed for a whole category. Side by side with other calendars' events,
+// a title that doesn't say what it belongs to gets its calendar's subject
+// after it. UIDs stay, so an event is the same one in either feed.
+export function bundleFeed({name, description}, members) {
+  const head = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ics.hackx64.eu.org//Category Bundle//ZH', 'CALSCALE:GREGORIAN',
+    `X-WR-CALNAME:${escapeText(name)}`, `NAME:${escapeText(name)}`,
+    `X-WR-CALDESC:${escapeText(description)}`, `DESCRIPTION:${escapeText(description)}`,
+    'X-WR-TIMEZONE:Asia/Shanghai', 'REFRESH-INTERVAL;VALUE=DURATION:P1D', 'X-PUBLISHED-TTL:P1D'];
+  const events = members.flatMap(({title, source}) => {
+    const subject = calendarSubject(title);
+    return eventBlocks(source).map(block => {
+      const own = unescape(property(block, 'SUMMARY')).trim();
+      const plain = block.replace(/BEGIN:VALARM\r\n[\s\S]*?END:VALARM\r\n/g, '');
+      return names(own, subject) ? plain : withTitle(plain, `${own} · ${subject}`);
+    });
+  });
+  return `${head.map(foldLine).join('\r\n')}\r\n${events.join('')}END:VCALENDAR\r\n`;
 }

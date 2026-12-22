@@ -18,18 +18,22 @@ export const SITE_SLUG = 'site';
 
 // Short ASCII names for the share pages, and the events the poster shows.
 // A calendar without an entry still works; it just has no page or poster.
+// `highlights` match any part of a title.
 export const SHARE_CONFIG = {
   'Chiikawa小可爱主题日历_中文版_Apple兼容.ics': {
     slug: 'chiikawa',
     highlights: ['吉伊卡哇 & 小八双生日', '乌萨奇生日', '飞鼠登场纪念', '动画开播纪念日', '人鱼岛电影上映纪念'],
+    posterText: [[/《Chiikawa》/, '']],
   },
   'hp_birthdays_cn_ios_strict.ics': {
     slug: 'harry-potter',
     highlights: ['哈利·波特', '赫敏·格兰杰', '罗恩·韦斯莱', '小天狼星·布莱克', '多比'],
+    posterText: [[/生日$/, '']],
   },
   'mayday_ios_icloud_named_calendar.ics': {
     slug: 'mayday',
     highlights: ['五月天成军纪念日', '首登北京鸟巢纪念', '《自传》发行纪念', '《人生海海》发行纪念', '阿信生日'],
+    posterText: [[/五月天(?=首登)/, '']],
   },
   'sanrio_birthdays_cn.ics': {
     slug: 'sanrio',
@@ -78,6 +82,7 @@ export const SHARE_CONFIG = {
   'slam_dunk_cn.ics': {
     slug: 'slam-dunk',
     highlights: ['连载开始', 'TV 动画开播', '井上雄彦生日', '新剧场版日本上映', '内地上映'],
+    posterText: [[/《灌篮高手》连载/, '《周刊少年Jump》连载'], [/《灌篮高手》(?=TV)|灌篮高手(?=新剧场版)/, '']],
   },
   'zelda_cn.ics': {
     slug: 'zelda',
@@ -86,25 +91,31 @@ export const SHARE_CONFIG = {
   'doraemon_cn.ics': {
     slug: 'doraemon',
     highlights: ['哆啦A梦生日', '大雄生日', '漫画连载开始', '朝日电视台版动画开播', '伴我同行》上映'],
+    posterText: [[/《哆啦A梦》(?=漫画|朝日)/, '']],
   },
   'chibi_maruko_cn.ics': {
     slug: 'chibi-maruko',
     highlights: ['小丸子生日', 'TV 动画第一部开播', 'TV 动画第二部开播', '《大家来跳舞》单曲', '作者樱桃子生日'],
+    posterText: [[/《樱桃小丸子》/, '']],
   },
   'crayon_shinchan_cn.ics': {
     slug: 'crayon-shinchan',
     highlights: ['TV 动画开播纪念', '单行本第 1 卷', '首部剧场版', '大人帝国', '臼井仪人生日'],
+    posterText: [[/《蜡笔小新》/, '']],
   },
   'conan_cn.ics': {
     slug: 'conan',
     highlights: ['连载开始', 'TV 动画开播', '工藤新一', '怪盗基德', '青山刚昌生日'],
+    posterText: [[/《名侦探柯南》连载/, '《周刊少年Sunday》连载'], [/《名侦探柯南》/, '']],
   },
   'saint_seiya_cn.ics': {
     slug: 'saint-seiya',
-    highlights: ['星矢生日', '《周刊少年Jump》连载开始', 'TV 动画开播', '冥王哈迪斯十二宫篇', '车田正美生日'],
+    highlights: ['星矢生日', '《圣斗士星矢》连载开始', 'TV 动画开播', '冥王哈迪斯十二宫篇', '车田正美生日'],
+    posterText: [[/《圣斗士星矢》连载/, '《周刊少年Jump》连载'], [/《圣斗士星矢》/, '']],
   },
   'transformers_cn.ics': {
     slug: 'transformers',
+    posterText: [[/变形金刚(?=初代)/, '']],
     highlights: ['初代 G1 动画开播', '《变形金刚大电影》', '中国首播', '真人电影《变形金刚》', '《大黄蜂》上映'],
   },
   'avengers_cn.ics': {
@@ -118,6 +129,7 @@ export const SHARE_CONFIG = {
   'twice_cn.ics': {
     slug: 'twice',
     highlights: ['TWICE 出道纪念日', '粉丝名 ONCE', '首个大赏', '首次登顶 Billboard 200', 'NAYEON'],
+    posterText: [[/TWICE (?=首)/, '']],
   },
   'babymonster_cn.ics': {
     slug: 'babymonster',
@@ -134,6 +146,7 @@ export const SHARE_CONFIG = {
   'loona_cn.ics': {
     slug: 'loona',
     highlights: ['LOONA 出道纪念日', '企划开启', 'HeeJin', 'Chuu', '首次进入 Billboard 200'],
+    posterText: [[/LOONA (?=首次)/, '']],
   },
   'labubu_cn.ics': {
     slug: 'labubu',
@@ -165,15 +178,18 @@ export const SHARE_CONFIG = {
   },
   'microsoft_cn.ics': {
     slug: 'microsoft',
-    highlights: ['微软创立', 'Windows 1.0', 'Windows 95', '初代 Xbox', '纳德拉出任 CEO'],
+    highlights: ['微软创立', 'Windows 1.0', 'Windows 95', '初代 Xbox', '纳德拉出任微软 CEO'],
+    posterText: [[/出任微软 CEO/, '出任 CEO']],
   },
   'tesla_cn.ics': {
     slug: 'tesla',
     highlights: ['Tesla Motors 成立', 'Roadster 亮相', 'Model S 首批交付', 'Model 3 首批交付', 'Cybertruck 亮相'],
+    posterText: [[/特斯拉 (?=Roadster)/, '']],
   },
   'spacex_cn.ics': {
     slug: 'spacex',
     highlights: ['SpaceX 成立', 'Falcon 9 首次回收', '载人龙飞船首次载人', '发射塔首次夹住助推器', '星舰首次入轨'],
+    posterText: [[/SpaceX (?=载人)|星舰(?=发射塔)/, '']],
   },
 };
 
@@ -296,6 +312,15 @@ export function pickHighlights(events, wanted = [], limit = 5) {
     .map(event => ({date: monthDay(event.date), summary: event.summary}));
 }
 
+// Event titles name their subject so they stand alone in a phone calendar.
+// Under a poster's own heading that would only repeat it, so `posterText`
+// may shorten the row: a list of [pattern, replacement] pairs.
+function shortenHighlights(highlights, rules = []) {
+  return highlights.map(({date, summary}) => ({
+    date, summary: rules.reduce((text, [pattern, replacement]) => text.replace(pattern, replacement), summary),
+  }));
+}
+
 function displayUrl(url) {
   return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 }
@@ -329,7 +354,7 @@ export function calendarShareSpec(calendar) {
     eventCount: calendar.eventCount ?? 0,
     // Omit zero so annual-only posters keep their current fingerprint.
     ...(calendar.oneOffCount > 0 ? {oneOffCount: calendar.oneOffCount} : {}),
-    highlights: pickHighlights(events, SHARE_CONFIG[calendar.fileName]?.highlights ?? []),
+    highlights: shortenHighlights(pickHighlights(events, SHARE_CONFIG[calendar.fileName]?.highlights ?? []), SHARE_CONFIG[calendar.fileName]?.posterText),
     url: calendar.share.url,
     displayUrl: displayUrl(calendar.share.url),
   });

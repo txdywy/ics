@@ -8,7 +8,7 @@
     "color": "#D97757",
     "timezone": "America/Los_Angeles"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "Anthropic (Wikipedia)",
@@ -68,7 +68,7 @@
     {
       "id": "rsp-20230919",
       "date": "2023-09-19",
-      "summary": "📜 负责任扩展政策发布",
+      "summary": "📜 Anthropic 负责任扩展政策发布",
       "description": "2023 年：Anthropic 发布负责任扩展政策（RSP），按模型能力分级设定安全措施。",
       "categories": [
         "Anthropic",
@@ -108,7 +108,7 @@
     {
       "id": "computer-use-20241022",
       "date": "2024-10-22",
-      "summary": "🖱️ 计算机使用功能公测",
+      "summary": "🖱️ Claude 计算机使用功能公测",
       "description": "2024 年：升级版 Claude 3.5 Sonnet 和 Claude 3.5 Haiku 发布，Claude 开始公测操作电脑的能力。",
       "categories": [
         "Anthropic",

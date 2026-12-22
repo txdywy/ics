@@ -8,7 +8,7 @@
     "color": "#7B5CE0",
     "timezone": "Asia/Seoul"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "Aespa – Wikipedia",
@@ -103,7 +103,7 @@
     {
       "id": "first-music-show-win",
       "date": "2021-01-17",
-      "summary": "🏆 首个音乐节目一位",
+      "summary": "🏆 aespa 首个音乐节目一位",
       "description": "2021 年：凭〈Black Mamba〉在 SBS《人气歌谣》拿下出道后首个音乐节目一位。",
       "categories": [
         "aespa",
@@ -144,7 +144,7 @@
     {
       "id": "first-daesang",
       "date": "2021-12-02",
-      "summary": "🏆 首个大赏",
+      "summary": "🏆 aespa 首个大赏",
       "description": "2021 年：在 Asia Artist Awards 获得年度舞台大赏（Stage of the Year），为团体首个大赏；两天后（12 月 4 日）又获 Melon Music Awards 年度唱片大赏。",
       "categories": [
         "aespa",
@@ -157,7 +157,7 @@
     {
       "id": "coachella",
       "date": "2022-04-23",
-      "summary": "✨ Coachella 首秀",
+      "summary": "✨ aespa Coachella 首秀",
       "description": "2022 年：在 Coachella 第二周末 88rising〈Head in the Clouds Forever〉专场演出，也是团体首场美国演出，并首唱新歌〈Life's Too Short〉。",
       "categories": [
         "aespa",
@@ -171,7 +171,7 @@
     {
       "id": "first-concert",
       "date": "2023-02-25",
-      "summary": "🎫 首场单独演唱会",
+      "summary": "🎫 aespa 首场单独演唱会",
       "description": "2023 年：首轮巡演《SYNK : HYPER LINE》在首尔蚕室体育馆开场（2 月 25–26 日）。",
       "categories": [
         "aespa",
@@ -185,7 +185,7 @@
     {
       "id": "first-tokyo-dome",
       "date": "2023-08-05",
-      "summary": "✨ 首次登上东京巨蛋",
+      "summary": "✨ aespa 首次登上东京巨蛋",
       "description": "2023 年：《SYNK : HYPER LINE》日本场登上东京巨蛋（8 月 5–6 日）。",
       "categories": [
         "aespa",
@@ -241,7 +241,7 @@
     {
       "id": "mma-2024-daesang",
       "date": "2024-11-30",
-      "summary": "🏆 MMA 三大赏",
+      "summary": "🏆 aespa 获 MMA 三大赏",
       "description": "2024 年：在 Melon Music Awards 包揽年度歌手、年度专辑（《Armageddon》）、年度歌曲（〈Supernova〉）三项大赏。",
       "categories": [
         "aespa",
@@ -312,7 +312,7 @@
     {
       "id": "first-gocheok-dome",
       "date": "2026-08-07",
-      "summary": "🎫 首登高尺巨蛋",
+      "summary": "🎫 aespa 首登高尺巨蛋",
       "description": "2026 年：第四轮巡演《SYNK : COMPLæXITY》在首尔高尺巨蛋开幕（8 月 7–8 日），团体首次登上高尺巨蛋。",
       "categories": [
         "aespa",
@@ -327,7 +327,7 @@
     {
       "id": "mbgf-japan-2026",
       "date": "2026-12-12",
-      "summary": "🎫 Music Bank Global Festival（东京）",
+      "summary": "🎫 aespa 出演 Music Bank Global Festival（东京）",
       "description": "2026 年 12 月 12 日：aespa 出演《2026 Music Bank Global Festival in Japan》Day 1，地点东京国立竞技场（MUFG 体育场）。",
       "categories": [
         "aespa",
@@ -345,7 +345,7 @@
     {
       "id": "mbc-gayo-2026",
       "date": "2026-12-31",
-      "summary": "🎤 2026 MBC 歌谣大祭典",
+      "summary": "🎤 aespa 出演 2026 MBC 歌谣大祭典",
       "description": "aespa 确认出演《2026 MBC 歌谣大祭典：SHOUT OUT》，12 月 31 日韩国时间 20:50 起 MBC 直播，跨年倒数在首尔乐天世界大厦现场连线。成员 KARINA 首次担任年末歌谣节目 MC（与 SHINee 珉豪、TWS 道勋共同主持）。",
       "categories": [
         "aespa",
@@ -599,7 +599,7 @@
     {
       "id": "mma-2026-daesang",
       "date": "2026-11-14",
-      "summary": "🏆 MMA 2026 Global-K 年度艺人大赏",
+      "summary": "🏆 aespa 获 MMA 2026 Global-K 年度艺人大赏",
       "description": "2026 年：Melon Music Awards 首次连办两天，aespa 在首日（首尔高尺天空巨蛋）获得新设大赏“Global-K Artist of the Year”，并入选 Global TOP10。",
       "categories": [
         "aespa",

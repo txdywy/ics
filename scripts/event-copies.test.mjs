@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readdir, readFile} from 'node:fs/promises';
 import test from 'node:test';
-import {eventBlocks, eventNotes, reminderFeed, singleEvent} from './event-copies.mjs';
+import {bundleFeed, calendarSubject, eventBlocks, eventNotes, reminderFeed, singleEvent} from './event-copies.mjs';
 import {countCalendarAlarms, parseCalendar, validatePublishedCalendar} from './ical-format.mjs';
 
 const feeds = async () => Promise.all((await readdir('.')).filter(f => f.endsWith('.ics')).map(async f => [f, await readFile(f, 'utf8')]));
@@ -62,4 +62,24 @@ test('notes tell each event’s story by title, and titles stay unique within a 
   assert.deepEqual([eventNotes(special)['闰日'][0], eventNotes(special)['闰日'][3]], ['一\n二', 'FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1']);
   const twice = event('a', ['SUMMARY:同名']);
   assert.throws(() => eventNotes(lines(twice, twice)), /同名/);
+});
+
+test('a category bundle keeps every event and says what each belongs to', () => {
+  const calendar = (...events) => lines('BEGIN:VCALENDAR', ...events, 'END:VCALENDAR');
+  const feed = bundleFeed({name: 'K-pop 女团合集', description: 'A、B'}, [
+    {title: 'aespa 纪念日', source: calendar(event('a1', ['DTSTART;VALUE=DATE:20260101', 'SUMMARY:💿 《Savage》\\, 发行', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:x', 'TRIGGER:-PT15H', 'END:VALARM']),
+      event('a2', ['DTSTART;VALUE=DATE:20260102', 'SUMMARY:🎤 aespa 出道纪念日']))},
+    {title: '名侦探柯南纪念日', source: calendar(event('c1', ['DTSTART;VALUE=DATE:20260104', 'SUMMARY:🎬 柯南剧场版上映']))},
+    {title: '本月少女 LOONA 纪念日', source: calendar(event('b1', ['DTSTART;VALUE=DATE:20260103', 'SUMMARY:🎂 Chuu 生日']))},
+  ]);
+  const parsed = validatePublishedCalendar(feed);
+  assert.deepEqual(parsed.getAllSubcomponents('vevent').map(e => [e.getFirstPropertyValue('uid'), e.getFirstPropertyValue('summary')]),
+    [['a1', '💿 《Savage》, 发行 · aespa'], ['a2', '🎤 aespa 出道纪念日'], ['c1', '🎬 柯南剧场版上映'], ['b1', '🎂 Chuu 生日 · 本月少女 LOONA']]);
+  assert.equal(countCalendarAlarms(parsed), 0);
+  assert.equal(countCalendarAlarms(validatePublishedCalendar(reminderFeed(feed))), 4);
+});
+
+test('calendar subjects drop the 纪念日 wording', () => {
+  assert.deepEqual(['宝可梦纪念日', '苹果产品纪念日', '原神角色生日', 'LABUBU 与 THE MONSTERS', '迪士尼七宝 · 达菲和朋友们', 'Chiikawa小可爱日历｜中文版', '五月天'].map(calendarSubject),
+    ['宝可梦', '苹果', '原神', 'LABUBU', '迪士尼七宝', 'Chiikawa小可爱', '五月天']);
 });

@@ -8,7 +8,7 @@
     "color": "#1D3E8A",
     "timezone": "Asia/Tokyo"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "Case Closed - Wikipedia",
@@ -57,7 +57,7 @@
     {
       "id": "manga-serialization-start",
       "date": "1994-01-05",
-      "summary": "🔍 《周刊少年Sunday》连载开始",
+      "summary": "🔍 《名侦探柯南》连载开始",
       "description": "1994 年：《名侦探柯南》在小学馆《周刊少年Sunday》1994 年第 5 期开始连载，该期于当天发售。",
       "categories": [
         "名侦探柯南"
@@ -84,7 +84,7 @@
     {
       "id": "manga-volume-1",
       "date": "1994-06-18",
-      "summary": "📚 单行本第 1 卷发售纪念",
+      "summary": "📚 《名侦探柯南》单行本第 1 卷发售纪念",
       "description": "1994 年：《名侦探柯南》漫画单行本第 1 卷发售。",
       "categories": [
         "名侦探柯南"
@@ -109,7 +109,7 @@
     {
       "id": "anime-premiere",
       "date": "1996-01-08",
-      "summary": "📺 TV 动画开播纪念",
+      "summary": "📺 《名侦探柯南》TV 动画开播纪念",
       "description": "1996 年：TV 动画《名侦探柯南》在读卖电视台、日本电视台系列开播。",
       "categories": [
         "名侦探柯南"
@@ -242,7 +242,7 @@
     {
       "id": "drama-special-1",
       "date": "2006-10-02",
-      "summary": "📺 首部真人特别剧播出",
+      "summary": "📺 《名侦探柯南》首部真人特别剧播出",
       "description": "2006 年：首部真人电视特别剧《名侦探柯南 工藤新一的挑战书》播出，小栗旬饰演工藤新一。",
       "categories": [
         "名侦探柯南"
@@ -302,7 +302,7 @@
     {
       "id": "mainland-first-film",
       "date": "2010-01-14",
-      "summary": "🇨🇳 剧场版首次登陆内地影院",
+      "summary": "🇨🇳 柯南剧场版首次登陆内地影院",
       "description": "2010 年：《名侦探柯南：漆黑的追踪者》在北京、上海上映，是柯南剧场版首次在中国内地院线公映。",
       "categories": [
         "名侦探柯南"
@@ -338,7 +338,7 @@
     {
       "id": "drama-series-start",
       "date": "2011-07-07",
-      "summary": "📺 真人电视剧开播",
+      "summary": "📺 《名侦探柯南》真人电视剧开播",
       "description": "2011 年：真人连续剧《名侦探柯南 工藤新一的挑战书》开播，播至同年 9 月 29 日。",
       "categories": [
         "名侦探柯南"
@@ -435,7 +435,7 @@
     {
       "id": "episode-one-special",
       "date": "2016-12-09",
-      "summary": "📺 《Episode ONE》特别篇播出",
+      "summary": "📺 柯南《Episode ONE》特别篇播出",
       "description": "2016 年：重新讲述新一变小经过的 TV 特别篇《Episode ONE 变小的名侦探》在日本播出。",
       "categories": [
         "名侦探柯南"
@@ -483,7 +483,7 @@
     {
       "id": "anime-1000th-broadcast",
       "date": "2021-03-06",
-      "summary": "📺 TV 动画播出 1000 回",
+      "summary": "📺 《名侦探柯南》TV 动画播出 1000 回",
       "description": "2021 年：TV 动画《名侦探柯南》迎来第 1000 回播出，并推出重制《钢琴奏鸣曲〈月光〉杀人事件》等纪念企划。",
       "categories": [
         "名侦探柯南"
@@ -532,7 +532,7 @@
     {
       "id": "manga-30th-anniversary",
       "date": "2024-01-10",
-      "summary": "🎉 连载 30 周年纪念号发售",
+      "summary": "🎉 《名侦探柯南》连载 30 周年纪念号发售",
       "description": "2024 年：《周刊少年Sunday》2024 年第 7 期以连载 30 周年纪念特别封面发售，附赠纪念日历。",
       "categories": [
         "名侦探柯南"
@@ -582,7 +582,7 @@
     {
       "id": "film-30-2027",
       "date": "2027-04-16",
-      "summary": "🎬 剧场版第 30 部日本上映",
+      "summary": "🎬 柯南剧场版第 30 部日本上映",
       "description": "2027 年：剧场版第 30 部《名侦探柯南：两位名侦探》（暂译，日文《名探偵コナン ふたりの名探偵（シャーロック）》）在日本上映。",
       "categories": [
         "名侦探柯南"

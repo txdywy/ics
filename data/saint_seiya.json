@@ -8,7 +8,7 @@
     "color": "#C9A227",
     "timezone": "Asia/Tokyo"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "Saint Seiya - Wikipedia",
@@ -70,7 +70,7 @@
     {
       "id": "manga-serialization-start",
       "date": "1985-12-03",
-      "summary": "📖 《周刊少年Jump》连载开始",
+      "summary": "📖 《圣斗士星矢》连载开始",
       "description": "1985 年：《圣斗士星矢》在《周刊少年Jump》1986 年第 1・2 合并号开始连载，该期于当天发售。",
       "categories": [
         "圣斗士星矢"
@@ -84,7 +84,7 @@
     {
       "id": "manga-volume-1",
       "date": "1986-09-10",
-      "summary": "📚 单行本第 1 卷发售",
+      "summary": "📚 《圣斗士星矢》单行本第 1 卷发售",
       "description": "1986 年：集英社发行《圣斗士星矢》漫画单行本第 1 卷，全系列最终共 28 卷。",
       "categories": [
         "圣斗士星矢"
@@ -97,7 +97,7 @@
     {
       "id": "tv-anime-start",
       "date": "1986-10-11",
-      "summary": "📺 TV 动画开播纪念",
+      "summary": "📺 《圣斗士星矢》TV 动画开播纪念",
       "description": "1986 年：东映动画制作的 TV 动画《圣斗士星矢》在朝日电视台开播，至 1989 年共播出 114 集。",
       "categories": [
         "圣斗士星矢"
@@ -111,7 +111,7 @@
     {
       "id": "film-eris",
       "date": "1987-07-18",
-      "summary": "🎬 剧场版《邪神厄里斯》上映",
+      "summary": "🎬 星矢剧场版《邪神厄里斯》上映",
       "description": "1987 年：首部剧场版《圣斗士星矢：邪神厄里斯》在日本上映。",
       "categories": [
         "圣斗士星矢"
@@ -123,7 +123,7 @@
     {
       "id": "film-gods",
       "date": "1988-03-12",
-      "summary": "🎬 剧场版《诸神的激斗》上映",
+      "summary": "🎬 星矢剧场版《诸神的激斗》上映",
       "description": "1988 年：第二部剧场版《圣斗士星矢：诸神的激斗》（神々の熱き戦い）在日本上映。",
       "categories": [
         "圣斗士星矢"
@@ -135,7 +135,7 @@
     {
       "id": "film-crimson-youth",
       "date": "1988-07-23",
-      "summary": "🎬 剧场版《真红少年传说》上映",
+      "summary": "🎬 星矢剧场版《真红少年传说》上映",
       "description": "1988 年：第三部剧场版《圣斗士星矢：真红少年传说》在日本上映。",
       "categories": [
         "圣斗士星矢"
@@ -147,7 +147,7 @@
     {
       "id": "film-last-holy-war",
       "date": "1989-03-18",
-      "summary": "🎬 剧场版《最后的圣战战士》上映",
+      "summary": "🎬 星矢剧场版《最后的圣战战士》上映",
       "description": "1989 年：第四部剧场版《圣斗士星矢：最后的圣战战士》在日本上映。",
       "categories": [
         "圣斗士星矢"
@@ -159,7 +159,7 @@
     {
       "id": "tv-anime-finale",
       "date": "1989-04-01",
-      "summary": "📺 TV 动画完结纪念",
+      "summary": "📺 《圣斗士星矢》TV 动画完结纪念",
       "description": "1989 年：TV 动画《圣斗士星矢》播出最终话，完成波塞冬篇。",
       "categories": [
         "圣斗士星矢"
@@ -173,7 +173,7 @@
     {
       "id": "manga-serialization-end",
       "date": "1990-11-19",
-      "summary": "📖 漫画原作连载完结",
+      "summary": "📖 《圣斗士星矢》漫画原作连载完结",
       "description": "1990 年：《圣斗士星矢》在《周刊少年Jump》结束连载，冥王哈迪斯篇画下句点。",
       "categories": [
         "圣斗士星矢"
@@ -186,7 +186,7 @@
     {
       "id": "manga-volume-28",
       "date": "1991-04-10",
-      "summary": "📚 单行本最终第 28 卷发售",
+      "summary": "📚 《圣斗士星矢》单行本最终第 28 卷发售",
       "description": "1991 年：《圣斗士星矢》漫画单行本最终卷第 28 卷发售。",
       "categories": [
         "圣斗士星矢"
@@ -212,7 +212,7 @@
     {
       "id": "manga-episode-g",
       "date": "2002-12-19",
-      "summary": "📖 《EPISODE.G》连载开始",
+      "summary": "📖 星矢外传《EPISODE.G》连载开始",
       "description": "2002 年：冈田芽武作画的外传《圣斗士星矢 EPISODE.G》在《Champion RED》开始连载，以黄金圣斗士为主角。",
       "categories": [
         "圣斗士星矢"
@@ -224,7 +224,7 @@
     {
       "id": "film-heaven-overture",
       "date": "2004-02-14",
-      "summary": "🎬 剧场版《天界篇 序奏》上映",
+      "summary": "🎬 星矢剧场版《天界篇 序奏》上映",
       "description": "2004 年：剧场版《圣斗士星矢：天界篇 序奏～overture～》在日本上映。",
       "categories": [
         "圣斗士星矢"
@@ -341,7 +341,7 @@
     {
       "id": "ona-soul-of-gold",
       "date": "2015-04-11",
-      "summary": "📺 《黄金魂》网络配信开始",
+      "summary": "📺 《圣斗士星矢：黄金魂》网络配信开始",
       "description": "2015 年：以黄金圣斗士为主角的动画《圣斗士星矢：黄金魂 -soul of gold-》开始网络配信，共 13 集。",
       "categories": [
         "圣斗士星矢"
@@ -366,7 +366,7 @@
     {
       "id": "netflix-knights-of-the-zodiac",
       "date": "2019-07-19",
-      "summary": "📺 Netflix 3DCG 动画上线",
+      "summary": "📺 《圣斗士星矢》Netflix 3DCG 动画上线",
       "description": "2019 年：3DCG 重制动画《圣斗士星矢：Knights of the Zodiac》前 6 集在 Netflix 全球上线。",
       "categories": [
         "圣斗士星矢"
@@ -379,7 +379,7 @@
     {
       "id": "ona-battle-for-sanctuary",
       "date": "2022-07-31",
-      "summary": "📺 《圣域之战》开播",
+      "summary": "📺 《圣斗士星矢：圣域之战》开播",
       "description": "2022 年：3DCG 动画第二季《Knights of the Zodiac：Battle for Sanctuary》在 Crunchyroll 首播。",
       "categories": [
         "圣斗士星矢"

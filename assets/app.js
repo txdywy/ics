@@ -2078,6 +2078,12 @@ function renderQuickResults(calendars) {
     link.href = '#catalog-controls';
     list.append(item);
   }
+  if (selectedBundle()) {
+    const item = document.createElement('li');
+    const link = appendText(item,'a',`一次订阅这 ${calendars.length} 份 ↓`);
+    link.href = '#category-bundle';
+    list.prepend(item);
+  }
   results.replaceChildren(list);
   if (!events.length) return;
   appendText(results, 'p', total > events.length ? `事件 · 最近的 ${events.length} 个，共 ${total} 个` : `事件 · ${total} 个`, 'quick-finder__label');
@@ -2099,6 +2105,31 @@ function renderQuickResults(calendars) {
     found.append(item);
   }
   results.append(found);
+}
+
+// Browsing one category: offer all of its calendars as a single feed.
+function selectedBundle() {
+  if (state.query.trim()) return null;
+  const category = state.categories.find(({id}) => id === state.selectedCategory);
+  return category && sanitizeDownloadUrl(category.bundleUrl) ? category : null;
+}
+
+function renderCategoryBundle() {
+  const box = document.getElementById('category-bundle');
+  if (!box) return;
+  const category = selectedBundle();
+  box.hidden = !category;
+  if (box.dataset.category === (category?.id ?? '')) return;
+  box.dataset.category = category?.id ?? '';
+  if (!category) { box.replaceChildren(); return; }
+  const members = state.calendars.filter(calendar => calendar.category?.id === category.id);
+  const title = `${category.label}合集`;
+  const text = document.createElement('div');
+  text.className = 'category-bundle__text';
+  appendText(text, 'h2', `${category.emoji ?? ''} ${title}`.trim());
+  appendText(text, 'p', `${members.length} 份日历合成一份订阅，以后这个分类有新日历也会自动加进来。已经单独订阅过的会重复显示，选一种就好。`);
+  box.replaceChildren(text, createAddCalendar({title, downloadUrl: category.bundleUrl,
+    webcalUrl: createSubscriptionUrl(category.bundleUrl), remindUrl: category.remindUrl}));
 }
 
 function resetCalendarFilters() {
@@ -2139,6 +2170,7 @@ function renderCalendars() {
   }), state.sortMode, state.favorites);
 
   document.body?.classList.toggle('is-compact-view', state.viewMode === 'compact');
+  renderCategoryBundle();
   renderQuickResults(calendars);
 
   if (calendars.length === 0) {

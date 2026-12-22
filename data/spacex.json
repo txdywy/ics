@@ -8,7 +8,7 @@
     "color": "#1F2A44",
     "timezone": "America/Chicago"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "SpaceX (Wikipedia)",
@@ -62,7 +62,7 @@
     {
       "id": "dragon-iss-20120525",
       "date": "2012-05-25",
-      "summary": "🐉 龙飞船首次停靠空间站",
+      "summary": "🐉 SpaceX 龙飞船首次停靠空间站",
       "description": "2012 年：龙飞船停靠国际空间站，成为第一艘做到这件事的商业飞船。",
       "categories": [
         "SpaceX"
@@ -87,7 +87,7 @@
     {
       "id": "reflight-20170330",
       "date": "2017-03-30",
-      "summary": "♻️ 首次复用一级火箭",
+      "summary": "♻️ SpaceX 首次复用一级火箭",
       "description": "2017 年：SES-10 任务首次让回收过的轨道级一级火箭再次飞行。",
       "categories": [
         "SpaceX"
@@ -124,7 +124,7 @@
     {
       "id": "demo-2-20200530",
       "date": "2020-05-30",
-      "summary": "👨‍🚀 载人龙飞船首次载人",
+      "summary": "👨‍🚀 SpaceX 载人龙飞船首次载人",
       "description": "2020 年：Demo-2 任务把两名 NASA 航天员送往国际空间站，SpaceX 首次载人发射。",
       "categories": [
         "SpaceX"
@@ -160,7 +160,7 @@
     {
       "id": "polaris-20240912",
       "date": "2024-09-12",
-      "summary": "🧑‍🚀 首次商业太空行走",
+      "summary": "🧑‍🚀 SpaceX 完成首次商业太空行走",
       "description": "2024 年：北极星黎明（Polaris Dawn）任务完成首次商业太空行走。",
       "categories": [
         "SpaceX"
@@ -173,7 +173,7 @@
     {
       "id": "catch-20241013",
       "date": "2024-10-13",
-      "summary": "🥢 发射塔首次夹住助推器",
+      "summary": "🥢 星舰发射塔首次夹住助推器",
       "description": "2024 年：星舰第五次试飞，发射塔机械臂首次接住返回的超重型助推器（得州当地日期）。",
       "categories": [
         "SpaceX"

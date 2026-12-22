@@ -8,7 +8,7 @@
     "color": "#D7333F",
     "timezone": "Asia/Seoul"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "Babymonster - Wikipedia",
@@ -163,7 +163,7 @@
     {
       "id": "first-music-show-win",
       "date": "2024-05-02",
-      "summary": "🏆 首个音乐节目一位",
+      "summary": "🏆 BABYMONSTER 首个音乐节目一位",
       "description": "2024 年：BABYMONSTER 凭〈SHEESH〉在 Mnet《M COUNTDOWN》拿下出道后首个音乐节目一位。",
       "categories": [
         "BABYMONSTER",
@@ -205,7 +205,7 @@
     {
       "id": "tour-hello-monsters-opening",
       "date": "2025-01-25",
-      "summary": "🎫 首次世巡 HELLO MONSTERS 首尔开幕",
+      "summary": "🎫 BABYMONSTER 首次世巡 HELLO MONSTERS 首尔开幕",
       "description": "2025 年：首次世界巡演《HELLO MONSTERS》在首尔 KSPO DOME 开幕（1 月 25–26 日），至 9 月 12 日西雅图收官，共 32 场、约 30 万人次。",
       "categories": [
         "BABYMONSTER",
@@ -333,7 +333,7 @@
     {
       "id": "sbs-gayo-daejeon-2026",
       "date": "2026-12-25",
-      "summary": "✨ 2026 SBS 歌谣大战（Day 2）",
+      "summary": "✨ BABYMONSTER 出演 2026 SBS 歌谣大战（Day 2）",
       "description": "BABYMONSTER 出演 2026 SBS 歌谣大战第二天（12 月 25 日），地点为一山 KINTEX。",
       "categories": [
         "BABYMONSTER",
@@ -541,7 +541,7 @@
     {
       "id": "coachella-2027-weekend1",
       "date": "2027-04-11",
-      "summary": "✨ Coachella 2027 第一周末",
+      "summary": "✨ BABYMONSTER 登上 Coachella 2027（第一周末）",
       "description": "BABYMONSTER 首次登上美国 Coachella 音乐节，第一周末周日（4 月 11 日）在加州 Indio Empire Polo Club 演出。",
       "categories": [
         "BABYMONSTER",
@@ -559,7 +559,7 @@
     {
       "id": "coachella-2027-weekend2",
       "date": "2027-04-18",
-      "summary": "✨ Coachella 2027 第二周末",
+      "summary": "✨ BABYMONSTER 登上 Coachella 2027（第二周末）",
       "description": "BABYMONSTER 在 Coachella 2027 第二周末周日（4 月 18 日）于加州 Indio 再度演出。",
       "categories": [
         "BABYMONSTER",

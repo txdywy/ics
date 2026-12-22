@@ -8,7 +8,7 @@
     "color": "#F2A900",
     "timezone": "Asia/Tokyo"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "Crayon Shin-chan - Wikipedia",
@@ -57,7 +57,7 @@
     {
       "id": "manga-volume-1",
       "date": "1992-04-11",
-      "summary": "📚 单行本第 1 卷发售纪念",
+      "summary": "📚 《蜡笔小新》单行本第 1 卷发售纪念",
       "description": "1992 年：双叶社出版的《蜡笔小新》单行本第 1 卷发售，比 TV 动画开播早两天。",
       "categories": [
         "蜡笔小新"
@@ -70,7 +70,7 @@
     {
       "id": "anime-tv-premiere",
       "date": "1992-04-13",
-      "summary": "📺 TV 动画开播纪念",
+      "summary": "📺 《蜡笔小新》TV 动画开播纪念",
       "description": "1992 年：TV 动画《蜡笔小新》在朝日电视台开播，最初安排在周一晚 7 点档。",
       "categories": [
         "蜡笔小新"
@@ -83,7 +83,7 @@
     {
       "id": "game-first",
       "date": "1993-04-09",
-      "summary": "🎮 首部游戏发售纪念",
+      "summary": "🎮 《蜡笔小新》首部游戏发售纪念",
       "description": "1993 年：系列首部电子游戏、Game Boy 版《蜡笔小新 我和小白是好朋友》发售。",
       "categories": [
         "蜡笔小新"
@@ -95,7 +95,7 @@
     {
       "id": "film-01-action-kamen",
       "date": "1993-07-24",
-      "summary": "🎬 首部剧场版上映纪念",
+      "summary": "🎬 《蜡笔小新》首部剧场版上映纪念",
       "description": "1993 年：剧场版第 1 作《蜡笔小新：动感超人VS高叉魔王》在日本上映，此后几乎每年推出新作。",
       "categories": [
         "蜡笔小新"
@@ -354,7 +354,7 @@
     {
       "id": "manga-original-end",
       "date": "2010-02-05",
-      "summary": "📖 原作漫画完结纪念",
+      "summary": "📖 《蜡笔小新》原作漫画完结纪念",
       "description": "2010 年：刊载最终话（第 1126 话）的《漫画Town》2010 年 3 月号发售，原作版《蜡笔小新》完结。",
       "categories": [
         "蜡笔小新"
@@ -549,7 +549,7 @@
     {
       "id": "film-3dcg-shin-jigen",
       "date": "2023-08-04",
-      "summary": "🎬 首部 3DCG 剧场版上映纪念",
+      "summary": "🎬 《蜡笔小新》首部 3DCG 剧场版上映纪念",
       "description": "2023 年：系列首部 3DCG 剧场版《蜡笔小新：新次元！超能力大决战》在日本上映，不计入正式编号。",
       "categories": [
         "蜡笔小新"
@@ -576,7 +576,7 @@
     {
       "id": "china-dinosaur-diary",
       "date": "2024-11-23",
-      "summary": "🎬 《恐龙日记》内地上映纪念",
+      "summary": "🎬 《我们的恐龙日记》内地上映纪念",
       "description": "2024 年：《蜡笔小新：我们的恐龙日记》在中国内地上映。",
       "categories": [
         "蜡笔小新"

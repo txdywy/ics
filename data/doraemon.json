@@ -8,7 +8,7 @@
     "color": "#1E88E5",
     "timezone": "Asia/Tokyo"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "Doraemon - Wikipedia",
@@ -87,7 +87,7 @@
     {
       "id": "manga-serialization-start",
       "date": "1969-12-01",
-      "summary": "📖 漫画连载开始纪念",
+      "summary": "📖 《哆啦A梦》漫画连载开始纪念",
       "description": "1969 年：《哆啦A梦》在小学馆《小学一年生》《幼稚园》等 6 本学习杂志的 1970 年 1 月号上开始连载，这些刊物于当天发售。",
       "categories": [
         "哆啦A梦"
@@ -102,7 +102,7 @@
     {
       "id": "anime-ntv-1973",
       "date": "1973-04-01",
-      "summary": "📺 首部 TV 动画开播纪念",
+      "summary": "📺 《哆啦A梦》首部 TV 动画开播纪念",
       "description": "1973 年：首部《哆啦A梦》TV 动画在日本电视台开播，同年 9 月 30 日播完 26 集。",
       "categories": [
         "哆啦A梦"
@@ -115,7 +115,7 @@
     {
       "id": "tc-volume-1",
       "date": "1974-07-31",
-      "summary": "📚 单行本第 1 卷发售纪念",
+      "summary": "📚 《哆啦A梦》单行本第 1 卷发售纪念",
       "description": "1974 年：瓢虫漫画（てんとう虫コミックス）版《哆啦A梦》第 1 卷发售。",
       "categories": [
         "哆啦A梦"
@@ -128,7 +128,7 @@
     {
       "id": "anime-tv-asahi-1979",
       "date": "1979-04-02",
-      "summary": "📺 朝日电视台版动画开播",
+      "summary": "📺 《哆啦A梦》朝日电视台版动画开播",
       "description": "1979 年：由新锐动画制作的《哆啦A梦》在朝日电视台开播，此后长期播出成为国民动画。",
       "categories": [
         "哆啦A梦"
@@ -141,7 +141,7 @@
     {
       "id": "film-1980-dinosaur",
       "date": "1980-03-15",
-      "summary": "🎬 首部剧场版上映纪念",
+      "summary": "🎬 《哆啦A梦》首部剧场版上映纪念",
       "description": "1980 年：首部剧场版《哆啦A梦：大雄的恐龙》在日本上映，开启每年春季一部新电影的传统。",
       "categories": [
         "哆啦A梦"
@@ -201,7 +201,7 @@
     {
       "id": "tc-volume-45",
       "date": "1996-04-26",
-      "summary": "📚 单行本第 45 卷发售",
+      "summary": "📚 《哆啦A梦》单行本第 45 卷发售",
       "description": "1996 年：瓢虫漫画版《哆啦A梦》第 45 卷发售，成为原作者生前单行本的最终卷。",
       "categories": [
         "哆啦A梦"
@@ -226,7 +226,7 @@
     {
       "id": "time-asian-heroes",
       "date": "2002-04-22",
-      "summary": "🏅 入选《时代》亚洲英雄",
+      "summary": "🏅 哆啦A梦入选《时代》亚洲英雄",
       "description": "2002 年：美国《时代》杂志亚洲版将哆啦A梦评为“亚洲英雄”之一。",
       "categories": [
         "哆啦A梦"
@@ -238,7 +238,7 @@
     {
       "id": "anime-renewal-2005",
       "date": "2005-04-15",
-      "summary": "📺 2005 年新版动画开播",
+      "summary": "📺 《哆啦A梦》2005 年新版动画开播",
       "description": "2005 年：《哆啦A梦》TV 动画全面翻新，换上水田山葵等新声优阵容开播。",
       "categories": [
         "哆啦A梦"
@@ -263,7 +263,7 @@
     {
       "id": "anime-ambassador-2008",
       "date": "2008-03-19",
-      "summary": "🌏 就任日本“动漫大使”",
+      "summary": "🌏 哆啦A梦就任日本“动漫大使”",
       "description": "2008 年：日本外务省举行仪式，任命哆啦A梦为首位“动漫文化大使”。",
       "categories": [
         "哆啦A梦"
@@ -288,7 +288,7 @@
     {
       "id": "kawasaki-residence",
       "date": "2012-09-03",
-      "summary": "🏠 获川崎市“特别居民”登记",
+      "summary": "🏠 哆啦A梦获川崎市“特别居民”登记",
       "description": "2012 年：在哆啦A梦“出生前 100 年”的这一天，川崎市为其办理了特别居民登记。",
       "categories": [
         "哆啦A梦"
@@ -349,7 +349,7 @@
     {
       "id": "tc-volume-0",
       "date": "2019-11-27",
-      "summary": "📚 漫画“第 0 卷”发售",
+      "summary": "📚 《哆啦A梦》漫画“第 0 卷”发售",
       "description": "2019 年：为纪念连载 50 周年，《哆啦A梦》单行本“第 0 卷”发售。",
       "categories": [
         "哆啦A梦"

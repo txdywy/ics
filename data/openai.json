@@ -8,7 +8,7 @@
     "color": "#10A37F",
     "timezone": "America/Los_Angeles"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "OpenAI (Wikipedia)",
@@ -86,7 +86,7 @@
     {
       "id": "codex-20210810",
       "date": "2021-08-10",
-      "summary": "👩‍💻 Codex 开放测试",
+      "summary": "👩‍💻 OpenAI Codex 开放测试",
       "description": "2021 年：代码模型 Codex 通过 API 开放测试。",
       "categories": [
         "OpenAI"
@@ -159,7 +159,7 @@
     {
       "id": "devday-20231106",
       "date": "2023-11-06",
-      "summary": "🛠️ 首届 DevDay",
+      "summary": "🛠️ OpenAI 首届 DevDay",
       "description": "2023 年：首届开发者大会 DevDay 在旧金山举行，发布 GPT-4 Turbo 和 Assistants API。",
       "categories": [
         "OpenAI"
@@ -220,7 +220,7 @@
     {
       "id": "operator-20250123",
       "date": "2025-01-23",
-      "summary": "🤖 Operator 智能体预览",
+      "summary": "🤖 OpenAI Operator 智能体预览",
       "description": "2025 年：能操作网页的智能体 Operator 开放研究预览。",
       "categories": [
         "OpenAI"
@@ -244,7 +244,7 @@
     {
       "id": "recap-20251028",
       "date": "2025-10-28",
-      "summary": "🏢 完成架构调整",
+      "summary": "🏢 OpenAI 完成架构调整",
       "description": "2025 年：OpenAI 完成重组，营利部门改为公益公司（PBC），由 OpenAI 基金会控制。",
       "categories": [
         "OpenAI"
@@ -282,7 +282,7 @@
     {
       "id": "skydive-20261214",
       "date": "2026-12-14",
-      "summary": "🪂 Skydive 语音操控电脑上线",
+      "summary": "🪂 OpenAI Skydive 语音操控电脑上线",
       "description": "2026 年：OpenAI 在 ChatGPT 桌面版推出 Skydive，用说话或打字就能让 AI 直接操作电脑，先向 macOS 上的 Pro 用户开放。",
       "categories": [
         "OpenAI"

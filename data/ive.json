@@ -8,7 +8,7 @@
     "color": "#E35C8C",
     "timezone": "Asia/Seoul"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T000000Z",
   "sources": [
     {
       "title": "Ive (group) - Wikipedia",
@@ -210,7 +210,7 @@
     {
       "id": "tour-show-what-i-have",
       "date": "2023-10-07",
-      "summary": "🎫 首次世界巡演开幕",
+      "summary": "🎫 IVE 首次世界巡演开幕",
       "description": "2023 年：首次世界巡演《SHOW WHAT I HAVE》在首尔蚕室室内体育馆开幕（10 月 7–8 日），巡演于 2024 年 9 月在东京巨蛋收官，总观众约 44 万人次。",
       "categories": [
         "IVE",
@@ -238,7 +238,7 @@
     {
       "id": "lollapalooza-chicago",
       "date": "2024-08-03",
-      "summary": "✨ 登上芝加哥 Lollapalooza",
+      "summary": "✨ IVE 登上芝加哥 Lollapalooza",
       "description": "2024 年：IVE 登上美国芝加哥 Lollapalooza 音乐节舞台。",
       "categories": [
         "IVE",
@@ -251,7 +251,7 @@
     {
       "id": "tokyo-dome-first",
       "date": "2024-09-04",
-      "summary": "✨ 首次登上东京巨蛋",
+      "summary": "✨ IVE 首次登上东京巨蛋",
       "description": "2024 年：IVE 在东京巨蛋连开两场（9 月 4–5 日），为首次世界巡演《SHOW WHAT I HAVE》收官。",
       "categories": [
         "IVE",
@@ -292,7 +292,7 @@
     {
       "id": "tour-show-what-i-am",
       "date": "2025-10-31",
-      "summary": "🎫 第二次世界巡演开幕",
+      "summary": "🎫 IVE 第二次世界巡演开幕",
       "description": "2025 年：第二次世界巡演《SHOW WHAT I AM》在首尔 KSPO DOME 开幕（10 月 31 日–11 月 2 日，三场全部售罄），六位成员首次公开个人 solo 舞台。",
       "categories": [
         "IVE",
@@ -362,7 +362,7 @@
     {
       "id": "grammy-nomination",
       "date": "2026-11-16",
-      "summary": "✨ 首次入围格莱美",
+      "summary": "✨ IVE 首次入围格莱美",
       "description": "2026 年：IVE 凭〈Bang Bang〉入围第 69 届格莱美新设奖项“最佳亚洲流行音乐表演”（Best Asian Pop Music Performance）。",
       "categories": [
         "IVE",
@@ -375,7 +375,7 @@
     {
       "id": "mbgf-2026-tokyo",
       "date": "2026-12-13",
-      "summary": "🎫 2026 Music Bank Global Festival（东京）",
+      "summary": "🎫 IVE 出演 2026 Music Bank Global Festival（东京）",
       "description": "IVE 确认出演 2026 Music Bank Global Festival in Japan 第二天（12 月 13 日）演出，地点为东京日本国立竞技场；张员瑛担任当天主持。",
       "categories": [
         "IVE",
@@ -441,7 +441,7 @@
     {
       "id": "sbs-gayo-2026",
       "date": "2026-12-24",
-      "summary": "🎤 2026 SBS 歌谣大战",
+      "summary": "🎤 IVE 出演 2026 SBS 歌谣大战",
       "description": "IVE 确认出演 2026 SBS 歌谣大战（30 周年，首次连办两天）12 月 24 日平安夜场，地点为京畿道高阳一山 KINTEX；队长安宥真与 TXT 然竣、RIIZE 圣灿担任当天 MC。",
       "categories": [
         "IVE",
@@ -460,7 +460,7 @@
     {
       "id": "mbc-gayo-2026",
       "date": "2026-12-31",
-      "summary": "🎤 2026 MBC 歌谣大祭典",
+      "summary": "🎤 IVE 出演 2026 MBC 歌谣大祭典",
       "description": "IVE 确认出演《2026 MBC 歌谣大祭典：SHOUT OUT》，12 月 31 日韩国时间 20:50 起 MBC 直播，跨年倒数在首尔乐天世界大厦现场连线。",
       "categories": [
         "IVE",
@@ -478,7 +478,7 @@
       "id": "golden-disc-2027",
       "date": "2027-01-09",
       "endDate": "2027-01-10",
-      "summary": "🏆 第 41 届金唱片奖（河内）",
+      "summary": "🏆 IVE 出席第 41 届金唱片奖（河内）",
       "description": "IVE 确认出演第 41 届金唱片奖（Golden Disc Awards），2027 年 1 月 9–10 日在越南河内 VEC 越南国家展览中心户外特设舞台连办两天；具体出演哪一天尚未公布。IVE 同时入围数字音源本赏与唱片本赏。",
       "categories": [
         "IVE",
@@ -554,7 +554,7 @@
     {
       "id": "grammy-2027",
       "date": "2027-02-07",
-      "summary": "🏆 第 69 届格莱美颁奖典礼",
+      "summary": "🏆 IVE 入围的第 69 届格莱美颁奖典礼",
       "description": "IVE 以〈Bang Bang〉入围“最佳亚洲流行音乐表演”，颁奖典礼于 2027 年 2 月 7 日在洛杉矶 Crypto.com Arena 举行（美国当地时间；IVE 是否到场演出尚未公布）。",
       "categories": [
         "IVE",
