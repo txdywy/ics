@@ -188,12 +188,19 @@ function auditPage(where) {
     const plate = under.position === 'absolute' && Number(under.zIndex) < 0 ? rgba(under.backgroundColor) : null;
     const base = plate?.[3] === 1 ? plate : rgba(style.backgroundColor);
     let colors = base[3] === 1 ? [base.slice(0, 3)] : backgrounds(el.parentElement).map(under => over(base, under));
-    if (style.backgroundImage.includes('gradient')) {
-      const stops = [...new Set(style.backgroundImage.replace(/url\([^)]*\)/g, '').match(COLOR) ?? [])].map(rgba);
-      if (stops.length) {
-        const layered = stops.flatMap(stop => colors.map(under => over(stop, under)));
-        colors = style.backgroundImage.startsWith('linear') && stops.every(stop => stop[3] === 1) ? layered : [...colors, ...layered];
-      }
+    // Layers paint from the last to the first; each one's stops (a glow has a
+    // transparent one) tint whatever is below.
+    const layers = [];
+    let depth = 0;
+    let start = 0;
+    [...`${style.backgroundImage},`].forEach((char, i, all) => {
+      if (char === '(') depth += 1;
+      else if (char === ')') depth -= 1;
+      else if (char === ',' && !depth) { layers.push(all.slice(start, i).join('')); start = i + 1; }
+    });
+    for (const layer of layers.reverse().filter(text => text.includes('gradient'))) {
+      const stops = [...new Set(layer.match(COLOR) ?? [])].map(rgba);
+      if (stops.length) colors = extremes(stops.flatMap(stop => colors.map(below => over(stop, below))));
     }
     colors = extremes(colors);
     behind.set(el, colors);
