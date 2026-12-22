@@ -144,6 +144,10 @@ const checks = {
     assert.ok(total > 0);
     assert.equal(await page.evaluate("document.querySelectorAll('#calendar-grid .calendar-card').length"), total);
     await noOverflow(page, '首页');
+    if (!view.mobile) {
+      assert.ok(await page.evaluate("(row => row.scrollWidth <= row.clientWidth + 1)(document.getElementById('category-filters'))"),
+        '桌面端有分类藏在看不见的横向滚动里');
+    }
     await page.shot(`${view.name}-1-top`);
     await page.shot(`${view.name}-2-month`, '#month-overview');
     await page.shot(`${view.name}-3-cards`, '#calendar-grid');

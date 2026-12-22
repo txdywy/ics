@@ -1147,6 +1147,7 @@ select {
   border-left: 4px solid var(--event-color);
   border-radius: var(--radius-md);
   background: var(--surface-solid);
+  align-content: start;
 }
 
 .day-detail__event h4 {
@@ -3358,6 +3359,12 @@ body.is-compact-view .card__fav {
 .quick-finder .control-group { min-width: 0; }
 .quick-finder .chip-row { min-width: 0; padding: 0.15rem 0.18rem 0.4rem; }
 .quick-finder .chip { flex-shrink: 0; min-height: 2.55rem; }
+/* A mouse can't swipe a hidden scroller, so wide screens show every category. */
+@media (min-width: 900px) {
+  .quick-finder .chip-row { flex-wrap: wrap; overflow: visible; }
+  /* Pinned to the top, the two-week list stays put while search results grow. */
+  .upcoming { align-self: start; }
+}
 .quick-finder__links { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1rem; }
 .quick-finder__links a, .quick-finder__results a { color: var(--ink); font-weight: var(--fw-semibold); text-underline-offset: 0.25em; }
 .quick-finder__links a { padding-block: 0.35rem; font-size: var(--fs-small); }
@@ -3469,7 +3476,7 @@ body.is-compact-view .card__fav {
 
 /* Why this day matters, under each event of the day panel. */
 .day-detail__story { margin: 0; color: var(--ink-soft); font-size: var(--fs-small); line-height: var(--lh-text); white-space: pre-line; overflow-wrap: anywhere; }
-.day-detail__story a { color: inherit; font-size: var(--fs-caption); text-underline-offset: 0.25em; }
+.day-detail__story a { color: inherit; font-size: var(--fs-caption); text-underline-offset: 0.25em; white-space: nowrap; }
 .day-detail__event .calendar-add__toggle { min-height: 2.5rem; font-size: var(--fs-caption); }
 .day-detail__event .calendar-add__body { padding: 0.6rem; }
 .calendar-add__single { display: grid; gap: 0.35rem; }
