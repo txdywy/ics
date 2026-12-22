@@ -341,6 +341,8 @@ const checks = {
     await page.evaluate("document.getElementById('agenda-more').click()");
     assert.ok(await page.evaluate(rows) > 8);
     await noOverflow(page, '演出时间表');
+    assert.deepEqual(await page.evaluate("[...document.querySelectorAll('.upcoming__when')].filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.textContent)"),
+      [], '时间表的日期一行放不下');
     await page.shot(`${view.name}-12-agenda`, '#agenda');
     const summary = await page.evaluate("(b => { b.click(); return b.dataset.summary; })(document.querySelector('#agenda-list .upcoming__item'))");
     assert.ok(await page.evaluate(`[...document.querySelectorAll('#day-detail .day-detail__event')].some(el => el.dataset.summary === ${JSON.stringify(summary)})`));

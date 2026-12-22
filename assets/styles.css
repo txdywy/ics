@@ -434,6 +434,7 @@ main,
   font-size: var(--fs-caption);
   font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .upcoming__when small {
@@ -3319,7 +3320,7 @@ body.is-compact-view .card__fav {
   }
 
   .upcoming__item {
-    grid-template-columns: 3.3rem minmax(0, 1fr);
+    grid-template-columns: 3.8rem minmax(0, 1fr);
     column-gap: 0.55rem;
     padding: 0.5rem 0.6rem 0.5rem 0.55rem;
   }

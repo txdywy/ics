@@ -11,8 +11,8 @@ test('a show’s start is given on the visitor’s own clock, across midnight an
   assert.equal(visitorTime('nonsense', 'Asia/Shanghai'), null);
   assert.equal(visitorTime(undefined, 'Asia/Shanghai'), null);
   assert.equal(eventTiming({localStart: '2027-01-08T20:00+08:00'}, 'Asia/Shanghai'), '20:00');
-  assert.equal(eventTiming({localStart: '2026-12-31T20:50+09:00'}, 'Asia/Shanghai'), '当地 20:50 · 你这里 19:50');
-  assert.equal(eventTiming({localStart: '2027-03-11T19:30-06:00', localEnd: '2027-03-11T23:00-06:00'}, 'Asia/Shanghai'), '当地 19:30–23:00 · 你这里 3月12日 09:30');
+  assert.equal(eventTiming({localStart: '2026-12-31T20:50+09:00'}, 'Asia/Shanghai'), '当地\u00a020:50 · 你这里\u00a019:50');
+  assert.equal(eventTiming({localStart: '2027-03-11T19:30-06:00', localEnd: '2027-03-11T23:00-06:00'}, 'Asia/Shanghai'), '当地\u00a019:30–23:00 · 你这里\u00a03月12日 09:30');
   assert.equal(eventTiming({rangeStart: '2027-01-14', rangeEnd: '2027-03-31'}), '2027-01-14 至 2027-03-31');
   assert.equal(eventTiming({}), '');
 });
