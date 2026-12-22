@@ -3519,3 +3519,42 @@ body.is-compact-view .card__fav {
 @media (min-width: 900px) {
   .category-bundle { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); }
 }
+
+/* Every announced date still ahead, by month. */
+.agenda {
+  display: grid;
+  gap: clamp(0.75rem, 2vw, 1.1rem);
+  min-width: 0;
+  padding: clamp(0.95rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  scroll-margin-top: 1rem;
+}
+.agenda h2 { color: var(--tea); font-family: var(--display-font); font-size: clamp(1.4rem, 3.4vw, 2rem); font-weight: var(--fw-bold); }
+.agenda__header p { max-width: 40rem; margin-top: 0.35rem; color: var(--ink-soft); font-size: var(--fs-body); line-height: var(--lh-text); }
+.agenda__filters { min-width: 0; }
+.agenda__list { display: grid; gap: 1rem; min-width: 0; }
+.agenda__month { margin-bottom: 0.45rem; color: var(--ink-soft); font-size: var(--fs-body); font-variant-numeric: tabular-nums; }
+.agenda__rows .upcoming__item { min-height: 3.4rem; }
+.agenda__rows .upcoming__calendar { white-space: normal; }
+.agenda__more { justify-self: center; min-width: 12rem; }
+@media (min-width: 760px) {
+  .agenda__rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 0.75rem; }
+  .agenda__rows .upcoming__item { height: 100%; }
+}
+@media (min-width: 900px) {
+  .agenda__filters { flex-wrap: wrap; overflow: visible; }
+}
+.upcoming__more { justify-self: start; padding-block: 0.35rem; color: var(--ink); font-size: var(--fs-small); font-weight: var(--fw-semibold); text-underline-offset: 0.25em; }
+
+.theme-picker__scheme { flex-wrap: wrap; margin-top: 0.2rem; }
+
+.category-bundle__tools { display: grid; gap: 0.4rem; min-width: 0; }
+.shared-calendar > p { color: var(--ink-soft); font-size: var(--fs-body); line-height: var(--lh-text); }
+
+/* The script replaces this line at once; still here after a while, it says
+   where every calendar can be reached without it. */
+.load-hint { visibility: hidden; animation: load-hint 0s 6s forwards; }
+@keyframes load-hint { to { visibility: visible; } }

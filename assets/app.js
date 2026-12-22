@@ -564,7 +564,10 @@ const state = {
   hiddenCalendars: new Set(),
   favorites: new Set(),
   upcomingScope: 'all',
+  agendaScope: 'all',
+  agendaOpen: false,
   theme: 'pagey',
+  scheme: '',
 };
 
 // Viewer conveniences only: storage can be blocked (private mode, in-app
@@ -582,7 +585,7 @@ function savePrefs() {
   try {
     globalThis.localStorage?.setItem(PREFS_KEY, JSON.stringify({
       sortMode: state.sortMode, viewMode: state.viewMode, showPreview: state.showPreview,
-      hiddenCalendars: [...state.hiddenCalendars], theme: state.theme,
+      hiddenCalendars: [...state.hiddenCalendars], theme: state.theme, scheme: state.scheme,
       favorites: [...state.favorites], upcomingScope: state.upcomingScope,
     }));
   } catch {}
@@ -1206,6 +1209,25 @@ function applyTheme(id, origin) {
   }).catch(() => {});
 }
 
+// Light, dark or as the device. index.html holds the switch itself, since it
+// has to run before the first paint.
+function bindScheme() {
+  const options = document.getElementById('scheme-options');
+  if (!options || typeof globalThis.applyColorScheme !== 'function') { options?.remove(); return; }
+  const sync = () => {
+    for (const button of options.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.scheme === state.scheme));
+  };
+  sync();
+  options.addEventListener('click', event => {
+    const button = event.target.closest('button[data-scheme]');
+    if (!button) return;
+    state.scheme = button.dataset.scheme;
+    globalThis.applyColorScheme(state.scheme);
+    savePrefs();
+    sync();
+  });
+}
+
 function renderThemePicker() {
   const container = document.getElementById('theme-options');
   if (!container) return;
@@ -1336,13 +1358,13 @@ function toggleFavorite(id, origin) {
   const refocus = document.activeElement === origin && Boolean(origin?.closest('#calendar-grid'));
   const favoritesView = state.selectedCategory === 'favorites';
   if (!state.favorites.size && favoritesView) state.selectedCategory = 'all';
-  if (!state.favorites.size) state.upcomingScope = 'all';
-  renderCategoryFilters();
-  renderMonthLegend();
-  renderUpcoming();
-  // Re-sort the shelf so favourites really sit first, then hand focus back
-  // to the same star without scrolling the page out from under the viewer.
-  renderCalendars();
+  if (!state.favorites.size) {
+    state.upcomingScope = 'all';
+    if (state.agendaScope === 'favorites') state.agendaScope = 'all';
+  }
+  refreshFavorites();
+  // Hand focus back to the same star without scrolling the page out from
+  // under the viewer.
   for (const button of document.querySelectorAll('.card__fav')) {
     if (button.dataset.favorite !== id) continue;
     syncFavoriteButton(button);
@@ -1745,14 +1767,28 @@ function selectDate(key, keyboard = false) {
   }
 }
 
-export function eventTiming(event) {
+// A show at 20:00 in Seoul is 19:00 for a visitor in Shanghai, and one in
+// Mexico can fall on the next day. Null when both clocks read the same.
+export function visitorTime(localStart, timeZone) {
+  const at = new Date(localStart ?? '');
+  if (Number.isNaN(at.getTime())) return null;
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone, hourCycle: 'h23', year: 'numeric', month: '2-digit',
+    day: '2-digit', hour: '2-digit', minute: '2-digit'}).formatToParts(at).map(({type, value}) => [type, value]));
+  const date = `${parts.year}-${parts.month}-${parts.day}`;
+  const time = `${parts.hour}:${parts.minute}`;
+  return `${date}T${time}` === localStart.slice(0, 16) ? null : {date, time};
+}
+
+export function eventTiming(event, timeZone) {
   const parse = (s) => /^([0-9]{4}-[0-9]{2}-[0-9]{2})T([0-9]{2}:[0-9]{2})([+-][0-9]{2}:[0-9]{2})$/.exec(s ?? '');
   const start = parse(event.localStart);
   const end = parse(event.localEnd);
   if (start) {
-    const sameDay = end?.[1] === start[1];
-    const ending = end ? `–${sameDay ? '' : `${end[1]} `}${end[2]}${start[3] !== end[3] ? ` UTC${end[3]}` : ''}` : '';
-    return `${event.rangeStart ? `${start[1]} ` : ''}${start[2]} UTC${start[3]}${ending}`;
+    const ending = end ? `–${end[1] === start[1] ? '' : `${end[1]} `}${end[2]}` : '';
+    const venue = `${event.rangeStart ? `${start[1]} ` : ''}${start[2]}${ending}`;
+    const mine = visitorTime(event.localStart, timeZone);
+    if (!mine) return venue;
+    return `当地 ${venue} · 你这里 ${mine.date === start[1] ? '' : `${formatDayLabel(mine.date).split(' ')[0]} `}${mine.time}`;
   }
   if (event.rangeStart && event.rangeEnd) return `${event.rangeStart} 至 ${event.rangeEnd}`;
   return '';
@@ -2120,6 +2156,10 @@ function selectedBundle() {
 function renderCategoryBundle() {
   const box = document.getElementById('category-bundle');
   if (!box) return;
+  if (state.selectedCategory === 'favorites' && !state.query.trim()) {
+    renderFavoritesBundle(box);
+    return;
+  }
   const category = selectedBundle();
   box.hidden = !category;
   if (box.dataset.category === (category?.id ?? '')) return;
@@ -2133,6 +2173,148 @@ function renderCategoryBundle() {
   appendText(text, 'p', `${members.length} 份日历合成一份订阅，以后这个分类有新日历也会自动加进来。已经单独订阅过的会重复显示，选一种就好。`);
   box.replaceChildren(text, createAddCalendar({title, downloadUrl: category.bundleUrl,
     webcalUrl: createSubscriptionUrl(category.bundleUrl), remindUrl: category.remindUrl}));
+}
+
+// ---------- Favourites as a set ----------
+// Stars live in one browser. A link carries them to another (out of WeChat
+// into Safari, or to a friend), and one file imports them all at once.
+export function favoritesLink(calendars, siteUrl = '') {
+  const base = sanitizeAbsoluteUrl(normalizeCalendarUrl(siteUrl), SAFE_DOWNLOAD_PROTOCOLS).replace(/[#?].*$/, '');
+  const slugs = calendars.map(calendar => calendar.share?.slug).filter(Boolean);
+  return base && slugs.length ? `${base}#f=${slugs.join(',')}` : '';
+}
+
+export function sharedFavorites(hash = '', calendars = []) {
+  const slugs = /^#f=([a-z0-9-]+(?:(?:,|%2C)[a-z0-9-]+)*)$/i.exec(hash)?.[1].split(/,|%2C/i) ?? [];
+  return [...new Set(slugs)].map(slug => calendars.find(calendar => calendar.share?.slug === slug)).filter(Boolean);
+}
+
+const siteAddress = () => state.siteShare?.url ?? location.origin + location.pathname.replace(/[^/]*$/, '');
+const favoriteCalendars = () => state.calendars.filter(calendar => state.favorites.has(calendar.id));
+
+function renderFavoritesBundle(box) {
+  const members = favoriteCalendars();
+  const key = `favorites:${members.map(({id}) => id).join()}`;
+  box.hidden = !members.length;
+  if (box.dataset.category === key) return;
+  box.dataset.category = key;
+  const text = document.createElement('div');
+  text.className = 'category-bundle__text';
+  appendText(text, 'h2', '★ 我的收藏合集');
+  const inApp = isInAppBrowser(navigator.userAgent);
+  appendText(text, 'p', inApp
+    ? '收藏只记在这个浏览器里。复制收藏链接，到 Safari 或系统浏览器打开，收藏会跟过去，再从那里添加。'
+    : `把收藏的 ${members.length} 份日历打包成一个文件，导入一份新建的空白日历就全有了。这是一次性的，以后不会自动更新；想自动更新，请在每张卡片上订阅。`);
+  const tools = document.createElement('div');
+  tools.className = 'category-bundle__tools';
+  const actions = document.createElement('div');
+  actions.className = 'calendar-add__options';
+  if (!inApp) {
+    const count = members.reduce((sum, calendar) => sum + (calendar.eventCount ?? 0), 0);
+    const label = `下载收藏 .ics（${count} 个事件）`;
+    const download = createButton(label);
+    download.className = 'button button--primary';
+    const remind = document.createElement('label');
+    remind.className = 'calendar-add__remind';
+    const check = document.createElement('input');
+    check.type = 'checkbox';
+    remind.append(check);
+    appendText(remind, 'span', '提前一天提醒我（上午 9 点）');
+    download.addEventListener('click', async () => {
+      download.disabled = true;
+      try {
+        await downloadFavorites(members, check.checked);
+        setTemporaryLabel(download, '已下载，去导入吧', label);
+      } catch {
+        setTemporaryLabel(download, '没下载成功，请再试一次', label);
+      } finally {
+        download.disabled = false;
+      }
+    });
+    tools.append(remind);
+    actions.append(download);
+  }
+  const link = favoritesLink(members, siteAddress());
+  if (link) {
+    const copy = createButton('复制收藏链接');
+    copy.className = inApp ? 'button button--primary' : 'button';
+    copy.title = '换台设备打开，或发给朋友';
+    copy.addEventListener('click', async () => {
+      const copied = await copyText(link, tools, '收藏链接，手动复制');
+      setTemporaryLabel(copy, copied ? '已复制，换台设备打开就行' : '请手动复制下方链接', '复制收藏链接');
+    });
+    actions.append(copy);
+  }
+  tools.append(actions);
+  box.replaceChildren(text, tools);
+}
+
+async function downloadFavorites(members, remind) {
+  const [{bundleFeed, reminderFeed}, ...sources] = await Promise.all([import('./calendar-merge.js'), ...members.map(async calendar => {
+    const response = await fetch(sanitizeImportUrl(calendar.importUrl));
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return {title: calendar.title, source: await response.text()};
+  })]);
+  const feed = bundleFeed({name: '我的收藏', description: `${members.map(({title}) => title).join('、')}。`, feed: false}, sources);
+  const url = URL.createObjectURL(new Blob([remind ? reminderFeed(feed) : feed], {type: 'text/calendar;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = '我的收藏日历.ics';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  // Safari reads the file after the click returns.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+function renderSharedFavorites() {
+  const members = sharedFavorites(location.hash, state.calendars);
+  if (!members.length) return;
+  document.getElementById('shared-favorites')?.remove();
+  const section = document.createElement('section');
+  section.id = 'shared-favorites';
+  section.className = 'shared-calendar';
+  section.setAttribute('aria-labelledby', 'shared-favorites-title');
+  const heading = appendText(section, 'h2', `★ 链接里有 ${members.length} 份收藏的日历`);
+  heading.id = 'shared-favorites-title';
+  heading.tabIndex = -1;
+  appendText(section, 'p', members.map(calendar => `${calendar.visual?.emoji ?? '🗓️'} ${calendar.title}`).join('　'));
+  const actions = document.createElement('div');
+  actions.className = 'calendar-add__options';
+  const show = () => {
+    section.remove();
+    state.selectedCategory = 'favorites';
+    state.query = '';
+    const search = document.getElementById('search-input');
+    if (search) search.value = '';
+    refreshFavorites();
+    document.getElementById('category-bundle')?.scrollIntoView({block: 'start'});
+  };
+  const fresh = members.filter(calendar => !state.favorites.has(calendar.id));
+  const add = createButton(fresh.length ? '加入我的收藏' : '已经都在收藏里，去看看');
+  add.className = 'button button--primary';
+  add.addEventListener('click', () => {
+    for (const calendar of fresh) state.favorites.add(calendar.id);
+    savePrefs();
+    show();
+  });
+  const skip = createButton('不用了');
+  skip.className = 'button';
+  skip.addEventListener('click', () => section.remove());
+  actions.append(add, skip);
+  section.append(actions);
+  document.querySelector('.hero')?.before(section);
+  section.scrollIntoView({block: 'nearest'});
+}
+
+// Everything on the page that follows the stars.
+function refreshFavorites() {
+  renderCategoryFilters();
+  renderMonthLegend();
+  renderUpcoming();
+  renderAgenda();
+  // Re-sort the shelf so favourites really sit first.
+  renderCalendars();
 }
 
 function resetCalendarFilters() {
@@ -2220,6 +2402,8 @@ function bindControls() {
   if (Array.isArray(prefs.favorites)) state.favorites = new Set(prefs.favorites.filter(id => typeof id === 'string'));
   if (prefs.upcomingScope === 'favorites' && state.favorites.size) state.upcomingScope = 'favorites';
   if (typeof prefs.theme === 'string' && hasMascot(prefs.theme)) applyTheme(prefs.theme);
+  if (['light','dark'].includes(prefs.scheme)) state.scheme = prefs.scheme;
+  bindScheme();
   if (sortSelect) sortSelect.value = state.sortMode;
   if (viewSelect) viewSelect.value = state.viewMode;
   if (previewToggle) previewToggle.checked = state.showPreview;
@@ -2328,7 +2512,7 @@ function renderUpcoming() {
       appendText(title, 'span', event.summary ?? '未命名事件', 'upcoming__text');
       const badge = anniversaryBadge(event);
       if (badge) title.append(badge);
-      appendText(button, 'span', event.calendarTitle ?? '', 'upcoming__calendar').prepend(miniMascot(event));
+      appendText(button, 'span', [event.calendarTitle, event.localStart ? eventTiming(event) : ''].filter(Boolean).join(' · '), 'upcoming__calendar').prepend(miniMascot(event));
       if (event.daysAway === 0) button.classList.add('is-today');
       item.append(button);
       return item;
@@ -2357,6 +2541,122 @@ function openEvent({date, calendar, summary = ''}) {
   document.querySelector(`#month-grid [data-date="${date}"]`)?.focus({preventScroll:true});
   const item = [...document.querySelectorAll('#day-detail .day-detail__event')].find(el => el.dataset.summary === summary);
   replayClass(item, 'is-found', 2400);
+}
+
+// ---------- Agenda ----------
+// Every announced one-off date still ahead, soonest first: shows, releases,
+// exhibitions. A run that has already begun counts from today.
+export function agendaEvents(grouped, todayKey) {
+  const list = [];
+  const ranges = new Set();
+  for (const date of [...grouped.keys()].filter(key => key >= todayKey).sort()) {
+    for (const event of grouped.get(date)) {
+      if (!event.oneOff) continue;
+      const range = eventRangeKey(event);
+      if (range && ranges.has(range)) continue;
+      if (range) ranges.add(range);
+      list.push({...event, date});
+    }
+  }
+  return list;
+}
+
+const AGENDA_PREVIEW = 8;
+function renderAgenda() {
+  const section = document.getElementById('agenda');
+  const list = document.getElementById('agenda-list');
+  const filters = document.getElementById('agenda-filters');
+  const more = document.getElementById('agenda-more');
+  if (!section || !list || !filters || !more) return;
+  const all = agendaEvents(state.monthEvents, state.todayKey);
+  section.hidden = !all.length;
+  const link = document.getElementById('upcoming-more');
+  if (link) {
+    link.hidden = !all.length;
+    link.textContent = `查看全部 ${all.length} 场演出与活动 ↓`;
+  }
+  const quick = document.querySelector('.quick-finder__links a[href="#agenda"]');
+  if (quick) quick.hidden = !all.length;
+  if (!all.length) return;
+
+  const scopes = [{id: 'all', label: '全部', keep: () => true},
+    ...(state.favorites.size ? [{id: 'favorites', label: '★ 收藏', keep: event => state.favorites.has(event.calendarId)}] : []),
+    ...state.categories.map(({id, emoji, label}) => ({id, label: `${emoji ?? ''} ${label}`.trim(), keep: event => event.category?.id === id}))]
+    .map(scope => ({...scope, events: all.filter(scope.keep)}))
+    .filter(scope => scope.events.length || scope.id === state.agendaScope);
+  const current = scopes.find(scope => scope.id === state.agendaScope) ?? scopes[0];
+  state.agendaScope = current.id;
+  const refocus = filters.contains(document.activeElement);
+  filters.replaceChildren(...scopes.map(({id, label, events}) => {
+    const button = createButton(`${label} (${events.length})`);
+    button.className = id === current.id ? 'chip is-active' : 'chip';
+    button.dataset.scope = id;
+    button.setAttribute('aria-pressed', String(id === current.id));
+    return button;
+  }));
+  if (refocus) filters.querySelector('.is-active')?.focus({preventScroll: true});
+
+  const shown = state.agendaOpen ? current.events : current.events.slice(0, AGENDA_PREVIEW);
+  const months = new Map();
+  for (const event of shown) {
+    const month = event.date.slice(0, 7);
+    if (!months.has(month)) months.set(month, []);
+    months.get(month).push(event);
+  }
+  list.replaceChildren(...[...months].map(([month, events]) => {
+    const group = document.createElement('section');
+    const [year, number] = month.split('-').map(Number);
+    appendText(group, 'h3', `${year}年${number}月`, 'agenda__month');
+    const rows = document.createElement('ol');
+    rows.className = 'upcoming__list agenda__rows';
+    rows.append(...events.map(agendaRow));
+    group.append(rows);
+    return group;
+  }));
+  if (!shown.length) appendText(list, 'p', '收藏的日历暂时没有已官宣的演出或活动。', 'upcoming__empty');
+  more.hidden = current.events.length <= AGENDA_PREVIEW;
+  more.setAttribute('aria-expanded', String(state.agendaOpen));
+  more.textContent = state.agendaOpen ? '收起' : `展开全部 ${current.events.length} 场`;
+}
+
+function agendaRow(event) {
+  const item = document.createElement('li');
+  const button = createButton('');
+  button.className = 'upcoming__item';
+  button.dataset.date = event.date;
+  button.dataset.calendar = event.calendarId;
+  button.dataset.summary = event.summary ?? '';
+  button.style.setProperty('--event-color', event.visual?.accent ?? '#c7486c');
+  const underway = event.rangeStart && event.rangeStart < event.date;
+  const [day, weekday] = formatDayLabel(event.date).split(' ');
+  const when = appendText(button, 'span', underway ? '进行中' : day, 'upcoming__when');
+  appendText(when, 'small', underway ? '' : relativeDayLabel(event.date, state.todayKey) || weekday);
+  const title = appendText(button, 'span', '', 'upcoming__title');
+  appendText(title, 'span', event.summary ?? '未命名事件', 'upcoming__text');
+  const until = event.rangeEnd ? `到 ${formatDayLabel(event.rangeEnd).split(' ')[0]}` : '';
+  appendText(button, 'span', [event.calendarTitle, event.localStart ? eventTiming(event) : until, event.tentative ? '时间待定' : ''].filter(Boolean).join(' · '),
+    'upcoming__calendar').prepend(miniMascot(event));
+  if (event.date === state.todayKey) button.classList.add('is-today');
+  item.append(button);
+  return item;
+}
+
+function bindAgenda() {
+  document.getElementById('agenda-filters')?.addEventListener('click', event => {
+    const scope = event.target.closest('button[data-scope]')?.dataset.scope;
+    if (!scope || scope === state.agendaScope) return;
+    state.agendaScope = scope;
+    renderAgenda();
+  });
+  document.getElementById('agenda-list')?.addEventListener('click', event => {
+    const button = event.target.closest('button[data-date]');
+    if (button) openEvent(button.dataset);
+  });
+  document.getElementById('agenda-more')?.addEventListener('click', () => {
+    state.agendaOpen = !state.agendaOpen;
+    renderAgenda();
+    if (!state.agendaOpen) document.getElementById('agenda')?.scrollIntoView({block: 'start', behavior: motionOK() ? 'smooth' : 'auto'});
+  });
 }
 
 function renderUpcomingScope(favoritesOnly) {
@@ -3017,7 +3317,9 @@ function renderInAppNotice() {
   const copy = createButton('复制网页地址');
   copy.className = 'button';
   copy.addEventListener('click',async () => {
-    const copied = await copyText(location.href, notice, '网页链接，手动复制');
+    // Stars stay behind in the in-app browser, so the link takes them along.
+    const link = document.body.dataset.calendar || location.hash ? '' : favoritesLink(favoriteCalendars(), siteAddress());
+    const copied = await copyText(link || location.href, notice, '网页链接，手动复制');
     setTemporaryLabel(copy,copied ? '已复制网页地址' : '请手动复制下方地址','复制网页地址');
   });
   notice.append(copy);
@@ -3051,6 +3353,7 @@ async function init() {
   bindControls();
   initializeMonthControls();
   bindUpcoming();
+  bindAgenda();
   bindCardMascots();
   bindThemePicker();
   bindSiteShare();
@@ -3080,13 +3383,15 @@ async function init() {
   renderMonthCalendar();
   renderStats(index);
   renderUpcoming();
+  renderAgenda();
   renderCategoryFilters();
   renderCalendars();
   renderThemePicker();
   renderTodayParty();
   renderSharedCalendar();
   renderSharedDay();
-  addEventListener('hashchange', renderSharedDay);
+  renderSharedFavorites();
+  addEventListener('hashchange', () => { renderSharedDay(); renderSharedFavorites(); });
   // A tab left open past midnight should move "today" along with the clock.
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') refreshToday();
@@ -3122,6 +3427,7 @@ export function refreshToday(now = new Date()) {
   if (!state.calendars.length) return true;
   renderMonthCalendar();
   renderUpcoming();
+  renderAgenda();
   renderCalendars();
   renderTodayParty();
   return true;
