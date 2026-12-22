@@ -732,8 +732,33 @@ export function upcomingEvents(calendar, fromKey = toDateKey(new Date()), limit 
     upcoming.push(event);
     if (upcoming.length >= limit) break;
   }
-  if (!upcoming.length) return {events: (calendar.previewEvents ?? []).slice(0, limit), upcoming: false};
+  // Nothing left ahead: show the latest ones instead of an empty card.
+  if (!upcoming.length) return {events: [...calendarEvents(calendar)].sort(compareEvents).slice(-limit), upcoming: false};
   return {events: upcoming, upcoming: true};
+}
+
+// Events whose own title matches the search, each at its next date (or its
+// last one, once it is over), soonest first.
+export function searchEvents(calendars, query, fromKey = toDateKey(new Date()), limit = 6) {
+  const wanted = toSearchText(query).trim();
+  if (!wanted) return {events: [], total: 0};
+  const found = [];
+  for (const calendar of calendars) {
+    const next = new Map();
+    for (const event of calendarEvents(calendar)) {
+      if (!toSearchText(event.summary).includes(wanted)) continue;
+      const known = next.get(event.summary);
+      const better = !known || (event.date >= fromKey
+        ? known.date < fromKey || event.date < known.date
+        : known.date < fromKey && event.date > known.date);
+      if (better) next.set(event.summary, event);
+    }
+    for (const event of next.values()) {
+      found.push({...event, calendarId: calendar.id, calendarTitle: calendar.title, category: calendar.category, visual: calendar.visual});
+    }
+  }
+  found.sort((a, b) => Number(a.date < fromKey) - Number(b.date < fromKey) || compareEvents(a, b));
+  return {events: found.slice(0, limit), total: found.length};
 }
 
 // WeChat, QQ and similar in-app browsers block webcal: links and file
@@ -748,6 +773,29 @@ export function createGoogleCalendarUrl(webcalUrl) {
   const feed = sanitizeCopyUrl(webcalUrl);
   if (!feed) return '';
   return `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(feed.replace(/^https?:\/\//i, 'webcal://'))}`;
+}
+
+// Google's "new event" page, filled in with one event. Yearly events keep
+// repeating, multi-day ones keep their span and timed ones their exact hour.
+export function createGoogleEventUrl(event, {description = '', sourceUrl = '', rule = ''} = {}) {
+  const date = String(event?.date ?? '');
+  if (!isValidDateKey(date)) return '';
+  const compact = key => key.replaceAll('-', '');
+  const utc = value => new Date(value).toISOString().replace(/[-:]|\.\d{3}/g, '');
+  let dates;
+  if (event.localStart) {
+    if (Number.isNaN(Date.parse(event.localStart))) return '';
+    dates = `${utc(event.localStart)}/${utc(event.localEnd ?? event.localStart)}`;
+  } else {
+    const end = new Date(`${event.rangeEnd ?? date}T12:00:00Z`);
+    end.setUTCDate(end.getUTCDate() + 1);
+    dates = `${compact(event.rangeStart ?? date)}/${compact(end.toISOString().slice(0, 10))}`;
+  }
+  const params = new URLSearchParams({action: 'TEMPLATE', text: String(event.summary ?? ''), dates});
+  const details = [description, sourceUrl].filter(Boolean).join('\n');
+  if (details) params.set('details', details);
+  if (!event.oneOff) params.set('recur', `RRULE:${rule || 'FREQ=YEARLY'}`);
+  return `https://calendar.google.com/calendar/render?${params}`;
 }
 
 const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
@@ -845,7 +893,9 @@ export function groupEventsByDate(calendars) {
         downloadUrl: calendar.downloadUrl,
         importUrl: calendar.importUrl,
         quietUrl: calendar.quietUrl,
+        remindUrl: calendar.remindUrl,
         webcalUrl: calendar.webcalUrl,
+        notesUrl: calendar.notesUrl,
       };
       if (!grouped.has(date)) {
         grouped.set(date, []);
@@ -1360,21 +1410,29 @@ function makeCalendarLink(url, label, description, download = false, className =
 }
 
 // Action names describe the whole calendar, even when launched from one date.
-function createAddCalendar(calendar, {fromDay = false} = {}) {
+function createAddCalendar(calendar, {event = null} = {}) {
   const detail = document.createElement('details');
   detail.className = 'calendar-add';
-  const summary = appendText(detail, 'summary', fromDay ? '添加整份日历' : '添加到日历', 'button button--primary calendar-add__toggle');
+  const summary = appendText(detail, 'summary', '添加到日历', 'button button--primary calendar-add__toggle');
   const title = calendar.calendarTitle ?? calendar.title ?? '';
-  if (title) summary.setAttribute('aria-label', `${summary.textContent}：${title}`);
+  const subject = event ? event.summary : title;
+  if (subject) summary.setAttribute('aria-label', `${summary.textContent}：${subject}`);
   const body = document.createElement('div');
   body.className = 'calendar-add__body';
   detail.append(body);
-  if (fromDay) appendText(body, 'p', '这里添加的是这条事件所在的整份日历，不是单条事件。', 'calendar-add__explain');
   const subscriptionSource = sanitizeDownloadUrl(calendar.downloadUrl) || sanitizeDownloadUrl(calendar.url);
   if (isInAppBrowser(navigator.userAgent)) {
     appendText(body, 'p', '请先在 Safari 或系统浏览器打开此页，再添加日历。', 'calendar-add__explain');
     body.append(makeCalendarLink('#in-app-notice', '查看打开方法', '内置浏览器的打开方法', false, 'link-button'));
     return detail;
+  }
+
+  if (event) {
+    const single = document.createElement('div');
+    single.className = 'calendar-add__single';
+    single.hidden = true;
+    body.append(single);
+    loadNotes(event).then(notes => fillSingleEvent(single, event, notes[event.summary]));
   }
 
   const subscription = makeCalendarLink(sanitizeSubscriptionUrl(calendar.webcalUrl, subscriptionSource),
@@ -1383,22 +1441,49 @@ function createAddCalendar(calendar, {fromDay = false} = {}) {
     'Google 日历', '在 Google 日历网页中订阅，手机随账号同步');
   const copyUrl = sanitizeCopyUrl(subscriptionSource);
   if (subscription || google || copyUrl) {
-    appendText(body, 'h3', '订阅 · 自动更新', 'calendar-add__heading');
+    appendText(body, 'h3', event ? `订阅整份「${title}」` : '订阅 · 自动更新', 'calendar-add__heading');
     appendText(body, 'p', '只读，不能逐条删除；不想看时可取消整份订阅。', 'calendar-add__explain');
     const choices = document.createElement('div');
     choices.className = 'calendar-add__options';
     if (subscription) choices.append(subscription);
     if (google) { google.target = '_blank'; google.rel = 'noopener'; choices.append(google); }
+    const reminding = sanitizeDownloadUrl(calendar.remindUrl);
+    let remind = null;
     if (copyUrl) {
       const copy = createButton('复制订阅地址');
       copy.className = 'link-button';
       copy.addEventListener('click', async () => {
-        const copied = await copyText(copyUrl, body, '订阅地址，手动复制');
+        const copied = await copyText(remind?.checked ? reminding : copyUrl, body, '订阅地址，手动复制');
         setTemporaryLabel(copy, copied ? '已复制订阅地址' : '请手动复制下方地址', '复制订阅地址');
       });
       choices.append(copy);
     }
+    if (reminding && subscription) {
+      const plain = subscription.href;
+      const label = document.createElement('label');
+      label.className = 'calendar-add__remind';
+      remind = document.createElement('input');
+      remind.type = 'checkbox';
+      label.append(remind);
+      appendText(label, 'span', '提前一天提醒我（上午 9 点）');
+      const hint = appendText(body, 'p', '系统询问时，不要勾选「移除提醒」。Google 日历不采用订阅自带的提醒，要在它的设置里打开通知。', 'calendar-add__explain');
+      hint.hidden = true;
+      remind.addEventListener('change', () => {
+        subscription.href = remind.checked ? createSubscriptionUrl(reminding) : plain;
+        hint.hidden = !remind.checked;
+      });
+      body.append(label, hint);
+    }
     body.append(choices);
+  }
+  if (event) {
+    const more = makeCalendarLink(`#cal-${encodeURIComponent(calendar.calendarId)}`, '下载可编辑版等更多方式', '跳到这份日历的卡片', false, 'link-button');
+    // The card may be filtered out right now; bring the whole shelf back first.
+    more.addEventListener('click', () => {
+      if (!document.getElementById(`cal-${calendar.calendarId}`)) resetCalendarFilters();
+    });
+    body.append(more);
+    return detail;
   }
 
   const editable = makeCalendarLink(sanitizeImportUrl(calendar.importUrl),
@@ -1422,11 +1507,46 @@ function createAddCalendar(calendar, {fromDay = false} = {}) {
   return detail;
 }
 
-function createMonthEventActions(event) {
-  const actions = document.createElement('div');
-  actions.className = 'day-detail__actions';
-  actions.append(createAddCalendar(event, {fromDay:true}));
-  return actions;
+// ---------- Event notes ----------
+// What each event is about, its source and its own .ics file. One small file
+// per calendar, fetched when one of its events is first opened, so the page
+// itself stays light.
+const NOTES_PATTERN = /^notes\/[a-z0-9-]+\.json\?v=[0-9a-f]{10}$/;
+const notesByUrl = new Map();
+function loadNotes({notesUrl}) {
+  if (typeof notesUrl !== 'string' || !NOTES_PATTERN.test(notesUrl)) return Promise.resolve({});
+  if (!notesByUrl.has(notesUrl)) {
+    notesByUrl.set(notesUrl, fetch(notesUrl).then(response => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    }).catch(() => {
+      // Offline for a moment: the event still shows, and the next open retries.
+      notesByUrl.delete(notesUrl);
+      return {};
+    }));
+  }
+  return notesByUrl.get(notesUrl);
+}
+
+export function singleEventUrl(notesUrl, id) {
+  const slug = /^notes\/([a-z0-9-]+)\.json/.exec(notesUrl ?? '')?.[1];
+  return slug && /^[0-9a-f]{8}$/.test(id ?? '') ? `event/${slug}-${id}.ics` : '';
+}
+
+function fillSingleEvent(box, event, note) {
+  const file = singleEventUrl(event.notesUrl, note?.[2]);
+  if (!file) return;
+  const [description, sourceUrl, , rule] = note;
+  appendText(box, 'h3', '只加这一条', 'calendar-add__heading');
+  appendText(box, 'p', event.oneOff ? '只有这一次，前一天会提醒。' : '以后每年自动出现，前一天会提醒。', 'calendar-add__explain');
+  const choices = document.createElement('div');
+  choices.className = 'calendar-add__options';
+  // No download attribute: iPhone then opens its own 添加到日历 sheet.
+  choices.append(makeCalendarLink(file, '系统日历', '把这一条事件加进手机或电脑的日历'));
+  const google = makeCalendarLink(createGoogleEventUrl(event, {description, sourceUrl: sourceLink(sourceUrl), rule}), 'Google 日历', '在 Google 日历里新建这一条事件');
+  if (google) { google.target = '_blank'; google.rel = 'noopener'; choices.append(google); }
+  box.append(choices);
+  box.hidden = false;
 }
 
 function shiftMonth(offset) {
@@ -1643,9 +1763,10 @@ function sourceLink(value) {
   } catch { return ''; }
 }
 
-function renderDayDetailEvent(event, withActions = true) {
+function renderDayDetailEvent(event) {
   const item = document.createElement('article');
   item.className = 'day-detail__event';
+  item.dataset.summary = event.summary ?? '';
   appendText(item, 'h4', event.summary ?? '未命名事件');
   item.style.setProperty('--event-color', event.visual?.accent ?? event.visual?.colors?.[0] ?? '#c7486c');
   const badge = anniversaryBadge(event);
@@ -1654,13 +1775,23 @@ function renderDayDetailEvent(event, withActions = true) {
   from.prepend(miniMascot(event));
   const timing = eventTiming(event);
   if (timing || event.tentative) appendText(item,'p',[timing,event.tentative ? '时间待定' : ''].filter(Boolean).join(' · '),'day-detail__calendar');
-  const source = sourceLink(event.sourceUrl);
-  if (source) {
-    const link = appendText(item,'a','查阅资料来源','link-button');
-    link.href = source; link.target = '_blank'; link.rel = 'noopener noreferrer';
-  }
-  // One 添加整份日历 block per calendar is enough when it has several events that day.
-  if (withActions) item.append(createMonthEventActions(event));
+  const story = appendText(item, 'p', '', 'day-detail__story');
+  story.hidden = true;
+  const add = createAddCalendar(event, {event});
+  item.append(add);
+  loadNotes(event).then(notes => {
+    const [description, sourceUrl] = notes[event.summary] ?? [];
+    if (!description) return;
+    story.textContent = description;
+    const source = sourceLink(sourceUrl);
+    if (source) {
+      story.append(' ');
+      const link = appendText(story, 'a', '资料来源');
+      link.href = source; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', `「${event.summary}」的资料来源`);
+    }
+    story.hidden = false;
+  });
   return item;
 }
 
@@ -1693,11 +1824,7 @@ function renderSelectedDayDetail() {
 
   const list = document.createElement('div');
   list.className = 'day-detail__list';
-  const offered = new Set();
-  for (const event of events) {
-    list.append(renderDayDetailEvent(event, !offered.has(event.calendarId)));
-    offered.add(event.calendarId);
-  }
+  list.append(...events.map(renderDayDetailEvent));
   detail.append(list);
 }
 
@@ -1925,6 +2052,9 @@ function renderQuickResults(calendars) {
   if (!results) return;
   results.hidden = !state.query.trim() && state.selectedCategory === 'all';
   if (results.hidden) { results.replaceChildren(); return; }
+  const pool = state.calendars.filter(calendar => state.selectedCategory === 'all' ||
+    (state.selectedCategory === 'favorites' ? state.favorites.has(calendar.id) : calendar.category?.id === state.selectedCategory));
+  const {events, total} = searchEvents(pool, state.query, state.todayKey);
   if (!calendars.length) {
     const empty = document.createElement('div');
     appendText(empty,'p','没找到匹配的日历。试试换个关键词，或切回「全部」。');
@@ -1949,6 +2079,26 @@ function renderQuickResults(calendars) {
     list.append(item);
   }
   results.replaceChildren(list);
+  if (!events.length) return;
+  appendText(results, 'p', total > events.length ? `事件 · 最近的 ${events.length} 个，共 ${total} 个` : `事件 · ${total} 个`, 'quick-finder__label');
+  const found = document.createElement('ul');
+  for (const event of events) {
+    const item = document.createElement('li');
+    const button = createButton('');
+    button.className = 'quick-finder__event';
+    button.dataset.date = event.date;
+    button.dataset.calendar = event.calendarId;
+    button.dataset.summary = event.summary;
+    const text = appendText(button, 'span', '', 'quick-finder__event-text');
+    appendText(text, 'span', event.summary);
+    appendText(text, 'small', event.calendarTitle ?? '');
+    const when = appendText(button, 'span', formatEventDate(event.date, state.todayKey), 'quick-finder__when');
+    const soon = relativeDayLabel(event.date, state.todayKey);
+    if (soon) appendText(when, 'small', soon);
+    item.append(button);
+    found.append(item);
+  }
+  results.append(found);
 }
 
 function resetCalendarFilters() {
@@ -2065,6 +2215,11 @@ function bindControls() {
     runSearch();
   });
 
+  document.getElementById('quick-results')?.addEventListener('click', event => {
+    const button = event.target.closest('button[data-date]');
+    if (button) openEvent(button.dataset);
+  });
+
   categoryFilters?.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-category]');
     if (!button) {
@@ -2128,6 +2283,8 @@ function renderUpcoming() {
       const button = createButton('');
       button.className = 'upcoming__item';
       button.dataset.date = event.date;
+      button.dataset.calendar = event.calendarId;
+      button.dataset.summary = event.summary ?? '';
       button.style.setProperty('--event-color', event.visual?.accent ?? event.visual?.colors?.[0] ?? '#c7486c');
       const when = event.daysAway === 0 ? '今天' : event.daysAway === 1 ? '明天' : formatDayLabel(event.date).split(' ')[0];
       const whenBox = appendText(button, 'span', when, 'upcoming__when');
@@ -2149,6 +2306,24 @@ function renderUpcoming() {
   }));
 }
 
+// Jump from a list to one event's day. A calendar hidden in the month view is
+// shown again, or the day would open without the event just tapped. Side by
+// side on desktop, the month and the day fit one screen; on phones the day
+// panel sits below the grid, so go straight to it.
+function openEvent({date, calendar, summary = ''}) {
+  if (calendar && state.hiddenCalendars.delete(calendar)) {
+    savePrefs();
+    renderMonthCalendar();
+    renderTodayParty();
+  }
+  selectDate(date);
+  const wide = matchMedia('(min-width: 1100px)').matches;
+  document.querySelector(wide ? '.month-overview' : '#day-detail')?.scrollIntoView({behavior: motionOK() ? 'smooth' : 'auto', block: 'start'});
+  document.querySelector(`#month-grid [data-date="${date}"]`)?.focus({preventScroll:true});
+  const item = [...document.querySelectorAll('#day-detail .day-detail__event')].find(el => el.dataset.summary === summary);
+  replayClass(item, 'is-found', 2400);
+}
+
 function renderUpcomingScope(favoritesOnly) {
   const scope = document.getElementById('upcoming-scope');
   if (!scope) return;
@@ -2167,12 +2342,8 @@ function bindUpcoming() {
     renderUpcoming();
   });
   document.getElementById('upcoming-list')?.addEventListener('click', event => {
-    const key = event.target.closest('button[data-date]')?.dataset.date;
-    if (!key) return;
-    selectDate(key);
-    const section = document.querySelector('.month-overview');
-    section?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
-    document.querySelector(`#month-grid [data-date="${key}"]`)?.focus({preventScroll:true});
+    const button = event.target.closest('button[data-date]');
+    if (button) openEvent(button.dataset);
   });
 }
 

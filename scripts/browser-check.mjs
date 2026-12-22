@@ -182,6 +182,27 @@ const checks = {
     await type('');
     await page.until(`${count} === ${all}`, '清空搜索');
   },
+  async 'searching an event leads to its day, its story and a single-event file'(page, site, view) {
+    await page.goto(site);
+    await page.evaluate("(i => { i.value = '初代发售'; i.dispatchEvent(new InputEvent('input', {bubbles: true})); })(document.getElementById('search-input'))");
+    await page.until("document.querySelector('.quick-finder__event')", '事件搜索结果');
+    await page.shot(`${view.name}-9-search`, '.quick-finder');
+    await page.evaluate("document.querySelector('.quick-finder__event').click()");
+    assert.match(await page.evaluate("document.querySelector('#day-detail h3').textContent"), /^2月21日/);
+    await page.until("document.querySelector('.day-detail__story:not([hidden])')", '事件说明');
+    await page.evaluate("document.querySelector('#day-detail .calendar-add').open = true");
+    await page.until("document.querySelector('.calendar-add__single:not([hidden])')", '只加这一条');
+    const {status, type, body} = await page.evaluate("fetch(document.querySelector('.calendar-add__single a').href).then(async r => ({status: r.status, type: r.headers.get('content-type'), body: await r.text()}))");
+    assert.equal(status, 200);
+    assert.equal(type, 'text/calendar');
+    assert.equal(body.match(/BEGIN:VEVENT/g).length, 1);
+    const subscription = "document.querySelector('#day-detail a[href^=\"webcal:\"]').href";
+    assert.doesNotMatch(await page.evaluate(subscription), /\/remind\//);
+    await page.evaluate("document.querySelector('#day-detail .calendar-add__remind input').click()");
+    assert.match(await page.evaluate(subscription), /\/remind\/.*\.ics$/);
+    await noOverflow(page, '单条添加');
+    await page.shot(`${view.name}-10-single`, '#day-detail');
+  },
   async 'a day link opens that day'(page, site, view) {
     await page.goto(`${site}#d=2026-12-31`);
     await page.until("document.querySelectorAll('#day-detail .day-detail__event').length >= 5", '12 月 31 日的事件');

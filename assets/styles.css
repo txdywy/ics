@@ -1160,19 +1160,6 @@ select {
   font-weight: var(--fw-semibold);
 }
 
-.day-detail__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  align-items: center;
-}
-
-.day-detail__actions .button {
-  min-height: 2.5rem;
-  padding-inline: 0.8rem;
-  font-size: var(--fs-caption);
-}
-
 /* ---------- Filters ---------- */
 
 .controls {
@@ -3457,3 +3444,44 @@ body.is-compact-view .card__fav {
 }
 .not-found h1, .not-found p { margin: 0; }
 .not-found p { max-width: 32rem; color: var(--ink-soft); line-height: var(--lh-text); }
+
+/* Search results that name the event itself. */
+.quick-finder__results { padding-block: 0.15rem; }
+.quick-finder__label { margin: 0; padding: 0.6rem 0 0.1rem; border-top: 1px solid var(--line-strong); color: var(--ink-muted); font-size: var(--fs-caption); font-weight: var(--fw-bold); }
+.quick-finder__event {
+  display: grid;
+  width: 100%;
+  min-height: var(--tap);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 0.75rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: var(--fs-body);
+  text-align: start;
+  cursor: pointer;
+}
+.quick-finder__event-text { display: grid; min-width: 0; font-weight: var(--fw-semibold); overflow-wrap: anywhere; }
+.quick-finder__event small { color: var(--ink-muted); font-size: var(--fs-caption); font-weight: var(--fw-regular); }
+.quick-finder__when { display: grid; justify-items: end; font-size: var(--fs-caption); font-variant-numeric: tabular-nums; }
+
+/* Why this day matters, under each event of the day panel. */
+.day-detail__story { margin: 0; color: var(--ink-soft); font-size: var(--fs-small); line-height: var(--lh-text); white-space: pre-line; overflow-wrap: anywhere; }
+.day-detail__story a { color: inherit; font-size: var(--fs-caption); text-underline-offset: 0.25em; }
+.day-detail__event .calendar-add__toggle { min-height: 2.5rem; font-size: var(--fs-caption); }
+.day-detail__event .calendar-add__body { padding: 0.6rem; }
+.calendar-add__single { display: grid; gap: 0.35rem; }
+.calendar-add__single[hidden] { display: none; }
+.calendar-add__single + .calendar-add__heading { margin-top: 0.4rem; padding-top: 0.55rem; border-top: 1px solid var(--line); }
+.calendar-add__remind { display: flex; min-height: var(--tap); align-items: center; gap: 0.5rem; color: var(--ink); font-size: var(--fs-small); cursor: pointer; }
+.calendar-add__remind input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .day-detail__event.is-found { animation: found-event 2.4s ease-out; }
+}
+@keyframes found-event {
+  0%, 45% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--event-color) 45%, transparent); }
+  100% { box-shadow: 0 0 0 3px transparent; }
+}

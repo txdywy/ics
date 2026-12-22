@@ -84,6 +84,14 @@ python3 scripts/render-share-images.py
 
 海报上是每份日历自己的吉祥物（和网站同一份原创 SVG）、日历 emoji 贴纸、撕页式日期和带站点 logo 的二维码。脚本需要带粗体的简体中文字体（macOS 自带 PingFang；Linux 装 `fonts-noto-cjk`），加 Apple 或 Noto Color Emoji 彩色表情字体，以及 cairosvg 用的 libcairo。改了海报版式时把 `scripts/share.mjs` 里的 `POSTER_DESIGN` 加一。图片缺失时构建会失败；内容过期只会警告，因为 CI 没有字体。新加日历时在 `scripts/share.mjs` 的 `SHARE_CONFIG` 里给它一个英文短名。
 
+### 单条事件、事件说明和带提醒的订阅
+
+构建时由 `scripts/event-copies.mjs` 从源 `.ics` 的原文切出三样东西，不用手动维护：
+
+- `event/<短名>-<编号>.ics`：只含一条事件，「只加这一条」用它；编号来自 UID，改日期或文字不会变。
+- `notes/<短名>.json`：事件说明和出处，打开当天详情时才下载，首页因此更轻。同一份日历里的标题不能重复，否则构建失败。
+- `remind/<文件名>.ics`：带提醒的订阅源，全天事件在前一天上午 9 点提醒，有具体时间的提前 24 小时。源文件自带提醒的日历（目前只有 Chiikawa）不另外生成。
+
 ### 图标、站点地图和浏览器检查
 
 - `assets/icons/` 里的 PNG 图标由 `python3 scripts/render-icons.py` 从 `favicon.svg` 画出（只需要 Pillow），改了 `favicon.svg` 后重新运行。
