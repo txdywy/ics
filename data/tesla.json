@@ -8,7 +8,7 @@
     "color": "#CC0000",
     "timezone": "America/Los_Angeles"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Tesla, Inc. (Wikipedia)",
@@ -281,6 +281,34 @@
       ],
       "sources": [
         "https://techcrunch.com/2025/06/22/tesla-launches-robotaxi-rides-in-austin-with-big-promises-and-unanswered-questions"
+      ]
+    },
+    {
+      "id": "cybercab-20260903",
+      "date": "2026-09-03",
+      "summary": "🚖 特斯拉 Cybercab 开始载客",
+      "description": "2026 年：没有方向盘和踏板的 Cybercab 在奥斯汀开始载客（得州当地日期）。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://www.electrive.com/2026-09-04/tesla-debuts-cybercab-autonomous-rides/",
+        "https://www.axios.com/2026/09/04/tesla-cybercab-launch-austin"
+      ]
+    },
+    {
+      "id": "roadster-2-20261015",
+      "date": "2026-10-15",
+      "summary": "🏎️ 特斯拉新款 Roadster 亮相",
+      "description": "2026 年：搭载 SpaceX 推进器的新款 Roadster 在得州韦科附近亮相（得州当地日期）。",
+      "categories": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "sources": [
+        "https://techcrunch.com/2026/10/15/tesla-reveals-spacex-powered-roadster-that-flies-and-falls-with-style/",
+        "https://electrek.co/2026/10/15/tesla-unveils-cyberfied-new-roadster-kickflip/"
       ]
     }
   ]

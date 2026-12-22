@@ -3,11 +3,11 @@
   "file": "sanrio_birthdays_cn.ics",
   "calendar": {
     "name": "三丽鸥角色生日",
-    "description": "凯蒂猫、美乐蒂、库洛米、玉桂狗、布丁狗、帕恰狗等 25 位三丽鸥角色的生日，日期取自三丽鸥官网角色资料。",
+    "description": "凯蒂猫、美乐蒂、库洛米、玉桂狗、布丁狗、帕恰狗等 25 位三丽鸥角色的生日，日期取自三丽鸥官网角色资料；另收玉桂狗 25 周年的官方活动。",
     "prodid": "-//ics.hackx64.eu.org//Sanrio Birthdays CN//ZH",
     "color": "#E0464F"
   },
-  "dtstamp": "20261206T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "三丽鸥官网角色介绍（日文）",
@@ -390,6 +390,39 @@
       "sources": [
         "https://www.sanrio.co.jp/characters/kuririn/"
       ]
+    },
+    {
+      "id": "cinnamoroll-25th-puroland-2027",
+      "date": "2027-01-08",
+      "summary": "🎉 玉桂狗 25 周年乐园庆典开幕",
+      "description": "2027 年：玉桂狗（大耳狗）出道 25 周年，东京三丽鸥彩虹乐园与大分 Harmonyland 自 1 月 8 日起举办纪念活动，至 12 月 31 日。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://corporate.sanrio.co.jp/news/20261203.html",
+        "https://www.wwdjapan.com/articles/2569680"
+      ],
+      "once": true
+    },
+    {
+      "id": "cinnamoroll-musical-2027",
+      "date": "2027-03-20",
+      "endDate": "2027-03-22",
+      "summary": "🎭 玉桂狗音乐剧东京公演",
+      "description": "2027 年：玉桂狗 25 周年音乐剧 3 月 20–22 日在东京新桥演舞场特别公演。",
+      "categories": [
+        "三丽鸥",
+        "Sanrio",
+        "角色生日"
+      ],
+      "sources": [
+        "https://corporate.sanrio.co.jp/news/20261203.html",
+        "https://www.wwdjapan.com/articles/2569680"
+      ],
+      "once": true
     }
   ]
 }

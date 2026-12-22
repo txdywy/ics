@@ -8,7 +8,7 @@
     "color": "#1D3E8A",
     "timezone": "Asia/Tokyo"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Case Closed - Wikipedia",
@@ -591,6 +591,20 @@
         "https://www.conan-movie.jp/2027/index.html",
         "https://www.walkerplus.com/article/1463301/",
         "https://eiga.com/movie/107481/"
+      ],
+      "once": true
+    },
+    {
+      "id": "usj-conan-world-2027",
+      "date": "2027-02-10",
+      "summary": "🎢 日本环球影城「名侦探柯南世界」开幕",
+      "description": "2027 年：日本环球影城「名侦探柯南世界」2 月 10 日至 6 月 30 日举行。",
+      "categories": [
+        "名侦探柯南"
+      ],
+      "sources": [
+        "https://www.usj.co.jp/company/news/2026/1020/",
+        "https://www.bestcalendar.jp/press/159898"
       ],
       "once": true
     }

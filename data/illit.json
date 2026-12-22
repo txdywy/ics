@@ -8,7 +8,7 @@
     "color": "#F06AA8",
     "timezone": "Asia/Seoul"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Illit - Wikipedia",
@@ -394,6 +394,22 @@
       "end": "23:45+09:00",
       "sequence": 1,
       "modifiedAt": "20261221T000000Z"
+    },
+    {
+      "id": "music-core-japan-2027",
+      "date": "2027-03-13",
+      "endDate": "2027-03-14",
+      "summary": "🎫 ILLIT 出演 2027 Show! Music Core in JAPAN（埼玉）",
+      "description": "ILLIT 入选《2027 Show! Music Core in JAPAN》首批阵容，3 月 13–14 日在埼玉 Belluna Dome 举行。具体出演哪一天尚未公布。",
+      "categories": [
+        "ILLIT",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.soompi.com/article/1898400wpp/2027-music-core-in-japan-announces-1st-lineup",
+        "https://sports.khan.co.kr/en/article/202612181513007"
+      ],
+      "once": true
     }
   ]
 }

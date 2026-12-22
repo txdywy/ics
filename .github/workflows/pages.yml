@@ -27,13 +27,25 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm test
+      # Real Chrome at phone, tablet and desktop widths. The runner has Chrome
+      # but no Chinese font, and tofu boxes would hide layout problems. The
+      # share posters need the same fonts.
+      - name: Install Chinese and emoji fonts
+        run: sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-noto-color-emoji libcairo2
+      # A changed calendar changes its poster (counts, titles), so the outdated
+      # ones are redrawn here. The committed ones stay the fallback: if drawing
+      # fails, the site still deploys with them.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Redraw outdated share posters
+        continue-on-error: true
+        run: |
+          python3 -m pip install --quiet -r scripts/requirements-share.txt
+          python3 scripts/render-share-images.py --stale
       - run: npm run build
         env:
           SITE_BASE_URL: https://ics.hackx64.eu.org/
-      # Real Chrome at phone, tablet and desktop widths. The runner has Chrome
-      # but no Chinese font, and tofu boxes would hide layout problems.
-      - name: Install Chinese and emoji fonts
-        run: sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-noto-color-emoji
       - run: npm run check:browser
       - name: Keep the screenshots
         if: always()

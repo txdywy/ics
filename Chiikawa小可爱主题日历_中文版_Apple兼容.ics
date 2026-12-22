@@ -5,6 +5,8 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Chiikawa小可爱日历｜中文版
 X-WR-CALDESC:Chiikawa主题中文精致纪念日历：角色生日、登场
  纪念、动画/出版纪念与粉丝主题日。
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
 X-WR-TIMEZONE:Asia/Shanghai
 BEGIN:VEVENT
 UID:d831610c-f302-5a45-aca9-8131f9033190@chatgpt-chiikawa-cn-calendar

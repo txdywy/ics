@@ -8,7 +8,7 @@
     "color": "#E3A800",
     "timezone": "Asia/Tokyo"
   },
-  "dtstamp": "20261207T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "List of Pokémon video games – Wikipedia",
@@ -470,6 +470,49 @@
       "endDate": "2027-08-15",
       "sequence": 2,
       "modifiedAt": "20261207T000000Z"
+    },
+    {
+      "id": "anime-research-pikapika-2027",
+      "date": "2027-01-08",
+      "summary": "📺 宝可梦动画 30 周年纪念节目开播",
+      "description": "2027 年：动画播出 30 周年纪念节目《ポケットモンスター リサーチ！ピカピカ》1 月 8 日日本时间 18:55 起在东京电视台系列播出，部分地区时间不同。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://www.tv-tokyo.co.jp/plus/anime/entry/202611/20590.html",
+        "https://www.gamer.ne.jp/news/202611270040/"
+      ],
+      "once": true,
+      "start": "18:55+09:00"
+    },
+    {
+      "id": "go-tour-2027-kaohsiung-la",
+      "date": "2027-02-19",
+      "endDate": "2027-02-21",
+      "summary": "🌺 宝可梦 GO Tour 2027 高雄与洛杉矶站",
+      "description": "2027 年：《Pokémon GO》年度巡回活动以阿罗拉地区为主题，2 月 19–21 日在高雄和洛杉矶举办线下活动。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://pokemongo.com/en/news/save-the-date-go-tour-2027"
+      ],
+      "once": true
+    },
+    {
+      "id": "go-tour-2027-global",
+      "date": "2027-02-27",
+      "endDate": "2027-02-28",
+      "summary": "🌺 宝可梦 GO Tour 2027 全球活动",
+      "description": "2027 年：《Pokémon GO》年度巡回活动以阿罗拉地区为主题，2 月 27–28 日全球玩家都能参与。",
+      "categories": [
+        "宝可梦"
+      ],
+      "sources": [
+        "https://pokemongo.com/en/news/save-the-date-go-tour-2027"
+      ],
+      "once": true
     }
   ]
 }

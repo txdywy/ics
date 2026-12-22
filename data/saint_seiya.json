@@ -8,7 +8,7 @@
     "color": "#C9A227",
     "timezone": "Asia/Tokyo"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Saint Seiya - Wikipedia",
@@ -415,6 +415,34 @@
         "https://en.wikipedia.org/wiki/Saint_Seiya",
         "https://en.wikipedia.org/wiki/Saint_Seiya:_Next_Dimension"
       ]
+    },
+    {
+      "id": "exhibition-40th-tokyo-2027",
+      "date": "2027-04-24",
+      "summary": "🖼️ 《圣斗士星矢》40 周年大原画展东京开幕",
+      "description": "2027 年：40 周年纪念大原画展 4 月 24 日至 5 月 9 日在东京池袋太阳城展示厅 A 举行。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://koubo.jp/article/150426",
+        "https://www.haveagood-holiday.com/en/articles/saint-seiya-40th-anniversary-original-art-exhibition-2027"
+      ],
+      "once": true
+    },
+    {
+      "id": "exhibition-40th-osaka-2027",
+      "date": "2027-07-01",
+      "summary": "🖼️ 《圣斗士星矢》40 周年大原画展大阪开幕",
+      "description": "2027 年：40 周年纪念大原画展 7 月 1 日至 19 日在大阪大丸梅田店举行。",
+      "categories": [
+        "圣斗士星矢"
+      ],
+      "sources": [
+        "https://koubo.jp/article/150426",
+        "https://www.haveagood-holiday.com/en/articles/saint-seiya-40th-anniversary-original-art-exhibition-2027"
+      ],
+      "once": true
     }
   ]
 }

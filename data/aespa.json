@@ -8,7 +8,7 @@
     "color": "#7B5CE0",
     "timezone": "Asia/Seoul"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Aespa – Wikipedia",
@@ -363,7 +363,7 @@
       "id": "tour-complaexity-manchester",
       "date": "2027-01-14",
       "summary": "🎫 aespa SYNK : COMPLæXITY 曼彻斯特站",
-      "description": "2027 年 1 月 14 日：巡演《SYNK : COMPLæXITY》欧洲站，曼彻斯特 AO Arena。",
+      "description": "2027 年 1 月 14 日：巡演《SYNK : COMPLæXITY》欧洲站，曼彻斯特 AO Arena。当地时间 18:30 开门，开演时间待场馆公布。",
       "categories": [
         "aespa",
         "K-pop"
@@ -371,18 +371,18 @@
       "sources": [
         "https://weverse.io/aespa/notice/35317",
         "https://news.livenationentertainment.com/news/global-k-pop-force-aespa-unveils-details-of-upcoming-world-tour-2026-27-aespa-live-tour-synk-complaexity",
-        "https://en.wikipedia.org/wiki/Synk:_Complaexity"
+        "https://en.wikipedia.org/wiki/Synk:_Complaexity",
+        "https://www.ao-arena.com/events/detail/aespa"
       ],
       "once": true,
-      "start": "20:00+00:00",
-      "sequence": 1,
-      "modifiedAt": "20261207T000000Z"
+      "sequence": 2,
+      "modifiedAt": "20261222T140000Z"
     },
     {
       "id": "tour-complaexity-london",
       "date": "2027-01-16",
       "summary": "🎫 aespa SYNK : COMPLæXITY 伦敦站",
-      "description": "2027 年 1 月 16 日：巡演《SYNK : COMPLæXITY》欧洲站，伦敦 The O2。",
+      "description": "2027 年 1 月 16 日：巡演《SYNK : COMPLæXITY》欧洲站，伦敦 The O2。当地时间 18:30 开门，开演时间待场馆公布。",
       "categories": [
         "aespa",
         "K-pop"
@@ -394,9 +394,8 @@
         "https://www.theo2.co.uk/events/detail/aespa-2027"
       ],
       "once": true,
-      "start": "20:00+00:00",
-      "sequence": 1,
-      "modifiedAt": "20261207T000000Z"
+      "sequence": 2,
+      "modifiedAt": "20261222T140000Z"
     },
     {
       "id": "tour-complaexity-amsterdam",

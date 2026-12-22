@@ -8,7 +8,7 @@
     "color": "#0067B8",
     "timezone": "America/Los_Angeles"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Timeline of Microsoft (Wikipedia)",
@@ -300,6 +300,21 @@
       "sources": [
         "https://www.microsoft.com/en-us/microsoft-365/blog/2023/09/21/announcing-microsoft-365-copilot-general-availability/"
       ]
+    },
+    {
+      "id": "build-2027",
+      "date": "2027-06-09",
+      "endDate": "2027-06-10",
+      "summary": "🎤 微软 Build 2027 开发者大会",
+      "description": "微软年度开发者大会，2027 年 6 月 9–10 日在旧金山举行，具体场馆尚未公布。",
+      "categories": [
+        "微软",
+        "Microsoft"
+      ],
+      "sources": [
+        "https://www.thurrott.com/microsoft/344469/microsoft-build-is-going-back-to-san-francisco-on-june-9-10-2027"
+      ],
+      "once": true
     }
   ]
 }

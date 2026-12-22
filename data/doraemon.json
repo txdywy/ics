@@ -8,7 +8,7 @@
     "color": "#1E88E5",
     "timezone": "Asia/Tokyo"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Doraemon - Wikipedia",
@@ -445,6 +445,20 @@
       "sources": [
         "https://doraeiga.com/2027/",
         "https://press.moviewalker.jp/news/article/1440953/"
+      ],
+      "once": true
+    },
+    {
+      "id": "exhibition-the-doraemon-2027",
+      "date": "2027-07-02",
+      "summary": "🖼️ 「THE 哆啦A梦展 漫画×ART」东京开幕",
+      "description": "2027 年：「THE ドラえもん展 まんが×ART」（中文名暂译）7 月 2 日至 9 月 24 日在东京六本木森艺术中心画廊举行，展出藤子·F·不二雄的亲笔原画与现代艺术作品。",
+      "categories": [
+        "哆啦A梦"
+      ],
+      "sources": [
+        "https://hugkum.sho.jp/833071",
+        "https://resemom.jp/release/prtimes/20261215/240150.html"
       ],
       "once": true
     }

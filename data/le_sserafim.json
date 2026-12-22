@@ -8,7 +8,7 @@
     "color": "#E0632B",
     "timezone": "Asia/Seoul"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Le Sserafim - Wikipedia",
@@ -405,6 +405,37 @@
       "sources": [
         "https://www.soompi.com/article/1880199wpp/2026-music-bank-global-festival-in-japan-announces-additional-lineup",
         "https://lp.p.pia.jp/event/music/507665/index.html"
+      ],
+      "once": true
+    },
+    {
+      "id": "countdown-japan-2026",
+      "date": "2026-12-26",
+      "summary": "🎫 LE SSERAFIM 出演 COUNTDOWN JAPAN 26/27",
+      "description": "LE SSERAFIM 出演日本跨年音乐节 COUNTDOWN JAPAN 26/27 首日（12 月 26 日），千叶幕张展览馆。出场时间以主办方时间表为准。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://lp.p.pia.jp/event/music/515483/index.html",
+        "https://sports.khan.co.kr/en/article/202610290427007"
+      ],
+      "once": true
+    },
+    {
+      "id": "weverse-con-india-2027",
+      "date": "2027-03-27",
+      "endDate": "2027-03-28",
+      "summary": "🎫 LE SSERAFIM 出演 Weverse Con Festival India（新德里）",
+      "description": "LE SSERAFIM 确认出演首次在印度举办的 Weverse Con Festival，2027 年 3 月 27–28 日，新德里。具体出演哪一天尚未公布。",
+      "categories": [
+        "LE SSERAFIM",
+        "K-pop"
+      ],
+      "sources": [
+        "https://www.bandwagon.asia/articles/tomorrow-x-together-enhypen-le-sserafim-more-join-weverse-con-festival-india-2027",
+        "https://www.koreajoongangdaily.com/entertainment/hybe-takes-weverse-con-festival-to-new-delhi-in-march/12910631"
       ],
       "once": true
     }

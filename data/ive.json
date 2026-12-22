@@ -8,7 +8,7 @@
     "color": "#E35C8C",
     "timezone": "Asia/Seoul"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Ive (group) - Wikipedia",
@@ -448,14 +448,16 @@
         "K-pop"
       ],
       "sources": [
+        "https://www.joynews24.com/view/2038565",
         "https://news.sbs.co.kr/news/endPage.do?news_id=N1008837439",
         "https://www.stardailynews.co.kr/news/articleView.html?idxno=601702",
         "https://www.topstarnews.net/news/articleView.html?idxno=16256213",
         "https://www.topstarnews.net/news/articleView.html?idxno=16271905"
       ],
       "once": true,
-      "sequence": 2,
-      "modifiedAt": "20261221T000000Z"
+      "sequence": 3,
+      "modifiedAt": "20261222T140000Z",
+      "start": "16:30+09:00"
     },
     {
       "id": "mbc-gayo-2026",
@@ -476,20 +478,22 @@
     },
     {
       "id": "golden-disc-2027",
-      "date": "2027-01-09",
-      "endDate": "2027-01-10",
+      "date": "2027-01-10",
       "summary": "🏆 IVE 出席第 41 届金唱片奖（河内）",
-      "description": "IVE 确认出演第 41 届金唱片奖（Golden Disc Awards），2027 年 1 月 9–10 日在越南河内 VEC 越南国家展览中心户外特设舞台连办两天；具体出演哪一天尚未公布。IVE 同时入围数字音源本赏与唱片本赏。",
+      "description": "IVE 出演第 41 届金唱片奖（Golden Disc Awards）第二天，2027 年 1 月 10 日，越南河内 VEC 越南国家展览中心户外特设舞台；同时入围数字音源本赏与唱片本赏。开演时间以官方公告为准。",
       "categories": [
         "IVE",
         "K-pop"
       ],
       "sources": [
+        "https://www.kosmo.com.my/2026/12/10/maiseat-named-official-ticketing-platform-for-41st-golden-disc-awards-with-tickets-going-on-sale-dec-10/",
         "https://www.soompi.com/article/1891014wpp/41st-golden-disc-awards-announces-1st-artist-lineup",
         "https://www.slist.kr/news/articleView.html?idxno=787732",
         "https://www.koreajoongangdaily.com/entertainment/jay-park-ive-and-hwasa-join-2027-golden-disc-awards-lineup/13009271"
       ],
-      "once": true
+      "once": true,
+      "sequence": 1,
+      "modifiedAt": "20261222T140000Z"
     },
     {
       "id": "encore-swia-2027-01-29",

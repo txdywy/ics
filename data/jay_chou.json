@@ -3,12 +3,12 @@
   "file": "jay_chou_cn.ics",
   "calendar": {
     "name": "周杰伦纪念日",
-    "description": "周杰伦的生日、16 张录音室专辑发行日、金曲奖与金马奖、电影上映和巡回演唱会首场等纪念日。",
+    "description": "周杰伦的生日、16 张录音室专辑发行日、金曲奖与金马奖、电影上映和巡回演唱会首场等纪念日，以及已官宣的演唱会场次。",
     "prodid": "-//ics.hackx64.eu.org//Jay Chou Milestones CN//ZH",
     "color": "#C27A12",
     "timezone": "Asia/Taipei"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Jay Chou albums discography (Wikipedia)",
@@ -287,7 +287,7 @@
       "id": "award-20110618",
       "date": "2011-06-18",
       "summary": "🏆 《跨时代》获第22届金曲奖歌王",
-      "description": "2011 年：凭《跨时代》获最佳国语专辑、最佳国语男歌手（另有最佳编曲人），台北小巨蛋。",
+      "description": "2011 年：凭《跨时代》获最佳国语专辑、最佳国语男歌手，颁奖礼在台北小巨蛋举行；专辑里的〈免费教学录影带〉另让蔡科俊获最佳编曲人。",
       "categories": [
         "周杰伦",
         "Jay Chou"
@@ -482,6 +482,85 @@
         "https://en.wikipedia.org/wiki/List_of_Jay_Chou_concert_tours",
         "https://tidenews.com.cn/news.html?id=3411840"
       ]
+    },
+    {
+      "id": "concert-singapore-20270108",
+      "date": "2027-01-08",
+      "summary": "🎫 周杰伦嘉年华II 新加坡站（第 1 场）",
+      "description": "嘉年华II世界巡回演唱会新加坡站，2027 年 1 月 8–10 日在新加坡国家体育场连开三场，这一场 20:00 开演。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://thekallang.com.sg/events/jay-chou-carnival-ii-world-tour-2027-singapore",
+        "https://en.wikipedia.org/wiki/Carnival_II_World_Tour"
+      ],
+      "once": true,
+      "start": "20:00+08:00"
+    },
+    {
+      "id": "concert-singapore-20270109",
+      "date": "2027-01-09",
+      "summary": "🎫 周杰伦嘉年华II 新加坡站（第 2 场）",
+      "description": "嘉年华II世界巡回演唱会新加坡站，2027 年 1 月 8–10 日在新加坡国家体育场连开三场，这一场 19:30 开演。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://thekallang.com.sg/events/jay-chou-carnival-ii-world-tour-2027-singapore",
+        "https://en.wikipedia.org/wiki/Carnival_II_World_Tour"
+      ],
+      "once": true,
+      "start": "19:30+08:00"
+    },
+    {
+      "id": "concert-singapore-20270110",
+      "date": "2027-01-10",
+      "summary": "🎫 周杰伦嘉年华II 新加坡站（第 3 场）",
+      "description": "嘉年华II世界巡回演唱会新加坡站，2027 年 1 月 8–10 日在新加坡国家体育场连开三场，这一场 19:30 开演。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://thekallang.com.sg/events/jay-chou-carnival-ii-world-tour-2027-singapore",
+        "https://en.wikipedia.org/wiki/Carnival_II_World_Tour"
+      ],
+      "once": true,
+      "start": "19:30+08:00"
+    },
+    {
+      "id": "concert-kuala-lumpur-20270123",
+      "date": "2027-01-23",
+      "summary": "🎫 周杰伦嘉年华II 吉隆坡站",
+      "description": "嘉年华II世界巡回演唱会吉隆坡站，武吉加里尔国家体育场，19:30 开演。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://www.malaymail.com/news/showbiz/2026/05/22/mandopop-king-jay-chou-to-return-to-malaysia-in-2027-carnival-ii-world-tour-concert/220956",
+        "https://en.wikipedia.org/wiki/Carnival_II_World_Tour"
+      ],
+      "once": true,
+      "start": "19:30+08:00"
+    },
+    {
+      "id": "concert-wuhan-20270409",
+      "date": "2027-04-09",
+      "endDate": "2027-04-11",
+      "summary": "🎫 周杰伦嘉年华 武汉站",
+      "description": "周杰伦世界巡回演唱会武汉站，2027 年 4 月 9–11 日在武汉体育中心主体育场连开三场，开演时间待公布。",
+      "categories": [
+        "周杰伦",
+        "Jay Chou"
+      ],
+      "sources": [
+        "https://m.gmw.cn/2026-11/16/content_1304586616.htm"
+      ],
+      "once": true
     }
   ]
 }

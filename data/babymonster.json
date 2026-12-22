@@ -8,7 +8,7 @@
     "color": "#D7333F",
     "timezone": "Asia/Seoul"
   },
-  "dtstamp": "20261222T000000Z",
+  "dtstamp": "20261222T140000Z",
   "sources": [
     {
       "title": "Babymonster - Wikipedia",
@@ -342,11 +342,13 @@
       "sources": [
         "https://news.sbs.co.kr/news/endPage.do?news_id=N1008837439",
         "https://www.soompi.com/article/1880971wpp/2026-sbs-gayo-daejeon-announces-1st-lineup",
-        "https://www.soompi.com/article/1882479wpp/guide-to-2026-year-end-shows-and-upcoming-awards-shows-schedules-lineups-nominees-and-more"
+        "https://www.soompi.com/article/1882479wpp/guide-to-2026-year-end-shows-and-upcoming-awards-shows-schedules-lineups-nominees-and-more",
+        "https://www.joynews24.com/view/2038565"
       ],
       "once": true,
-      "sequence": 1,
-      "modifiedAt": "20261207T000000Z"
+      "sequence": 2,
+      "modifiedAt": "20261222T140000Z",
+      "start": "17:30+09:00"
     },
     {
       "id": "choom-hongkong-2027-01-08",
@@ -447,7 +449,7 @@
       "id": "choom-santiago-2027-03-16",
       "date": "2027-03-16",
       "summary": "🎫 BABYMONSTER CHOOM 世巡 圣地亚哥站",
-      "description": "BABYMONSTER《CHOOM》世界巡演智利圣地亚哥 Santander Arena 站。",
+      "description": "BABYMONSTER《CHOOM》世界巡演智利圣地亚哥 Santander Arena 站。开演时间以票务页面为准。",
       "categories": [
         "BABYMONSTER",
         "K-pop"
@@ -458,14 +460,13 @@
         "https://www.soompi.com/article/1893172wpp/babymonster-announces-new-2027-tour-stops-and-encore-concerts-for-choom"
       ],
       "once": true,
-      "start": "19:30-03:00",
-      "sequence": 1,
-      "modifiedAt": "20261207T000000Z"
+      "sequence": 2,
+      "modifiedAt": "20261222T140000Z"
     },
     {
       "id": "choom-sao-paulo-2027-03-18",
       "date": "2027-03-18",
-      "summary": "🎫 BABYMONSTER CHOOM 世巡 圣保罗站",
+      "summary": "🎫 BABYMONSTER CHOOM 世巡 圣保罗站（第 1 场）",
       "description": "BABYMONSTER《CHOOM》世界巡演巴西圣保罗 Suhai Music Hall 站。",
       "categories": [
         "BABYMONSTER",
@@ -478,8 +479,8 @@
       ],
       "once": true,
       "start": "19:30-03:00",
-      "sequence": 1,
-      "modifiedAt": "20261207T000000Z"
+      "sequence": 2,
+      "modifiedAt": "20261222T140000Z"
     },
     {
       "id": "choom-london-2027-03-31",
@@ -665,6 +666,21 @@
       "once": true,
       "sequence": 1,
       "modifiedAt": "20261207T000000Z"
+    },
+    {
+      "id": "choom-sao-paulo-2027-03-19",
+      "date": "2027-03-19",
+      "summary": "🎫 BABYMONSTER CHOOM 世巡 圣保罗站（第 2 场）",
+      "description": "BABYMONSTER《CHOOM》世界巡演巴西圣保罗加场，Suhai Music Hall。3 月 18 日首场售罄后追加，开演时间以票务页面为准。",
+      "categories": [
+        "BABYMONSTER",
+        "K-pop"
+      ],
+      "sources": [
+        "https://sports.khan.co.kr/en/article/202612170919007",
+        "https://www.koreatimes.co.kr/entertainment/k-pop/20261216/babymonster-sells-out-world-tour-dates-across-europe-and-brazil"
+      ],
+      "once": true
     }
   ]
 }
